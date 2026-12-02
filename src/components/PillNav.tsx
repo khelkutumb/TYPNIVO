@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 type PillNavProps = { theme: "light" | "dark"; onThemeToggle: () => void };
 const items = [
   { label: "Test", href: "/typing-test" },
-  { label: "Practice", href: "/practice" },
+  { label: "Practice", href: "/typing-practice" },
   { label: "Lessons", href: "/lessons" },
   { label: "Games", href: "/games" },
   { label: "Mouse", href: "/mouse-practice" },
@@ -16,7 +16,17 @@ const resources = [
   { label: "Speed calculator", href: "/tools/speed-calculator" },
   { label: "Keyboard guide", href: "/keyboard-guide" },
   { label: "Help centre", href: "/help" },
-  { label: "About Typnivo", href: "/about" }
+  { label: "About Typnivo", href: "/about" },
+  { label: "Typing speed guide", href: "/typing-speed-guide" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Accessibility", href: "/accessibility" },
+  { label: "Contact", href: "/contact" },
+  { label: "Report a problem", href: "/report-a-problem" },
+  { label: "Share feedback", href: "/feedback" },
+  { label: "Privacy policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms-and-conditions" },
+  { label: "Cookie policy", href: "/cookie-policy" },
+  { label: "Disclaimer", href: "/disclaimer" }
 ];
 
 export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
