@@ -71,7 +71,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
+          <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
           <p>Practical typing and computer skills, with no account required.</p>
         </div>
         <div>
