@@ -162,7 +162,7 @@ export function ExamPracticePage() {
           </div>
           <div className="exam-setup-form">
             <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
-            <label className="field"><span>Board / curriculum reference</span><input value="NCERT-aligned sample practice" readOnly aria-label="Curriculum reference" /></label>
+            <label className="field"><span>Question source</span><input value="Original school-level samples · official references below" readOnly aria-label="Question source note" /></label>
             <label className="field"><span>Class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({ length: 7 }, (_, index) => String(index + 6)).map((grade) => <option value={grade} key={grade}>Class {grade}</option>)}</select></label>
             <label className="field"><span>Subject / paper</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item) => <option key={item} value={item}>{item === "Mixed mock" ? "Full mixed mock paper" : item}</option>)}</select></label>
             <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as ExamDifficultySelection)}><option>All levels</option><option>Foundation</option><option>Balanced</option><option>Challenge</option></select></label>
