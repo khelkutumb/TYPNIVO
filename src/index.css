@@ -914,3 +914,5 @@ body, .site-header, .site-footer, .record-card, .feature-card, .help-card,
 @media (prefers-reduced-motion: reduce) {
   .falling-word, .route-enter, .result-panel, .button[aria-busy="true"]::after { animation: none !important; }
 }
+
+small, .quick-launch-heading span { font-size: 12px; }
