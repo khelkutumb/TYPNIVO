@@ -612,3 +612,41 @@ body { font-size: 16px; line-height: 1.68; }
 }
 @media(max-width:390px) { .workspace-toolbar { grid-template-columns:1fr; } .language-picker { grid-column:auto; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+
+
+/* Focused feedback: a small, actionable review without interrupting the typing flow. */
+.error-review {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+.error-review h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+.error-review p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.error-character-list { display: flex; flex-wrap: wrap; gap: 9px; }
+.error-character {
+  display: inline-flex;
+  min-width: 64px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.error-character strong { min-width: 18px; font-size: 19px; text-align: center; }
+.error-character small { color: var(--muted); font-size: 10px; }
+.result-panel { animation: result-enter .2s ease-out both; }
+.progress-track > span { transition: width .18s ease-out; }
+@keyframes result-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .result-panel { animation: none; }
+  .progress-track > span { transition: none; }
+}
