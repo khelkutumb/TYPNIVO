@@ -335,6 +335,8 @@ function QuickLaunchBar() {
 }
 
 function HomePage() {
+  const [languageSearch, setLanguageSearch] = useState("");
+  const filteredHomeLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code}`.toLocaleLowerCase().includes(languageSearch.trim().toLocaleLowerCase()));
   return (
     <>
       <section className="home-hero">
@@ -345,12 +347,12 @@ function HomePage() {
           <div className="hero-actions"><Link className="button button-primary" to="/typing-test">Start a typing test <span aria-hidden="true">→</span></Link><Link className="button button-secondary" to="/lessons">Explore lessons</Link></div>
           <div className="hero-proof"><span>Free to use</span><span>No sign-up</span><span>Mobile friendly</span></div>
         </div>
-        <div className="hero-panel" aria-label="Typing practice preview">
-          <div className="panel-topline"><span className="dot-row"><i></i><i></i><i></i></span><span>YOUR NEXT SESSION</span></div>
-          <div className="hero-score"><strong>42</strong><span>WPM</span></div>
-          <div className="score-rule"><span></span></div>
-          <div className="hero-panel-bottom"><div><strong>98.4%</strong><span>Accuracy</span></div><div><strong>5 min</strong><span>Practice</span></div><div><strong>English</strong><span>Language</span></div></div>
-          <p className="panel-note">A sample layout — your results are calculated from your own typing.</p>
+        <div className="hero-panel hero-start-panel" aria-label="Choose how to practise">
+          <div className="panel-topline"><span>START WITH A GOAL</span><span>01 — 03</span></div>
+          <Link className="hero-start-option" to="/typing-test"><span className="hero-start-icon">↗</span><span><strong>Take a typing test</strong><small>Measure speed, accuracy and consistency</small></span><span aria-hidden="true">→</span></Link>
+          <Link className="hero-start-option" to="/lessons"><span className="hero-start-icon">⌁</span><span><strong>Learn touch typing</strong><small>Build good habits one step at a time</small></span><span aria-hidden="true">→</span></Link>
+          <Link className="hero-start-option" to="/exam-practice"><span className="hero-start-icon">✓</span><span><strong>Practise for exams</strong><small>Try short class and subject question sets</small></span><span aria-hidden="true">→</span></Link>
+          <p className="panel-note">No account required. Your typing stays in your browser.</p>
         </div>
       </section>
 
@@ -365,26 +367,17 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="section-block">
-        <div className="section-heading"><div><p className="eyebrow">Choose your practice</p><h2>Start where you are.</h2></div><Link className="text-link" to="/typing-test">All typing tests <span aria-hidden="true">→</span></Link></div>
-        <div className="feature-grid">
-          <Link className="feature-card" to="/typing-test/english"><span className="card-index">01</span><h3>English typing</h3><p>Build a steady rhythm with timed passages, sentences and word practice.</p><span className="card-arrow">Start practice →</span></Link>
-          <Link className="feature-card" to="/typing-test/hindi"><span className="card-index">02</span><h3>Hindi typing</h3><p>Practise Unicode Devanagari using the Hindi keyboard configured on your device.</p><span className="card-arrow">शुरू करें →</span></Link>
-          <Link className="feature-card" to="/tools/speed-calculator"><span className="card-index">03</span><h3>Speed calculator</h3><p>Convert a character count and time into WPM, CPM and an accuracy estimate.</p><span className="card-arrow">Calculate speed →</span></Link>
-        </div>
-      </section>
-
       <section className="section-block language-directory">
-        <div className="section-heading"><div><p className="eyebrow">Practise in your language</p><h2>17 languages. One place to improve.</h2><p className="section-copy">Choose a language and practise with Unicode text using the keyboard or input method on your device.</p></div></div>
+        <div className="section-heading language-directory-heading"><div><p className="eyebrow">Practise in your language</p><h2>Choose your language.</h2><p className="section-copy">Search by language name or code. Typnivo supports 17 languages.</p></div><label className="home-language-search"><span className="sr-only">Search languages</span><input type="search" value={languageSearch} onChange={(event) => setLanguageSearch(event.target.value)} placeholder="Search languages…" aria-label="Search languages" /><small aria-live="polite">{filteredHomeLanguages.length} of {languageOptions.length} languages</small></label></div>
         <div className="language-link-grid">
-          {languageOptions.map((option) => {
+          {filteredHomeLanguages.map((option) => {
             const route = routes.find((item) => item.language === option.code && item.path !== "/typing-test");
             return route ? <Link className="language-link" key={option.code} to={route.path}><span>{option.name}</span><span aria-hidden="true">→</span></Link> : null;
           })}
         </div>
       </section>
       <section className="split-section">
-        <div><p className="eyebrow">For school learners</p><h2>Choose a class. Pick a subject. Get tested.</h2><p className="section-copy">Take short MCQ practice sets for Classes 6–12, see marks and time taken, review every answer, and get clear suggestions on what to revise next.</p><Link className="text-link" to="/exam-practice">Explore class-wise exam practice <span aria-hidden="true">→</span></Link></div>
+        <div><p className="eyebrow">For school learners</p><h2>School practice, made clearer.</h2><p className="section-copy">Choose a grade band (6–8, 9–10 or 11–12) and a subject. Review answers, marks and suggestions after each short practice set.</p><Link className="text-link" to="/exam-practice">Explore class-wise exam practice <span aria-hidden="true">→</span></Link></div>
         <div className="exam-list">
           <Link to="/practice/cpct"><span>CPCT</span><strong>Hindi and English practice</strong><span aria-hidden="true">↗</span></Link>
           <Link to="/practice/ssc"><span>SSC</span><strong>English typing practice</strong><span aria-hidden="true">↗</span></Link>
@@ -397,7 +390,6 @@ function HomePage() {
         <div className="lesson-levels"><div><span>LEVEL 01</span><h3>Beginner</h3><p>Comfort, posture and common words.</p></div><div><span>LEVEL 02</span><h3>Intermediate</h3><p>Sentence flow and punctuation.</p></div><div><span>LEVEL 03</span><h3>Advanced</h3><p>Long-form accuracy and endurance.</p></div></div>
       </section>
 
-      <section className="cta-band"><div><p className="eyebrow">Your next session starts here</p><h2>One minute can move you forward.</h2><p>Start a free test and see where you stand.</p></div><Link className="button button-primary" to="/typing-test">Take a test <span aria-hidden="true">→</span></Link></section>
     </>
   );
 }
@@ -443,7 +435,7 @@ function TypingWorkspace({
 }) {
   const [language, setLanguage] = useState<Language>(defaultLanguage);
   const [languageQuery, setLanguageQuery] = useState("");
-  const filteredLanguages = languageOptions.filter((option) => option.code === language || `${option.name} ${option.group} ${option.code}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
+  const filteredLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [mode, setMode] = useState<"practice" | "exam">(defaultMode);
   const [kind, setKind] = useState<TextKind>(defaultKind);
@@ -595,7 +587,7 @@ function TypingWorkspace({
   return (
     <div className="workspace">
       <div className="workspace-toolbar">
-        <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search 17 languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select><small>{filteredLanguages.length} matching languages</small></div>
+        <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search 17 languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.length ? filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>) : <option value={language} disabled>No matching languages</option>}</select><small aria-live="polite">{filteredLanguages.length} matching languages</small></div>
         <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
         <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
