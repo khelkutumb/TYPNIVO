@@ -91,11 +91,26 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector<HTMLElement>(".pill-menu-link")?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
-        timelineRef.current?.reverse();
-        buttonRef.current?.focus();
+        closeMenu();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusableLinks = Array.from(
+          menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
+        );
+        const first = focusableLinks[0];
+        const last = focusableLinks[focusableLinks.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -113,6 +128,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
   const closeMenu = () => {
     setMenuOpen(false);
     timelineRef.current?.reverse();
+    buttonRef.current?.focus();
   };
   const toggleMenu = () => {
     if (menuOpen) closeMenu();
@@ -144,7 +160,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
         </div>
       </div>
       <nav ref={menuRef} id="pill-mobile-navigation" className="pill-nav-mobile"
-        aria-label="Expanded navigation menu" aria-hidden={!menuOpen}>
+        aria-label="Expanded navigation menu" aria-hidden={!menuOpen} inert={!menuOpen}>
         <div className="pill-menu-layers" aria-hidden="true">
           <span className="pill-menu-layer pill-menu-layer-one" />
           <span className="pill-menu-layer pill-menu-layer-two" />
