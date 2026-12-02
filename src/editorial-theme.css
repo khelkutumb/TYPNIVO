@@ -743,7 +743,6 @@ p { text-wrap: pretty; }
   .pill-nav-desktop { display: none; }
   .pill-mobile-toggle { display: inline-flex; }
   .pill-nav-shell { justify-content: space-between; }
-  .home-portal { min-height: 220svh; }
   .portal-wordmark { top: 31%; font-size: clamp(66px, 17vw, 140px); }
   .portal-copy { left: 24px; bottom: 64px; width: min(680px, calc(100% - 48px)); }
   .portal-copy h1 { font-size: clamp(38px, 7.4vw, 58px); }
