@@ -1,44 +1,60 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSelection, type GradeBand } from "../lib/exam";
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
 import ExamQuestionSolver from "../components/ExamQuestionSolver";
 
 type ExamAttempt = { date: string; className: string; subject: ExamSelection; score: number; total: number; accuracy: number; seconds: number };
+type QuestionState = "current" | "answered" | "marked" | "unanswered";
+
+const DURATION_OPTIONS = [15, 20, 30, 45, 60];
+const QUESTION_OPTIONS = [10, 20, 30, 40];
 
 export function ExamPracticePage() {
   const [className, setClassName] = useState("8");
   const [subject, setSubject] = useState<ExamSelection>("Mixed mock");
+  const [durationMinutes, setDurationMinutes] = useState(30);
+  const [requestedCount, setRequestedCount] = useState(20);
+  const [negativeMarking, setNegativeMarking] = useState(false);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1000));
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [marked, setMarked] = useState<string[]>([]);
   const [active, setActive] = useState(0);
-  const [remaining, setRemaining] = useState(480);
+  const [remaining, setRemaining] = useState(0);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [tabWarnings, setTabWarnings] = useState(0);
   const [history, setHistory] = useState<ExamAttempt[]>([]);
   const [best, setBest] = useState(0);
+  const [showInstructions, setShowInstructions] = useState(true);
   const attemptSavedRef = useRef(false);
-
   const band: GradeBand = Number(className) <= 8 ? "6-8" : Number(className) <= 10 ? "9-10" : "11-12";
+  const available = useMemo(() => getQuestionsForExam(band, subject, seed), [band, subject, seed]);
+  const paperCount = Math.min(requestedCount, available.length);
   const correctCount = questions.filter((question) => answers[question.id] === question.answer).length;
   const answeredCount = questions.filter((question) => answers[question.id] !== undefined).length;
   const wrongCount = answeredCount - correctCount;
-  const scorePercent = questions.length ? Math.round(correctCount / questions.length * 100) : 0;
-  const totalDuration = questions.length * 90;
-  const elapsed = startedAt === null ? 0 : Math.max(0, totalDuration - remaining);
+  const unansweredCount = questions.length - answeredCount;
+  const penalty = negativeMarking ? 0.25 : 0;
+  const rawMarks = correctCount - wrongCount * penalty;
+  const maximumMarks = questions.length;
+  const scorePercent = maximumMarks ? Math.max(0, Math.round(rawMarks / maximumMarks * 100)) : 0;
+  const elapsedSeconds = startedAt === null ? 0 : Math.max(0, durationMinutes * 60 - remaining);
+  const activeQuestion = questions[active];
+  const isRunning = startedAt !== null && !finished;
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(EXAM_HISTORY_KEY);
-      const parsed: ExamAttempt[] = saved ? JSON.parse(saved) : [];
+      const parsed: ExamAttempt[] = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]");
       setHistory(parsed.slice(0, 5));
       setBest(parsed.reduce((highest, attempt) => Math.max(highest, attempt.accuracy), 0));
     } catch { setHistory([]); }
   }, []);
 
   useEffect(() => {
-    if (startedAt === null || finished) return;
+    if (!isRunning) return;
     const timer = window.setInterval(() => {
       setRemaining((current) => {
         if (current <= 1) {
@@ -50,79 +66,167 @@ export function ExamPracticePage() {
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [startedAt, finished]);
+  }, [isRunning]);
 
-  function startExam(nextSeed = seed): void {
-    const next = getQuestionsForExam(band, subject, nextSeed);
-    attemptSavedRef.current = false;
-    setQuestions(next);
-    setAnswers({});
-    setActive(0);
-    setRemaining(next.length * 90);
-    setStartedAt(Date.now());
-    setFinished(false);
-  }
-
-  function finishExam(): void {
-    if (finished || questions.length === 0) return;
-    setFinished(true);
-  }
+  useEffect(() => {
+    if (!isRunning) return;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") setTabWarnings((count) => count + 1);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [isRunning]);
 
   useEffect(() => {
     if (!finished || attemptSavedRef.current || questions.length === 0) return;
     attemptSavedRef.current = true;
-    const attempt: ExamAttempt = { date: new Date().toISOString(), className, subject, score: correctCount, total: questions.length, accuracy: scorePercent, seconds: Math.max(0, questions.length * 90 - remaining) };
+    const attempt: ExamAttempt = {
+      date: new Date().toISOString(), className, subject, score: Number(rawMarks.toFixed(2)),
+      total: maximumMarks, accuracy: scorePercent, seconds: elapsedSeconds
+    };
     try {
       const old: ExamAttempt[] = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]");
       const next = [attempt, ...old].slice(0, 100);
       localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(next));
       setHistory(next.slice(0, 5));
-      setBest(Math.max(best, scorePercent));
-    } catch { /* Results remain visible even if storage is unavailable. */ }
-  }, [finished, questions.length]);
+      setBest((value) => Math.max(value, scorePercent));
+    } catch { /* Keep the result available in the current session if storage is blocked. */ }
+  }, [finished, questions.length, className, subject, rawMarks, maximumMarks, scorePercent, elapsedSeconds]);
 
-  const activeQuestion = questions[active];
-  const savedTime = finished ? Math.max(0, elapsed) : elapsed;
+  function startExam(nextSeed = seed) {
+    const pool = getQuestionsForExam(band, subject, nextSeed);
+    const selected = pool.slice(0, Math.min(requestedCount, pool.length));
+    if (!selected.length) return;
+    attemptSavedRef.current = false;
+    setSeed(nextSeed);
+    setQuestions(selected);
+    setAnswers({});
+    setMarked([]);
+    setActive(0);
+    setRemaining(durationMinutes * 60);
+    setStartedAt(Date.now());
+    setFinished(false);
+    setConfirmSubmit(false);
+    setTabWarnings(0);
+  }
+
+  function goTo(index: number) {
+    const next = Math.max(0, Math.min(questions.length - 1, index));
+    setActive(next);
+  }
+
+  function toggleMark() {
+    const id = activeQuestion?.id;
+    if (!id) return;
+    setMarked((items) => items.includes(id) ? items.filter((item) => item !== id) : [...items, id]);
+  }
+
+  function finishExam() {
+    if (finished || !questions.length) return;
+    setConfirmSubmit(false);
+    setFinished(true);
+  }
+
+  function stateFor(question: ExamQuestion, index: number): QuestionState {
+    if (index === active) return "current";
+    if (marked.includes(question.id)) return "marked";
+    if (answers[question.id] !== undefined) return "answered";
+    return "unanswered";
+  }
+
+  function startFullscreen() {
+    const element = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
+    if (element.requestFullscreen) void element.requestFullscreen().catch(() => undefined);
+  }
 
   return (
-    <div className="exam-practice">
-      <section className="exam-setup">
-        <div className="exam-setup-copy"><span className="eyebrow">CLASS-WISE PRACTICE</span><h2>Study smart. Check what you know.</h2><p>Select your class and subject. Answer the questions, submit your test and get a marked review with explanations and revision tips.</p><div className="exam-facts"><span>✓ 20-question mixed mock or 4-question subject set</span><span>✓ 90 seconds per question</span><span>✓ 1 mark each · no negative marking</span><span>✓ Saved on this device</span></div></div>
-        <div className="exam-setup-form">
-          <label className="field"><span>Select class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({length:7},(_,i)=>String(i+6)).map((grade)=><option value={grade} key={grade}>Class {grade}</option>)}</select></label>
-          <label className="field"><span>Select subject</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item)=><option key={item}>{item}</option>)}</select></label>
-          <div className="exam-selected-level"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item)=>item.value===band)?.label}</strong><small>Questions are selected from this class band.</small></div>
-          <button className="button button-primary exam-start-button" type="button" onClick={()=>startExam()}>{questions.length && !finished ? "Restart practice set" : "Start practice test"} <span aria-hidden="true">→</span></button>
-        </div>
-      </section>
+    <div className="exam-practice exam-pro">
+      {!questions.length && !finished ? (
+        <section className="exam-setup">
+          <div className="exam-setup-copy">
+            <span className="eyebrow">TYP NIVO · EXAM SIMULATOR</span>
+            <h2>Prepare like it’s the real paper.</h2>
+            <p>Set up a timed paper, answer at your own pace, review flagged questions and submit when you’re ready. Your result includes marks, timing and a question-by-question review.</p>
+            <div className="exam-facts">
+              <span>✓ Countdown timer with automatic submission</span>
+              <span>✓ Question palette and mark-for-review</span>
+              <span>✓ Optional negative marking</span>
+              <span>✓ Results and attempt history saved on this device</span>
+            </div>
+            <div className="exam-source-links">
+              <span>Study references:</span>
+              <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbooks ↗</a>
+              <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala ↗</a>
+            </div>
+          </div>
+          <div className="exam-setup-form">
+            <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
+            <label className="field"><span>Board / curriculum reference</span><input value="NCERT-aligned sample practice" readOnly aria-label="Curriculum reference" /></label>
+            <label className="field"><span>Class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({ length: 7 }, (_, index) => String(index + 6)).map((grade) => <option value={grade} key={grade}>Class {grade}</option>)}</select></label>
+            <label className="field"><span>Subject / paper</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item) => <option key={item} value={item}>{item === "Mixed mock" ? "Full mixed mock paper" : item}</option>)}</select></label>
+            <div className="exam-config-grid">
+              <label className="field"><span>Time allowed</span><select value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))}>{DURATION_OPTIONS.map((minutes) => <option value={minutes} key={minutes}>{minutes} minutes</option>)}</select></label>
+              <label className="field"><span>Question target</span><select value={requestedCount} onChange={(event) => setRequestedCount(Number(event.target.value))}>{QUESTION_OPTIONS.map((count) => <option value={count} key={count}>{count} questions</option>)}</select></label>
+            </div>
+            <label className="exam-toggle-row"><span><strong>Negative marking</strong><small>Deduct 0.25 marks for each incorrect answer</small></span><input type="checkbox" checked={negativeMarking} onChange={(event) => setNegativeMarking(event.target.checked)} /></label>
+            <div className="exam-paper-info"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item) => item.value === band)?.label}</strong><small>{available.length} questions currently available in this selection. This paper will contain {paperCount}.</small></div>
+            <button className="button button-primary exam-start-button" type="button" onClick={() => setShowInstructions((value) => !value)}>{showInstructions ? "Hide instructions" : "Read instructions"}</button>
+            {showInstructions ? <div className="exam-instructions"><strong>Before you begin</strong><ol><li>The timer starts when you press Start exam.</li><li>Your selected answer is saved automatically as you move between questions.</li><li>Use Mark for review to flag a question and return to it later.</li><li>Submitting early is allowed. The paper auto-submits when time reaches zero.</li><li>Leaving this tab is counted as a focus warning; it does not automatically fail your attempt.</li></ol></div> : null}
+            <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      ) : null}
 
       {questions.length > 0 && !finished ? (
-        <section className="exam-question-panel" aria-live="polite">
-          <div className="exam-session-top"><div><span className="eyebrow">YOUR TEST</span><strong>{subject} · Class {className}</strong></div><div className="exam-countdown"><span>TIME LEFT</span><strong>{formatClock(remaining)}</strong></div></div>
-          <div className="exam-progress"><span style={{width: ((active+1)/questions.length*100)+"%"}} /></div>
-          <div className="exam-question-meta"><span>QUESTION {active+1} OF {questions.length}</span><span>{answeredCount} answered</span></div>
-          <div className="exam-question-nav" aria-label="Jump to a question">{questions.map((question,index)=><button type="button" key={question.id} className={(index===active?"is-current ":"")+(answers[question.id]!==undefined?"is-answered":"")} aria-label={"Go to question "+(index+1)} aria-current={index===active?"step":undefined} onClick={()=>setActive(index)}>{index+1}</button>)}</div>
-          {activeQuestion ? <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
-            {activeQuestion.options.map((option,index)=><button type="button" key={option} className={"exam-option"+(answers[activeQuestion.id]===index?" is-selected":"")} aria-pressed={answers[activeQuestion.id]===index} onClick={()=>setAnswers((current)=>({...current,[activeQuestion.id]:index}))}><span className="option-letter">{String.fromCharCode(65+index)}</span><span>{option}</span></button>)}
-          </div></div> : null}
-          <div className="exam-question-actions"><button className="button button-secondary" type="button" disabled={active===0} onClick={()=>setActive((value)=>Math.max(0,value-1))}>Previous</button><span>{answeredCount} / {questions.length} answered</span>{active<questions.length-1?<button className="button button-primary" type="button" onClick={()=>setActive((value)=>Math.min(questions.length-1,value+1))}>Next question →</button>:<button className="button button-primary" type="button" onClick={finishExam}>Submit answers</button>}</div>
-          {active===questions.length-1 && answeredCount<questions.length ? <p className="exam-unanswered-note">You still have unanswered questions. You can submit now or go back and complete them.</p> : null}
+        <section className="exam-question-panel exam-live-panel" aria-label="Active examination">
+          <div className="exam-live-header">
+            <div><span className="eyebrow">LIVE EXAMINATION</span><h2>{subject === "Mixed mock" ? "Mixed mock paper" : subject} · Class {className}</h2><p>Question {active + 1} of {questions.length} · {answeredCount} answered</p></div>
+            <div className={"exam-countdown exam-countdown-large" + (remaining <= 300 ? " is-warning" : "")}><span>TIME REMAINING</span><strong>{formatClock(remaining)}</strong></div>
+          </div>
+          <div className="exam-progress" role="progressbar" aria-label="Exam progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answeredCount}><span style={{ width: (answeredCount / questions.length * 100) + "%" }} /></div>
+          <div className="exam-live-layout">
+            <div className="exam-live-main">
+              {activeQuestion ? <>
+                <div className="exam-question-meta"><span>QUESTION {active + 1}</span><span>{activeQuestion.subject.toUpperCase()}</span><span>1 MARK{negativeMarking ? " · −0.25 WRONG" : ""}</span></div>
+                <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
+                  {activeQuestion.options.map((option, index) => <button type="button" key={option} className={"exam-option" + (answers[activeQuestion.id] === index ? " is-selected" : "")} aria-pressed={answers[activeQuestion.id] === index} onClick={() => setAnswers((current) => ({ ...current, [activeQuestion.id]: index }))}><span className="option-letter">{String.fromCharCode(65 + index)}</span><span>{option}</span></button>)}
+                </div></div>
+                <div className="exam-live-actions">
+                  <button className="button button-secondary" type="button" onClick={() => setAnswers((current) => { const next = { ...current }; delete next[activeQuestion.id]; return next; })} disabled={answers[activeQuestion.id] === undefined}>Clear response</button>
+                  <button className={"button " + (marked.includes(activeQuestion.id) ? "button-primary" : "button-secondary")} type="button" onClick={toggleMark}>{marked.includes(activeQuestion.id) ? "★ Marked for review" : "☆ Mark for review"}</button>
+                  <span className="exam-action-spacer" />
+                  <button className="button button-secondary" type="button" disabled={active === 0} onClick={() => goTo(active - 1)}>Previous</button>
+                  {active < questions.length - 1 ? <button className="button button-primary" type="button" onClick={() => goTo(active + 1)}>Save & next →</button> : <button className="button button-primary" type="button" onClick={() => setConfirmSubmit(true)}>Finish paper</button>}
+                </div>
+              </> : null}
+              {tabWarnings > 0 ? <p className="exam-focus-warning" role="status">Focus notice: you left the exam tab {tabWarnings} {tabWarnings === 1 ? "time" : "times"}. This is a reminder only; your answers remain saved.</p> : null}
+            </div>
+            <aside className="exam-question-sidebar">
+              <div className="exam-palette-heading"><strong>Question palette</strong><span>{answeredCount}/{questions.length}</span></div>
+              <div className="exam-palette-legend"><span><i className="palette-dot dot-answered" /> Answered</span><span><i className="palette-dot dot-marked" /> Review</span><span><i className="palette-dot dot-empty" /> Not answered</span></div>
+              <div className="exam-question-nav" aria-label="Question navigation">{questions.map((question, index) => <button type="button" key={question.id} className={"palette-question " + stateFor(question, index)} aria-label={"Go to question " + (index + 1) + ", " + stateFor(question, index)} aria-current={index === active ? "step" : undefined} onClick={() => goTo(index)}>{index + 1}</button>)}</div>
+              <div className="exam-sidebar-summary"><span>Marked for review <strong>{marked.length}</strong></span><span>Unanswered <strong>{unansweredCount}</strong></span></div>
+              <button className="button button-secondary exam-submit-sidebar" type="button" onClick={() => setConfirmSubmit(true)}>Submit exam</button>
+              <button className="exam-fullscreen" type="button" onClick={startFullscreen}>Enter fullscreen ↗</button>
+            </aside>
+          </div>
+          {confirmSubmit ? <div className="exam-submit-confirm" role="alertdialog" aria-labelledby="submit-confirm-title"><div><strong id="submit-confirm-title">Submit this paper?</strong><p>{unansweredCount} unanswered · {marked.length} marked for review. You cannot change answers after submission.</p><div><button className="button button-secondary" type="button" onClick={() => setConfirmSubmit(false)}>Continue exam</button><button className="button button-primary" type="button" onClick={finishExam}>Confirm submission</button></div></div></div> : null}
         </section>
       ) : null}
 
       {finished ? (
         <section className="exam-results" aria-live="polite">
-          <div className="exam-result-heading"><div><span className="eyebrow">TEST FINISHED</span><h2>Your result</h2><p>Class {className} · {subject}</p></div><div className="exam-score-circle"><strong>{correctCount}/{questions.length}</strong><span>{scorePercent}%</span></div></div>
-          <div className="exam-result-stats"><div><span>MARKS</span><strong>{correctCount} / {questions.length}</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>WRONG</span><strong>{wrongCount}</strong></div><div><span>NOT ANSWERED</span><strong>{questions.length-answeredCount}</strong></div><div><span>TIME TAKEN</span><strong>{formatClock(savedTime)}</strong></div></div>
-          <div className="exam-feedback"><strong>{scorePercent===100?"Excellent work.":scorePercent>=75?"Good progress.":"Keep practising — you can improve this."}</strong><p>{scorePercent>=75?"Review the explanations to strengthen what you already know.":"Start with the improvement tips below, then try another set to measure your progress."}</p></div>
-          <div className="exam-review"><h3>Answer review & what to improve</h3>{questions.map((question,index)=>{const chosen=answers[question.id];const correct=chosen===question.answer;return <article className={"exam-review-item "+(correct?"is-correct":"is-wrong")} key={question.id}><div className="review-title"><span>Q{index+1}</span><strong>{question.question}</strong><b>{chosen===undefined?"Not answered":correct?"Correct":"Incorrect"}</b></div><p><strong>Your answer:</strong> {chosen===undefined?"No answer":question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p>{!correct?<div className="improve-tip"><strong>Revise this:</strong> {question.improve}</div>:null}</article>;})}</div>
-          <div className="result-actions"><button className="button button-primary" type="button" onClick={()=>{const nextSeed=seed+1;setSeed(nextSeed);startExam(nextSeed);}}>Try another set</button><button className="button button-secondary" type="button" onClick={()=>{setQuestions([]);setFinished(false);setStartedAt(null);}}>Change class or subject</button></div>
+          <div className="exam-result-heading"><div><span className="eyebrow">PAPER SUBMITTED</span><h2>Examination report</h2><p>Class {className} · {subject} · {new Date().toLocaleDateString()}</p></div><div className="exam-score-circle"><strong>{rawMarks.toFixed(2)}</strong><span>out of {maximumMarks}</span></div></div>
+          <div className="exam-result-stats"><div><span>FINAL SCORE</span><strong>{scorePercent}%</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>INCORRECT</span><strong>{wrongCount}</strong></div><div><span>UNANSWERED</span><strong>{unansweredCount}</strong></div><div><span>TIME USED</span><strong>{formatClock(elapsedSeconds)}</strong></div><div><span>FOCUS WARNINGS</span><strong>{tabWarnings}</strong></div></div>
+          <div className="exam-feedback"><strong>{scorePercent >= 90 ? "Excellent performance." : scorePercent >= 70 ? "A strong attempt. Keep refining." : scorePercent >= 45 ? "A useful baseline. Review the weak areas." : "Keep learning and try another paper."}</strong><p>Marked questions: {marked.length} · Marking scheme: +1 correct{negativeMarking ? ", −0.25 incorrect" : ", 0 incorrect"} · Best score on this device: {Math.max(best, scorePercent)}%</p></div>
+          <div className="exam-review"><h3>Detailed answer review</h3>{questions.map((question, index) => { const chosen = answers[question.id]; const correct = chosen === question.answer; return <article className={"exam-review-item " + (correct ? "is-correct" : "is-wrong")} key={question.id}><div className="review-title"><span>Q{index + 1}</span><strong>{question.question}</strong><b>{chosen === undefined ? "Not answered" : correct ? "Correct" : "Incorrect"}{marked.includes(question.id) ? " · Review" : ""}</b></div><p><strong>Your answer:</strong> {chosen === undefined ? "No answer" : question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p>{!correct ? <div className="improve-tip"><strong>Revision focus:</strong> {question.improve}</div> : null}</article>; })}</div>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={() => { const nextSeed = seed + 1; setSeed(nextSeed); startExam(nextSeed); }}>Generate another paper</button><button className="button button-secondary" type="button" onClick={() => { setQuestions([]); setFinished(false); setStartedAt(null); setConfirmSubmit(false); }}>Change paper settings</button></div>
         </section>
       ) : null}
 
       <ExamQuestionSolver />
-      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Practice attempts are stored in this browser only. No account is required.</p></div>{history.length?<div className="exam-history-list">{history.slice(0,3).map((item,index)=><div key={item.date+index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {formatClock(item.seconds)}</span></div>)}</div>:<p className="small-note">Your completed exam attempts will appear here.</p>}</section>
-      <div className="notice-box"><strong>Practice material, not an official paper</strong><p>These are original sample questions for independent learning. Syllabuses and chapter coverage vary by board and school; use your textbook and teacher's guidance as the source of truth.</p></div>
+      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Recent attempts are stored privately in this browser. No account is required.</p></div>{history.length ? <div className="exam-history-list">{history.slice(0, 5).map((item, index) => <div key={item.date + index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {formatClock(item.seconds)}</span></div>)}</div> : <p className="small-note">Your completed papers will appear here.</p>}</section>
+      <div className="notice-box"><strong>About the question bank</strong><p>These are original practice questions written around school-level learning outcomes; they are not copied from an official board paper and are not endorsed by NCERT or CBSE. Use the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook portal</a> and <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a> to check your current chapter content. The question bank currently contains 8 questions per subject and 40 questions per mixed paper for each class band; available paper size is shown before you start.</p></div>
     </div>
   );
 }

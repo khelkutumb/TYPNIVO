@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { examQuestions, examSubjects, gradeBands, type ExamQuestion, type ExamSelection, type GradeBand } from "../lib/exam";
+import ExamScratchpad from "./ExamScratchpad";
 
 export default function ExamQuestionSolver() {
   const [grade, setGrade] = useState("8");
@@ -61,6 +62,7 @@ export default function ExamQuestionSolver() {
       {question ? <div className="solver-question">
         <div className="exam-question-meta"><span>QUESTION {(index % questions.length) + 1} OF {questions.length}</span><span>{question.subject}</span></div>
         <h3>{question.question}</h3>
+        <ExamScratchpad />
         <div className="exam-options" role="group" aria-label="Choose your answer">
           {question.options.map((option, optionIndex) => (
             <button type="button" key={option} disabled={checked}
