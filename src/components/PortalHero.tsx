@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -40,21 +39,6 @@ export default function PortalHero() {
         .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0)
         .fromTo(".portal-copy", { y: 0 }, { y: -28, ease: "none" }, 0);
 
-      gsap.fromTo(
-        ".statement-orbit",
-        { y: 80, rotation: -11 },
-        {
-          y: -90,
-          rotation: 10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".home-statement",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
-        }
-      );
     }, scope);
 
     return () => {
@@ -89,17 +73,16 @@ export default function PortalHero() {
           <h1 id="home-title">Find your rhythm.<br /><span>Build your speed.</span></h1>
           <p className="hero-lede">Free typing tests and focused practice in 17 languages. Start with a short test, then use your results to decide what to work on next.</p>
           <div className="hero-actions">
-            <Link className="button button-primary" to="/typing-test">Take a typing test <span aria-hidden="true">→</span></Link>
-            <Link className="button button-secondary" to="/typing-practice">Practise without a timer</Link>
+            <a className="button button-primary" href="#practice-paths">EXPLORE TOOLS <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="hero-proof"><span>17 languages</span><span>No account needed</span><span>Progress saved on your device</span></div>
+          <div className="hero-proof"><span>FREE</span><span>17 LANGUAGES</span><span>NO ACCOUNT NEEDED</span></div>
         </div>
 
         <div className="portal-meta portal-meta-bottom">
           <span>ENGLISH · HINDI · 15 MORE</span>
-          <span>17 LANGUAGES · FREE PRACTICE</span>
+          <span>SCROLL TO EXPLORE <i aria-hidden="true">↓</i></span>
         </div>
-        <a className="portal-scroll-cue" href="#home-statement" aria-label="Scroll down to explore Typnivo">
+        <a className="portal-scroll-cue" href="#practice-paths" aria-label="Scroll down to explore Typnivo">
           <span className="portal-scroll-cue-line" aria-hidden="true" />
           <span>SCROLL TO EXPLORE</span>
           <span className="portal-scroll-cue-arrow" aria-hidden="true">↓</span>
