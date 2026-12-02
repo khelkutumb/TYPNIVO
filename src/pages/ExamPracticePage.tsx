@@ -92,7 +92,7 @@ export function ExamPracticePage() {
       setHistory(next.slice(0, 5));
       setBest((value) => Math.max(value, scorePercent));
     } catch { /* Keep the result available in the current session if storage is blocked. */ }
-  }, [finished, questions.length]);
+  }, [finished, questions.length, className, subject, rawMarks, maximumMarks, scorePercent, elapsedSeconds]);
 
   function startExam(nextSeed = seed) {
     const pool = getQuestionsForExam(band, subject, nextSeed);
@@ -145,7 +145,7 @@ export function ExamPracticePage() {
 
   return (
     <div className="exam-practice exam-pro">
-      {!questions.length || finished ? (
+      {!questions.length && !finished ? (
         <section className="exam-setup">
           <div className="exam-setup-copy">
             <span className="eyebrow">TYP NIVO · EXAM SIMULATOR</span>
