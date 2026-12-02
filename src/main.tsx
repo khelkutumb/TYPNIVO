@@ -9,6 +9,7 @@ import "./menu-overlay.css";
 import "./interface-polish.css";
 import "./typnivo-quality-pass.css";
 import "./typography-system.css";
+import "./expressive-typography.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
