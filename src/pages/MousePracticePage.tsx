@@ -74,11 +74,62 @@ function ClickAccuracy() {
   );
 }
 
+const TRACE_LEVELS = [
+  { name: "Warm-up", shape: "gentle", tolerance: 34 },
+  { name: "Wide turns", shape: "wide", tolerance: 30 },
+  { name: "Zigzag", shape: "zigzag", tolerance: 27 },
+  { name: "S-curve", shape: "curve", tolerance: 25 },
+  { name: "Sharp corners", shape: "corners", tolerance: 23 },
+  { name: "Switchbacks", shape: "switchback", tolerance: 22 },
+  { name: "Tight turns", shape: "tight", tolerance: 20 },
+  { name: "Wave trail", shape: "wave", tolerance: 19 },
+  { name: "Precision", shape: "precision", tolerance: 17 },
+  { name: "Expert route", shape: "expert", tolerance: 16 },
+  { name: "Random maze", shape: "maze", tolerance: 15 },
+  { name: "Master course", shape: "master", tolerance: 14 }
+] as const;
+
+type TraceLevel = typeof TRACE_LEVELS[number];
+
+function createTraceGuide(level: number): Point[] {
+  const config = TRACE_LEVELS[level - 1];
+  const points: Point[] = [{ x: 34, y: 218 }];
+  const count = 6 + Math.min(level, 5);
+  let previousY = 218;
+  for (let index = 1; index < count - 1; index += 1) {
+    const x = 34 + (532 / (count - 1)) * index;
+    const progress = index / (count - 1);
+    let y: number;
+    switch (config.shape) {
+      case "gentle": y = 205 - Math.sin(progress * Math.PI * 2) * 75; break;
+      case "wide": y = 130 + Math.sin(progress * Math.PI * 2) * 95; break;
+      case "zigzag": y = index % 2 ? 48 : 212; break;
+      case "curve": y = 130 + Math.sin(progress * Math.PI * 2.2) * 100; break;
+      case "corners": y = index % 2 ? 55 : 205; break;
+      case "switchback": y = index % 2 ? 85 + Math.random() * 30 : 175 + Math.random() * 30; break;
+      case "tight": y = 130 + Math.sin(progress * Math.PI * 4) * 82; break;
+      case "wave": y = 130 + Math.sin(progress * Math.PI * 3) * 92; break;
+      default: y = 35 + Math.random() * 190;
+    }
+    if (level >= 6 && config.shape !== "switchback" && config.shape !== "maze" && config.shape !== "master") {
+      y += (Math.random() - 0.5) * (level * 5);
+    }
+    y = Math.max(30, Math.min(230, y));
+    points.push({ x, y });
+    previousY = y;
+  }
+  points.push({ x: 566, y: 42 + Math.random() * 176 });
+  return points;
+}
+
 function LineTracing() {
-  const svgRef = useRef<SVGSVGElement>(null);
+  const [level, setLevel] = useState(1);
+  const [guide, setGuide] = useState<Point[]>(() => createTraceGuide(1));
   const [drawing, setDrawing] = useState(false);
   const [stroke, setStroke] = useState<Point[]>([]);
   const [score, setScore] = useState<number | null>(null);
+  const config: TraceLevel = TRACE_LEVELS[level - 1];
+  const passed = score !== null && score >= 70;
 
   function pointFromEvent(event: PointerEvent<SVGSVGElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -102,25 +153,46 @@ function LineTracing() {
     if (!drawing) return;
     setDrawing(false);
     if (stroke.length < 4) { setScore(0); return; }
-    const onPath = stroke.filter((point) => guide.slice(1).some((end, index) => distanceToSegment(point, guide[index], end) <= 28)).length;
+    const onPath = stroke.filter((point) => guide.slice(1).some((end, index) => distanceToSegment(point, guide[index], end) <= config.tolerance)).length;
     setScore(Math.round(onPath / stroke.length * 100));
   }
 
+  function newCourse(nextLevel = level) {
+    setLevel(nextLevel);
+    setGuide(createTraceGuide(nextLevel));
+    setStroke([]);
+    setScore(null);
+    setDrawing(false);
+  }
+
   const path = stroke.map((point, index) => (index === 0 ? "M" : "L") + point.x + " " + point.y).join(" ");
+  const guidePath = guide.map((point, index) => (index === 0 ? "M" : "L") + point.x + " " + point.y).join(" ");
 
   return (
     <section className="mouse-game-card">
       <div className="mouse-game-heading">
-        <div><span className="eyebrow">EXERCISE 02 · POINTER CONTROL</span><h2>Trace the line</h2><p>Hold the mouse button or touch the screen, then follow the dotted path from start to finish.</p></div>
-        <div className="mouse-score"><strong>{score === null ? "—" : score + "%"}</strong><span>on path</span></div>
+        <div><span className="eyebrow">EXERCISE 02 · 12 GENERATED LEVELS</span><h2>Trace the route</h2><p>Every level generates a fresh route. Follow the dotted line from the start marker to the finish without drifting away.</p></div>
+        <div className="mouse-score"><strong>{score === null ? "—" : score + "%"}</strong><span>{passed ? "passed" : "accuracy"}</span></div>
       </div>
-      <svg ref={svgRef} className="trace-board" viewBox="0 0 600 260" role="img" aria-label="Interactive line tracing board. Draw along the dotted guide." onPointerDown={begin} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish}>
-        <polyline points={guide.map((point) => point.x + "," + point.y).join(" ")} className="trace-guide" />
-        <circle cx="40" cy="210" r="9" className="trace-start" />
-        <circle cx="560" cy="48" r="9" className="trace-end" />
+      <div className="arcade-controls trace-level-controls">
+        <label>LEVEL<select value={level} onChange={(event) => newCourse(Number(event.target.value))}>
+          {TRACE_LEVELS.map((item, index) => <option key={item.name} value={index + 1}>Level {index + 1} · {item.name}</option>)}
+        </select></label>
+        <span className="arcade-mode-detail">Course {level} of {TRACE_LEVELS.length} · {config.name}</span>
+      </div>
+      <svg className="trace-board" viewBox="0 0 600 260" role="img" aria-label={`Level ${level} mouse tracing course. Draw along the generated dotted route.`} onPointerDown={begin} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish}>
+        <path d={guidePath} className="trace-guide" />
+        <circle cx={guide[0].x} cy={guide[0].y} r="10" className="trace-start" />
+        <circle cx={guide[guide.length - 1].x} cy={guide[guide.length - 1].y} r="10" className="trace-end" />
         {path ? <path d={path} className="trace-user-path" /> : null}
       </svg>
-      <div className="mouse-game-footer"><span>{drawing ? "Keep following the path…" : score === null ? "Start at the filled circle." : score >= 75 ? "Nice control. Try to stay closer to the line." : "Give it another try and follow the curves slowly."}</span><button className="button button-secondary" type="button" onClick={() => { setStroke([]); setScore(null); setDrawing(false); }}>Reset trace</button></div>
+      <div className="mouse-game-footer">
+        <span>{drawing ? "Keep following the route…" : score === null ? "Start at the filled circle and trace to the ring." : passed ? "Course cleared. Move on or generate another route." : "Not quite — try again. The route changes when you restart."}</span>
+        <div className="arcade-actions">
+          <button className="button button-secondary" type="button" onClick={() => newCourse(level)}>New random route</button>
+          <button className="button button-primary" type="button" onClick={() => newCourse(level === TRACE_LEVELS.length ? 1 : level + 1)}>{level === TRACE_LEVELS.length ? "Restart levels" : "Next level"}</button>
+        </div>
+      </div>
     </section>
   );
 }
