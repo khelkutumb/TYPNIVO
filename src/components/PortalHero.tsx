@@ -66,7 +66,6 @@ export default function PortalHero() {
         ".home-practice-copy h2",
         ".home-section-heading h2",
         ".home-exam-heading h2",
-        ".home-close h2"
       ].join(", ");
       const gravityHeadings = Array.from(scope.querySelectorAll<HTMLElement>(gravitySelector));
 
@@ -166,10 +165,11 @@ export default function PortalHero() {
 
         <div className="portal-copy">
           <p className="eyebrow gravity-hero-text">TYPE WITH CONFIDENCE</p>
-          <h1 id="home-title" className="gravity-hero-text">Find your rhythm.<br /><span>Build your speed.</span></h1>
-          <p className="hero-lede gravity-hero-text">Free typing tests and focused practice in 17 languages. Start with a short test, then use your results to decide what to work on next.</p>
+          <h1 id="home-title" className="gravity-hero-text">Every keystroke moves you <span>forward.</span></h1>
+          <p className="hero-lede gravity-hero-text">Build speed, accuracy and confidence with free typing practice in 17 languages. Start with a quick test, then choose what to improve.</p>
           <div className="hero-actions gravity-hero-text">
-            <a className="button button-primary" href="#practice-paths">EXPLORE TOOLS <span aria-hidden="true">↓</span></a>
+            <a className="button button-primary" href="/typing-test">START A TYPING TEST <span aria-hidden="true">→</span></a>
+            <a className="button button-secondary" href="#practice-paths">EXPLORE PRACTICE <span aria-hidden="true">↓</span></a>
           </div>
           <div className="hero-proof gravity-hero-text"><span>FREE</span><span>17 LANGUAGES</span><span>NO ACCOUNT NEEDED</span></div>
         </div>
