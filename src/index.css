@@ -916,3 +916,33 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 
 /* Keep the policy metadata readable at the global 12px minimum. */
 .policy-date { font-size: 12px !important; }
+
+
+/* Staggered entrance animation for the existing mobile navigation. */
+@media (max-width: 680px) {
+  .primary-nav {
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--page);
+  }
+  .primary-nav .nav-reveal-layer {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    transform: translateX(100%);
+  }
+  .primary-nav .nav-reveal-layer:nth-child(1) { background: var(--surface-soft); }
+  .primary-nav .nav-reveal-layer:nth-child(2) { background: var(--surface); }
+  .primary-nav .nav-reveal-layer:nth-child(3) { background: var(--page); }
+  .primary-nav .primary-nav-link {
+    position: relative;
+    z-index: 1;
+    will-change: transform, opacity;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary-nav .nav-reveal-layer,
+  .primary-nav .primary-nav-link { will-change: auto; }
+}
