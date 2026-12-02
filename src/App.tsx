@@ -85,7 +85,7 @@ function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeTogg
           <Link to="/typing-test" onClick={closeMenu}>Typing test</Link>
           <Link to="/typing-test/hindi" onClick={closeMenu}>Hindi</Link>
           <Link to="/lessons" onClick={closeMenu}>Lessons</Link>
-          <Link to="/exam-practice" onClick={closeMenu}>School exam practice</Link>
+          <Link to="/exam-practice" onClick={closeMenu}>School exam practice</Link><Link to="/my-progress" onClick={closeMenu}>My progress</Link>
           <Link to="/tools/speed-calculator" onClick={closeMenu}>Speed calculator</Link>
         </nav>
         <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}>
@@ -105,7 +105,7 @@ function Footer() {
           <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
           <p>Free typing practice for clearer, more confident work.</p>
         </div>
-        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT typing</Link><Link to="/exam-practice">School exam quiz</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
+        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT typing</Link><Link to="/exam-practice">School exam quiz</Link><Link to="/my-progress">My progress</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
         <div><h3>Tools</h3><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/practice/government-exams">Government typing</Link><Link to="/exam-practice">School exam quiz</Link></div>
         <div><h3>Typnivo</h3><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy-policy">Privacy</Link><Link to="/terms-and-conditions">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
       </div>
@@ -313,6 +313,7 @@ function RecentSessions() {
 function QuickLaunchBar() {
   const links = [
     { label: "Typing test", to: "/typing-test", group: "Practice" },
+    { label: "My progress", to: "/my-progress", group: "Practice" },
     { label: "Typing lessons", to: "/lessons", group: "Practice" },
     { label: "School exam quiz", to: "/exam-practice", group: "Practice" },
     { label: "CPCT typing", to: "/practice/cpct", group: "Practice" },
@@ -791,6 +792,47 @@ function ExamPracticePage() {
   );
 }
 
+function MyProgressPage() {
+  const [sessions, setSessions] = useState<SavedSession[]>([]);
+  const [examAttempts, setExamAttempts] = useState<ExamAttempt[]>([]);
+  const [records, setRecords] = useState({ totalTests: 0, highestWpm: 0, highestCpm: 0, bestAccuracy: 0 });
+  useEffect(() => {
+    try {
+      setSessions(JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"));
+      setExamAttempts(JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]"));
+      const saved = localStorage.getItem(BEST_KEY);
+      if (saved) setRecords({ totalTests: 0, highestWpm: 0, highestCpm: 0, bestAccuracy: 0, ...JSON.parse(saved) });
+    } catch { /* Keep the page usable when browser storage is blocked. */ }
+  }, []);
+  function clearAll(): void {
+    if (!window.confirm("Clear all saved Typnivo results and personal records from this browser?")) return;
+    for (const key of [HISTORY_KEY, BEST_KEY, EXAM_HISTORY_KEY]) localStorage.removeItem(key);
+    setSessions([]);
+    setExamAttempts([]);
+    setRecords({ totalTests: 0, highestWpm: 0, highestCpm: 0, bestAccuracy: 0 });
+  }
+  return (
+    <>
+      <PageIntro eyebrow="Your private dashboard" title="My progress" description="Review your typing personal bests, recent tests and school exam attempts. Your results are stored in this browser, not in a cloud account." />
+      <div className="record-grid progress-record-grid">
+        <div className="record-card"><span>HIGHEST TYPING SPEED</span><strong>{formatMetric(records.highestWpm)} <small>WPM</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>BEST ACCURACY</span><strong>{formatMetric(records.bestAccuracy)}<small>%</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>BEST CHARACTER RATE</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>TYPING TESTS</span><strong>{records.totalTests}</strong><p>Completed attempts</p></div>
+      </div>
+      <section className="progress-history">
+        <div className="section-heading"><div><p className="eyebrow">Typing performance</p><h2>Saved typing sessions</h2><p className="section-copy">Showing up to 250 recent completed sessions. Your personal-best totals remain saved separately.</p></div><span className="progress-count">{sessions.length} saved</span></div>
+        {sessions.length ? <div className="progress-table">{sessions.map((item,index)=><div className="progress-row" key={item.date+index}><div><strong>{item.route}</strong><span>{new Date(item.date).toLocaleString()} · {languageOptions.find((option)=>option.code===item.language)?.name || item.language}</span></div><b>{formatMetric(item.wpm)} WPM</b><b>{Math.round(item.cpm)} CPM</b><b>{formatMetric(item.accuracy)}%</b><span>{item.errors} errors</span></div>)}</div>:<div className="recent-session-empty"><p>No typing tests saved yet.</p><Link className="text-link" to="/typing-test">Start a typing test →</Link></div>}
+      </section>
+      <section className="progress-history">
+        <div className="section-heading"><div><p className="eyebrow">School practice</p><h2>Exam attempts</h2><p className="section-copy">Each completed quiz saves its marks, accuracy and time taken.</p></div><span className="progress-count">{examAttempts.length} saved</span></div>
+        {examAttempts.length ? <div className="progress-table">{examAttempts.map((item,index)=><div className="progress-row exam-progress-row" key={item.date+index}><div><strong>Class {item.className} · {item.subject}</strong><span>{new Date(item.date).toLocaleString()}</span></div><b>{item.score}/{item.total} marks</b><b>{item.accuracy}%</b><b>{formatClock(item.seconds)}</b><span>Time taken</span></div>)}</div>:<div className="recent-session-empty"><p>No exam attempts saved yet.</p><Link className="text-link" to="/exam-practice">Start class-wise practice →</Link></div>}
+      </section>
+      <div className="progress-actions"><p>Clear saved records from this browser if you no longer want to keep them.</p><button className="button button-secondary" type="button" onClick={clearAll}>Clear all saved records</button></div>
+    </>
+  );
+}
+
 function SpeedCalculator() {
   const [characters, setCharacters] = useState("1200");
   const [minutes, setMinutes] = useState("5");
@@ -892,6 +934,7 @@ function AppRouter() {
   if (route.kind === "speed") return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading} /><SpeedCalculator /><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correct characters, including spaces, as one standard word. Divide your correct characters by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
   if (route.kind === "lessons") return <main className="page-shell"><LessonsPage /></main>;
   if (route.kind === "exam-practice") return <main className="page-shell"><PageIntro eyebrow="School learning" title={route.heading} description={route.subheading} /><ExamPracticePage /></main>;
+  if (route.kind === "progress") return <main className="page-shell"><MyProgressPage /></main>;
   return <main className="page-shell"><InfoPage route={route} /></main>;
 }
 
