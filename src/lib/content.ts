@@ -223,7 +223,39 @@ export const triviaPassages = [
   "Quick question: What is the name of the first month of the year in the Gregorian calendar?",
   "Quick question: Which shape has three sides and three angles?"
 ];
-export const internetCulturePassages = [
+export export const triviaAnswers = [
+  "Larry the Cat is the Chief Mouser at 10 Downing Street.",
+  "Saturn is famous for its prominent ring system.",
+  "Bats are the only mammals capable of sustained powered flight.",
+  "Jupiter is the largest planet in our solar system.",
+  "The Pacific Ocean is the largest ocean on Earth.",
+  "Photosynthesis is the process plants use to convert light energy into chemical energy.",
+  "A regular hexagon has six sides.",
+  "A barometer measures air pressure.",
+  "Diamond is the hardest naturally occurring mineral on the Mohs scale.",
+  "Nitrogen makes up most of Earth's atmosphere.",
+  "The Sun is the nearest star to Earth.",
+  "The CPU, or central processing unit, executes instructions.",
+  "ISRO is the Indian Space Research Organisation.",
+  "White blood cells help the body fight infections.",
+  "The Equator is the line at zero degrees latitude.",
+  "Mercury is liquid at ordinary room temperature.",
+  "A bit is the basic unit of digital information.",
+  "HTML is used to structure web page content.",
+  "A nocturnal animal is mainly active at night.",
+  "The heart pumps blood around the human body.",
+  "A right angle measures 90 degrees.",
+  "Friction opposes motion between surfaces in contact.",
+  "Diwali is widely known as the festival of lights.",
+  "January is the first month of the Gregorian calendar.",
+  "A triangle has three sides and three angles."
+];
+
+export function getTriviaAnswer(seed = 0): string {
+  return triviaAnswers[Math.abs(seed) % triviaAnswers.length];
+}
+
+const internetCulturePassages = [
   "POV: You opened one tab to check one thing. Somehow, twenty minutes later, you are reading about a topic you never knew existed.",
   "The plan was simple: finish the task, close the laptop, and get some rest. The group chat had other plans.",
   "When the Wi-Fi stops working, everyone in the house suddenly becomes a network engineer.",
