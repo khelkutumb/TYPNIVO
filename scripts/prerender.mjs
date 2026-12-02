@@ -24,6 +24,8 @@ for (const route of routeData) {
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/u, '<link rel="canonical" href="' + escapeAttribute(url) + '" />');
   html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/u, '<meta property="og:title" content="' + escapeAttribute(route.title) + '" />');
   html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/u, '<meta property="og:description" content="' + escapeAttribute(route.description) + '" />');
+  html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/u, '<meta name="twitter:title" content="' + escapeAttribute(route.title) + '" />');
+  html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/u, '<meta name="twitter:description" content="' + escapeAttribute(route.description) + '" />');
   html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/u, '<meta property="og:url" content="' + escapeAttribute(url) + '" />');
   const schema = {
     "@context": "https://schema.org",
