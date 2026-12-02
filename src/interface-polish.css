@@ -506,3 +506,86 @@ p { line-height: 1.72; }
   text-underline-offset: 3px;
 }
 .exam-review-reference { margin-top: 10px; }
+
+
+/* Guided lesson progress and clear completion states. */
+.lessons-progress-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(190px, .6fr);
+  align-items: center;
+  gap: 28px;
+  margin: 26px 0 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-lg);
+  background: var(--surface);
+}
+.lessons-progress-copy h2 {
+  margin: 5px 0 4px;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.5vw, 27px);
+  letter-spacing: -.04em;
+}
+.lessons-progress-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.lessons-progress-meter { display: grid; gap: 8px; }
+.lessons-progress-meter strong {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.lessons-progress-meter > span { color: var(--muted); font-size: 10px; }
+.lesson-row-copy { min-width: 0; }
+.lesson-row-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lesson-complete-label {
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: var(--accent-teal);
+  background: var(--surface-soft);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.lesson-row.is-complete .lesson-number { color: var(--accent-teal); }
+.lesson-row.is-complete h3 { color: var(--muted); }
+.lesson-session-banner {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 22px;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-md);
+  background: var(--surface-soft);
+}
+.lesson-session-banner strong { font-family: var(--font-heading); font-size: 17px; }
+.lesson-session-banner p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.lesson-result-note {
+  margin: 12px 0 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.lesson-result-note.is-complete {
+  color: var(--accent-teal);
+  border-color: color-mix(in srgb, var(--accent-teal) 35%, var(--line));
+}
+@media (max-width: 760px) {
+  .lessons-progress-card { grid-template-columns: 1fr; gap: 13px; padding: 17px; }
+  .lessons-progress-meter { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+  .lessons-progress-meter strong { font-size: 20px; }
+  .lesson-row { grid-template-columns: 25px minmax(0, 1fr); gap: 8px 10px; padding: 13px 0; }
+  .lesson-row > .text-link { grid-column: 2; justify-self: start; margin-top: 2px; }
+}
