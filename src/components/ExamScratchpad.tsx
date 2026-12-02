@@ -45,7 +45,7 @@ export default function ExamScratchpad() {
     if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   function calculate() {
-    const match = expression.trim().match(/^(-?\d+(?:\.\d+)?)\s*([+\\-×÷])\s*(-?\d+(?:\.\d+)?)$/);
+    const match = expression.trim().match(/^(-?\d+(?:\.\d+)?)\s*([+×÷-])\s*(-?\d+(?:\.\d+)?)$/);
     if (!match) { setResult("Enter a simple calculation, e.g. 24 × 6"); return; }
     const a = Number(match[1]), b = Number(match[3]);
     const value = match[2] === "+" ? a + b : match[2] === "-" ? a - b : match[2] === "×" ? a * b : b === 0 ? NaN : a / b;
