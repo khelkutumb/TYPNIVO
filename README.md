@@ -14,7 +14,7 @@ The core product does not require an application server, database, user account,
 
 ## Main experiences
 
-- **Typing test:** timed typing sessions with language search, passage types, difficulty, optional exam simulation and durations from 15 seconds to 10 minutes.
+- **Typing test:** timed typing sessions with language search, passage types, difficulty, optional exam simulation, a distraction-free focus mode and durations from 15 seconds to 10 minutes.
 - **Typing practice:** an untimed workspace for language and exercise-based practice.
 - **Lessons:** step-by-step typing guidance and exercises.
 - **Games:** a short falling-words speed/accuracy game and an error drill based on characters missed in locally saved tests.
