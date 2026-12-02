@@ -67,15 +67,41 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
 }
 
 export function Footer() {
+  const groups = [
+    { title: "Explore", links: [
+      ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
+      ["Typing speed guide", "/typing-speed-guide"], ["How it works", "/how-it-works"]
+    ] },
+    { title: "About & support", links: [
+      ["Help centre", "/help"], ["About Typnivo", "/about"], ["Accessibility", "/accessibility"], ["Contact", "/contact"]
+    ] },
+    { title: "Feedback", links: [
+      ["Report a problem", "/report-a-problem"], ["Share feedback", "/feedback"]
+    ] },
+    { title: "Policies", links: [
+      ["Privacy policy", "/privacy-policy"], ["Terms & conditions", "/terms-and-conditions"],
+      ["Cookie policy", "/cookie-policy"], ["Disclaimer", "/disclaimer"]
+    ] }
+  ];
   return (
-    <footer className="site-footer">
-      <div className="footer-grid footer-grid-compact">
+    <footer className="site-footer typnivo-footer">
+      <div className="footer-grid typnivo-footer-grid">
         <div className="footer-brand">
           <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
-          <p>Free typing, language, mouse and exam-practice tools. Start without an account and build skills one focused session at a time.</p>
+          <p>Free tools to build typing speed, accuracy and confidence. Practise at your own pace, with no account required.</p>
         </div>
+        {groups.map((group) => (
+          <div className="footer-link-group" key={group.title}>
+            <h3>{group.title}</h3>
+            {group.links.map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
+          </div>
+        ))}
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Typnivo</span><span>Independent practice tools. Your results stay on this device.</span></div>
+      <div className="footer-bottom typnivo-footer-bottom">
+        <span>© {new Date().getFullYear()} Typnivo</span>
+        <span>Independent practice tools · Your results stay on this device</span>
+        <Link to="/typing-test">Start practising <span aria-hidden="true">↗</span></Link>
+      </div>
     </footer>
   );
 }

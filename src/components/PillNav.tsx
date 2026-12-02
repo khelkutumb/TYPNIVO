@@ -10,25 +10,9 @@ const items = [
   { label: "Games", href: "/games" },
   { label: "Mouse", href: "/mouse-practice" },
   { label: "Exam prep", href: "/exam-practice" },
-  { label: "Progress", href: "/my-progress" }
+  { label: "Progress", href: "/my-progress" },
+  { label: "Speed calculator", href: "/tools/speed-calculator" }
 ];
-const resources = [
-  { label: "Speed calculator", href: "/tools/speed-calculator" },
-  { label: "Keyboard guide", href: "/keyboard-guide" },
-  { label: "Help centre", href: "/help" },
-  { label: "About Typnivo", href: "/about" },
-  { label: "Typing speed guide", href: "/typing-speed-guide" },
-  { label: "How it works", href: "/how-it-works" },
-  { label: "Accessibility", href: "/accessibility" },
-  { label: "Contact", href: "/contact" },
-  { label: "Report a problem", href: "/report-a-problem" },
-  { label: "Share feedback", href: "/feedback" },
-  { label: "Privacy policy", href: "/privacy-policy" },
-  { label: "Terms", href: "/terms-and-conditions" },
-  { label: "Cookie policy", href: "/cookie-policy" },
-  { label: "Disclaimer", href: "/disclaimer" }
-];
-
 export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLElement | null>(null);
@@ -182,15 +166,6 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
                 <span className="pill-menu-arrow" aria-hidden="true">↗</span>
               </Link>
             ))}
-          </div>
-          <div className="pill-menu-resources">
-            <p className="pill-menu-eyebrow">MORE FROM TYPNIVO</p>
-            <div>{resources.map(item=>(
-              <Link key={item.href} to={item.href} tabIndex={menuOpen ? 0 : -1}
-                className="pill-menu-resource" onClick={closeMenu}>
-                {item.label}<span aria-hidden="true">↗</span>
-              </Link>
-            ))}</div>
           </div>
           <p className="pill-menu-note">Free to use · No account needed · Practice history stays on this device</p>
         </div>
