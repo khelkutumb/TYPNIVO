@@ -48,7 +48,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
     <header className="site-header pill-site-header">
       <div className="nav-shell pill-nav-shell">
         <Link to="/" className="brand pill-brand" aria-label="Typnivo home" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span>
+          <span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
         </Link>
         <nav className="pill-nav-desktop" aria-label="Main navigation">
           {items.map((item) => (
