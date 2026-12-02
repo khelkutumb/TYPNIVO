@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -16,6 +15,7 @@ export default function PortalHero() {
 
     section.classList.add("motion-enabled");
     const scope = section.closest(".home-page") ?? section;
+    const restoreHeadings: Array<() => void> = [];
     const context = gsap.context(() => {
       const opening = gsap.timeline({
         scrollTrigger: {
@@ -40,24 +40,27 @@ export default function PortalHero() {
         .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0)
         .fromTo(".portal-copy", { y: 0 }, { y: -28, ease: "none" }, 0);
 
-      gsap.fromTo(
-        ".statement-orbit",
-        { y: 80, rotation: -11 },
-        {
-          y: -90,
-          rotation: 10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".home-statement",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
+      // The hero copy appears to fall away onto the next section as the visitor scrolls.
+      // Scrubbing makes the motion fully reversible when scrolling upward.
+      gsap.to(".gravity-hero-text", {
+        y: 145,
+        rotation: 8,
+        rotationX: 42,
+        transformPerspective: 900,
+        opacity: 0,
+        stagger: 0.045,
+        transformOrigin: "left bottom",
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "bottom 38%",
+          end: "bottom top",
+          scrub: 0.65,
+          invalidateOnRefresh: true
         }
-      );
+      });
 
-      // Split editorial headings into visual glyphs, keeping the semantic heading
-      // available to assistive technology through its original accessible label.
+      // Split editorial headings into visual glyphs while keeping one accessible label.
       const gravitySelector = [
         ".statement-copy h2",
         ".home-practice-copy h2",
@@ -66,12 +69,11 @@ export default function PortalHero() {
         ".home-close h2"
       ].join(", ");
       const gravityHeadings = Array.from(scope.querySelectorAll<HTMLElement>(gravitySelector));
-      const restoreHeadings: Array<() => void> = [];
 
       gravityHeadings.forEach((heading) => {
         const originalMarkup = heading.innerHTML;
         const previousLabel = heading.getAttribute("aria-label");
-        const accessibleLabel = (heading.textContent ?? "").replace(/\\s+/gu, " ").trim();
+        const accessibleLabel = (heading.textContent ?? "").replace(/\s+/gu, " ").trim();
         heading.setAttribute("aria-label", accessibleLabel);
 
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
@@ -84,10 +86,10 @@ export default function PortalHero() {
 
         textNodes.forEach((textNode) => {
           const fragment = document.createDocumentFragment();
-          const pieces = (textNode.textContent ?? "").split(/(\\s+)/u);
+          const pieces = (textNode.textContent ?? "").split(/(\s+)/u);
           pieces.forEach((piece) => {
             if (!piece) return;
-            if (/^\\s+$/u.test(piece)) {
+            if (/^\s+$/u.test(piece)) {
               fragment.append(document.createTextNode(piece));
               return;
             }
@@ -130,6 +132,8 @@ export default function PortalHero() {
           else heading.setAttribute("aria-label", previousLabel);
         });
       });
+
+
     }, scope);
 
     return () => {
@@ -161,20 +165,23 @@ export default function PortalHero() {
         </div>
 
         <div className="portal-copy">
-          <p className="eyebrow">TYPE WITH CONFIDENCE</p>
-          <h1 id="home-title">Find your rhythm.<br /><span>Build your speed.</span></h1>
-          <p className="hero-lede">Free typing tests and focused practice in 17 languages. Start with a short test, then use your results to decide what to work on next.</p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/typing-test">Take a typing test <span aria-hidden="true">→</span></Link>
-            <Link className="button button-secondary" to="/typing-practice">Practise without a timer</Link>
+          <p className="eyebrow gravity-hero-text">TYPE WITH CONFIDENCE</p>
+          <h1 id="home-title" className="gravity-hero-text">Find your rhythm.<br /><span>Build your speed.</span></h1>
+          <p className="hero-lede gravity-hero-text">Free typing tests and focused practice in 17 languages. Start with a short test, then use your results to decide what to work on next.</p>
+          <div className="hero-actions gravity-hero-text">
+            <a className="button button-primary" href="#practice-paths">EXPLORE TOOLS <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="hero-proof"><span>17 languages</span><span>No account needed</span><span>Progress saved on your device</span></div>
+          <div className="hero-proof gravity-hero-text"><span>FREE</span><span>17 LANGUAGES</span><span>NO ACCOUNT NEEDED</span></div>
         </div>
 
         <div className="portal-meta portal-meta-bottom">
           <span>ENGLISH · HINDI · 15 MORE</span>
-          <span>SCROLL TO OPEN <i aria-hidden="true">↓</i></span>
         </div>
+        <a className="portal-scroll-cue" href="#practice-paths" aria-label="Scroll down to explore Typnivo">
+          <span className="portal-scroll-cue-line" aria-hidden="true" />
+          <span>SCROLL TO EXPLORE</span>
+          <span className="portal-scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   );
