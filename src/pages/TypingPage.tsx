@@ -67,6 +67,7 @@ function TypingWorkspace({
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const savedRef = useRef(false);
   const composingRef = useRef(false);
   const typedUnits = useMemo(() => splitGraphemes(value), [value]);
@@ -82,6 +83,19 @@ function TypingWorkspace({
     setCopied(false);
     savedRef.current = false;
   }, [target, durationSeconds, mode]);
+
+  useEffect(() => {
+    if (!focusMode) return;
+    document.body.classList.add("typing-focus-mode");
+    function handleEscape(event: globalThis.KeyboardEvent) {
+      if (event.key === "Escape") setFocusMode(false);
+    }
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.classList.remove("typing-focus-mode");
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [focusMode]);
 
   useEffect(() => {
     if (status !== "running" || startedAt === null) return;
@@ -237,7 +251,7 @@ function TypingWorkspace({
         </>
       ) : null}
 
-      <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span></div>
+      <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span><button className="focus-mode-toggle" type="button" onClick={() => setFocusMode((current) => !current)} aria-pressed={focusMode}>{focusMode ? "Exit focus mode · Esc" : "Focus mode"}</button></div>
 
       <div className="test-dashboard test-dashboard-focused">
         <div className="timer-panel"><span className="stat-label">{status === "complete" ? "TIME USED" : "TIME REMAINING"}</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? elapsedMs / 1000 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
