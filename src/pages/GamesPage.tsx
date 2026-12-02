@@ -49,6 +49,16 @@ export default function GamesPage() {
     return () => window.clearInterval(timer);
   }, [phase]);
 
+  useEffect(() => {
+    if (phase !== "running") return;
+    const wordTimeout = window.setTimeout(() => {
+      setMisses((current) => current + 1);
+      setWordIndex((current) => current + 1);
+      setTyped("");
+    }, 2400);
+    return () => window.clearTimeout(wordTimeout);
+  }, [phase, wordIndex]);
+
   const currentWord = fallingWords[wordIndex % fallingWords.length];
   const currentDrillKey = drillKeys.length ? drillKeys[drillIndex % drillKeys.length][0] : "";
   const drillTarget = useMemo(() => currentDrillKey.repeat(5), [currentDrillKey]);
