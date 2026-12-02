@@ -14,11 +14,12 @@ export default function Header({ theme, onThemeToggle }: { theme: "light" | "dar
           {menuOpen ? "Close" : "Menu"}
         </button>
         <nav id="primary-navigation" className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
-          <Link to="/typing-test" onClick={closeMenu}>Typing test</Link>
-          <Link to="/typing-test/hindi" onClick={closeMenu}>Hindi</Link>
+          <Link to="/typing-test" onClick={closeMenu}>Test</Link>
+          <Link to="/practice" onClick={closeMenu}>Practice</Link>
           <Link to="/lessons" onClick={closeMenu}>Lessons</Link>
-          <Link to="/exam-practice" onClick={closeMenu}>School exam practice</Link><Link to="/my-progress" onClick={closeMenu}>My progress</Link>
-          <Link to="/tools/speed-calculator" onClick={closeMenu}>Speed calculator</Link>
+          <Link to="/games" onClick={closeMenu}>Games</Link>
+          <Link to="/exam-practice" onClick={closeMenu}>Exam practice</Link>
+          <Link to="/my-progress" onClick={closeMenu}>My progress</Link>
         </nav>
         <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}>
           <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
