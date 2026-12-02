@@ -3,6 +3,8 @@ import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type 
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
 
+type ExamAttempt = { date: string; className: string; subject: ExamSubject; score: number; total: number; accuracy: number; seconds: number };
+
 export function ExamPracticePage() {
   const [className, setClassName] = useState("8");
   const [subject, setSubject] = useState<ExamSubject>("Mathematics");
