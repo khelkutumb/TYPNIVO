@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useState, type MouseEvent, type PointerEvent } from "react";
 import { PageIntro } from "../app/shared";
 import MouseArcade from "../components/MouseArcade";
 
@@ -8,11 +8,6 @@ const targets: Point[] = Array.from({ length: 20 }, (_, index) => ({
   x: 8 + ((index * 37 + 19) % 82),
   y: 12 + ((index * 53 + 17) % 72)
 }));
-
-const guide: Point[] = [
-  { x: 40, y: 210 }, { x: 100, y: 88 }, { x: 180, y: 42 },
-  { x: 260, y: 112 }, { x: 340, y: 190 }, { x: 430, y: 208 }, { x: 560, y: 48 }
-];
 
 function distanceToSegment(point: Point, start: Point, end: Point): number {
   const dx = end.x - start.x;
@@ -74,256 +69,121 @@ function ClickAccuracy() {
   );
 }
 
-type TraceLevel = {
-  id: string;
-  name: string;
-  difficulty: string;
-  detail: string;
-  tolerance: number;
-  points: Point[];
-};
+const TRACE_LEVELS = [
+  { name: "Warm-up", shape: "gentle", tolerance: 34 },
+  { name: "Wide turns", shape: "wide", tolerance: 30 },
+  { name: "Zigzag", shape: "zigzag", tolerance: 27 },
+  { name: "S-curve", shape: "curve", tolerance: 25 },
+  { name: "Sharp corners", shape: "corners", tolerance: 23 },
+  { name: "Switchbacks", shape: "switchback", tolerance: 22 },
+  { name: "Tight turns", shape: "tight", tolerance: 20 },
+  { name: "Wave trail", shape: "wave", tolerance: 19 },
+  { name: "Precision", shape: "precision", tolerance: 17 },
+  { name: "Expert route", shape: "expert", tolerance: 16 },
+  { name: "Random maze", shape: "maze", tolerance: 15 },
+  { name: "Master course", shape: "master", tolerance: 14 }
+] as const;
 
-const traceLevels: TraceLevel[] = [
-  {
-    id: "1",
-    name: "First steps",
-    difficulty: "Beginner",
-    detail: "Follow a steady diagonal path and keep your pointer centred.",
-    tolerance: 30,
-    points: [{x:38,y:218},{x:126,y:185},{x:214,y:151},{x:302,y:118},{x:390,y:84},{x:560,y:38}]
-  },
-  {
-    id: "2",
-    name: "Wave control",
-    difficulty: "Beginner",
-    detail: "Move smoothly through wide alternating curves without sharp corrections.",
-    tolerance: 27,
-    points: [{x:38,y:132},{x:102,y:68},{x:166,y:42},{x:230,y:76},{x:294,y:145},{x:358,y:207},{x:422,y:190},{x:486,y:112},{x:560,y:48}]
-  },
-  {
-    id: "3",
-    name: "Switchbacks",
-    difficulty: "Intermediate",
-    detail: "Change direction cleanly at each corner while staying on the guide.",
-    tolerance: 23,
-    points: [{x:38,y:218},{x:104,y:42},{x:170,y:218},{x:236,y:42},{x:302,y:218},{x:368,y:42},{x:434,y:218},{x:500,y:42},{x:560,y:218}]
-  },
-  {
-    id: "4",
-    name: "Tight turns",
-    difficulty: "Advanced",
-    detail: "Navigate compact corners and short straight sections with control.",
-    tolerance: 20,
-    points: [{x:38,y:220},{x:38,y:46},{x:150,y:46},{x:150,y:214},{x:260,y:214},{x:260,y:46},{x:370,y:46},{x:370,y:214},{x:480,y:214},{x:560,y:64}]
-  },
-  {
-    id: "5",
-    name: "S-curve",
-    difficulty: "Advanced",
-    detail: "Maintain a consistent pace through a long flowing S-shaped route.",
-    tolerance: 18,
-    points: [{x:38,y:48},{x:100,y:48},{x:162,y:78},{x:224,y:134},{x:286,y:190},{x:348,y:214},{x:410,y:184},{x:472,y:128},{x:530,y:72},{x:560,y:48}]
-  }
-];
+type TraceLevel = typeof TRACE_LEVELS[number];
 
-function makeSurpriseRoute(): Point[] {
-  const points: Point[] = [{ x: 38, y: 130 }];
-  let previousY = 130;
-  for (let index = 1; index < 8; index += 1) {
-    previousY = Math.max(28, Math.min(232, previousY + (Math.random() - 0.5) * 170));
-    points.push({ x: 38 + index * 66, y: previousY });
+function createTraceGuide(level: number): Point[] {
+  const config = TRACE_LEVELS[level - 1];
+  const points: Point[] = [{ x: 34, y: 218 }];
+  const count = 6 + Math.min(level, 5);
+  for (let index = 1; index < count - 1; index += 1) {
+    const x = 34 + (532 / (count - 1)) * index;
+    const progress = index / (count - 1);
+    let y: number;
+    switch (config.shape) {
+      case "gentle": y = 205 - Math.sin(progress * Math.PI * 2) * 75; break;
+      case "wide": y = 130 + Math.sin(progress * Math.PI * 2) * 95; break;
+      case "zigzag": y = index % 2 ? 48 : 212; break;
+      case "curve": y = 130 + Math.sin(progress * Math.PI * 2.2) * 100; break;
+      case "corners": y = index % 2 ? 55 : 205; break;
+      case "switchback": y = index % 2 ? 85 + Math.random() * 30 : 175 + Math.random() * 30; break;
+      case "tight": y = 130 + Math.sin(progress * Math.PI * 4) * 82; break;
+      case "wave": y = 130 + Math.sin(progress * Math.PI * 3) * 92; break;
+      default: y = 35 + Math.random() * 190;
+    }
+    if (level >= 6 && config.shape !== "switchback" && config.shape !== "maze" && config.shape !== "master") {
+      y += (Math.random() - 0.5) * (level * 5);
+    }
+    y = Math.max(30, Math.min(230, y));
+    points.push({ x, y });
   }
-  points.push({ x: 560, y: Math.max(28, Math.min(232, previousY + (Math.random() - 0.5) * 120)) });
+  points.push({ x: 566, y: 42 + Math.random() * 176 });
   return points;
 }
 
 function LineTracing() {
-  const [levelId, setLevelId] = useState("1");
-  const [surpriseRoute, setSurpriseRoute] = useState<Point[]>(makeSurpriseRoute);
+  const [level, setLevel] = useState(1);
+  const [guide, setGuide] = useState<Point[]>(() => createTraceGuide(1));
   const [drawing, setDrawing] = useState(false);
   const [stroke, setStroke] = useState<Point[]>([]);
-  const strokeRef = useRef<Point[]>([]);
   const [score, setScore] = useState<number | null>(null);
-  const [coverage, setCoverage] = useState<number | null>(null);
-
-  const selectedLevel = traceLevels.find((level) => level.id === levelId) ?? traceLevels[0];
-  const guide = levelId === "surprise" ? surpriseRoute : selectedLevel.points;
-  const levelName = levelId === "surprise" ? "Surprise route" : selectedLevel.name;
-  const levelDetail = levelId === "surprise"
-    ? "A fresh route is generated each time. Adapt to the path the computer creates."
-    : selectedLevel.detail;
-  const difficulty = levelId === "surprise" ? "Random" : selectedLevel.difficulty;
-  const tolerance = levelId === "surprise" ? 20 : selectedLevel.tolerance;
-
-  function resetTrace(): void {
-    strokeRef.current = [];
-    setStroke([]);
-    setScore(null);
-    setCoverage(null);
-    setDrawing(false);
-  }
-
-  function chooseLevel(nextId: string): void {
-    setLevelId(nextId);
-    if (nextId === "surprise") setSurpriseRoute(makeSurpriseRoute());
-    resetTrace();
-  }
-
-  function newSurpriseRoute(): void {
-    setSurpriseRoute(makeSurpriseRoute());
-    setLevelId("surprise");
-    resetTrace();
-  }
+  const config: TraceLevel = TRACE_LEVELS[level - 1];
+  const passed = score !== null && score >= 70;
 
   function pointFromEvent(event: PointerEvent<SVGSVGElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();
-    return {
-      x: ((event.clientX - rect.left) / rect.width) * 600,
-      y: ((event.clientY - rect.top) / rect.height) * 260
-    };
+    return { x: (event.clientX - rect.left) / rect.width * 600, y: (event.clientY - rect.top) / rect.height * 260 };
   }
 
-  function begin(event: PointerEvent<SVGSVGElement>): void {
-    if (event.button !== 0 && event.pointerType === "mouse") return;
+  function begin(event: PointerEvent<SVGSVGElement>) {
     event.currentTarget.setPointerCapture(event.pointerId);
-    const firstPoint = pointFromEvent(event);
-    strokeRef.current = [firstPoint];
-    setStroke([firstPoint]);
+    setStroke([pointFromEvent(event)]);
     setScore(null);
-    setCoverage(null);
     setDrawing(true);
   }
 
-  function move(event: PointerEvent<SVGSVGElement>): void {
+  function move(event: PointerEvent<SVGSVGElement>) {
     if (!drawing) return;
-    const nextStroke = [...strokeRef.current, pointFromEvent(event)];
-    strokeRef.current = nextStroke;
-    setStroke(nextStroke);
+    const point = pointFromEvent(event);
+    setStroke((current) => [...current, point]);
   }
 
-  function finish(): void {
+  function finish() {
     if (!drawing) return;
     setDrawing(false);
-    const completedStroke = strokeRef.current;
-    if (completedStroke.length < 4) {
-      setScore(0);
-      setCoverage(0);
-      return;
-    }
-
-    const visitedSegments = new Set<number>();
-    let pointsOnGuide = 0;
-    completedStroke.forEach((point) => {
-      let nearestDistance = Number.POSITIVE_INFINITY;
-      let nearestSegment = -1;
-      for (let index = 0; index < guide.length - 1; index += 1) {
-        const distance = distanceToSegment(point, guide[index], guide[index + 1]);
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearestSegment = index;
-        }
-      }
-      if (nearestDistance <= tolerance) {
-        pointsOnGuide += 1;
-        visitedSegments.add(nearestSegment);
-      }
-    });
-
-    const precision = (pointsOnGuide / completedStroke.length) * 100;
-    const routeCoverage = (visitedSegments.size / (guide.length - 1)) * 100;
-    const startsAtBeginning = Math.hypot(
-      completedStroke[0].x - guide[0].x,
-      completedStroke[0].y - guide[0].y
-    ) <= tolerance * 2.2;
-    const endsAtFinish = Math.hypot(
-      completedStroke[completedStroke.length - 1].x - guide[guide.length - 1].x,
-      completedStroke[completedStroke.length - 1].y - guide[guide.length - 1].y
-    ) <= tolerance * 2.2;
-    const endpointScore = (Number(startsAtBeginning) + Number(endsAtFinish)) * 5;
-    setCoverage(Math.round(routeCoverage));
-    setScore(Math.round(precision * 0.55 + routeCoverage * 0.35 + endpointScore));
+    if (stroke.length < 4) { setScore(0); return; }
+    const onPath = stroke.filter((point) => guide.slice(1).some((end, index) => distanceToSegment(point, guide[index], end) <= config.tolerance)).length;
+    setScore(Math.round(onPath / stroke.length * 100));
   }
 
-  const path = stroke.map((point, index) =>
-    (index === 0 ? "M" : "L") + point.x + " " + point.y
-  ).join(" ");
-  const passed = score !== null && score >= 70;
-  const status = drawing
-    ? "Keep your pointer on the route…"
-    : score === null
-      ? "Start at the filled marker and finish at the ring."
-      : score >= 90
-        ? "Excellent control. Your line stayed close to the guide."
-        : passed
-          ? "Level passed. Try again for a cleaner, steadier trace."
-          : "Not quite there yet. Follow more of the route and try again.";
+  function newCourse(nextLevel = level) {
+    setLevel(nextLevel);
+    setGuide(createTraceGuide(nextLevel));
+    setStroke([]);
+    setScore(null);
+    setDrawing(false);
+  }
+
+  const path = stroke.map((point, index) => (index === 0 ? "M" : "L") + point.x + " " + point.y).join(" ");
+  const guidePath = guide.map((point, index) => (index === 0 ? "M" : "L") + point.x + " " + point.y).join(" ");
 
   return (
-    <section className="mouse-game-card trace-game-card">
+    <section className="mouse-game-card">
       <div className="mouse-game-heading">
-        <div>
-          <span className="eyebrow">EXERCISE 02 · POINTER CONTROL</span>
-          <h2>Trace the line</h2>
-          <p>Build precision through five designed levels, then test yourself against a route generated at random.</p>
-        </div>
-        <div className="mouse-score" aria-live="polite">
-          <strong>{score === null ? "—" : score + "%"}</strong>
-          <span>trace score</span>
-        </div>
+        <div><span className="eyebrow">EXERCISE 02 · 12 GENERATED LEVELS</span><h2>Trace the route</h2><p>Every level generates a fresh route. Follow the dotted line from the start marker to the finish without drifting away.</p></div>
+        <div className="mouse-score"><strong>{score === null ? "—" : score + "%"}</strong><span>{passed ? "passed" : "accuracy"}</span></div>
       </div>
-
-      <div className="trace-level-controls">
-        <label className="field">
-          <span>Choose a level</span>
-          <select value={levelId} onChange={(event) => chooseLevel(event.target.value)}>
-            {traceLevels.map((level) => (
-              <option key={level.id} value={level.id}>Level {level.id} · {level.name}</option>
-            ))}
-            <option value="surprise">Surprise route · Random</option>
-          </select>
-        </label>
-        <div className="trace-level-meta">
-          <span>{levelId === "surprise" ? "COMPUTER-GENERATED" : "LEVEL " + levelId + " OF " + traceLevels.length}</span>
-          <strong>{levelName}</strong>
-          <small>{difficulty} · {tolerance}px guide tolerance</small>
-        </div>
-        <button className="button button-secondary trace-random-button" type="button" onClick={newSurpriseRoute}>
-          Generate surprise route
-        </button>
+      <div className="arcade-controls trace-level-controls">
+        <label>LEVEL<select value={level} onChange={(event) => newCourse(Number(event.target.value))}>
+          {TRACE_LEVELS.map((item, index) => <option key={item.name} value={index + 1}>Level {index + 1} · {item.name}</option>)}
+        </select></label>
+        <span className="arcade-mode-detail">Course {level} of {TRACE_LEVELS.length} · {config.name}</span>
       </div>
-
-      <p className="trace-level-detail">{levelDetail}</p>
-
-      <div className="trace-score-strip" aria-live="polite">
-        <span>{status}</span>
-        {score !== null ? <span>Route coverage: <strong>{coverage}%</strong></span> : null}
-      </div>
-
-      <svg
-        className="trace-board"
-        viewBox="0 0 600 260"
-        role="group"
-        aria-label={levelName + " tracing board. Draw from the filled start marker to the outlined finish marker."}
-        onPointerDown={begin}
-        onPointerMove={move}
-        onPointerUp={finish}
-        onPointerCancel={finish}
-      >
-        <polyline points={guide.map((point) => point.x + "," + point.y).join(" ")} className="trace-guide" />
+      <svg className="trace-board" viewBox="0 0 600 260" role="img" aria-label={`Level ${level} mouse tracing course. Draw along the generated dotted route.`} onPointerDown={begin} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish}>
+        <path d={guidePath} className="trace-guide" />
         <circle cx={guide[0].x} cy={guide[0].y} r="10" className="trace-start" />
-        <circle cx={guide[guide.length - 1].x} cy={guide[guide.length - 1].y} r="11" className="trace-end" />
+        <circle cx={guide[guide.length - 1].x} cy={guide[guide.length - 1].y} r="10" className="trace-end" />
         {path ? <path d={path} className="trace-user-path" /> : null}
       </svg>
-
-      <div className="mouse-game-footer trace-game-footer">
-        <span>{passed ? "You cleared this route." : "Move slowly and keep the pointer close to the dotted guide."}</span>
+      <div className="mouse-game-footer">
+        <span>{drawing ? "Keep following the route…" : score === null ? "Start at the filled circle and trace to the ring." : passed ? "Course cleared. Move on or generate another route." : "Not quite — try again. The route changes when you restart."}</span>
         <div className="arcade-actions">
-          <button className="button button-secondary" type="button" onClick={resetTrace}>
-            Clear trace
-          </button>
-          <button className="button button-primary" type="button" onClick={newSurpriseRoute}>
-            {levelId === "surprise" ? "New random route" : "Try a random route"}
-          </button>
+          <button className="button button-secondary" type="button" onClick={() => newCourse(level)}>New random route</button>
+          <button className="button button-primary" type="button" onClick={() => newCourse(level === TRACE_LEVELS.length ? 1 : level + 1)}>{level === TRACE_LEVELS.length ? "Restart levels" : "Next level"}</button>
         </div>
       </div>
     </section>
