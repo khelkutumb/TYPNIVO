@@ -16,12 +16,11 @@ export default function HomePage() {
           <div className="hero-actions"><Link className="button button-primary" to="/typing-test">Start a typing test <span aria-hidden="true">→</span></Link><Link className="button button-secondary" to="/lessons">Explore lessons</Link></div>
           <div className="hero-proof"><span>Free to use</span><span>No sign-up</span><span>Mobile friendly</span></div>
         </div>
-        <div className="hero-panel hero-start-panel" aria-label="Choose how to practise">
-          <div className="panel-topline"><span>START WITH A GOAL</span><span>01 — 03</span></div>
-          <Link className="hero-start-option" to="/typing-test"><span className="hero-start-icon">↗</span><span><strong>Take a typing test</strong><small>Measure speed, accuracy and consistency</small></span><span aria-hidden="true">→</span></Link>
-          <Link className="hero-start-option" to="/lessons"><span className="hero-start-icon">⌁</span><span><strong>Learn touch typing</strong><small>Build good habits one step at a time</small></span><span aria-hidden="true">→</span></Link>
-          <Link className="hero-start-option" to="/exam-practice"><span className="hero-start-icon">✓</span><span><strong>Practise for exams</strong><small>Try short class and subject question sets</small></span><span aria-hidden="true">→</span></Link>
-          <p className="panel-note">No account required. Your typing stays in your browser.</p>
+        <div className="hero-note-panel">
+          <span className="hero-note-icon" aria-hidden="true">✓</span>
+          <strong>Practice at your own pace.</strong>
+          <p>No account required. Your typing text and results stay in this browser.</p>
+          <div className="hero-note-points"><span>17 supported languages</span><span>Timed tests and free practice</span><span>Lessons for every level</span></div>
         </div>
       </section>
 
