@@ -16,7 +16,6 @@ const resources = [
   { label: "Speed calculator", href: "/tools/speed-calculator" },
   { label: "Keyboard guide", href: "/keyboard-guide" },
   { label: "Help centre", href: "/help" },
-  { label: "Sitemap", href: "/sitemap" },
   { label: "About Typnivo", href: "/about" }
 ];
 
@@ -135,15 +134,6 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
         <Link to="/" className="brand pill-brand" aria-label="Typnivo home" onClick={closeMenu}>
           <span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
         </Link>
-        <nav className="pill-nav-desktop" aria-label="Main navigation">
-          {items.map(item => (
-            <Link key={item.href} to={item.href}
-              className={isActive(item.href) ? "pill-nav-link is-active" : "pill-nav-link"}
-              aria-current={isActive(item.href) ? "page" : undefined}>
-              <span>{item.label}</span>
-            </Link>
-          ))}
-        </nav>
         <div className="pill-nav-actions">
           <button className="theme-toggle pill-theme-toggle" type="button" onClick={onThemeToggle}
             aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}>
