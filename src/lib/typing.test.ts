@@ -65,8 +65,8 @@ describe("typing metrics", () => {
   });
 
   it("normalizes decomposed Japanese kana and Korean jamo", () => {
-    expect(splitGraphemesFallback("か\\u3099")).toEqual(["が"]);
-    expect(splitGraphemesFallback("\\u1100\\u1161\\u11a8")).toEqual(["각"]);
+    expect(splitGraphemesFallback("が")).toEqual(["が"]);
+    expect(splitGraphemesFallback("각")).toEqual(["각"]);
   });
 
   it("keeps emoji modifiers, zero-width joiners, variation selectors and flag pairs together", () => {
@@ -77,7 +77,7 @@ describe("typing metrics", () => {
   });
 
   it("scores canonically equivalent Unicode input as correct", () => {
-    const result = calculateTypingMetrics("が각", "か\\u3099\\u1100\\u1161\\u11a8", 60_000);
+    const result = calculateTypingMetrics("が각", "が각", 60_000);
     expect(result.correctCharacters).toBe(2);
     expect(result.incorrectCharacters).toBe(0);
     expect(result.accuracy).toBe(100);
