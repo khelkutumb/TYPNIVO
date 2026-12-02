@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import routes from "../../site-routes.json";
 
@@ -34,4 +35,32 @@ describe("site route registry", () => {
       expect(paths.has(path), path).toBe(true);
     }
   });
+
+  it("provides unique page titles and useful descriptions for every route", () => {
+    const titles = routes.map((route) => route.title.trim());
+    expect(titles.every(Boolean)).toBe(true);
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const route of routes) {
+      expect(route.description.trim().length, route.path).toBeGreaterThanOrEqual(60);
+      expect(route.description.length, route.path).toBeLessThanOrEqual(180);
+    }
+  });
+
+  it("keeps the committed XML sitemap in sync with every registered route", () => {
+    const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
+    const locations = [...xml.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map((match) => match[1]);
+    const expected = routes.map((route) => "https://typnivo.pages.dev" + route.path);
+    expect(locations).toHaveLength(routes.length);
+    expect(new Set(locations).size).toBe(locations.length);
+    expect(locations).toEqual(expect.arrayContaining(expected));
+    expect(locations.some((url) => url.endsWith("/sitemap"))).toBe(false);
+  });
+
+  it("points crawlers to the XML sitemap", () => {
+    const robots = readFileSync(new URL("../../public/robots.txt", import.meta.url), "utf8");
+    expect(robots).toContain("User-agent: *");
+    expect(robots).toContain("Allow: /");
+    expect(robots).toContain("Sitemap: https://typnivo.pages.dev/sitemap.xml");
+  });
+
 });
