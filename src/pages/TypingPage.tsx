@@ -65,6 +65,7 @@ function TypingWorkspace({
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [isPersonalBest, setIsPersonalBest] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const composingRef = useRef(false);
   const savedRef = useRef(false);
@@ -79,6 +80,7 @@ function TypingWorkspace({
     setStartedAt(null);
     setElapsedMs(0);
     setCopied(false);
+    setIsPersonalBest(false);
     savedRef.current = false;
   }, [target, durationSeconds, mode]);
 
@@ -117,6 +119,7 @@ function TypingWorkspace({
       localStorage.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
       const oldBest = localStorage.getItem(BEST_KEY);
       const best = oldBest ? JSON.parse(oldBest) as { totalTests?: number; highestWpm?: number; highestCpm?: number; bestAccuracy?: number } : {};
+      setIsPersonalBest(record.wpm > (best.highestWpm || 0));
       localStorage.setItem(BEST_KEY, JSON.stringify({
         totalTests: (best.totalTests || 0) + 1,
         highestWpm: Math.max(best.highestWpm || 0, record.wpm),
@@ -124,6 +127,7 @@ function TypingWorkspace({
         bestAccuracy: Math.max(best.bestAccuracy || 0, record.accuracy)
       }));
     } catch {
+      setIsPersonalBest(false);
       // Private browsing or storage restrictions should never interrupt a test.
     }
     savedRef.current = true;
@@ -135,6 +139,7 @@ function TypingWorkspace({
     setStartedAt(null);
     setElapsedMs(0);
     setCopied(false);
+    setIsPersonalBest(false);
     savedRef.current = false;
   }
 
@@ -289,6 +294,7 @@ function TypingWorkspace({
       {status === "complete" ? (
         <section className="result-panel" aria-live="polite">
           <div className="result-heading"><div><p className="eyebrow">Session complete</p><h2>Your result</h2></div><span className="result-badge">Saved on this device</span></div>
+          {isPersonalBest ? <p className="personal-best-announcement" role="status">A new personal best! <span className="confetti-burst" aria-hidden="true"><i/><i/><i/><i/><i/></span></p> : null}
           <div className="result-primary-grid result-primary-grid-compact">
             <div><span>WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong></div>
             <div><span>Accuracy</span><strong>{formatMetric(metrics.accuracy)}%</strong></div>

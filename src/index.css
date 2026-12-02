@@ -866,3 +866,24 @@ h1,h2,h3,h4 { font-family: var(--font-heading); font-weight: 800; }
 @media (max-width: 600px) {
   .result-detail-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Brief, functional feedback motion */
+body,.site-header,.site-footer { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.target-correct { animation: typnivo-key-correct 180ms ease-out both; }
+.target-incorrect { animation: typnivo-key-wrong 180ms ease-out both; }
+@keyframes typnivo-key-correct { 0% { background: transparent; } 45% { background: color-mix(in srgb,#16a34a 22%,transparent); } 100% { background: transparent; } }
+@keyframes typnivo-key-wrong { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-2px); } 70% { transform: translateX(2px); } }
+.result-panel { animation: typnivo-result-reveal 220ms ease-out both; }
+@keyframes typnivo-result-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.personal-best-announcement { display: flex; align-items: center; gap: 12px; margin: 12px 0; color: var(--good); font-weight: 800; }
+.confetti-burst { position: relative; display: inline-block; width: 40px; height: 24px; }
+.confetti-burst i { position: absolute; left: 17px; top: 10px; width: 5px; height: 9px; border-radius: 2px; background: #f59e0b; animation: typnivo-confetti 320ms ease-out both; }
+.confetti-burst i:nth-child(2) { background: #2563eb; animation-delay: 25ms; transform: rotate(38deg); }
+.confetti-burst i:nth-child(3) { background: #16a34a; animation-delay: 50ms; transform: rotate(72deg); }
+.confetti-burst i:nth-child(4) { background: #dc2626; animation-delay: 75ms; transform: rotate(-40deg); }
+.confetti-burst i:nth-child(5) { background: #a855f7; animation-delay: 100ms; transform: rotate(-72deg); }
+@keyframes typnivo-confetti { from { opacity: 0; translate: 0 0; } to { opacity: 1; translate: 0 -12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .target-correct,.target-incorrect,.result-panel,.confetti-burst i { animation: none !important; }
+  body,.site-header,.site-footer { transition: none !important; }
+}

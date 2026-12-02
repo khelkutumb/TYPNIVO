@@ -1,23 +1,30 @@
 import { describe, expect, it } from "vitest";
 import routes from "../../site-routes.json";
 
+const originalPaths = [
+  "/", "/typing-test", "/typing-test/english", "/typing-test/hindi",
+  "/typing-test/hindi-mangal", "/typing-test/hindi-remington",
+  "/practice/cpct", "/practice/ssc", "/practice/government-exams",
+  "/tools/speed-calculator", "/tools/accuracy-test", "/lessons",
+  "/about", "/contact", "/privacy-policy", "/terms-and-conditions", "/disclaimer",
+  "/typing-test/kannada", "/typing-test/tamil", "/typing-test/telugu",
+  "/typing-test/malayalam", "/typing-test/bengali", "/typing-test/marathi",
+  "/typing-test/gujarati", "/typing-test/punjabi", "/typing-test/odia",
+  "/typing-test/japanese", "/typing-test/korean", "/typing-test/spanish",
+  "/typing-test/french", "/typing-test/german", "/typing-test/portuguese",
+  "/exam-practice", "/my-progress"
+];
+
 describe("site route registry", () => {
+  it("preserves all 34 original public routes", () => {
+    const paths = new Set(routes.map((route) => route.path));
+    expect(paths.size).toBe(42);
+    for (const path of originalPaths) expect(paths.has(path), path).toBe(true);
+  });
+
   it("keeps every route unique", () => {
     const paths = routes.map((route) => route.path);
     expect(new Set(paths).size).toBe(paths.length);
-  });
-
-  it("preserves the original language, exam, tools and content routes", () => {
-    const required = [
-      "/", "/typing-test", "/typing-test/english", "/typing-test/hindi",
-      "/typing-test/hindi-mangal", "/typing-test/hindi-remington",
-      "/practice/cpct", "/practice/ssc", "/practice/government-exams",
-      "/tools/speed-calculator", "/tools/accuracy-test", "/lessons",
-      "/about", "/contact", "/privacy-policy", "/terms-and-conditions", "/disclaimer",
-      "/exam-practice", "/my-progress"
-    ];
-    const paths = new Set(routes.map((route) => route.path));
-    for (const path of required) expect(paths.has(path), path).toBe(true);
   });
 
   it("includes separate practice, games, help and policy pages", () => {
@@ -25,6 +32,5 @@ describe("site route registry", () => {
     for (const path of ["/practice", "/typing-practice", "/games", "/help", "/faq", "/report-a-problem", "/feedback", "/cookie-policy"]) {
       expect(paths.has(path), path).toBe(true);
     }
-    expect(routes).toHaveLength(42);
   });
 });
