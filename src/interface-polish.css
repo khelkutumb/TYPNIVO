@@ -1,0 +1,224 @@
+/* TYPNIVO interface polish — intentional scale, readable type and consistent geometry. */
+:root {
+  --font-heading: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 16px;
+  --ui-radius-xl: 20px;
+}
+:root, :root.dark, :root.light {
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body, button, input, select, textarea {
+  font-family: var(--font-ui);
+}
+body { font-size: 15px; line-height: 1.68; }
+h1, h2, h3, h4, h5, h6,
+.brand-wordmark, .portal-wordmark,
+.hero-copy h1, .page-intro h1, .section-heading h2,
+.split-section h2, .cta-band h2, .content-section h2,
+.lesson-group-intro h2, .mouse-game-heading h2 {
+  font-family: var(--font-heading);
+  font-feature-settings: "ss01" on;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.15rem, 4.8vw, 3.8rem); line-height: 1.04; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.13; letter-spacing: -.035em; }
+h3 { font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.25; letter-spacing: -.025em; }
+p { line-height: 1.72; }
+.eyebrow, .stat-label, .field, .small-note, .portal-meta,
+.panel-topline, .passage-heading, .typing-input-label,
+.card-index, .lesson-group-intro > span, .exam-list a > span:first-child,
+.home-exam-table th, .practice-deck-caption, .deck-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .075em;
+}
+.page-shell { max-width: 1120px; padding: clamp(38px, 5vw, 62px) 28px 76px; }
+.page-intro { max-width: 760px; margin: 0 0 32px; text-align: left; }
+.page-intro h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); line-height: 1.04; }
+.page-lede { max-width: 650px; margin: 14px 0 0; font-size: 14px; }
+.content-section { margin-top: 38px; }
+.content-section h2 { margin: 25px 0 8px; font-size: clamp(21px, 2.5vw, 27px); }
+.content-section p { font-size: 13px; line-height: 1.8; }
+
+/* Compact controls without making primary actions feel tiny. */
+.button {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 10px;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+:root.dark .button { min-height: 40px; border-radius: 10px; font-size: 12px; letter-spacing: .015em; }
+.button-primary { box-shadow: none; }
+.button:active { transform: translateY(1px); }
+.theme-toggle, .mobile-menu-toggle, .pill-theme-toggle, .pill-mobile-toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+.field input, .field select, .field textarea,
+.workspace-toolbar input, .workspace-toolbar select,
+.home-language-search input, .language-picker input,
+.arcade-controls select {
+  min-height: 40px;
+  border-radius: var(--ui-radius-sm);
+  font-size: 13px;
+}
+:root.dark .field input, :root.dark .field select,
+:root.dark .field textarea, :root.dark .typing-input {
+  border-radius: var(--ui-radius-sm);
+}
+.typing-input {
+  min-height: 118px;
+  border-radius: var(--ui-radius-md);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.target-text { font-size: clamp(16px, 1.6vw, 18px); line-height: 1.9; }
+.typing-input-label { margin-top: 15px; }
+
+/* One coherent radius scale across real content surfaces. */
+.feature-card, .record-card, .workspace, .hero-panel,
+.cta-band, .result-panel, .calculator-form, .calculator-results,
+.mouse-game-card, .finger-placement-lesson, .practice-workspace,
+.game-panel, .feedback-form, .progress-chart-panel, .history-tools,
+.practice-hub-card, .practice-hub-grid > a, .exam-solver-panel,
+.passage-panel, .timer-panel, .calculator-main,
+.result-primary-grid > div, .result-detail-grid > div,
+.faq-item, .exam-option, .quick-launch-button, .contact-card,
+.contact-note, .exam-setup-form, .notice-box, .keyboard-guide,
+.practice-passage, .more-options, .help-links a, .game-score,
+.drill-character-row > div, .input-hint, .solver-explanation,
+.chaos-prompt, .exam-question-nav button, .trace-board,
+.mouse-target-board, .mouse-arcade-board {
+  border-radius: var(--ui-radius-md);
+}
+.feature-card, .record-card, .workspace, .hero-panel,
+.cta-band, .result-panel, .calculator-form, .calculator-results,
+.mouse-game-card, .finger-placement-lesson, .practice-workspace,
+.game-panel, .feedback-form, .progress-chart-panel, .history-tools,
+.practice-hub-card, .exam-solver-panel, .passage-panel,
+.timer-panel, .faq-item, .exam-option, .quick-launch-button,
+.contact-card, .contact-note, .exam-setup-form, .notice-box,
+.practice-passage, .keyboard-guide, .help-links a {
+  padding: clamp(15px, 1.8vw, 20px);
+}
+.feature-card { min-height: 0; }
+.feature-card h3 { margin: 20px 0 7px; font-size: 19px; }
+.feature-card p { min-height: 0; margin-bottom: 16px; font-size: 12px; }
+.feature-grid { gap: 13px; }
+.practice-hub-grid { gap: 13px; }
+.practice-hub-card { gap: 9px; }
+.practice-hub-card h2 { margin: 7px 0 3px; }
+.record-grid { gap: 12px; }
+.record-card { padding: 16px; }
+.record-card strong { font-family: var(--font-heading); font-size: clamp(24px, 2.5vw, 30px); line-height: 1.1; }
+.workspace { padding: clamp(15px, 2vw, 20px); }
+.workspace-toolbar, .practice-settings, .exam-solver-controls { gap: 11px; }
+.test-dashboard { gap: 9px; padding: 15px 0; }
+.timer-panel, .live-stat { min-height: 88px; padding: 13px; border-radius: var(--ui-radius-md); }
+.timer-value { font-family: var(--font-mono); font-size: 29px; }
+.live-stat strong { font-family: var(--font-heading); font-size: 25px; }
+.passage-panel { padding: clamp(15px, 2vw, 20px); }
+.result-panel { padding: 18px; }
+.result-primary-grid > div { padding: 13px; }
+.result-primary-grid strong { font-family: var(--font-heading); font-size: 27px; }
+.result-detail-grid > div { padding: 10px 11px; }
+.result-heading h2 { font-size: 23px; }
+.exam-question-nav button { width: 34px; height: 34px; }
+.exam-solver-panel { margin: 22px 0; padding: clamp(16px, 2.5vw, 24px); }
+.exam-solver-controls { margin: 17px 0; }
+.chaos-prompt { padding: 17px; }
+.mouse-game-card { padding: clamp(15px, 2vw, 20px); }
+.mouse-target-board, .mouse-arcade-board { min-height: 280px; }
+.trace-board { min-height: 200px; }
+.key-finger { border-radius: 7px; }
+.start-action .button { min-height: 42px; }
+.passage-actions .button { min-height: 36px; }
+
+/* Homepage rhythm: less dead space, preserve the portal's intended motion. */
+.home-hero.home-hero-simple { min-height: 490px; padding: 72px 28px 68px; }
+.home-hero-simple .eyebrow { margin-bottom: 16px; }
+.home-hero-simple .hero-copy h1 { font-size: clamp(44px, 6.2vw, 72px); }
+.home-hero-simple .hero-lede { max-width: 620px; margin: 20px auto 23px; font-size: 15px; }
+.home-hero-simple .hero-proof { gap: 18px; margin-top: 22px; font-size: 11px; }
+.home-hero-simple .button { min-height: 42px; padding-inline: 17px; font-size: 12px; }
+.section-block, .split-section { padding-top: 72px; padding-bottom: 72px; }
+.section-heading { margin-bottom: 23px; }
+.section-heading h2, .split-section h2, .cta-band h2 { font-size: clamp(27px, 3.4vw, 40px); }
+.cta-band { margin-bottom: 60px; padding: 26px 30px; }
+.cta-band h2 { font-size: 25px; }
+.lesson-levels { gap: 10px; margin-top: 26px; }
+.lesson-levels > div { padding: 17px; border-radius: 10px; }
+.lesson-levels h3 { margin: 9px 0 4px; font-size: 16px; }
+.trust-strip { padding: 15px 0; }
+.footer-grid { padding-top: 42px; padding-bottom: 34px; gap: 28px; }
+.footer-brand p { font-size: 12px; }
+.footer-grid h3 { font-size: 10px; }
+.footer-grid a:not(.brand), .footer-contact-email { font-size: 12px; }
+.footer-bottom { padding-top: 14px; padding-bottom: 19px; font-size: 10px; }
+
+/* Soft, consistent header controls; leave navigation placement untouched. */
+.pill-theme-toggle, .pill-mobile-toggle { border-radius: 10px; }
+.pill-nav-mobile { border-radius: var(--ui-radius-xl); }
+.pill-nav-mobile-link { border-radius: 9px; }
+.site-footer { border-radius: 0; }
+.stat-label, .live-stat > span:last-child,
+.result-primary-grid span, .result-detail-grid span,
+.exam-question-meta, .exam-countdown > span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .035em;
+}
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+  .page-shell { padding: 36px 20px 60px; }
+  .page-intro { margin-bottom: 26px; }
+  .page-intro h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .page-lede { font-size: 13px; }
+  .feature-card, .record-card, .workspace, .hero-panel,
+  .cta-band, .result-panel, .calculator-form, .calculator-results,
+  .mouse-game-card, .finger-placement-lesson, .practice-workspace,
+  .game-panel, .feedback-form, .progress-chart-panel, .history-tools,
+  .practice-hub-card, .exam-solver-panel, .passage-panel,
+  .timer-panel, .faq-item, .exam-option, .quick-launch-button,
+  .contact-card, .contact-note, .exam-setup-form, .notice-box,
+  .practice-passage, .keyboard-guide, .help-links a {
+    padding: 15px;
+  }
+  .button, :root.dark .button { min-height: 40px; padding-inline: 14px; }
+  .start-action .button { width: 100%; }
+  .home-hero.home-hero-simple { min-height: 440px; padding: 58px 20px 52px; }
+  .home-hero-simple .hero-copy h1 { font-size: clamp(38px, 10vw, 58px); }
+  .home-hero-simple .hero-lede { margin: 16px auto 19px; font-size: 14px; }
+  .home-hero-simple .hero-proof { gap: 10px 15px; font-size: 10px; }
+  .section-block, .split-section { padding-top: 54px; padding-bottom: 54px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-card h3 { margin-top: 14px; }
+  .cta-band { margin-bottom: 42px; padding: 20px; }
+  .footer-grid { padding: 34px 20px 28px; gap: 22px 18px; }
+  .footer-bottom { padding: 13px 20px 18px; }
+  .workspace-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .test-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .target-text { font-size: 15px; line-height: 1.8; }
+  .mouse-target-board, .mouse-arcade-board { min-height: 245px; }
+}
+@media (max-width: 480px) {
+  .button, :root.dark .button { min-height: 39px; padding-inline: 13px; font-size: 11px; }
+  .record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-card { padding: 13px; }
+  .record-card strong { font-size: 23px; }
+  .workspace-toolbar { grid-template-columns: 1fr 1fr; }
+  .home-hero-simple .hero-actions { gap: 8px; }
+  .home-hero-simple .hero-actions .button { width: auto; }
+}
