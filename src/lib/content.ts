@@ -255,7 +255,7 @@ export function getTriviaAnswer(seed = 0): string {
   return triviaAnswers[Math.abs(seed) % triviaAnswers.length];
 }
 
-const internetCulturePassages = [
+export const internetCulturePassages = [
   "POV: You opened one tab to check one thing. Somehow, twenty minutes later, you are reading about a topic you never knew existed.",
   "The plan was simple: finish the task, close the laptop, and get some rest. The group chat had other plans.",
   "When the Wi-Fi stops working, everyone in the house suddenly becomes a network engineer.",
