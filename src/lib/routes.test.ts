@@ -18,7 +18,7 @@ const originalPaths = [
 describe("site route registry", () => {
   it("preserves all 34 original public routes", () => {
     const paths = new Set(routes.map((route) => route.path));
-    expect(paths.size).toBe(42);
+    expect(paths.size).toBe(43);
     for (const path of originalPaths) expect(paths.has(path), path).toBe(true);
   });
 
@@ -29,7 +29,7 @@ describe("site route registry", () => {
 
   it("includes separate practice, games, help and policy pages", () => {
     const paths = new Set(routes.map((route) => route.path));
-    for (const path of ["/practice", "/typing-practice", "/games", "/help", "/faq", "/report-a-problem", "/feedback", "/cookie-policy"]) {
+    for (const path of ["/practice", "/typing-practice", "/games", "/help", "/faq", "/report-a-problem", "/feedback", "/cookie-policy", "/mouse-practice"]) {
       expect(paths.has(path), path).toBe(true);
     }
   });
