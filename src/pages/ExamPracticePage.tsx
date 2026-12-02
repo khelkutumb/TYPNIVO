@@ -154,7 +154,8 @@ export function ExamPracticePage() {
               <span>✓ Optional negative marking</span>
               <span>✓ Results and attempt history saved on this device</span>
             </div>
-            <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>\n            <div className="exam-source-links">
+            <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
+            <div className="exam-source-links">
               <span>Official study references:</span>
               <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbooks ↗</a>
               <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala ↗</a>
@@ -189,7 +190,8 @@ export function ExamPracticePage() {
           <div className="exam-live-layout">
             <div className="exam-live-main">
               {activeQuestion ? <>
-                <div className="exam-question-meta"><span>QUESTION {active + 1}</span><span>{activeQuestion.subject.toUpperCase()}</span><span>{(activeQuestion.difficulty ?? "easy").toUpperCase()} · 1 MARK{negativeMarking ? " · −0.25 WRONG" : ""}</span></div>\n                <p className="exam-question-provenance">Original curriculum-aligned practice · use the <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue</a> to review the related topic.</p>
+                <div className="exam-question-meta"><span>QUESTION {active + 1}</span><span>{activeQuestion.subject.toUpperCase()}</span><span>{(activeQuestion.difficulty ?? "easy").toUpperCase()} · 1 MARK{negativeMarking ? " · −0.25 WRONG" : ""}</span></div>
+                <p className="exam-question-provenance">Original curriculum-aligned practice · use the <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue</a> to review the related topic.</p>
                 <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
                   {activeQuestion.options.map((option, index) => <button type="button" key={option} className={"exam-option" + (answers[activeQuestion.id] === index ? " is-selected" : "")} aria-pressed={answers[activeQuestion.id] === index} onClick={() => setAnswers((current) => ({ ...current, [activeQuestion.id]: index }))}><span className="option-letter">{String.fromCharCode(65 + index)}</span><span>{option}</span></button>)}
                 </div></div>
