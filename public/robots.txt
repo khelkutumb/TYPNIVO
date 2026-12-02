@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://typnivo.pages.dev/sitemap.xml

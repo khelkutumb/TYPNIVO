@@ -1,0 +1,2 @@
+# Cloudflare Pages serves existing prerendered assets before this client-side fallback.
+/* /index.html 200

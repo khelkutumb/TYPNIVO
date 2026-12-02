@@ -3,7 +3,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { dirname, join } from "node:path";
 
-const base = "https://typnivo.pages.dev";
+const siteConfig = JSON.parse(await readFile(new URL("../site-config.json", import.meta.url), "utf8"));
+const base = siteConfig.origin;
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -16,7 +17,7 @@ function setTag(html, expression, replacement) {
 }
 
 for (const route of routeData) {
-  const url = base + (route.path === "/" ? "/" : route.path);
+  const url = base + route.path;
   let html = source;
   html = setTag(html, /<title>[\s\S]*?<\/title>/u, "<title>" + escapeAttribute(route.title) + "</title>");
   html = setTag(html, /<meta name="description" content="[^"]*" \/>/u, '<meta name="description" content="' + escapeAttribute(route.description) + '" />');
