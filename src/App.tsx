@@ -405,7 +405,7 @@ function HomePage() {
 function TypingPage({ route }: { route: RouteInfo }) {
   const [searchParams] = useSearchParams();
   const requestedKind = searchParams.get("kind");
-  const allowedKinds: TextKind[] = ["paragraph", "sentence", "words", "numbers", "punctuation", "custom"];
+  const allowedKinds: TextKind[] = ["paragraph", "sentence", "words", "numbers", "punctuation", "custom", "trivia", "internet", "random"];
   const initialKind = allowedKinds.includes(requestedKind as TextKind) ? requestedKind as TextKind : "paragraph";
   return (
     <>
@@ -685,6 +685,7 @@ function ExamPracticePage() {
   const [finished, setFinished] = useState(false);
   const [history, setHistory] = useState<ExamAttempt[]>([]);
   const [best, setBest] = useState(0);
+  const attemptSavedRef = useRef(false);
 
   const band: GradeBand = Number(className) <= 8 ? "6-8" : Number(className) <= 10 ? "9-10" : "11-12";
   const correctCount = questions.filter((question) => answers[question.id] === question.answer).length;
@@ -717,8 +718,9 @@ function ExamPracticePage() {
     return () => window.clearInterval(timer);
   }, [startedAt, finished]);
 
-  function startExam(): void {
-    const next = getQuestionsForExam(band, subject, seed);
+  function startExam(nextSeed = seed): void {
+    const next = getQuestionsForExam(band, subject, nextSeed);
+    attemptSavedRef.current = false;
     setQuestions(next);
     setAnswers({});
     setActive(0);
@@ -730,8 +732,12 @@ function ExamPracticePage() {
   function finishExam(): void {
     if (finished || questions.length === 0) return;
     setFinished(true);
-    const seconds = 480 - remaining;
-    const attempt: ExamAttempt = { date: new Date().toISOString(), className, subject, score: correctCount, total: questions.length, accuracy: scorePercent, seconds };
+  }
+
+  useEffect(() => {
+    if (!finished || attemptSavedRef.current || questions.length === 0) return;
+    attemptSavedRef.current = true;
+    const attempt: ExamAttempt = { date: new Date().toISOString(), className, subject, score: correctCount, total: questions.length, accuracy: scorePercent, seconds: 480 - remaining };
     try {
       const old: ExamAttempt[] = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]");
       const next = [attempt, ...old].slice(0, 100);
@@ -739,7 +745,7 @@ function ExamPracticePage() {
       setHistory(next.slice(0, 5));
       setBest(Math.max(best, scorePercent));
     } catch { /* Results remain visible even if storage is unavailable. */ }
-  }
+  }, [finished, questions.length]);
 
   const activeQuestion = questions[active];
   const savedTime = finished ? Math.max(0, elapsed) : elapsed;
@@ -775,7 +781,7 @@ function ExamPracticePage() {
           <div className="exam-result-stats"><div><span>MARKS</span><strong>{correctCount} / {questions.length}</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>WRONG</span><strong>{wrongCount}</strong></div><div><span>NOT ANSWERED</span><strong>{questions.length-answeredCount}</strong></div><div><span>TIME TAKEN</span><strong>{formatClock(savedTime)}</strong></div></div>
           <div className="exam-feedback"><strong>{scorePercent===100?"Excellent work.":scorePercent>=75?"Good progress.":"Keep practising — you can improve this."}</strong><p>{scorePercent>=75?"Review the explanations to strengthen what you already know.":"Start with the improvement tips below, then try another set to measure your progress."}</p></div>
           <div className="exam-review"><h3>Answer review & what to improve</h3>{questions.map((question,index)=>{const chosen=answers[question.id];const correct=chosen===question.answer;return <article className={"exam-review-item "+(correct?"is-correct":"is-wrong")} key={question.id}><div className="review-title"><span>Q{index+1}</span><strong>{question.question}</strong><b>{chosen===undefined?"Not answered":correct?"Correct":"Incorrect"}</b></div><p><strong>Your answer:</strong> {chosen===undefined?"No answer":question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p>{!correct?<div className="improve-tip"><strong>Revise this:</strong> {question.improve}</div>:null}</article>;})}</div>
-          <div className="result-actions"><button className="button button-primary" type="button" onClick={()=>{setSeed((value)=>value+1);startExam();}}>Try another set</button><button className="button button-secondary" type="button" onClick={()=>{setQuestions([]);setFinished(false);setStartedAt(null);}}>Change class or subject</button></div>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={()=>{const nextSeed=seed+1;setSeed(nextSeed);startExam(nextSeed);}}>Try another set</button><button className="button button-secondary" type="button" onClick={()=>{setQuestions([]);setFinished(false);setStartedAt(null);}}>Change class or subject</button></div>
         </section>
       ) : null}
 
