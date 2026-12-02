@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CompositionEvent, type KeyboardEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import siteRoutes from "../site-routes.json";
 import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
-import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "./lib/typing";
+import { calculateTypingMetrics, formatClock, formatMetric, getCharacterErrorSummary, splitGraphemes } from "./lib/typing";
 import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSubject, type GradeBand } from "./lib/exam";
 
 type RouteInfo = {
@@ -456,8 +456,10 @@ function TypingWorkspace({
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
   const savedRef = useRef(false);
+  const isComposingRef = useRef(false);
   const typedUnits = useMemo(() => splitGraphemes(value), [value]);
   const metrics = useMemo(() => calculateTypingMetrics(target, value, elapsedMs), [target, value, elapsedMs]);
+  const characterErrors = useMemo(() => getCharacterErrorSummary(target, value, 4), [target, value]);
   const remainingSeconds = Math.max(0, durationSeconds - elapsedMs / 1000);
   const progress = targetUnits.length === 0 ? 0 : Math.min(100, (typedUnits.length / targetUnits.length) * 100);
 
@@ -467,6 +469,7 @@ function TypingWorkspace({
     setStartedAt(null);
     setElapsedMs(0);
     setCopied(false);
+    isComposingRef.current = false;
     savedRef.current = false;
   }, [target, durationSeconds, mode]);
 
@@ -475,12 +478,11 @@ function TypingWorkspace({
     const timer = window.setInterval(() => {
       const elapsed = Math.max(0, Date.now() - startedAt);
       const completedByTime = elapsed >= durationSeconds * 1000;
-      const completedByText = splitGraphemes(value).length >= targetUnits.length;
       setElapsedMs(Math.min(elapsed, durationSeconds * 1000));
-      if (completedByTime || completedByText) setStatus("complete");
+      if (completedByTime) setStatus("complete");
     }, 150);
     return () => window.clearInterval(timer);
-  }, [status, startedAt, durationSeconds, value, targetUnits.length]);
+  }, [status, startedAt, durationSeconds]);
 
   useEffect(() => {
     if (status !== "complete" || savedRef.current) return;
@@ -519,24 +521,49 @@ function TypingWorkspace({
     setStartedAt(null);
     setElapsedMs(0);
     setCopied(false);
+    isComposingRef.current = false;
     savedRef.current = false;
   }
 
-  function onTypingChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+  function commitTypingValue(rawValue: string): void {
     if (status === "complete") return;
-    const entered = splitGraphemes(event.currentTarget.value);
+    const entered = splitGraphemes(rawValue);
     const nextValue = entered.slice(0, targetUnits.length).join("");
     setValue(nextValue);
     let start = startedAt;
-    if (start === null && nextValue.length > 0) {
+    if (start === null && entered.length > 0) {
       start = Date.now();
       setStartedAt(start);
       setStatus("running");
     }
-    if (splitGraphemes(nextValue).length >= targetUnits.length && nextValue.length > 0) {
+    if (splitGraphemes(nextValue).length >= targetUnits.length && entered.length > 0) {
       setElapsedMs(Math.min(Date.now() - (start || Date.now()), durationSeconds * 1000));
       setStatus("complete");
     }
+  }
+
+  function onTypingChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+    if (status === "complete") return;
+    if (isComposingRef.current) {
+      setValue(event.currentTarget.value);
+      return;
+    }
+    commitTypingValue(event.currentTarget.value);
+  }
+
+  function onTypingCompositionEnd(event: CompositionEvent<HTMLTextAreaElement>): void {
+    isComposingRef.current = false;
+    commitTypingValue(event.currentTarget.value);
+  }
+
+  function practiseMissedCharacters(): void {
+    const drill = characterErrors
+      .flatMap(({ character, count }) => Array.from({ length: Math.min(8, count + 2) }, () => character))
+      .join(" ");
+    if (!drill) return;
+    resetTest();
+    setCustomText(drill);
+    setKind("custom");
   }
 
   function preventPasteShortcut(event: KeyboardEvent<HTMLTextAreaElement>): void {
@@ -627,6 +654,8 @@ function TypingWorkspace({
         className={language === "en" ? "typing-input" : "typing-input unicode-text"}
         value={value}
         onChange={onTypingChange}
+        onCompositionStart={() => { isComposingRef.current = true; }}
+        onCompositionEnd={onTypingCompositionEnd}
         onPaste={(event) => event.preventDefault()}
         onDrop={(event) => event.preventDefault()}
         onKeyDown={preventPasteShortcut}
@@ -658,6 +687,15 @@ function TypingWorkspace({
             <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
+          {characterErrors.length > 0 ? (
+            <div className="error-review" aria-labelledby="error-review-title">
+              <div><h3 id="error-review-title">Characters to practise next</h3><p>These are the passage characters you mistyped most often in this session.</p></div>
+              <div className="error-character-list">
+                {characterErrors.map(({ character, count }) => <span className="error-character" key={character}><strong>{character}</strong><small>{count} {count === 1 ? "error" : "errors"}</small></span>)}
+              </div>
+              <button className="button button-secondary" type="button" onClick={practiseMissedCharacters}>Practise missed characters</button>
+            </div>
+          ) : null}
           <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : (
