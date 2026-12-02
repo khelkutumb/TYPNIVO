@@ -759,7 +759,7 @@ function ExamPracticePage() {
           <label className="field"><span>Select class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({length:7},(_,i)=>String(i+6)).map((grade)=><option value={grade} key={grade}>Class {grade}</option>)}</select></label>
           <label className="field"><span>Select subject</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSubject)}>{examSubjects.map((item)=><option key={item}>{item}</option>)}</select></label>
           <div className="exam-selected-level"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item)=>item.value===band)?.label}</strong><small>Questions are selected from this class band.</small></div>
-          <button className="button button-primary exam-start-button" type="button" onClick={startExam}>{questions.length && !finished ? "Restart practice set" : "Start practice test"} <span aria-hidden="true">→</span></button>
+          <button className="button button-primary exam-start-button" type="button" onClick={()=>startExam()}>{questions.length && !finished ? "Restart practice set" : "Start practice test"} <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
