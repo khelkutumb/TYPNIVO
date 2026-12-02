@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateTypingMetrics, formatClock, splitGraphemes } from "./typing";
+import { calculateTypingMetrics, formatClock, getCharacterErrorSummary, splitGraphemes } from "./typing";
 
 describe("typing metrics", () => {
   it("calculates WPM and CPM from correct characters", () => {
@@ -28,6 +28,18 @@ describe("typing metrics", () => {
     const clusters = splitGraphemes("नमस्ते");
     expect(clusters.join("")).toBe("नमस्ते");
     expect(clusters.length).toBeLessThan(Array.from("नमस्ते").length + 1);
+  });
+
+  it("summarises the target characters that caused typing errors", () => {
+    expect(getCharacterErrorSummary("banana", "bxnaxa")).toEqual([
+      { character: "a", count: 2 },
+      { character: "n", count: 1 }
+    ]);
+  });
+
+  it("does not report correct characters or extra trailing input as target errors", () => {
+    expect(getCharacterErrorSummary("cat", "catx")).toEqual([]);
+    expect(getCharacterErrorSummary("cat", "bat")).toEqual([{ character: "c", count: 1 }]);
   });
 
   it("formats remaining time consistently", () => {
