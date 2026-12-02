@@ -165,7 +165,7 @@ export function ExamPracticePage() {
           </div>
           <div className="exam-setup-form">
             <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
-            <label className="field"><span>Board / curriculum reference</span><select value="NCERT" disabled><option>NCERT-aligned sample practice</option></select></label>
+            <label className="field"><span>Board / curriculum reference</span><input value="NCERT-aligned sample practice" readOnly aria-label="Curriculum reference" /></label>
             <label className="field"><span>Class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({ length: 7 }, (_, index) => String(index + 6)).map((grade) => <option value={grade} key={grade}>Class {grade}</option>)}</select></label>
             <label className="field"><span>Subject / paper</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item) => <option key={item} value={item}>{item === "Mixed mock" ? "Full mixed mock paper" : item}</option>)}</select></label>
             <div className="exam-config-grid">
@@ -230,7 +230,7 @@ export function ExamPracticePage() {
 
       <ExamQuestionSolver />
       <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Recent attempts are stored privately in this browser. No account is required.</p></div>{history.length ? <div className="exam-history-list">{history.slice(0, 5).map((item, index) => <div key={item.date + index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {formatClock(item.seconds)}</span></div>)}</div> : <p className="small-note">Your completed papers will appear here.</p>}</section>
-      <div className="notice-box"><strong>About the question bank</strong><p>These are original practice questions written around school-level learning outcomes; they are not copied from an official board paper and are not endorsed by NCERT or CBSE. Use the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook portal</a> and <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a> to check your current chapter content. The current built-in bank is limited, and the paper size is capped to the questions actually available for your selection.</p></div>
+      <div className="notice-box"><strong>About the question bank</strong><p>These are original practice questions written around school-level learning outcomes; they are not copied from an official board paper and are not endorsed by NCERT or CBSE. Use the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook portal</a> and <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a> to check your current chapter content. The question bank currently contains 8 questions per subject and 40 questions per mixed paper for each class band; available paper size is shown before you start.</p></div>
     </div>
   );
 }
