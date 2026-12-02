@@ -806,3 +806,17 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Keep secondary labels legible without making the interface visually loud. */
+.footer-grid h3, .footer-grid a:not(.brand), .footer-bottom, .panel-topline,
+.card-index, .hero-proof, .challenge-tag, .lesson-levels span,
+.stat-label, .typing-input-label, .result-badge, .policy-date,
+.small-note, .input-footer, .progress-count, .game-kicker, .game-time,
+.game-footnote, .chart-footnote, .mistake-key-list small {
+  font-size: 12px;
+}
+.falling-word { animation: game-word-fall .55s ease-out both; }
+@keyframes game-word-fall {
+  from { opacity: 0; transform: translateY(-42px); }
+  to { opacity: 1; transform: translateY(0); }
+}
