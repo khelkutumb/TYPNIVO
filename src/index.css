@@ -887,3 +887,9 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
   .target-correct,.target-incorrect,.result-panel,.confetti-burst i { animation: none !important; }
   body,.site-header,.site-footer { transition: none !important; }
 }
+
+
+/* Timed-test pause controls */
+.passage-actions { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.passage-actions .button { min-height: 44px; }
+@media (max-width: 600px) { .passage-heading { align-items: flex-start; flex-wrap: wrap; } .passage-actions { width: 100%; } .passage-actions .button { flex: 1 1 auto; } }
