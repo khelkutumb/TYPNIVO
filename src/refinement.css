@@ -798,7 +798,7 @@ body { font-size: 16px; line-height: 1.7; }
 @media(max-width:650px){.arcade-controls,.exam-solver-controls{grid-template-columns:1fr}.mouse-arcade-head,.exam-solver-heading{flex-direction:column}.mouse-arcade-board{min-height:250px}.arcade-actions{flex-wrap:wrap}.mouse-arcade .mouse-game-footer{align-items:flex-start;flex-direction:column}}
 
 /* Functional arcade state styling */
-.mode-chaos .arcade-target:not(.is-decoy) { background: var(--accent-teal); }
+.mode-chaos .arcade-target:not(.is-decoy) { background: var(--accent-teal, #2E6B72); }
 .mode-chaos .arcade-target:not(.is-decoy)::after { background: var(--page); }
-.arcade-target.is-decoy { background: var(--accent-amber); }
+.arcade-target.is-decoy { background: var(--accent-amber, #E8913C); }
 .arcade-target.is-decoy::after { background: var(--page); }
