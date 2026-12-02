@@ -42,16 +42,18 @@ export default function PortalHero() {
       // The hero copy appears to fall away onto the next section as the visitor scrolls.
       // Scrubbing makes the motion fully reversible when scrolling upward.
       gsap.to(".gravity-hero-text", {
-        y: 150,
+        y: 145,
         rotation: 8,
+        rotationX: 42,
+        transformPerspective: 900,
         opacity: 0,
         stagger: 0.045,
         transformOrigin: "left bottom",
         ease: "none",
         scrollTrigger: {
-          trigger: "#practice-paths",
-          start: "top bottom",
-          end: "top 24%",
+          trigger: section,
+          start: "bottom 38%",
+          end: "bottom top",
           scrub: 0.65,
           invalidateOnRefresh: true
         }
