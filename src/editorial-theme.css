@@ -859,6 +859,7 @@ p { text-wrap: pretty; }
 .pill-nav-actions { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 
 /* Tighten the homepage rhythm without removing any existing practice tools. */
+.home-portal { min-height: 180svh; }
 .home-page .recent-sessions { padding-top: 28px; padding-bottom: 28px; }
 .home-statement { min-height: 0; padding-top: clamp(58px, 8vh, 88px); padding-bottom: clamp(58px, 8vh, 88px); }
 .home-practice, .home-capabilities, .home-exam { padding-top: clamp(52px, 7vh, 78px); padding-bottom: clamp(52px, 7vh, 78px); }
@@ -868,6 +869,7 @@ p { text-wrap: pretty; }
   .footer-grid-minimal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .home-portal { min-height: 150svh; }
   .home-page .recent-sessions { width: calc(100% - 40px); padding-top: 24px; padding-bottom: 24px; }
   .home-statement { min-height: 0; padding: 54px 0; }
   .statement-copy { padding-top: 18px; }
