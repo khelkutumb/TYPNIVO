@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useState, type MouseEvent, type PointerEvent } from "react";
 import { PageIntro } from "../app/shared";
 import MouseArcade from "../components/MouseArcade";
 
@@ -8,11 +8,6 @@ const targets: Point[] = Array.from({ length: 20 }, (_, index) => ({
   x: 8 + ((index * 37 + 19) % 82),
   y: 12 + ((index * 53 + 17) % 72)
 }));
-
-const guide: Point[] = [
-  { x: 40, y: 210 }, { x: 100, y: 88 }, { x: 180, y: 42 },
-  { x: 260, y: 112 }, { x: 340, y: 190 }, { x: 430, y: 208 }, { x: 560, y: 48 }
-];
 
 function distanceToSegment(point: Point, start: Point, end: Point): number {
   const dx = end.x - start.x;
@@ -95,7 +90,6 @@ function createTraceGuide(level: number): Point[] {
   const config = TRACE_LEVELS[level - 1];
   const points: Point[] = [{ x: 34, y: 218 }];
   const count = 6 + Math.min(level, 5);
-  let previousY = 218;
   for (let index = 1; index < count - 1; index += 1) {
     const x = 34 + (532 / (count - 1)) * index;
     const progress = index / (count - 1);
@@ -116,7 +110,6 @@ function createTraceGuide(level: number): Point[] {
     }
     y = Math.max(30, Math.min(230, y));
     points.push({ x, y });
-    previousY = y;
   }
   points.push({ x: 566, y: 42 + Math.random() * 176 });
   return points;
