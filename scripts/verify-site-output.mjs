@@ -1,5 +1,6 @@
+import { log } from "node:console";
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { URL, fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -57,4 +58,4 @@ for (const route of routes) {
   }
 }
 
-console.log("Verified " + routes.length + " prerendered pages, route metadata, robots.txt and XML sitemap.");
+log("Verified " + routes.length + " prerendered pages, route metadata, robots.txt and XML sitemap.");
