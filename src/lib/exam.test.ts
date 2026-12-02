@@ -5,7 +5,11 @@ describe("class-wise exam question bank", () => {
   it("has a substantial question pool for every supported class band and individual subject", () => {
     for (const band of gradeBands) {
       for (const subject of examSubjects.filter((item) => item !== "Mixed mock")) {
-        expect(examQuestions.filter((question) => question.band === band.value && question.subject === subject).length).toBeGreaterThanOrEqual(8);
+        const pool = examQuestions.filter((question) => question.band === band.value && question.subject === subject);
+        expect(pool).toHaveLength(12);
+        expect(pool.filter((question) => (question.difficulty ?? "easy") === "easy")).toHaveLength(8);
+        expect(pool.filter((question) => question.difficulty === "medium")).toHaveLength(2);
+        expect(pool.filter((question) => question.difficulty === "hard")).toHaveLength(2);
       }
     }
   });
