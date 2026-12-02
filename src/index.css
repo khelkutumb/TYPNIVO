@@ -815,7 +815,7 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .game-footnote, .chart-footnote, .mistake-key-list small {
   font-size: 12px;
 }
-.falling-word { animation: game-word-fall .55s ease-out both; }
+.falling-word { animation: game-word-fall 2.4s linear both; }
 @keyframes game-word-fall {
   from { opacity: 0; transform: translateY(-42px); }
   to { opacity: 1; transform: translateY(0); }
@@ -843,3 +843,38 @@ h1, h2, h3, h4 {
   font-family: "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Kohinoor Devanagari", system-ui, sans-serif;
 }
 .home-page { display: block; }
+
+/* Interaction feedback and compact mobile result actions. */
+.button:not(:disabled):not([aria-disabled="true"]):hover { transform: translateY(-1.5px); }
+.button:active { transform: scale(.97); }
+.button[aria-busy="true"] { cursor: wait; }
+.button[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 9px;
+  vertical-align: -2px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: typnivo-spinner .7s linear infinite;
+}
+body, .site-header, .site-footer, .record-card, .feature-card, .help-card,
+.practice-panel, .game-card, .support-panel, .progress-chart-card {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+@keyframes typnivo-spinner { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .result-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    flex-wrap: wrap;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+    background: var(--surface);
+  }
+  .result-actions .button-primary { flex: 1 1 100%; }
+}
