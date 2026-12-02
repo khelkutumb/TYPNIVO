@@ -24,7 +24,7 @@ export default function HomePage() {
       <PortalHero />
       <RecentSessions />
 
-      <section className="home-statement" aria-labelledby="statement-title">
+      <section className="home-statement" id="home-statement" aria-labelledby="statement-title">
         <div className="statement-copy">
           <p className="eyebrow">01 / THE METHOD</p>
           <h2 id="statement-title">Build your speed on a foundation of <em>control.</em></h2>
