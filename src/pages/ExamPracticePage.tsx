@@ -8,7 +8,7 @@ import { calculateExamScore } from "../lib/exam-scoring";
 type ExamAttempt = { date: string; className: string; subject: ExamSelection; difficulty?: ExamDifficultySelection; score: number; total: number; accuracy: number; seconds: number };
 type QuestionState = "current" | "answered" | "marked" | "unanswered";
 
-const DURATION_OPTIONS = [15, 20, 30, 45, 60];
+const DURATION_OPTIONS = [15, 20, 30, 45, 60, 90, 120, 180];
 const QUESTION_OPTIONS = [4, 6, 8, 10, 20, 30, 40];
 
 export function ExamPracticePage() {
@@ -164,9 +164,15 @@ export function ExamPracticePage() {
             </div>
             <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
             <div className="exam-source-links">
-              <span>Official study references:</span>
+              <span>Official study references and real practice papers:</span>
               <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbooks ↗</a>
+              <a href="https://www.ncert.nic.in/exemplar-problems.php" target="_blank" rel="noreferrer">NCERT Exemplar problems ↗</a>
               <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala ↗</a>
+              {band === "9-10" ? <>
+                <a href="https://cbseacademic.nic.in/sqp_classx_2026-27.html" target="_blank" rel="noreferrer">CBSE Class X 2026–27 sample papers ↗</a>
+                <a href="https://cbseacademic.nic.in/revision10.html" target="_blank" rel="noreferrer">CBSE Class X practice question bank ↗</a>
+              </> : null}
+              {band === "11-12" ? <a href="https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html" target="_blank" rel="noreferrer">CBSE Class XII 2026–27 sample papers ↗</a> : null}
             </div>
           </div>
           <div className="exam-setup-form">
@@ -176,7 +182,7 @@ export function ExamPracticePage() {
             <label className="field"><span>Subject / paper</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item) => <option key={item} value={item}>{item === "Mixed mock" ? "Full mixed mock paper" : item}</option>)}</select></label>
             <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as ExamDifficultySelection)}><option>All levels</option><option>Foundation</option><option>Balanced</option><option>Challenge</option></select></label>
             <div className="exam-config-grid">
-              <label className="field"><span>Time allowed</span><select value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))}>{DURATION_OPTIONS.map((minutes) => <option value={minutes} key={minutes}>{minutes} minutes</option>)}</select></label>
+              <label className="field"><span>Time allowed</span><select value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))}>{DURATION_OPTIONS.map((minutes) => <option value={minutes} key={minutes}>{minutes < 60 ? minutes + " minutes" : minutes % 60 === 0 ? (minutes / 60) + (minutes === 60 ? " hour" : " hours") : Math.floor(minutes / 60) + " hour " + (minutes % 60) + " minutes"}</option>)}</select></label>
               <label className="field"><span>Question target</span><select value={requestedCount} onChange={(event) => setRequestedCount(Number(event.target.value))}>{QUESTION_OPTIONS.map((count) => <option value={count} key={count}>{count} questions</option>)}</select></label>
             </div>
             <label className="exam-toggle-row"><span><strong>Negative marking</strong><small>Deduct 0.25 marks for each incorrect answer</small></span><input type="checkbox" checked={negativeMarking} onChange={(event) => setNegativeMarking(event.target.checked)} /></label>
@@ -199,7 +205,7 @@ export function ExamPracticePage() {
             <div className="exam-live-main">
               {activeQuestion ? <>
                 <div className="exam-question-meta"><span>QUESTION {active + 1}</span><span>{activeQuestion.subject.toUpperCase()}</span><span>{(activeQuestion.difficulty ?? "easy").toUpperCase()} · 1 MARK{negativeMarking ? " · −0.25 WRONG" : ""}</span></div>
-                <p className="exam-question-provenance">Original curriculum-aligned practice · use the <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue</a> to review the related topic.</p>
+                <p className="exam-question-provenance">Original Typnivo practice · compare this topic with the <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue</a> and <a href="https://www.ncert.nic.in/exemplar-problems.php" target="_blank" rel="noreferrer">NCERT Exemplar</a> · <a href={"https://www.google.com/search?q=" + encodeURIComponent("NCERT " + gradeBandLabel + " " + activeQuestion.subject + " " + activeQuestion.question + " textbook question")} target="_blank" rel="noreferrer">Search this topic on Google ↗</a>.</p>
                 <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
                   {activeQuestion.options.map((option, index) => <button type="button" key={option} className={"exam-option" + (answers[activeQuestion.id] === index ? " is-selected" : "")} aria-pressed={answers[activeQuestion.id] === index} onClick={() => setAnswers((current) => ({ ...current, [activeQuestion.id]: index }))}><span className="option-letter">{String.fromCharCode(65 + index)}</span><span>{option}</span></button>)}
                 </div></div>
