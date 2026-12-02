@@ -1,10 +1,13 @@
 export type ExamSubject = "Mathematics" | "Science" | "English" | "Social Studies" | "Computer";
 export type ExamSelection = ExamSubject | "Mixed mock";
 export type GradeBand = "6-8" | "9-10" | "11-12";
+export type ExamDifficulty = "easy" | "medium" | "hard";
+export type ExamDifficultySelection = "All levels" | "Foundation" | "Balanced" | "Challenge";
 export type ExamQuestion = {
   id: string;
   band: GradeBand;
   subject: ExamSubject;
+  difficulty?: ExamDifficulty;
   question: string;
   options: string[];
   answer: number;
@@ -149,17 +152,141 @@ export const examQuestions: ExamQuestion[] = [
   { id:"c1112-6",band:"11-12",subject:"Computer",question:"What is the purpose of a primary key in a relational database table?",options:["To uniquely identify each row","To encrypt the whole database","To sort every query automatically","To store images only"],answer:0,explanation:"A primary key uniquely identifies each record and cannot contain duplicate or null key values.",improve:"Revise primary keys, foreign keys, candidate keys and referential integrity." },
   { id:"c1112-7",band:"11-12",subject:"Computer",question:"Which operating-system component schedules processes for CPU time?",options:["Process scheduler","Text editor","File extension","Web server"],answer:0,explanation:"The process scheduler selects which ready process or thread should run on a CPU.",improve:"Study process states, scheduling algorithms and context switching." },
   { id:"c1112-8",band:"11-12",subject:"Computer",question:"What is the decimal value of hexadecimal number 1F?",options:["15","25","31","35"],answer:2,explanation:"Hexadecimal 1F equals 1×16 + 15 = 31 in decimal.",improve:"Practise converting between binary, decimal and hexadecimal number systems." }
+,
+  // Additional Classes 6–8 questions: medium and hard.
+  {id:"m68-5",band:"6-8",subject:"Mathematics",difficulty:"medium",question:"A rectangle is 9 cm long and 4 cm wide. What is its area?",options:["13 cm²","26 cm²","36 cm²","45 cm²"],answer:2,explanation:"The area of a rectangle is length multiplied by width: 9 × 4 = 36 cm².",improve:"Revise the difference between area and perimeter for common 2D shapes."},
+  {id:"m68-6",band:"6-8",subject:"Mathematics",difficulty:"medium",question:"Which number is divisible by both 3 and 5?",options:["32","40","45","52"],answer:2,explanation:"A number divisible by 5 ends in 0 or 5, and 45 is divisible by 3 because its digits add to 9.",improve:"Use divisibility tests for 2, 3, 5, 9 and 10."},
+  {id:"m68-7",band:"6-8",subject:"Mathematics",difficulty:"hard",question:"A tank holds 240 litres and is three-eighths full. How much water is in it?",options:["60 L","80 L","90 L","120 L"],answer:2,explanation:"One-eighth of 240 is 30 litres. Three-eighths is 3 × 30 = 90 litres.",improve:"Practise finding a fraction of a quantity by dividing first, then multiplying."},
+  {id:"m68-8",band:"6-8",subject:"Mathematics",difficulty:"hard",question:"The mean of 6, 8, 10, 12 and one more number is 10. What is the fifth number?",options:["10","12","14","16"],answer:2,explanation:"A mean of 10 across five numbers requires a total of 50. The first four total 36, so the fifth number is 14.",improve:"Remember that mean equals the total of all values divided by the number of values."},
+  {id:"s68-5",band:"6-8",subject:"Science",difficulty:"medium",question:"What happens to the particles of a solid when it melts?",options:["They stop moving","They gain energy and can move past one another","They become smaller atoms","They disappear"],answer:1,explanation:"Heating gives particles energy. In a liquid they remain close together but can move past one another.",improve:"Compare particle arrangement and movement in solids, liquids and gases."},
+  {id:"s68-6",band:"6-8",subject:"Science",difficulty:"medium",question:"Why must a simple electric circuit be closed for a bulb to glow?",options:["The wire must be warm","A complete path allows current to flow","The battery must be larger than the bulb","The switch must be made of plastic"],answer:1,explanation:"A closed circuit gives electric current a complete conducting path through the bulb.",improve:"Draw simple series circuits and identify open and closed paths."},
+  {id:"s68-7",band:"6-8",subject:"Science",difficulty:"hard",question:"In the food chain grass → grasshopper → frog → snake, which organism is the primary consumer?",options:["Grass","Grasshopper","Frog","Snake"],answer:1,explanation:"The grasshopper eats the producer (grass), so it is the primary consumer.",improve:"Identify producers and consumers at each level of a food chain."},
+  {id:"s68-8",band:"6-8",subject:"Science",difficulty:"hard",question:"Which method is most suitable for separating insoluble sand from water?",options:["Evaporation only","Filtration","Magnetic separation","Distillation of both substances"],answer:1,explanation:"A filter lets water pass through while trapping the insoluble sand particles.",improve:"Match separation methods such as filtration, sieving, evaporation and magnetism to mixtures."},
+  {id:"e68-5",band:"6-8",subject:"English",difficulty:"medium",question:"Which word is the adverb in the sentence: “Mira carefully opened the box”?",options:["Mira","carefully","opened","box"],answer:1,explanation:"“Carefully” describes how Mira opened the box, so it is an adverb.",improve:"Look for words that describe how, when or where an action happens."},
+  {id:"e68-6",band:"6-8",subject:"English",difficulty:"medium",question:"Choose the conjunction that best completes the sentence: “___ it was raining, the match continued.”",options:["Because","Although","Unless","So"],answer:1,explanation:"“Although” introduces a contrast: the match continued despite the rain.",improve:"Practise conjunctions that show contrast, cause, condition and result."},
+  {id:"e68-7",band:"6-8",subject:"English",difficulty:"hard",question:"Choose the correct verb: “Neither of the answers ___ correct.”",options:["are","were","is","have"],answer:2,explanation:"“Neither” is treated as singular in this sentence, so the singular verb “is” is used.",improve:"Review subject–verb agreement with neither, either, each and everyone."},
+  {id:"e68-8",band:"6-8",subject:"English",difficulty:"hard",question:"What can you infer from this sentence: “Ravi carried an umbrella and shook water from his shoes”?",options:["He has just come in from wet weather","He is preparing to swim","He has been painting","He is going to bed"],answer:0,explanation:"The wet shoes and umbrella suggest that Ravi has been outside in rain.",improve:"Practise using details in a sentence to support a reasonable inference."},
+  {id:"h68-5",band:"6-8",subject:"Social Studies",difficulty:"medium",question:"Which institution is responsible for conducting elections to the Lok Sabha in India?",options:["Supreme Court","Election Commission of India","Finance Commission","NITI Aayog"],answer:1,explanation:"The Election Commission of India administers elections to Parliament and state legislatures.",improve:"Learn the roles of major constitutional bodies and institutions."},
+  {id:"h68-6",band:"6-8",subject:"Social Studies",difficulty:"medium",question:"Which local government institution works at the village level in rural India?",options:["Municipal Corporation","Gram Panchayat","High Court","Zila Parishad only"],answer:1,explanation:"A Gram Panchayat is the elected local-government body at the village level.",improve:"Revise the three-tier Panchayati Raj structure and local responsibilities."},
+  {id:"h68-7",band:"6-8",subject:"Social Studies",difficulty:"hard",question:"If it is noon at 0° longitude, which statement about a place 30° east is correct in local solar time?",options:["It is about 10 a.m.","It is about noon","It is about 2 p.m.","It is about 4 p.m."],answer:2,explanation:"Earth rotates 15° per hour, so 30° east is about two hours ahead of 0° longitude.",improve:"Use the 15 degrees per hour relationship to solve longitude and time questions."},
+  {id:"h68-8",band:"6-8",subject:"Social Studies",difficulty:"hard",question:"Which of these is an example of a renewable resource when managed responsibly?",options:["Coal","Petroleum","Sunlight","Natural gas"],answer:2,explanation:"Sunlight is continuously replenished by natural processes, unlike fossil fuels that take millions of years to form.",improve:"Classify resources as renewable or non-renewable and explain sustainable use."},
+  {id:"c68-5",band:"6-8",subject:"Computer",difficulty:"medium",question:"In a spreadsheet, what does the cell reference B3 identify?",options:["Column 3, row B","Column B, row 3","The third workbook","A formula named B"],answer:1,explanation:"Spreadsheet cell references use the column letter followed by the row number.",improve:"Practise reading cell references and locating them in a worksheet grid."},
+  {id:"c68-6",band:"6-8",subject:"Computer",difficulty:"medium",question:"Which is the strongest password choice?",options:["12345678","password","Ravi2009","A long, unique passphrase with varied characters"],answer:3,explanation:"A long, unique passphrase is harder to guess than common words, names or number sequences.",improve:"Use unique passwords and never reuse the same password across important accounts."},
+  {id:"c68-7",band:"6-8",subject:"Computer",difficulty:"hard",question:"What is the decimal value of the binary number 1010?",options:["8","9","10","12"],answer:2,explanation:"1010₂ equals 1×8 + 0×4 + 1×2 + 0×1 = 10.",improve:"Practise binary place values from right to left: 1, 2, 4, 8, 16 and so on."},
+  {id:"c68-8",band:"6-8",subject:"Computer",difficulty:"hard",question:"What is an algorithm?",options:["A physical computer part","A step-by-step method for solving a problem","A type of monitor","A file extension"],answer:1,explanation:"An algorithm is an ordered set of steps used to complete a task or solve a problem.",improve:"Write simple everyday procedures as clear, ordered algorithm steps."},
 
+  // Additional Classes 9–10 questions: medium and hard.
+  {id:"m910-5",band:"9-10",subject:"Mathematics",difficulty:"medium",question:"Solve the equation 3x − 7 = 11.",options:["4","6","8","18"],answer:1,explanation:"Add 7 to both sides to get 3x = 18, then divide by 3 to get x = 6.",improve:"Practise inverse operations while keeping both sides of an equation balanced."},
+  {id:"m910-6",band:"9-10",subject:"Mathematics",difficulty:"medium",question:"What are the roots of x² − 5x + 6 = 0?",options:["1 and 6","−2 and −3","2 and 3","−1 and −6"],answer:2,explanation:"Factor the quadratic as (x − 2)(x − 3) = 0, giving roots 2 and 3.",improve:"Practise factoring monic quadratics and checking roots by substitution."},
+  {id:"m910-7",band:"9-10",subject:"Mathematics",difficulty:"hard",question:"A fair six-sided die is rolled once. What is the probability of getting an even number?",options:["1/6","1/3","1/2","2/3"],answer:2,explanation:"The even outcomes are 2, 4 and 6: three favourable outcomes out of six equally likely outcomes.",improve:"Write probability as favourable outcomes divided by total equally likely outcomes."},
+  {id:"m910-8",band:"9-10",subject:"Mathematics",difficulty:"hard",question:"A right triangle has perpendicular sides of 5 cm and 12 cm. What is the hypotenuse?",options:["11 cm","13 cm","15 cm","17 cm"],answer:1,explanation:"By Pythagoras, the hypotenuse is √(5² + 12²) = √169 = 13 cm.",improve:"Apply the Pythagorean theorem and recognise common triples such as 5–12–13."},
+  {id:"s910-5",band:"9-10",subject:"Science",difficulty:"medium",question:"A current of 2 A flows through a 6 Ω resistor. What is the potential difference?",options:["3 V","8 V","12 V","24 V"],answer:2,explanation:"Ohm's law gives V = I × R = 2 × 6 = 12 volts.",improve:"Use V = IR and keep current, resistance and voltage units consistent."},
+  {id:"s910-6",band:"9-10",subject:"Science",difficulty:"medium",question:"Which pair of substances is used as reactants in photosynthesis?",options:["Oxygen and glucose","Carbon dioxide and water","Nitrogen and oxygen","Glucose and water"],answer:1,explanation:"Plants use carbon dioxide and water, with light energy, to produce glucose and oxygen.",improve:"Learn the word equation for photosynthesis and the role of light and chlorophyll."},
+  {id:"s910-7",band:"9-10",subject:"Science",difficulty:"hard",question:"A solution has a pH of 3. How is it classified at room temperature?",options:["Strongly alkaline","Weakly alkaline","Acidic","Neutral"],answer:2,explanation:"A pH below 7 is acidic; a pH of 3 is distinctly acidic.",improve:"Review the pH scale and how it distinguishes acidic, neutral and alkaline solutions."},
+  {id:"s910-8",band:"9-10",subject:"Science",difficulty:"hard",question:"When a light ray enters glass from air at an angle, which way does it bend?",options:["Away from the normal","Towards the normal","It always travels along the surface","It reverses direction"],answer:1,explanation:"Light slows down when entering glass from air and bends towards the normal.",improve:"Draw refraction diagrams and label the normal, angle of incidence and angle of refraction."},
+  {id:"e910-5",band:"9-10",subject:"English",difficulty:"medium",question:"Choose the correct reported speech for: He said, “I am tired.”",options:["He said that I am tired.","He said that he was tired.","He says he has tired.","He said that he is tiring."],answer:1,explanation:"In reported speech with a past reporting verb, “am” commonly shifts back to “was” and the pronoun changes to “he”.",improve:"Practise changes in pronouns, tense and time expressions in reported speech."},
+  {id:"e910-6",band:"9-10",subject:"English",difficulty:"medium",question:"Choose the correct passive form: “The committee approved the plan.”",options:["The plan approved the committee.","The plan was approved by the committee.","The plan has approve by the committee.","The committee was approved by the plan."],answer:1,explanation:"The object “the plan” becomes the subject, and the simple past passive is “was approved”.",improve:"Convert active sentences to passive while preserving tense and meaning."},
+  {id:"e910-7",band:"9-10",subject:"English",difficulty:"hard",question:"Which part is the adjective clause in: “The book that you lent me is fascinating”?",options:["The book","that you lent me","is fascinating","you lent"],answer:1,explanation:"“That you lent me” describes which book and functions as an adjective clause.",improve:"Identify relative pronouns and the clauses that describe nouns."},
+  {id:"e910-8",band:"9-10",subject:"English",difficulty:"hard",question:"Choose the correct tense: “By the time the bus arrived, we ___ for an hour.”",options:["wait","are waiting","had been waiting","will wait"],answer:2,explanation:"The waiting continued for a duration before another past event, so the past perfect continuous fits.",improve:"Compare past perfect and past perfect continuous when showing an earlier ongoing action."},
+  {id:"h910-5",band:"9-10",subject:"Social Studies",difficulty:"medium",question:"Which House of the Indian Parliament is directly elected by the people?",options:["Lok Sabha","Rajya Sabha","Both Houses in the same way","Neither House"],answer:0,explanation:"Members of the Lok Sabha are directly elected by eligible voters in parliamentary constituencies.",improve:"Compare the composition, election and functions of the Lok Sabha and Rajya Sabha."},
+  {id:"h910-6",band:"9-10",subject:"Social Studies",difficulty:"medium",question:"What is a major cause of the seasonal reversal of winds associated with the Indian monsoon?",options:["Daily tides","Seasonal differences in heating and pressure","Earthquakes","Changes in the Moon's orbit"],answer:1,explanation:"Seasonal heating creates pressure differences between land and sea, helping drive the monsoon wind pattern.",improve:"Study pressure belts, land–sea heating and seasonal wind direction."},
+  {id:"h910-7",band:"9-10",subject:"Social Studies",difficulty:"hard",question:"Why is an independent judiciary important in a democracy?",options:["It writes every law","It can interpret laws and check unlawful actions","It replaces elected governments","It controls all newspapers"],answer:1,explanation:"An independent judiciary interprets the Constitution and laws and can review actions that violate legal limits.",improve:"Revise separation of powers, judicial review and the rule of law."},
+  {id:"h910-8",band:"9-10",subject:"Social Studies",difficulty:"hard",question:"Which choice best describes sustainable development?",options:["Using all resources as quickly as possible","Meeting present needs while protecting future generations' ability to meet theirs","Stopping all economic activity","Using only non-renewable energy"],answer:1,explanation:"Sustainable development balances present social and economic needs with long-term environmental protection.",improve:"Connect sustainable development with resource conservation and intergenerational equity."},
+  {id:"c910-5",band:"9-10",subject:"Computer",difficulty:"medium",question:"Which HTML element creates a hyperlink?",options:["<p>","<a>","<h1>","<img>"],answer:1,explanation:"The anchor element <a> creates a hyperlink, usually with its destination in the href attribute.",improve:"Practise basic HTML elements and the purpose of their common attributes."},
+  {id:"c910-6",band:"9-10",subject:"Computer",difficulty:"medium",question:"Which SQL command retrieves records from a table?",options:["SELECT","DELETE","UPDATE","DROP"],answer:0,explanation:"SELECT retrieves data from one or more database tables.",improve:"Learn the purpose of SELECT, INSERT, UPDATE and DELETE."},
+  {id:"c910-7",band:"9-10",subject:"Computer",difficulty:"hard",question:"What is a common sign of a phishing attempt?",options:["A familiar bookmark","A message pressuring you to open an unexpected link and enter credentials","A locally saved document","A routine system update from verified settings"],answer:1,explanation:"Phishing commonly uses urgency, impersonation and deceptive links to trick people into revealing information.",improve:"Check sender identity and destination URLs, and avoid entering credentials from unexpected links."},
+  {id:"c910-8",band:"9-10",subject:"Computer",difficulty:"hard",question:"Why is RAM described as volatile memory?",options:["It stores data permanently without power","Its contents are normally lost when power is removed","It can only store images","It is slower than every storage device"],answer:1,explanation:"RAM needs power to retain its contents, so its working data is lost when the computer is switched off.",improve:"Compare volatile primary memory with non-volatile storage such as SSDs."},
+
+  // Additional Classes 11–12 questions: medium and hard.
+  {id:"m1112-5",band:"11-12",subject:"Mathematics",difficulty:"medium",question:"What is the derivative of f(x) = x³?",options:["x²","2x","3x²","3x³"],answer:2,explanation:"Using the power rule, d(xⁿ)/dx = n xⁿ⁻¹, so the derivative is 3x².",improve:"Practise the power rule and derivatives of sums of basic polynomial terms."},
+  {id:"m1112-6",band:"11-12",subject:"Mathematics",difficulty:"medium",question:"Evaluate ∫ 2x dx.",options:["2x² + C","x² + C","x + C","2 + C"],answer:1,explanation:"The antiderivative of 2x is x², and an indefinite integral includes a constant C.",improve:"Reverse the power rule and remember the constant of integration."},
+  {id:"m1112-7",band:"11-12",subject:"Mathematics",difficulty:"hard",question:"Two independent events have probabilities 1/2 and 1/3. What is the probability that both occur?",options:["1/5","1/6","2/5","5/6"],answer:1,explanation:"For independent events, multiply their probabilities: (1/2) × (1/3) = 1/6.",improve:"Distinguish independent events from mutually exclusive events when applying probability rules."},
+  {id:"m1112-8",band:"11-12",subject:"Mathematics",difficulty:"hard",question:"What is the determinant of the matrix [[2, 3], [1, 4]]?",options:["5","8","11","−5"],answer:0,explanation:"For a 2×2 matrix [[a,b],[c,d]], the determinant is ad − bc = 2×4 − 3×1 = 5.",improve:"Use ad − bc carefully and keep row and column positions in order."},
+  {id:"s1112-5",band:"11-12",subject:"Science",difficulty:"medium",question:"A body increases its velocity from 5 m/s to 17 m/s in 4 seconds. What is its average acceleration?",options:["2 m/s²","3 m/s²","4 m/s²","5.5 m/s²"],answer:1,explanation:"Acceleration is change in velocity divided by time: (17 − 5) / 4 = 3 m/s².",improve:"Use a = (final velocity − initial velocity) / time and include units."},
+  {id:"s1112-6",band:"11-12",subject:"Science",difficulty:"medium",question:"During meiosis, how does the chromosome number in the resulting cells compare with the parent cell?",options:["It doubles","It is halved","It stays exactly the same in every case","It becomes zero"],answer:1,explanation:"Meiosis produces cells with half the chromosome number of the original diploid cell.",improve:"Compare meiosis with mitosis and track chromosome number through each process."},
+  {id:"s1112-7",band:"11-12",subject:"Science",difficulty:"hard",question:"What is the total resistance of 2 Ω and 3 Ω resistors connected in series?",options:["1.2 Ω","2.5 Ω","5 Ω","6 Ω"],answer:2,explanation:"Resistances in series add directly: 2 Ω + 3 Ω = 5 Ω.",improve:"Compare equivalent resistance rules for series and parallel circuits."},
+  {id:"s1112-8",band:"11-12",subject:"Science",difficulty:"hard",question:"In a redox reaction, oxidation is defined as:",options:["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons only"],answer:1,explanation:"Oxidation is loss of electrons; reduction is gain of electrons.",improve:"Use the electron-transfer definitions and practise identifying oxidation and reduction together."},
+  {id:"e1112-5",band:"11-12",subject:"English",difficulty:"medium",question:"What is the main purpose of a thesis statement in an argumentative essay?",options:["To list every source","To state the central claim or position","To provide the final bibliography","To replace supporting evidence"],answer:1,explanation:"A thesis statement communicates the main argument that the essay will develop and support.",improve:"Write a clear, debatable claim and organise each paragraph around supporting reasons."},
+  {id:"e1112-6",band:"11-12",subject:"English",difficulty:"medium",question:"Which sentence uses a concessive clause correctly?",options:["Despite it was late, we continued.","Although it was late, we continued.","Although of the late hour, we continued.","Despite of it was late, we continued."],answer:1,explanation:"“Although” introduces a clause with a subject and verb: “Although it was late”.",improve:"Use although with a clause and despite with a noun phrase or gerund."},
+  {id:"e1112-7",band:"11-12",subject:"English",difficulty:"hard",question:"Choose the sentence with correct subject–verb agreement.",options:["The quality of the answers were impressive.","The quality of the answers was impressive.","The quality of the answers have been impressive.","The quality of the answers are impressive."],answer:1,explanation:"The subject is the singular noun “quality”; the plural phrase “of the answers” does not change the verb.",improve:"Find the main subject before selecting a verb in sentences with intervening phrases."},
+  {id:"e1112-8",band:"11-12",subject:"English",difficulty:"hard",question:"Which is the strongest way to support an analytical claim about a literary text?",options:["Repeat the claim several times","Use a relevant quotation and explain how it supports the interpretation","Mention the book's page count","List unrelated plot events"],answer:1,explanation:"A focused quotation, followed by analysis of its language and context, provides relevant textual evidence.",improve:"Practise the point–evidence–analysis structure when developing literary arguments."},
+  {id:"h1112-5",band:"11-12",subject:"Social Studies",difficulty:"medium",question:"What does inflation generally do to the purchasing power of money?",options:["Increases it","Decreases it","Makes it unlimited","Has no possible effect"],answer:1,explanation:"When the general price level rises, a given amount of money buys fewer goods and services.",improve:"Distinguish inflation, deflation and changes in individual product prices."},
+  {id:"h1112-6",band:"11-12",subject:"Social Studies",difficulty:"medium",question:"Which feature is central to federalism?",options:["All authority belongs to one local office","Powers are constitutionally divided between levels of government","Courts make every policy","Elections are not required"],answer:1,explanation:"Federal systems divide powers between national and regional governments under a constitutional framework.",improve:"Compare the Union, State and local levels of government and their responsibilities."},
+  {id:"h1112-7",band:"11-12",subject:"Social Studies",difficulty:"hard",question:"What does real GDP measure compared with nominal GDP?",options:["Output valued using current prices only","Output adjusted for changes in the price level","Only exports","Government tax revenue only"],answer:1,explanation:"Real GDP adjusts the value of output for price-level changes, allowing comparisons of production across time.",improve:"Revise nominal versus real variables, base years and GDP deflators."},
+  {id:"h1112-8",band:"11-12",subject:"Social Studies",difficulty:"hard",question:"Why can climate adaptation be important even when greenhouse-gas emissions are reduced?",options:["Some climate impacts continue because of past emissions and system delays","It immediately reverses all warming","It removes the need for mitigation","It affects only polar regions"],answer:0,explanation:"Climate systems respond over time, so adaptation helps reduce harm from impacts that are already occurring or expected.",improve:"Explain the complementary roles of climate mitigation and adaptation."},
+  {id:"c1112-5",band:"11-12",subject:"Computer",difficulty:"medium",question:"What is the decimal value of binary 11010?",options:["18","24","26","28"],answer:2,explanation:"11010₂ equals 16 + 8 + 0 + 2 + 0 = 26.",improve:"Convert binary values by adding the powers of two at positions containing 1."},
+  {id:"c1112-6",band:"11-12",subject:"Computer",difficulty:"medium",question:"Which protocol is designed to secure web communication using encryption?",options:["HTTP","HTTPS","FTP","Telnet"],answer:1,explanation:"HTTPS uses TLS to protect data exchanged between a browser and a web server.",improve:"Compare common network protocols and understand what TLS protects."},
+  {id:"c1112-7",band:"11-12",subject:"Computer",difficulty:"hard",question:"What is a key goal of database normalization?",options:["Increase duplicate data","Reduce unnecessary redundancy and update anomalies","Remove all relationships","Store every value in one column"],answer:1,explanation:"Normalization organises related data to reduce duplication and prevent insertion, update and deletion anomalies.",improve:"Practise identifying repeating groups and simple functional dependencies in relational tables."},
+  {id:"c1112-8",band:"11-12",subject:"Computer",difficulty:"hard",question:"What is the time complexity of binary search on a sorted array?",options:["O(1)","O(log n)","O(n)","O(n²)"],answer:1,explanation:"Binary search halves the remaining search interval on each comparison, giving logarithmic time complexity.",improve:"Compare linear search and binary search by counting how the number of comparisons grows with input size."}
 ];
 
-export function getQuestionsForExam(band: GradeBand, subject: ExamSelection, seed = 0): ExamQuestion[] {
-  const pool = examQuestions.filter((question) => question.band === band && (subject === "Mixed mock" || question.subject === subject));
-  const shuffled = [...pool];
+function seededShuffle<T>(values: T[], seed: number): T[] {
+  const result = [...values];
   let state = (Math.abs(Math.trunc(seed)) + 1) >>> 0;
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    const target = state % (index + 1);
-    [shuffled[index], shuffled[target]] = [shuffled[target], shuffled[index]];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const swapIndex = state % (index + 1);
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
   }
-  return shuffled;
+  return result;
 }
+
+function questionsAtLevel(pool: ExamQuestion[], difficulty: ExamDifficulty, count: number, seed: number): ExamQuestion[] {
+  return seededShuffle(
+    pool.filter((question) => (question.difficulty ?? "easy") === difficulty),
+    seed
+  ).slice(0, count);
+}
+
+export function getQuestionsForExam(
+  band: GradeBand,
+  subject: ExamSelection,
+  seed = 0,
+  difficulty: ExamDifficultySelection = "All levels"
+): ExamQuestion[] {
+  const bandPool = examQuestions.filter((question) => question.band === band);
+  const selectedSubjects = subject === "Mixed mock"
+    ? examSubjects.filter((item): item is ExamSubject => item !== "Mixed mock")
+    : [subject];
+
+  const selected = selectedSubjects.flatMap((selectedSubject, subjectIndex) => {
+    const pool = bandPool.filter((question) => question.subject === selectedSubject);
+    const offset = seed + subjectIndex * 97;
+
+    if (difficulty === "Foundation") {
+      return questionsAtLevel(pool, "easy", 4, offset + 11);
+    }
+    if (difficulty === "Balanced") {
+      return [
+        ...questionsAtLevel(pool, "easy", 2, offset + 13),
+        ...questionsAtLevel(pool, "medium", 2, offset + 29),
+        ...questionsAtLevel(pool, "hard", 2, offset + 47)
+      ];
+    }
+    if (difficulty === "Challenge") {
+      return [
+        ...questionsAtLevel(pool, "medium", 2, offset + 31),
+        ...questionsAtLevel(pool, "hard", 2, offset + 53)
+      ];
+    }
+
+    if (subject !== "Mixed mock") {
+      return [
+        ...questionsAtLevel(pool, "easy", 3, offset + 17),
+        ...questionsAtLevel(pool, "medium", 2, offset + 37),
+        ...questionsAtLevel(pool, "hard", 1, offset + 59)
+      ];
+    }
+
+    const core = [
+      ...questionsAtLevel(pool, "easy", 1, offset + 19),
+      ...questionsAtLevel(pool, "medium", 1, offset + 41),
+      ...questionsAtLevel(pool, "hard", 1, offset + 67)
+    ];
+    const remaining = pool.filter((question) => !core.some((selectedQuestion) => selectedQuestion.id === question.id));
+    return [...core, ...seededShuffle(remaining, offset + 83).slice(0, 1)];
+  });
+
+  return seededShuffle(selected, seed + 101);
+}
+
