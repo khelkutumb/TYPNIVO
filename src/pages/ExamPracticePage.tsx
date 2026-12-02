@@ -3,6 +3,7 @@ import { examSubjects, gradeBands, getQuestionsForExam, type ExamDifficultySelec
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
 import ExamQuestionSolver from "../components/ExamQuestionSolver";
+import { calculateExamScore } from "../lib/exam-scoring";
 
 type ExamAttempt = { date: string; className: string; subject: ExamSelection; difficulty?: ExamDifficultySelection; score: number; total: number; accuracy: number; seconds: number };
 type QuestionState = "current" | "answered" | "marked" | "unanswered";
@@ -34,14 +35,15 @@ export function ExamPracticePage() {
   const gradeBandLabel = gradeBands.find((item) => item.value === band)?.label ?? "Classes 6–8";
   const available = useMemo(() => getQuestionsForExam(band, subject, seed, difficulty), [band, subject, seed, difficulty]);
   const paperCount = Math.min(requestedCount, available.length);
-  const correctCount = questions.filter((question) => answers[question.id] === question.answer).length;
-  const answeredCount = questions.filter((question) => answers[question.id] !== undefined).length;
-  const wrongCount = answeredCount - correctCount;
-  const unansweredCount = questions.length - answeredCount;
-  const penalty = negativeMarking ? 0.25 : 0;
-  const rawMarks = correctCount - wrongCount * penalty;
-  const maximumMarks = questions.length;
-  const scorePercent = maximumMarks ? Math.max(0, Math.round(rawMarks / maximumMarks * 100)) : 0;
+  const {
+    correctCount,
+    answeredCount,
+    wrongCount,
+    unansweredCount,
+    rawMarks,
+    maximumMarks,
+    scorePercent
+  } = useMemo(() => calculateExamScore(questions, answers, negativeMarking), [questions, answers, negativeMarking]);
   const elapsedSeconds = startedAt === null ? 0 : Math.max(0, durationMinutes * 60 - remaining);
   const activeQuestion = questions[active];
   const isRunning = startedAt !== null && !finished;
