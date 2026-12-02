@@ -1,9 +1,10 @@
 import { log } from "node:console";
+import { env } from "node:process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { dirname, join } from "node:path";
 
-const base = process.env.SITE_URL || "https://typnivo.pages.dev";
+const base = env.SITE_URL || "https://typnivo.pages.dev";
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
