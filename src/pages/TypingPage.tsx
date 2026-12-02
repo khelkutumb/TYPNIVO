@@ -4,6 +4,7 @@ import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type L
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "../engine/typing";
 import { BEST_KEY, HISTORY_KEY, defaultCustomText, PageIntro, RouteGuide, type RouteInfo } from "../app/shared";
 import { isKnownLesson, LESSON_PROGRESS_KEY, markLessonComplete, parseLessonProgress } from "../lib/lesson-progress";
+import AiTypingCoach from "../components/AiTypingCoach";
 
 export function TypingPage({ route }: { route: RouteInfo }) {
   const [searchParams] = useSearchParams();
@@ -345,6 +346,18 @@ function TypingWorkspace({
             <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
+          <AiTypingCoach session={{
+            language,
+            mode,
+            difficulty,
+            textType: kind,
+            durationSeconds: Math.max(1, Math.round(elapsedMs / 1000)),
+            wpm: Number(formatMetric(metrics.wordsPerMinute)),
+            cpm: Math.round(metrics.charactersPerMinute),
+            accuracy: Number(formatMetric(metrics.accuracy)),
+            correctCharacters: metrics.correctCharacters,
+            incorrectCharacters: metrics.incorrectCharacters
+          }} />
           {lessonId ? <p className={"lesson-result-note" + (lessonOutcome === "completed" ? " is-complete" : "")} role="status">{lessonOutcome === "completed" ? "Lesson completed and saved to My Progress." : lessonOutcome === "storage-error" ? "Your result met the lesson target, but browser storage is unavailable. Keep this tab open and try again later." : "To complete this lesson, type the entire passage with at least 85% accuracy. Retake it to try again."}</p> : null}
           <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
