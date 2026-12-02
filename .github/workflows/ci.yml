@@ -22,7 +22,9 @@ jobs:
         run: npm install
       - name: Dependency security audit
         run: |
-          npm audit --json > npm-audit.json || true
+          npm audit --audit-level=moderate --json > npm-audit.json || audit_status=$?
+          node -e "const report = require('./npm-audit.json'); console.log('Audit summary:', JSON.stringify(report.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) console.log(name, JSON.stringify({severity:item.severity,range:item.range,fixAvailable:item.fixAvailable}));"
+          test "${audit_status:-0}" -eq 0
           node -e "const report = require('./npm-audit.json'); console.log('Audit summary:', JSON.stringify(report.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) console.log(name, JSON.stringify({severity:item.severity,range:item.range,fixAvailable:item.fixAvailable}));"
       - name: Lint
         run: npm run lint
