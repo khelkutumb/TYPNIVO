@@ -23,7 +23,7 @@ const examTrackLinks = routes
   .filter((route) => ["/practice/cpct", "/practice/ssc", "/practice/government-exams"].includes(route.path))
   .map((route) => ({ label: route.heading, href: route.path }));
 const supportLinks = routes
-  .filter((route) => ["/help", "/contact", "/feedback", "/report-a-problem", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/disclaimer", "/sitemap"].includes(route.path))
+  .filter((route) => ["/help", "/contact", "/feedback", "/report-a-problem", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/disclaimer"].includes(route.path))
   .map((route) => ({ label: route.heading, href: route.path }));
 
 export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
@@ -189,7 +189,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
               <div className="pill-menu-directory-links">{renderDirectoryLinks(supportLinks)}</div>
             </section>
           </div>
-          <p className="pill-menu-note">Free to use · No account needed · Practice history stays on this device · <Link to="/sitemap" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>View the complete sitemap ↗</Link></p>
+          <p className="pill-menu-note">Free to use · No account needed · Practice history stays on this device · Explore the menu to find every tool and guide.</p>
         </div>
       </nav>
     </header>
