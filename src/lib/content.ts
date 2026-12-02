@@ -4,23 +4,23 @@ export type Difficulty = "beginner" | "intermediate" | "advanced";
 
 
 export const languageOptions = [
-  { code: "en", name: "English", group: "International" },
-  { code: "hi", name: "हिन्दी", group: "Indian" },
-  { code: "kn", name: "ಕನ್ನಡ", group: "Indian" },
-  { code: "ta", name: "தமிழ்", group: "Indian" },
-  { code: "te", name: "తెలుగు", group: "Indian" },
-  { code: "ml", name: "മലയാളം", group: "Indian" },
-  { code: "bn", name: "বাংলা", group: "Indian" },
-  { code: "mr", name: "मराठी", group: "Indian" },
-  { code: "gu", name: "ગુજરાતી", group: "Indian" },
-  { code: "pa", name: "ਪੰਜਾਬੀ", group: "Indian" },
-  { code: "or", name: "ଓଡ଼ିଆ", group: "Indian" },
-  { code: "ja", name: "日本語", group: "International" },
-  { code: "ko", name: "한국어", group: "International" },
-  { code: "es", name: "Español", group: "International" },
-  { code: "fr", name: "Français", group: "International" },
-  { code: "de", name: "Deutsch", group: "International" },
-  { code: "pt", name: "Português", group: "International" }
+  { code: "en", name: "English", group: "International", aliases: "English" },
+  { code: "hi", name: "हिन्दी", group: "Indian", aliases: "Hindi हिन्दी" },
+  { code: "kn", name: "ಕನ್ನಡ", group: "Indian", aliases: "Kannada ಕನ್ನಡ" },
+  { code: "ta", name: "தமிழ்", group: "Indian", aliases: "Tamil தமிழ்" },
+  { code: "te", name: "తెలుగు", group: "Indian", aliases: "Telugu తెలుగు" },
+  { code: "ml", name: "മലയാളം", group: "Indian", aliases: "Malayalam മലയാളം" },
+  { code: "bn", name: "বাংলা", group: "Indian", aliases: "Bengali Bangla বাংলা" },
+  { code: "mr", name: "मराठी", group: "Indian", aliases: "Marathi मराठी" },
+  { code: "gu", name: "ગુજરાતી", group: "Indian", aliases: "Gujarati ગુજરાતી" },
+  { code: "pa", name: "ਪੰਜਾਬੀ", group: "Indian", aliases: "Punjabi ਪੰਜਾਬੀ" },
+  { code: "or", name: "ଓଡ଼ିଆ", group: "Indian", aliases: "Odia Oriya ଓଡ଼ିଆ" },
+  { code: "ja", name: "日本語", group: "International", aliases: "Japanese 日本語" },
+  { code: "ko", name: "한국어", group: "International", aliases: "Korean 한국어" },
+  { code: "es", name: "Español", group: "International", aliases: "Spanish Español" },
+  { code: "fr", name: "Français", group: "International", aliases: "French Français" },
+  { code: "de", name: "Deutsch", group: "International", aliases: "German Deutsch" },
+  { code: "pt", name: "Português", group: "International", aliases: "Portuguese Português" }
 ] as const;
 
 type AdditionalLanguage = Exclude<(typeof languageOptions)[number]["code"], "en" | "hi">;
