@@ -694,7 +694,7 @@ h1,h2,h3,h4,.brand { font-family: var(--font-heading); letter-spacing: -.02em !i
 .passage-restart { margin-left: auto; min-height: 40px; }
 .test-dashboard { grid-template-columns: minmax(150px,1.3fr) repeat(2,minmax(100px,1fr)); gap: 12px; }
 .progress-track { height: 4px; }
-.passsage-panel { position: relative; }
+.passage-panel { position: relative; }
 .target-current { background: #dbeafe; color: #1d4ed8; border-bottom: 2px solid #2563eb; }
 .target-correct { color: var(--good); }
 .target-incorrect { color: var(--bad); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { languageOptions, type Language } from "../lib/content";
+import siteConfig from "../../site-config.json";
 import { formatClock, formatMetric } from "../lib/typing";
 
 import { routes, type RouteInfo } from "../data/siteRoutes";
@@ -14,7 +15,7 @@ export const HISTORY_KEY = "typnivo-history-v1";
 export const BEST_KEY = "typnivo-records-v1";
 export const EXAM_HISTORY_KEY = "typnivo-exam-history-v1";
 export const defaultCustomText = "Practice makes progress. Read carefully, type steadily, and let accuracy lead your speed.";
-export const SITE_ORIGIN = "https://typnivo.pages.dev";
+export const SITE_ORIGIN = siteConfig.origin;
 export function getRoute(path: string): RouteInfo | undefined {
   const cleanPath = path.replace(/\/+$/u, "") || "/";
   return routes.find((route) => route.path === cleanPath);

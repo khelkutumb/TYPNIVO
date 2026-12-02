@@ -3,7 +3,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { dirname, join } from "node:path";
 
-const base = "https://typnivo.pages.dev";
+const siteConfig = JSON.parse(await readFile(new URL("../site-config.json", import.meta.url), "utf8"));
+const base = siteConfig.origin;
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
