@@ -715,3 +715,8 @@ body.typing-focus-mode .test-dashboard { grid-template-columns: repeat(4, minmax
 .key-guide-grid dd { margin: 5px 0 0; font-size: 15px; font-weight: 650; }
 @media(max-width:760px) { .challenge-grid { grid-template-columns: 1fr; } .key-guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:420px) { .key-guide-grid { grid-template-columns: 1fr; } .challenge-card-footer { align-items: flex-start; flex-direction: column; } }
+
+
+.trivia-answer { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--good); border-radius: 8px; background: var(--surface-soft); }
+.trivia-answer .eyebrow { margin: 0 0 5px; }
+.trivia-answer p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.55; }
