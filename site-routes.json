@@ -318,6 +318,14 @@
     "subheading": "Build fluency at your own pace with no timer."
   },
   {
+    "path": "/mouse-practice",
+    "kind": "mouse-practice",
+    "title": "Mouse Practice — Click Accuracy and Tracing | Typnivo",
+    "description": "Improve mouse control with target clicking, pointer accuracy and guided line-tracing exercises. Free interactive mouse practice.",
+    "heading": "Mouse practice",
+    "subheading": "Build steadier pointer control with short click and tracing exercises."
+  },
+  {
     "path": "/games",
     "kind": "games",
     "title": "Typing Games | Accuracy and Error Drills | Typnivo",

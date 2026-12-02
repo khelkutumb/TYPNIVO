@@ -1,4 +1,5 @@
 export type ExamSubject = "Mathematics" | "Science" | "English" | "Social Studies" | "Computer";
+export type ExamSelection = ExamSubject | "Mixed mock";
 export type GradeBand = "6-8" | "9-10" | "11-12";
 export type ExamQuestion = {
   id: string;
@@ -11,7 +12,7 @@ export type ExamQuestion = {
   improve: string;
 };
 
-export const examSubjects: ExamSubject[] = ["Mathematics", "Science", "English", "Social Studies", "Computer"];
+export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer"];
 export const gradeBands: { value: GradeBand; label: string }[] = [
   { value: "6-8", label: "Classes 6–8" },
   { value: "9-10", label: "Classes 9–10" },
@@ -84,8 +85,8 @@ export const examQuestions: ExamQuestion[] = [
   { id:"c1112-4",band:"11-12",subject:"Computer",question:"Which protocol is commonly used to securely transfer web pages?",options:["HTTP only","HTTPS","FTP only","SMTP"],answer:1,explanation:"HTTPS uses TLS to protect HTTP communication between a browser and a website.",improve:"Understand the purpose of HTTPS, TLS and website certificates." }
 ];
 
-export function getQuestionsForExam(band: GradeBand, subject: ExamSubject, seed = 0): ExamQuestion[] {
-  const pool = examQuestions.filter((question) => question.band === band && question.subject === subject);
+export function getQuestionsForExam(band: GradeBand, subject: ExamSelection, seed = 0): ExamQuestion[] {
+  const pool = examQuestions.filter((question) => question.band === band && (subject === "Mixed mock" || question.subject === subject));
   if (pool.length === 0) return [];
   const offset = Math.abs(seed) % pool.length;
   return [...pool.slice(offset), ...pool.slice(0, offset)];

@@ -11,6 +11,7 @@ const TypingPage = lazy(() => import("./pages/TypingPage").then((module) => ({ d
 const PracticePage = lazy(() => import("./pages/PracticePage"));
 const PracticeHubPage = lazy(() => import("./pages/PracticeHubPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
+const MousePracticePage = lazy(() => import("./pages/MousePracticePage"));
 const HelpFaqPage = lazy(() => import("./pages/HelpFaqPage"));
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage"));
 const ExamPracticePage = lazy(() => import("./pages/ExamPracticePage"));
@@ -27,6 +28,7 @@ function RoutePage({ route }: { route: RouteInfo }) {
   if(route.kind==="practice")return <main className="page-shell"><PracticePage/></main>;
   if(route.kind==="practice-hub")return <main className="page-shell"><PracticeHubPage/></main>;
   if(route.kind==="games")return <main className="page-shell"><GamesPage/></main>;
+  if(route.kind==="mouse-practice")return <main className="page-shell"><MousePracticePage/></main>;
   if(route.kind==="help"||route.kind==="faq")return <main className="page-shell"><HelpFaqPage mode={route.kind}/></main>;
   if(route.kind==="feedback"||route.kind==="report")return <main className="page-shell"><FeedbackPage route={route}/></main>;
   if(route.kind==="speed")return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading}/><SpeedCalculator/><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correctly typed characters, including spaces, as one standard word. Divide correct characters by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
