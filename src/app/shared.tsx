@@ -68,8 +68,9 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
   const openTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
   useLayoutEffect(() => {
-    if (!menuOpen || !navRef.current) return;
+    if (!menuOpen || !navRef.current || window.matchMedia("(min-width: 681px)").matches) return;
     const nav = navRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
       const layers = gsap.utils.toArray<HTMLElement>(".nav-reveal-layer", nav);
       const links = gsap.utils.toArray<HTMLElement>(".primary-nav-link", nav);
@@ -78,16 +79,16 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
       const timeline = gsap.timeline();
       timeline.to(layers, {
         xPercent: 0,
-        duration: 0.48,
+        duration: reduceMotion ? 0 : 0.48,
         ease: "power3.out",
-        stagger: 0.075
+        stagger: reduceMotion ? 0 : 0.075
       });
       timeline.to(links, {
         y: 0,
         opacity: 1,
-        duration: 0.38,
+        duration: reduceMotion ? 0 : 0.38,
         ease: "power3.out",
-        stagger: 0.055
+        stagger: reduceMotion ? 0 : 0.055
       }, "-=0.18");
       openTimelineRef.current = timeline;
     }, nav);
@@ -104,23 +105,24 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
     }
     openTimelineRef.current?.kill();
     const nav = navRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const links = gsap.utils.toArray<HTMLElement>(".primary-nav-link", nav);
     const layers = gsap.utils.toArray<HTMLElement>(".nav-reveal-layer", nav);
     gsap.timeline({
       onComplete: () => setMenuOpen(false)
     })
       .to(links, {
-        y: -10,
+        y: reduceMotion ? 0 : -10,
         opacity: 0,
-        duration: 0.18,
+        duration: reduceMotion ? 0 : 0.18,
         ease: "power2.in",
-        stagger: { each: 0.025, from: "end" }
+        stagger: { each: reduceMotion ? 0 : 0.025, from: "end" }
       })
       .to(layers, {
         xPercent: 100,
-        duration: 0.28,
+        duration: reduceMotion ? 0 : 0.28,
         ease: "power3.in",
-        stagger: 0.05
+        stagger: reduceMotion ? 0 : 0.05
       }, "-=0.04");
   };
 
@@ -134,7 +136,7 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
       <div className="nav-shell">
         <Link to="/" className="brand" aria-label="Typnivo home" onClick={closeMenu}><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
         <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={toggleMenu}>{menuOpen ? "Close" : "Menu"}</button>
-        <nav ref={navRef} id="primary-navigation" className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation" aria-hidden={!menuOpen}>
+        <nav ref={navRef} id="primary-navigation" className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
           <span className="nav-reveal-layer" aria-hidden="true" />
           <span className="nav-reveal-layer" aria-hidden="true" />
           <span className="nav-reveal-layer" aria-hidden="true" />
