@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type CompositionEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { getPracticeText, languageOptions, type Difficulty, type Language, type TextKind } from "../lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "../lib/typing";
@@ -6,7 +6,7 @@ import { HISTORY_KEY, BEST_KEY, defaultCustomText } from "../lib/site";
 import type { RouteInfo } from "../types/site";
 import PageIntro from "../components/PageIntro";
 import RouteGuide from "../components/RouteGuide";
-function TypingPage({ route }: { route: RouteInfo }) {
+export default function TypingPage({ route }: { route: RouteInfo }) {
   const [searchParams] = useSearchParams();
   const requestedKind = searchParams.get("kind");
   const allowedKinds: TextKind[] = ["paragraph", "sentence", "words", "numbers", "punctuation", "custom", "trivia", "internet", "random"];
@@ -68,6 +68,7 @@ function TypingWorkspace({
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
   const savedRef = useRef(false);
+  const composingRef = useRef(false);
   const typedUnits = useMemo(() => splitGraphemes(value), [value]);
   const metrics = useMemo(() => calculateTypingMetrics(target, value, elapsedMs), [target, value, elapsedMs]);
   const remainingSeconds = Math.max(0, durationSeconds - elapsedMs / 1000);
@@ -96,6 +97,15 @@ function TypingWorkspace({
 
   useEffect(() => {
     if (status !== "complete" || savedRef.current) return;
+    const mistakeKeys: Record<string, number> = {};
+    const expectedUnits = splitGraphemes(target);
+    const enteredUnits = splitGraphemes(value);
+    enteredUnits.forEach((character, index) => {
+      const expectedCharacter = expectedUnits[index];
+      if (expectedCharacter && character !== expectedCharacter) {
+        mistakeKeys[expectedCharacter] = (mistakeKeys[expectedCharacter] || 0) + 1;
+      }
+    });
     const record = {
       date: new Date().toISOString(),
       route: routeLabel,
@@ -104,7 +114,8 @@ function TypingWorkspace({
       wpm: Number(formatMetric(metrics.wordsPerMinute)),
       cpm: Math.round(metrics.charactersPerMinute),
       accuracy: Number(formatMetric(metrics.accuracy)),
-      errors: metrics.incorrectCharacters
+      errors: metrics.incorrectCharacters,
+      mistakeKeys
     };
     try {
       const oldValue = localStorage.getItem(HISTORY_KEY);
@@ -134,9 +145,9 @@ function TypingWorkspace({
     savedRef.current = false;
   }
 
-  function onTypingChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+  function applyTypingValue(rawValue: string): void {
     if (status === "complete") return;
-    const entered = splitGraphemes(event.currentTarget.value);
+    const entered = splitGraphemes(rawValue);
     const nextValue = entered.slice(0, targetUnits.length).join("");
     setValue(nextValue);
     let start = startedAt;
@@ -149,6 +160,16 @@ function TypingWorkspace({
       setElapsedMs(Math.min(Date.now() - (start || Date.now()), durationSeconds * 1000));
       setStatus("complete");
     }
+  }
+
+  function onTypingChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+    if (composingRef.current || event.nativeEvent.isComposing) return;
+    applyTypingValue(event.currentTarget.value);
+  }
+
+  function onCompositionEnd(event: CompositionEvent<HTMLTextAreaElement>): void {
+    composingRef.current = false;
+    applyTypingValue(event.currentTarget.value);
   }
 
   function preventPasteShortcut(event: KeyboardEvent<HTMLTextAreaElement>): void {
@@ -193,32 +214,35 @@ function TypingWorkspace({
   }
 
   const durationOptions = [
-    ["60", "1 minute"], ["120", "2 minutes"], ["180", "3 minutes"],
-    ["300", "5 minutes"], ["600", "10 minutes"], ["900", "15 minutes"]
+    ["15", "15 seconds"], ["30", "30 seconds"], ["60", "1 minute"],
+    ["120", "2 minutes"], ["180", "3 minutes"], ["300", "5 minutes"], ["600", "10 minutes"]
   ];
 
   return (
     <div className="workspace">
-      <div className="workspace-toolbar">
-        <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search 17 languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}{option.code === language && !matchingLanguages.some((match) => match.code === language) ? " · current" : ""}</option>)}</select><small aria-live="polite">{matchingLanguages.length} matching languages</small></div>
-        <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
-        <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
-        <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
-        <label className="field"><span>Duration</span><select value={durationChoice} onChange={(event) => setDurationChoice(event.target.value)}>{durationOptions.map(([valueOption, label]) => <option key={valueOption} value={valueOption}>{label}</option>)}<option value="custom">Custom</option></select></label>
-        {durationChoice === "custom" ? <label className="field custom-duration"><span>Minutes (1–60)</span><input type="number" min="1" max="60" value={customMinutes} onChange={(event) => setCustomMinutes(Math.max(1, Math.min(60, Number(event.target.value) || 1)))} /></label> : null}
-      </div>
-
-      {kind === "custom" ? <label className="field custom-passage"><span>Your practice passage</span><textarea rows={3} value={customText} onChange={(event) => setCustomText(event.target.value)} /></label> : null}
-
-      {language !== "en" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Hindi Unicode input"}</strong><span>{layoutName === "Remington" ? "Choose the Remington variant configured on your device. Typnivo does not convert legacy keyboard mappings to Unicode." : "Use the Hindi keyboard or IME configured on your device. Typnivo measures the Unicode text it receives."}</span></div> : null}
+      {status === "idle" ? (
+        <>
+          <div className="workspace-toolbar">
+            <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select><small aria-live="polite">{matchingLanguages.length} matching languages</small></div>
+            <label className="field"><span>Duration</span><select value={durationChoice} onChange={(event) => setDurationChoice(event.target.value)}>{durationOptions.map(([valueOption, label]) => <option key={valueOption} value={valueOption}>{label}</option>)}<option value="custom">Custom</option></select></label>
+            <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
+            <details className="more-options"><summary>More options</summary><div className="more-options-grid">
+              <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+              <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
+              {durationChoice === "custom" ? <label className="field custom-duration"><span>Minutes (1–60)</span><input type="number" min="1" max="60" value={customMinutes} onChange={(event) => setCustomMinutes(Math.max(1, Math.min(60, Number(event.target.value) || 1)))} /></label> : null}
+              {kind === "custom" ? <label className="field custom-passage"><span>Your practice passage</span><textarea rows={3} value={customText} onChange={(event) => setCustomText(event.target.value)} /></label> : null}
+            </div></details>
+          </div>
+          {language !== "en" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Unicode input"}</strong><span>{layoutName === "Remington" ? "Choose the Remington variant configured on your device. Typnivo measures the Unicode text received." : "Use the matching Unicode keyboard or IME configured on your device. Wait for composed text to be committed before continuing."}</span></div> : null}
+        </>
+      ) : null}
 
       <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span></div>
 
-      <div className="test-dashboard">
+      <div className="test-dashboard test-dashboard-focused">
         <div className="timer-panel"><span className="stat-label">{status === "complete" ? "TIME USED" : "TIME REMAINING"}</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? elapsedMs / 1000 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
         <div className="live-stat"><span className="stat-label">WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong><span>Words per minute</span></div>
         <div className="live-stat"><span className="stat-label">ACCURACY</span><strong>{formatMetric(metrics.accuracy)}%</strong><span>Correct characters</span></div>
-        <div className="live-stat"><span className="stat-label">ERRORS</span><strong>{metrics.incorrectCharacters}</strong><span>Incorrect characters</span></div>
       </div>
 
       <div className="passage-panel">
@@ -239,6 +263,8 @@ function TypingWorkspace({
         className={language === "en" ? "typing-input" : "typing-input unicode-text"}
         value={value}
         onChange={onTypingChange}
+        onCompositionStart={() => { composingRef.current = true; }}
+        onCompositionEnd={onCompositionEnd}
         onPaste={(event) => event.preventDefault()}
         onDrop={(event) => event.preventDefault()}
         onKeyDown={preventPasteShortcut}
@@ -273,7 +299,7 @@ function TypingWorkspace({
           <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : (
-        <div className="workspace-actions"><button className="button button-primary" type="button" onClick={resetTest}>Reset test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><span className="small-note">Your recent results stay in this browser only.</span></div>
+        <div className="workspace-actions"><span className="small-note">Start typing in the passage field. The timer begins with your first committed character.</span></div>
       )}
     </div>
   );
