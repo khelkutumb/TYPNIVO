@@ -46,4 +46,23 @@ describe("class-wise exam question bank", () => {
     expect(repeated).toEqual(first);
     expect(another).not.toEqual(first);
   });
+  it("keeps every question ID unique across the expanded bank", () => {
+    const ids = examQuestions.map((question) => question.id);
+    expect(ids).toHaveLength(180);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("builds distinct foundation, balanced and challenge papers", () => {
+    for (const band of gradeBands) {
+      expect(getQuestionsForExam(band.value, "Mathematics", 7, "Foundation")).toHaveLength(4);
+      expect(getQuestionsForExam(band.value, "Mathematics", 7, "Balanced")).toHaveLength(6);
+      expect(getQuestionsForExam(band.value, "Mathematics", 7, "Challenge")).toHaveLength(4);
+      expect(getQuestionsForExam(band.value, "Mathematics", 7, "All levels")).toHaveLength(8);
+      expect(getQuestionsForExam(band.value, "Mixed mock", 7, "Foundation")).toHaveLength(20);
+      expect(getQuestionsForExam(band.value, "Mixed mock", 7, "Balanced")).toHaveLength(20);
+      expect(getQuestionsForExam(band.value, "Mixed mock", 7, "Challenge")).toHaveLength(20);
+      expect(getQuestionsForExam(band.value, "Mixed mock", 7, "All levels")).toHaveLength(40);
+    }
+  });
+
 });
