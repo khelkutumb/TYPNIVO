@@ -286,3 +286,23 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.recent-sessions { padding-top: 38px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.recent-sessions .section-heading { margin-bottom: 18px; }
+.recent-session-list { border-top: 1px solid var(--line); }
+.recent-session-row { min-height: 65px; padding: 12px 4px; display: grid; grid-template-columns: 1.5fr 1fr 1fr .7fr; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
+.recent-session-row > div { display: flex; flex-direction: column; gap: 2px; }
+.recent-session-row strong { font-size: 12px; font-weight: 650; }
+.recent-session-row span { color: var(--muted); font-size: 10px; }
+.recent-session-empty { padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.recent-session-empty p { margin: 0; color: var(--muted); font-size: 12px; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+.faq-item summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.faq-item summary::marker { color: var(--muted); }
+.faq-item p { margin: 9px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+@media (max-width: 680px) {
+  .recent-session-row { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .recent-session-empty { align-items: flex-start; flex-direction: column; }
+}
