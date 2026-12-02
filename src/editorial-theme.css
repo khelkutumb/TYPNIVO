@@ -902,3 +902,53 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .portal-scroll-cue-line { animation: none; transform: none; }
 }
+
+
+/* Exam question working area: a usable digital sheet for handwriting and calculations. */
+.exam-scratchpad {
+  margin: 26px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+.scratchpad-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+.scratchpad-heading h4 { margin: 0; color: var(--ink); font-family: var(--font-heading); font-size: 19px; }
+.scratchpad-heading p { max-width: 560px; margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.scratchpad-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.scratchpad-tools button, .scratchpad-operators button {
+  min-height: 34px; padding: 0 11px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); font-size: 10px; cursor: pointer;
+}
+.scratchpad-tools button.is-active, .scratchpad-tools button:hover, .scratchpad-operators button:hover {
+  border-color: var(--accent-amber); color: var(--accent-amber);
+}
+.scratchpad-canvas {
+  display: block; width: 100%; height: clamp(190px, 30vw, 300px);
+  border: 1px solid rgba(255,255,255,.13); background-color: #101317;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 24px 24px; cursor: crosshair; touch-action: none;
+}
+.scratchpad-note { display: grid; gap: 7px; margin-top: 14px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.scratchpad-note textarea, .scratchpad-calculator-controls input {
+  width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 1px; background: var(--page); color: var(--ink); font: 12px var(--font-ui); resize: vertical;
+}
+.scratchpad-calculator { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.scratchpad-calculator-copy { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
+.scratchpad-calculator-copy .eyebrow { margin: 0; }
+.scratchpad-calculator-copy strong { color: var(--ink); font-size: 12px; }
+.scratchpad-calculator-controls { display: grid; grid-template-columns: minmax(130px,1fr) auto auto; gap: 8px; }
+.scratchpad-operators { display: flex; gap: 4px; }
+.scratchpad-operators button { min-width: 34px; font-size: 14px; }
+.scratchpad-result { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+.scratchpad-result strong { margin-left: 6px; color: var(--accent-amber); font-family: var(--font-heading); font-size: 18px; }
+.scratchpad-footnote { margin: 10px 0 0; color: var(--muted); font-size: 9px; }
+@media (max-width: 640px) {
+  .exam-scratchpad { margin: 20px -4px; padding: 12px; }
+  .scratchpad-heading { flex-direction: column; }
+  .scratchpad-tools { width: 100%; }
+  .scratchpad-calculator-controls { grid-template-columns: 1fr 1fr; }
+  .scratchpad-calculator-controls input { grid-column: 1 / -1; }
+  .scratchpad-operators { grid-column: 1 / -1; }
+  .scratchpad-calculator-controls > .button { grid-column: 1 / -1; }
+}
