@@ -1,6 +1,6 @@
 import type { Language } from "../lib/content";
 import type { ExamSubject } from "../lib/exam";
-type RouteInfo = {
+export type RouteInfo = {
   path: string;
   kind: string;
   title: string;
@@ -21,6 +21,7 @@ export type SavedSession = {
   cpm: number;
   accuracy: number;
   errors: number;
+  mistakeKeys?: Record<string, number>;
 };
 
 export type ExamAttempt = { date: string; className: string; subject: ExamSubject; score: number; total: number; accuracy: number; seconds: number };
