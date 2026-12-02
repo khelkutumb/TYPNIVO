@@ -48,6 +48,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
       gsap.set(layers, { yPercent: -110 });
       const timeline = gsap.timeline({
         paused: true,
+        onComplete: () => menu.querySelector<HTMLElement>('a[href]:not([tabindex="-1"])')?.focus(),
         onReverseComplete: () => gsap.set(menu, { autoAlpha: 0, pointerEvents: "none" })
       });
       timeline
@@ -71,9 +72,6 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusFrame = window.requestAnimationFrame(() => {
-      menuRef.current?.querySelector<HTMLElement>('a[href]:not([tabindex="-1"])')?.focus();
-    });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -98,7 +96,6 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
