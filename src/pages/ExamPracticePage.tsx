@@ -163,16 +163,15 @@ export function ExamPracticePage() {
               <span>✓ Results and attempt history saved on this device</span>
             </div>
             <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
-            <div className="exam-source-links">
-              <span>Official study references and real practice papers:</span>
-              <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbooks ↗</a>
-              <a href="https://www.ncert.nic.in/exemplar-problems.php" target="_blank" rel="noreferrer">NCERT Exemplar problems ↗</a>
-              <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala ↗</a>
+            <div className="exam-resource-library" aria-label="Official textbook and examination resources">
+              <a className="exam-resource-card" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer"><strong>NCERT textbooks ↗</strong><span>Open the official textbook catalogue and choose your class and subject.</span></a>
+              <a className="exam-resource-card" href="https://www.ncert.nic.in/exemplar-problems.php" target="_blank" rel="noreferrer"><strong>NCERT Exemplar ↗</strong><span>Find chapter-wise practice problems and model questions.</span></a>
+              <a className="exam-resource-card" href="https://epathshala.nic.in/" target="_blank" rel="noreferrer"><strong>ePathshala ↗</strong><span>Read official school textbooks and learning resources.</span></a>
               {band === "9-10" ? <>
-                <a href="https://cbseacademic.nic.in/sqp_classx_2026-27.html" target="_blank" rel="noreferrer">CBSE Class X 2026–27 sample papers ↗</a>
-                <a href="https://cbseacademic.nic.in/revision10.html" target="_blank" rel="noreferrer">CBSE Class X practice question bank ↗</a>
+                <a className="exam-resource-card" href="https://cbseacademic.nic.in/sqp_classx_2026-27.html" target="_blank" rel="noreferrer"><strong>CBSE Class X sample papers ↗</strong><span>2026–27 official sample question papers and marking schemes.</span></a>
+                <a className="exam-resource-card" href="https://cbseacademic.nic.in/revision10.html" target="_blank" rel="noreferrer"><strong>CBSE Class X question bank ↗</strong><span>Teacher-curated practice questions and solutions.</span></a>
               </> : null}
-              {band === "11-12" ? <a href="https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html" target="_blank" rel="noreferrer">CBSE Class XII 2026–27 sample papers ↗</a> : null}
+              {band === "11-12" ? <a className="exam-resource-card" href="https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html" target="_blank" rel="noreferrer"><strong>CBSE Class XII sample papers ↗</strong><span>2026–27 official sample question papers and marking schemes.</span></a> : null}
             </div>
           </div>
           <div className="exam-setup-form">
