@@ -17,7 +17,7 @@ function setTag(html, expression, replacement) {
 }
 
 for (const route of routeData) {
-  const url = base + (route.path === "/" ? "/" : route.path);
+  const url = base + route.path;
   let html = source;
   html = setTag(html, /<title>[\s\S]*?<\/title>/u, "<title>" + escapeAttribute(route.title) + "</title>");
   html = setTag(html, /<meta name="description" content="[^"]*" \/>/u, '<meta name="description" content="' + escapeAttribute(route.description) + '" />');
