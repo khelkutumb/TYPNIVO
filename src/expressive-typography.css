@@ -1,0 +1,116 @@
+/* TYPNIVO expressive typography upgrade — sitewide, responsive and role-based. */
+:root {
+  --font-display: "Space Grotesk", "Outfit", sans-serif;
+  --font-heading: "Outfit", "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-editorial: "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-typing: "IBM Plex Mono", ui-monospace, monospace;
+  --type-body: clamp(17px, .42vw + 15.5px, 19px);
+  --type-copy: clamp(16px, .38vw + 14.5px, 18px);
+  --type-small: 14px;
+  --type-label: 12px;
+}
+html, body, button, input, select, textarea { font-family: var(--font-body); }
+body { font-size: var(--type-body); line-height: 1.78; letter-spacing: -.012em; }
+h1, h2, h3, h4, h5, h6,
+.brand-wordmark, .portal-wordmark, .deck-card-title,
+.feature-card h3, .practice-hub-card h2, .practice-hub-card h3 {
+  font-family: var(--font-heading);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3rem, 5.8vw, 5.25rem); line-height: .99; letter-spacing: -.065em; }
+h2 { font-size: clamp(2.25rem, 4.2vw, 3.65rem); line-height: 1.04; letter-spacing: -.055em; }
+h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.16; letter-spacing: -.035em; }
+h4 { font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.25; }
+p, li, dd, dt, blockquote, figcaption { font-family: var(--font-body); font-size: var(--type-copy); line-height: 1.82; }
+.page-shell { max-width: 1180px; }
+.page-intro { max-width: 900px; margin-bottom: clamp(32px, 4vw, 52px); }
+.page-intro h1 { max-width: 900px; font-size: clamp(3.1rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.07em; }
+.page-lede { max-width: 740px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.78; }
+.home-hero-simple .hero-copy h1 { max-width: 1000px; font-family: var(--font-display); font-size: clamp(4rem, 9vw, 8rem); line-height: .91; letter-spacing: -.085em; }
+.home-hero-simple .hero-lede, .portal-copy .hero-lede,
+.home-practice-copy > p:not(.eyebrow) { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.8; }
+.section-heading h2, .split-section h2, .cta-band h2,
+.home-practice-copy h2 { font-family: var(--font-heading); font-size: clamp(2.6rem, 5vw, 4.35rem); line-height: 1; letter-spacing: -.065em; }
+.brand-wordmark { font-family: var(--font-display); font-size: 23px; letter-spacing: -.06em; }
+.pill-nav-link, .pill-nav-mobile-link, .pill-theme-toggle, .pill-mobile-toggle { font-family: var(--font-body); font-size: 14px; font-weight: 700; }
+.pill-menu-label { font-family: var(--font-heading); font-size: clamp(25px, 3vw, 36px); font-weight: 700; }
+.pill-menu-resource { font-family: var(--font-body); font-size: 16px; }
+.eyebrow, .stat-label, .field, .small-note, .portal-meta, .panel-topline,
+.passage-heading, .typing-input-label, .card-index, .practice-deck-caption,
+.deck-card-kicker, .home-exam-table th, .test-topline, .footer-grid h3 {
+  font-family: var(--font-mono); font-size: var(--type-label); font-weight: 600;
+  letter-spacing: .085em; line-height: 1.5;
+}
+.eyebrow { font-size: 13px; letter-spacing: .13em; }
+.feature-card h3, .lesson-levels h3, .practice-hub-card h2,
+.practice-hub-card h3, .deck-card-title, .feature-card .card-title {
+  font-family: var(--font-heading); font-size: clamp(24px, 2.2vw, 31px); line-height: 1.08;
+}
+.feature-card p, .practice-hub-card p, .section-copy,
+.content-section p, .notice-box p, .faq-item p { font-size: var(--type-copy); line-height: 1.8; }
+.faq-item h3, .faq-item summary, .notice-box h3,
+.exam-list strong, .result-detail-grid h3 { font-family: var(--font-heading); font-size: clamp(20px, 1.7vw, 25px); }
+.content-rich, .lesson-content, .help-content, .policy-content,
+.article-content, .about-content {
+  font-family: var(--font-editorial); font-size: clamp(18px, .42vw + 16px, 20px); line-height: 1.9;
+}
+.content-rich h1, .content-rich h2, .lesson-content h1, .lesson-content h2,
+.help-content h1, .help-content h2, .policy-content h1, .policy-content h2 { font-family: var(--font-heading); }
+.typing-input, .target-text, .typing-passage, .passage-text,
+.code-text, .test-passage, .practice-passage {
+  font-family: var(--font-typing); font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.9; letter-spacing: .005em;
+}
+.typing-input { font-size: clamp(18px, 1.4vw, 21px); }
+.timer-value, .live-stat strong, .record-card strong,
+.result-primary-grid strong, .score-value { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.result-primary-grid strong { font-size: clamp(2.6rem, 4vw, 3.6rem); }
+.result-panel h2, .exam-solver-panel h2, .workspace h2 { font-family: var(--font-heading); font-size: clamp(1.9rem, 2.8vw, 2.4rem); }
+.button, .button-primary, .button-secondary,
+.workspace-actions button, .result-actions button { font-family: var(--font-body); font-size: 15px; font-weight: 700; }
+.field input, .field select, .field textarea, .workspace-toolbar input,
+.workspace-toolbar select, .language-picker input, input, select, textarea {
+  font-family: var(--font-body); font-size: 16px;
+}
+.footer-grid h3 { font-size: 13px; }
+.footer-grid a:not(.brand), .footer-contact-email { font-family: var(--font-body); font-size: 15px; line-height: 1.75; }
+.footer-brand p { font-size: 16px; line-height: 1.8; }
+.footer-bottom { font-size: 13px; }
+.devanagari, [lang="hi"], [lang="mr"], [lang="ne"] { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; }
+@media (max-width: 760px) {
+  :root { --type-body: 16.5px; --type-copy: 16px; --type-label: 11px; }
+  body { line-height: 1.72; }
+  h1 { font-size: clamp(2.65rem, 10vw, 4rem); }
+  h2 { font-size: clamp(2.1rem, 8vw, 3rem); }
+  h3 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+  .page-shell { padding-inline: 20px; }
+  .page-intro h1 { font-size: clamp(2.8rem, 10vw, 4.1rem); }
+  .page-lede { font-size: 17px; }
+  .home-hero-simple .hero-copy h1 { font-size: clamp(3.3rem, 12.5vw, 5rem); line-height: .94; }
+  .home-hero-simple .hero-lede, .portal-copy .hero-lede { font-size: 16.5px; }
+  .section-heading h2, .split-section h2, .cta-band h2,
+  .home-practice-copy h2 { font-size: clamp(2.3rem, 8.5vw, 3.35rem); }
+  .feature-card h3, .lesson-levels h3, .practice-hub-card h2,
+  .practice-hub-card h3, .deck-card-title { font-size: clamp(22px, 6vw, 27px); }
+  .pill-nav-link, .pill-nav-mobile-link { font-size: 14px; }
+  .pill-menu-label { font-size: 25px; }
+  .button, .button-primary, .button-secondary { min-height: 46px; font-size: 14px; }
+  .typing-input, .target-text, .typing-passage, .passage-text,
+  .test-passage, .practice-passage { font-size: 18px; line-height: 1.82; }
+  .footer-grid a:not(.brand), .footer-contact-email { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .page-shell { padding-inline: 17px; }
+  .page-intro h1 { font-size: clamp(2.5rem, 10.4vw, 3.2rem); }
+  .home-hero-simple .hero-copy h1 { font-size: clamp(2.85rem, 12vw, 3.65rem); }
+  .home-hero-simple .hero-lede, .portal-copy .hero-lede { font-size: 16px; }
+  .typing-input, .target-text, .typing-passage, .passage-text,
+  .test-passage, .practice-passage { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}
