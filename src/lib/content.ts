@@ -190,6 +190,18 @@ const punctuation = [
   "Numbers (123), commas, and symbols should feel familiar."
 ];
 
+const triviaPassages = [
+  "Quick question: What is the name of the famous cat who has served as Chief Mouser at 10 Downing Street? If you said Larry, good job — you got it.",
+  "Quick question: Which planet has the most prominent ring system? Take a guess, then check your science notes after the test.",
+  "Quick question: What is the only mammal capable of true sustained flight? Hint: it is active at night."
+];
+const internetCulturePassages = [
+  "POV: You opened one tab to check one thing. Somehow, twenty minutes later, you are reading about a topic you never knew existed.",
+  "The plan was simple: finish the task, close the laptop, and get some rest. The group chat had other plans.",
+  "When the Wi-Fi stops working, everyone in the house suddenly becomes a network engineer.",
+  "That moment when you confidently press submit, then notice the one tiny detail you missed. Deep breath. Learn, reset, repeat."
+];
+
 export function getPracticeText(
   language: Language,
   difficulty: Difficulty,
@@ -197,6 +209,12 @@ export function getPracticeText(
   seed = 0
 ): string {
   const index = Math.abs(seed);
+  if (language === "en" && kind === "trivia") return triviaPassages[index % triviaPassages.length];
+  if (language === "en" && kind === "internet") return internetCulturePassages[index % internetCulturePassages.length];
+  if (language === "en" && kind === "random") {
+    const mix = [...triviaPassages, ...internetCulturePassages, ...englishParagraphs.beginner, ...englishParagraphs.intermediate, ...englishSentences];
+    return mix[index % mix.length];
+  }
   if (language !== "en" && language !== "hi") {
     const pack = additionalPassages[language];
     if (kind === "numbers") return numbers[index % numbers.length];
