@@ -95,7 +95,9 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeMenu();
+        setMenuOpen(false);
+        timelineRef.current?.reverse();
+        buttonRef.current?.focus();
         return;
       }
       if (event.key === "Tab") {
