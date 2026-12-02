@@ -12,7 +12,7 @@ function setMeta(selector: string, attribute: string, value: string, createTag =
   else element.setAttribute("content", value);
 }
 
-function updateSeo(route: RouteInfo, pathname: string): void {
+export function updateSeo(route: RouteInfo, pathname: string): void {
   document.title = route.title;
   setMeta('meta[name="description"]', "name", route.description);
   setMeta('meta[property="og:title"]', "property", route.title);
