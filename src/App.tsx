@@ -5,6 +5,7 @@ import { updateSeo } from "./lib/seo";
 import type { RouteInfo } from "./types/site";
 import SiteLayout from "./layouts/SiteLayout";
 import useTheme from "./hooks/useTheme";
+import PageIntro from "./components/PageIntro";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const TypingPage = lazy(() => import("./pages/TypingPage"));
@@ -33,9 +34,9 @@ function RoutePage({ route }: { route: RouteInfo }) {
     case "practice": return <PracticePage />;
     case "games": return <GamesPage />;
     case "lessons": return <main className="page-shell"><LessonsPage /></main>;
-    case "exam-practice": return <main className="page-shell"><h1 className="sr-only">School exam practice</h1><ExamPracticePage /></main>;
+    case "exam-practice": return <main className="page-shell"><PageIntro eyebrow="School learning" title={route.heading} description={route.subheading} /><ExamPracticePage /></main>;
     case "progress": return <main className="page-shell"><ProgressPage /></main>;
-    case "speed": return <main className="page-shell"><h1 className="sr-only">Typing speed calculator</h1><SpeedCalculatorPage /></main>;
+    case "speed": return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading} /><SpeedCalculatorPage /><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correct characters, including spaces, as one standard word. Divide the correct character count by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
     case "help": return <HelpPage />;
     case "faq": return <FAQPage />;
     case "report": return <ReportProblemPage />;
