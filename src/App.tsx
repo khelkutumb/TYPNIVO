@@ -304,7 +304,7 @@ function HomePage() {
         <div className="hero-copy">
           <p className="eyebrow">A better way to practise</p>
           <h1>Make every<br /><span>keystroke count.</span></h1>
-          <p className="hero-lede">A calm, distraction-free place to build typing speed, accuracy and confidence — in English and Hindi, on any device.</p>
+          <p className="hero-lede">A calm, distraction-free place to build typing speed, accuracy and confidence across 17 languages, on any device.</p>
           <div className="hero-actions"><Link className="button button-primary" to="/typing-test">Start a typing test <span aria-hidden="true">→</span></Link><Link className="button button-secondary" to="/lessons">Explore lessons</Link></div>
           <div className="hero-proof"><span>Free to use</span><span>No sign-up</span><span>Mobile friendly</span></div>
         </div>
@@ -329,6 +329,15 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="section-block language-directory">
+        <div className="section-heading"><div><p className="eyebrow">Practise in your language</p><h2>17 languages. One place to improve.</h2><p className="section-copy">Choose a language and practise with Unicode text using the keyboard or input method on your device.</p></div></div>
+        <div className="language-link-grid">
+          {languageOptions.map((option) => {
+            const route = routes.find((item) => item.language === option.code && item.path !== "/typing-test");
+            return route ? <Link className="language-link" key={option.code} to={route.path}><span>{option.name}</span><span aria-hidden="true">→</span></Link> : null;
+          })}
+        </div>
+      </section>
       <section className="split-section">
         <div><p className="eyebrow">For focused preparation</p><h2>Practise with a purpose.</h2><p className="section-copy">Build the consistency needed for timed typing tasks. Choose a dedicated practice space and review a clear breakdown after each attempt.</p><Link className="text-link" to="/practice/government-exams">Explore exam practice <span aria-hidden="true">→</span></Link></div>
         <div className="exam-list">
