@@ -24,11 +24,9 @@ function RoutePage({ route }: { route: RouteInfo }) {
   useEffect(()=>{updateSeo(route,location.pathname.replace(/\/+$/u,"")||"/");},[route,location.pathname]);
   if(route.kind==="home")return <main><HomePage/></main>;
   if(route.kind==="typing")return <main className="page-shell"><TypingPage route={route}/></main>;
-  if(route.kind==="practice-hub")return <Navigate to="/typing-practice" replace/>;
   if(route.kind==="practice")return <main className="page-shell"><PracticePage/></main>;
   if(route.kind==="games")return <main className="page-shell"><GamesPage/></main>;
   if(route.kind==="mouse-practice")return <main className="page-shell"><MousePracticePage/></main>;
-  if(route.kind==="faq")return <Navigate to="/help" replace/>;
   if(route.kind==="help")return <main className="page-shell"><HelpFaqPage mode="help"/></main>;
   if(route.kind==="feedback"||route.kind==="report")return <main className="page-shell"><FeedbackPage route={route}/></main>;
   if(route.kind==="speed")return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading}/><SpeedCalculator/><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correctly typed characters, including spaces, as one standard word. Divide correct characters by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
@@ -45,6 +43,8 @@ export default function App(){
     <div id="main-content">
       <Suspense fallback={<RouteLoading/>}>
         <Routes>{routes.map(route=><Route key={route.path} path={route.path} element={<RoutePage route={route}/>}/>)}
+          <Route path="/practice" element={<Navigate to="/typing-practice" replace/>}/>
+          <Route path="/faq" element={<Navigate to="/help" replace/>}/>
           <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
       </Suspense>
