@@ -916,3 +916,27 @@ body, .site-header, .site-footer, .record-card, .feature-card, .help-card,
 }
 
 small, .quick-launch-heading span { font-size: 12px; }
+
+.focus-mode-toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+.focus-mode-toggle:hover { border-color: var(--strong-line); background: var(--surface-soft); }
+body.typing-focus-mode { background: var(--page); }
+body.typing-focus-mode .site-header,
+body.typing-focus-mode .site-footer,
+body.typing-focus-mode .page-shell > .page-intro,
+body.typing-focus-mode .notice-box,
+body.typing-focus-mode .route-guide { display: none !important; }
+body.typing-focus-mode .page-shell { width: min(100% - 32px, 1040px); padding-top: 20px; }
+body.typing-focus-mode .workspace { margin-top: 0; }
+@media (max-width: 600px) {
+  .test-topline { flex-wrap: wrap; gap: 8px; }
+  .focus-mode-toggle { margin-left: auto; }
+}
