@@ -1,6 +1,136 @@
-export type Language = "en" | "hi";
+export type Language = (typeof languageOptions)[number]["code"];
 export type TextKind = "paragraph" | "sentence" | "words" | "numbers" | "punctuation" | "custom";
 export type Difficulty = "beginner" | "intermediate" | "advanced";
+
+
+export const languageOptions = [
+  { code: "en", name: "English", group: "International" },
+  { code: "hi", name: "हिन्दी", group: "Indian" },
+  { code: "kn", name: "ಕನ್ನಡ", group: "Indian" },
+  { code: "ta", name: "தமிழ்", group: "Indian" },
+  { code: "te", name: "తెలుగు", group: "Indian" },
+  { code: "ml", name: "മലയാളം", group: "Indian" },
+  { code: "bn", name: "বাংলা", group: "Indian" },
+  { code: "mr", name: "मराठी", group: "Indian" },
+  { code: "gu", name: "ગુજરાતી", group: "Indian" },
+  { code: "pa", name: "ਪੰਜਾਬੀ", group: "Indian" },
+  { code: "or", name: "ଓଡ଼ିଆ", group: "Indian" },
+  { code: "ja", name: "日本語", group: "International" },
+  { code: "ko", name: "한국어", group: "International" },
+  { code: "es", name: "Español", group: "International" },
+  { code: "fr", name: "Français", group: "International" },
+  { code: "de", name: "Deutsch", group: "International" },
+  { code: "pt", name: "Português", group: "International" }
+] as const;
+
+type AdditionalLanguage = Exclude<(typeof languageOptions)[number]["code"], "en" | "hi">;
+const additionalPassages: Record<AdditionalLanguage, { beginner: string; intermediate: string; advanced: string; sentences: string[]; words: string[] }> = {
+  kn: {
+    beginner: "ನಿಯಮಿತ ಅಭ್ಯಾಸದಿಂದ ಟೈಪಿಂಗ್ ವೇಗ ಮತ್ತು ನಿಖರತೆ ಹೆಚ್ಚುತ್ತದೆ. ನಿಧಾನವಾಗಿ ಪ್ರಾರಂಭಿಸಿ, ಪ್ರತಿಯೊಂದು ಪದವನ್ನೂ ಗಮನದಿಂದ ಟೈಪ್ ಮಾಡಿ.",
+    intermediate: "ಪ್ರತಿದಿನ ಸ್ವಲ್ಪ ಸಮಯ ಅಭ್ಯಾಸ ಮಾಡುವುದರಿಂದ ಆತ್ಮವಿಶ್ವಾಸ ಹೆಚ್ಚುತ್ತದೆ. ತಪ್ಪುಗಳನ್ನು ಗಮನಿಸಿ, ಕಷ್ಟವಾದ ಪದಗಳನ್ನು ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ.",
+    advanced: "ಸಮಯ ಮಿತಿಯ ಅಭ್ಯಾಸದಲ್ಲಿ ವೇಗ ಮತ್ತು ನಿಖರತೆಯನ್ನು ಸಮತೋಲನದಲ್ಲಿಡಿ. ದೀರ್ಘ ಪಠ್ಯವನ್ನು ಓದಿ, ತಪ್ಪುಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಮತ್ತು ಸ್ಥಿರವಾದ ವೇಗವನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಿ.",
+    sentences: ["ನಿಯಮಿತ ಅಭ್ಯಾಸ ಉತ್ತಮ ಫಲಿತಾಂಶ ನೀಡುತ್ತದೆ.", "ನಿಖರತೆಯೊಂದಿಗೆ ವೇಗವನ್ನು ಹೆಚ್ಚಿಸಿ.", "ಪ್ರತಿದಿನ ಹೊಸದನ್ನು ಕಲಿಯಿರಿ."],
+    words: ["ಅಭ್ಯಾಸ", "ವೇಗ", "ನಿಖರತೆ", "ಭಾಷೆ", "ಕಲಿಕೆ", "ಸಮಯ", "ಪದ", "ವಾಕ್ಯ", "ಗಮನ", "ಫಲಿತಾಂಶ"]
+  },
+  ta: {
+    beginner: "தொடர்ந்த பயிற்சி தட்டச்சு வேகத்தையும் துல்லியத்தையும் மேம்படுத்தும். மெதுவாகத் தொடங்கி ஒவ்வொரு சொல்லையும் கவனமாகத் தட்டச்சு செய்யுங்கள்.",
+    intermediate: "தினமும் சிறிது நேரம் பயிற்சி செய்வது நம்பிக்கையை வளர்க்கும். உங்கள் பிழைகளை கவனித்து கடினமான சொற்களை மீண்டும் பயிற்சி செய்யுங்கள்.",
+    advanced: "குறிப்பிட்ட நேரப் பயிற்சியில் வேகத்தையும் துல்லியத்தையும் சமநிலையாக வைத்திருங்கள். நீண்ட உரைகளைப் பயிற்சி செய்து உங்கள் பொதுவான பிழைகளை ஆய்வு செய்யுங்கள்.",
+    sentences: ["தொடர்ந்த பயிற்சி நல்ல பலனைத் தரும்.", "துல்லியத்துடன் வேகத்தை வளர்த்துக் கொள்ளுங்கள்.", "ஒவ்வொரு நாளும் புதிதாகக் கற்றுக்கொள்ளுங்கள்."],
+    words: ["பயிற்சி", "வேகம்", "துல்லியம்", "மொழி", "கற்றல்", "நேரம்", "சொல்", "வாக்கியம்", "கவனம்", "முன்னேற்றம்"]
+  },
+  te: {
+    beginner: "నిరంతర సాధన వల్ల టైపింగ్ వేగం మరియు ఖచ్చితత్వం మెరుగుపడతాయి. నెమ్మదిగా ప్రారంభించి ప్రతి పదాన్ని జాగ్రత్తగా టైప్ చేయండి.",
+    intermediate: "ప్రతిరోజూ కొంత సమయం సాధన చేయడం వల్ల నమ్మకం పెరుగుతుంది. మీ తప్పులను గమనించి కష్టమైన పదాలను మళ్లీ సాధన చేయండి.",
+    advanced: "సమయ పరిమితి ఉన్న సాధనలో వేగం మరియు ఖచ్చితత్వాన్ని సమతుల్యంగా ఉంచండి. దీర్ఘ వాక్యాలను సాధన చేసి సాధారణ తప్పులను విశ్లేషించండి.",
+    sentences: ["నిరంతర సాధన మంచి ఫలితాన్ని ఇస్తుంది.", "ఖచ్చితత్వంతో వేగాన్ని పెంచండి.", "ప్రతి రోజు కొత్తది నేర్చుకోండి."],
+    words: ["సాధన", "వేగం", "ఖచ్చితత్వం", "భాష", "నేర్చుకోవడం", "సమయం", "పదం", "వాక్యం", "శ్రద్ధ", "ఫలితం"]
+  },
+  ml: {
+    beginner: "പതിവായ പരിശീലനം ടൈപ്പിംഗ് വേഗവും കൃത്യതയും മെച്ചപ്പെടുത്തും. പതുക്കെ തുടങ്ങി ഓരോ വാക്കും ശ്രദ്ധയോടെ ടൈപ്പ് ചെയ്യുക.",
+    intermediate: "ദിവസവും കുറച്ച് സമയം പരിശീലിക്കുന്നത് ആത്മവിശ്വാസം വർധിപ്പിക്കും. പിഴവുകൾ ശ്രദ്ധിച്ച് ബുദ്ധിമുട്ടുള്ള വാക്കുകൾ വീണ്ടും പരിശീലിക്കുക.",
+    advanced: "സമയപരിധിയുള്ള പരിശീലനത്തിൽ വേഗവും കൃത്യതയും ഒരുപോലെ നിലനിർത്തുക. ദീർഘമായ ഭാഗങ്ങൾ പരിശീലിച്ച് ആവർത്തിക്കുന്ന പിഴവുകൾ പരിശോധിക്കുക.",
+    sentences: ["സ്ഥിരമായ പരിശീലനം നല്ല ഫലം നൽകും.", "കൃത്യതയോടെ വേഗം മെച്ചപ്പെടുത്തുക.", "ഓരോ ദിവസവും പുതിയത് പഠിക്കുക."],
+    words: ["പരിശീലനം", "വേഗം", "കൃത്യത", "ഭാഷ", "പഠനം", "സമയം", "വാക്ക്", "വാക്യം", "ശ്രദ്ധ", "പുരോഗതി"]
+  },
+  bn: {
+    beginner: "নিয়মিত অনুশীলনে টাইপ করার গতি ও নির্ভুলতা বাড়ে। ধীরে শুরু করুন এবং প্রতিটি শব্দ মনোযোগ দিয়ে টাইপ করুন।",
+    intermediate: "প্রতিদিন অল্প সময় অনুশীলন করলে আত্মবিশ্বাস বাড়ে। ভুলগুলো লক্ষ্য করুন এবং কঠিন শব্দ আবার অনুশীলন করুন।",
+    advanced: "সময় নির্ধারিত অনুশীলনে গতি ও নির্ভুলতার ভারসাম্য রাখুন। দীর্ঘ লেখা অনুশীলন করুন এবং সাধারণ ভুলগুলো বিশ্লেষণ করুন।",
+    sentences: ["নিয়মিত অনুশীলনে ভালো ফল পাওয়া যায়।", "নির্ভুলতার সঙ্গে গতি বাড়ান।", "প্রতিদিন নতুন কিছু শিখুন।"],
+    words: ["অনুশীলন", "গতি", "নির্ভুলতা", "ভাষা", "শেখা", "সময়", "শব্দ", "বাক্য", "মনোযোগ", "উন্নতি"]
+  },
+  mr: {
+    beginner: "नियमित सरावामुळे टायपिंगचा वेग आणि अचूकता सुधारते. हळू सुरुवात करा आणि प्रत्येक शब्द काळजीपूर्वक टाइप करा.",
+    intermediate: "दररोज थोडा वेळ सराव केल्याने आत्मविश्वास वाढतो. चुका लक्षात घ्या आणि कठीण शब्दांचा पुन्हा सराव करा.",
+    advanced: "वेळेच्या मर्यादेत सराव करताना वेग आणि अचूकता यांचा समतोल ठेवा. मोठे परिच्छेद टाइप करा आणि वारंवार होणाऱ्या चुका तपासा.",
+    sentences: ["नियमित सराव चांगले परिणाम देतो.", "अचूकतेसोबत वेग वाढवा.", "दररोज काहीतरी नवीन शिका."],
+    words: ["सराव", "वेग", "अचूकता", "भाषा", "शिक्षण", "वेळ", "शब्द", "वाक्य", "लक्ष", "प्रगती"]
+  },
+  gu: {
+    beginner: "નિયમિત અભ્યાસથી ટાઇપિંગની ઝડપ અને ચોકસાઈ સુધરે છે. ધીમે શરૂ કરો અને દરેક શબ્દ ધ્યાનથી ટાઇપ કરો.",
+    intermediate: "દરરોજ થોડો સમય અભ્યાસ કરવાથી આત્મવિશ્વાસ વધે છે. ભૂલો ઓળખો અને મુશ્કેલ શબ્દોનો ફરી અભ્યાસ કરો.",
+    advanced: "સમયબદ્ધ અભ્યાસમાં ઝડપ અને ચોકસાઈનું સંતુલન જાળવો. લાંબા લખાણનો અભ્યાસ કરો અને વારંવાર થતી ભૂલો તપાસો.",
+    sentences: ["નિયમિત અભ્યાસ સારા પરિણામ આપે છે.", "ચોકસાઈ સાથે ઝડપ વધારો.", "દરરોજ નવું શીખો."],
+    words: ["અભ્યાસ", "ઝડપ", "ચોકસાઈ", "ભાષા", "શીખવું", "સમય", "શબ્દ", "વાક્ય", "ધ્યાન", "પ્રગતિ"]
+  },
+  pa: {
+    beginner: "ਨਿਯਮਤ ਅਭਿਆਸ ਨਾਲ ਟਾਈਪਿੰਗ ਦੀ ਗਤੀ ਅਤੇ ਸ਼ੁੱਧਤਾ ਵਧਦੀ ਹੈ। ਹੌਲੀ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਹਰ ਸ਼ਬਦ ਧਿਆਨ ਨਾਲ ਟਾਈਪ ਕਰੋ।",
+    intermediate: "ਹਰ ਰੋਜ਼ ਥੋੜ੍ਹਾ ਸਮਾਂ ਅਭਿਆਸ ਕਰਨ ਨਾਲ ਭਰੋਸਾ ਵਧਦਾ ਹੈ। ਆਪਣੀਆਂ ਗਲਤੀਆਂ ਵੇਖੋ ਅਤੇ ਔਖੇ ਸ਼ਬਦਾਂ ਦਾ ਦੁਬਾਰਾ ਅਭਿਆਸ ਕਰੋ।",
+    advanced: "ਸਮਾਂਬੱਧ ਅਭਿਆਸ ਵਿੱਚ ਗਤੀ ਅਤੇ ਸ਼ੁੱਧਤਾ ਦਾ ਸੰਤੁਲਨ ਰੱਖੋ। ਲੰਮੇ ਪੈਰਾਗ੍ਰਾਫ ਲਿਖੋ ਅਤੇ ਆਮ ਗਲਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
+    sentences: ["ਨਿਯਮਤ ਅਭਿਆਸ ਚੰਗੇ ਨਤੀਜੇ ਦਿੰਦਾ ਹੈ।", "ਸ਼ੁੱਧਤਾ ਨਾਲ ਗਤੀ ਵਧਾਓ।", "ਹਰ ਰੋਜ਼ ਨਵਾਂ ਸਿੱਖੋ।"],
+    words: ["ਅਭਿਆਸ", "ਗਤੀ", "ਸ਼ੁੱਧਤਾ", "ਭਾਸ਼ਾ", "ਸਿੱਖਣਾ", "ਸਮਾਂ", "ਸ਼ਬਦ", "ਵਾਕ", "ਧਿਆਨ", "ਤਰੱਕੀ"]
+  },
+  or: {
+    beginner: "ନିୟମିତ ଅଭ୍ୟାସ ଦ୍ୱାରା ଟାଇପିଂ ଗତି ଓ ଶୁଦ୍ଧତା ବଢ଼େ। ଧୀରେ ଆରମ୍ଭ କରନ୍ତୁ ଏବଂ ପ୍ରତ୍ୟେକ ଶବ୍ଦ ଧ୍ୟାନର ସହିତ ଟାଇପ୍ କରନ୍ତୁ।",
+    intermediate: "ପ୍ରତିଦିନ ଅଳ୍ପ ସମୟ ଅଭ୍ୟାସ କଲେ ଆତ୍ମବିଶ୍ୱାସ ବଢ଼େ। ଭୁଲଗୁଡ଼ିକୁ ଚିହ୍ନଟ କରନ୍ତୁ ଏବଂ କଠିନ ଶବ୍ଦ ପୁଣି ଅଭ୍ୟାସ କରନ୍ତୁ।",
+    advanced: "ସମୟସୀମା ଥିବା ଅଭ୍ୟାସରେ ଗତି ଓ ଶୁଦ୍ଧତାର ସମତୁଳନ ରଖନ୍ତୁ। ଲମ୍ବା ଅନୁଚ୍ଛେଦ ଟାଇପ୍ କରନ୍ତୁ ଏବଂ ଭୁଲ ବିଶ୍ଳେଷଣ କରନ୍ତୁ।",
+    sentences: ["ନିୟମିତ ଅଭ୍ୟାସ ଭଲ ଫଳ ଦିଏ।", "ଶୁଦ୍ଧତା ସହିତ ଗତି ବଢ଼ାନ୍ତୁ।", "ପ୍ରତିଦିନ ନୂଆ କିଛି ଶିଖନ୍ତୁ।"],
+    words: ["ଅଭ୍ୟାସ", "ଗତି", "ଶୁଦ୍ଧତା", "ଭାଷା", "ଶିକ୍ଷା", "ସମୟ", "ଶବ୍ଦ", "ବାକ୍ୟ", "ଧ୍ୟାନ", "ପ୍ରଗତି"]
+  },
+  ja: {
+    beginner: "毎日の練習を続けると、入力の速さと正確さが少しずつ向上します。最初はゆっくり入力し、一文字ずつ確認しましょう。",
+    intermediate: "短い時間でも毎日練習することが大切です。間違えた部分を確認し、苦手な言葉を繰り返し練習しましょう。",
+    advanced: "時間を決めた練習では、速さだけでなく正確さも意識しましょう。長い文章に取り組み、入力の癖や間違いを見直してください。",
+    sentences: ["毎日の練習が上達につながります。", "正確さを大切にして入力しましょう。", "少しずつ自分の記録を更新しましょう。"],
+    words: ["練習", "速度", "正確", "言葉", "学習", "時間", "入力", "文章", "集中", "上達"]
+  },
+  ko: {
+    beginner: "꾸준히 연습하면 타자 속도와 정확도가 조금씩 좋아집니다. 처음에는 천천히 입력하고 각 글자를 확인하세요.",
+    intermediate: "매일 짧은 시간이라도 연습하는 것이 중요합니다. 실수한 부분을 확인하고 어려운 단어를 반복해서 연습하세요.",
+    advanced: "시간을 정해 연습할 때는 속도와 정확도의 균형을 유지하세요. 긴 문장을 입력하고 반복되는 실수를 살펴보세요.",
+    sentences: ["꾸준한 연습은 좋은 결과를 만듭니다.", "정확도를 유지하며 속도를 높이세요.", "매일 조금씩 실력을 키우세요."],
+    words: ["연습", "속도", "정확도", "언어", "학습", "시간", "단어", "문장", "집중", "발전"]
+  },
+  es: {
+    beginner: "La práctica constante mejora la velocidad y la precisión al escribir. Empieza despacio y escribe cada palabra con atención.",
+    intermediate: "Practicar un poco cada día ayuda a ganar confianza. Observa tus errores y repite las palabras que te resulten difíciles.",
+    advanced: "En una prueba cronometrada, mantén el equilibrio entre velocidad y precisión. Practica textos largos y revisa tus errores frecuentes.",
+    sentences: ["La práctica constante mejora los resultados.", "Aumenta la velocidad sin perder precisión.", "Aprende algo nuevo cada día."],
+    words: ["práctica", "velocidad", "precisión", "idioma", "aprendizaje", "tiempo", "palabra", "frase", "atención", "progreso"]
+  },
+  fr: {
+    beginner: "Une pratique régulière améliore la vitesse et la précision de frappe. Commencez lentement et tapez chaque mot avec attention.",
+    intermediate: "Quelques minutes de pratique chaque jour renforcent la confiance. Repérez vos erreurs et répétez les mots difficiles.",
+    advanced: "Lors d'un exercice chronométré, gardez un équilibre entre vitesse et précision. Entraînez-vous sur des textes longs et analysez vos erreurs.",
+    sentences: ["Une pratique régulière donne de bons résultats.", "Augmentez la vitesse sans perdre en précision.", "Apprenez quelque chose chaque jour."],
+    words: ["pratique", "vitesse", "précision", "langue", "apprentissage", "temps", "mot", "phrase", "attention", "progrès"]
+  },
+  de: {
+    beginner: "Regelmäßiges Üben verbessert Schreibgeschwindigkeit und Genauigkeit. Beginne langsam und tippe jedes Wort aufmerksam.",
+    intermediate: "Schon wenige Minuten Übung am Tag stärken das Selbstvertrauen. Achte auf Fehler und wiederhole schwierige Wörter.",
+    advanced: "Halte bei zeitlich begrenzten Übungen die Balance zwischen Tempo und Genauigkeit. Übe längere Texte und prüfe häufige Fehler.",
+    sentences: ["Regelmäßiges Üben führt zu guten Ergebnissen.", "Steigere das Tempo und bleibe genau.", "Lerne jeden Tag etwas Neues."],
+    words: ["Übung", "Tempo", "Genauigkeit", "Sprache", "Lernen", "Zeit", "Wort", "Satz", "Aufmerksamkeit", "Fortschritt"]
+  },
+  pt: {
+    beginner: "A prática regular melhora a velocidade e a precisão da digitação. Comece devagar e digite cada palavra com atenção.",
+    intermediate: "Praticar alguns minutos por dia aumenta a confiança. Observe seus erros e repita as palavras mais difíceis.",
+    advanced: "Em um exercício cronometrado, mantenha o equilíbrio entre velocidade e precisão. Pratique textos longos e analise seus erros.",
+    sentences: ["A prática constante traz bons resultados.", "Aumente a velocidade sem perder a precisão.", "Aprenda algo novo todos os dias."],
+    words: ["prática", "velocidade", "precisão", "idioma", "aprendizado", "tempo", "palavra", "frase", "atenção", "progresso"]
+  }
+};
 
 const englishParagraphs: Record<Difficulty, string[]> = {
   beginner: [
@@ -67,6 +197,14 @@ export function getPracticeText(
   seed = 0
 ): string {
   const index = Math.abs(seed);
+  if (language !== "en" && language !== "hi") {
+    const pack = additionalPassages[language];
+    if (kind === "numbers") return numbers[index % numbers.length];
+    if (kind === "punctuation") return pack.sentences[index % pack.sentences.length] + " " + pack.sentences[(index + 1) % pack.sentences.length];
+    if (kind === "words") return Array.from({ length: 22 }, (_, position) => pack.words[(position + index) % pack.words.length]).join(" ");
+    if (kind === "sentence") return pack.sentences[index % pack.sentences.length] + " " + pack.sentences[(index + 1) % pack.sentences.length];
+    return pack[difficulty];
+  }
   if (kind === "numbers") return numbers[index % numbers.length];
   if (kind === "punctuation") {
     return punctuation[index % punctuation.length];
