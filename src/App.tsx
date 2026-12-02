@@ -9,7 +9,7 @@ import { PageIntro, updateSeo } from "./app/shared";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const TypingPage = lazy(() => import("./pages/TypingPage").then((module) => ({ default: module.TypingPage })));
 const PracticePage = lazy(() => import("./pages/PracticePage"));
-const SitemapPage = lazy(() => import("./pages/SitemapPage"));
+
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const MousePracticePage = lazy(() => import("./pages/MousePracticePage"));
 const HelpFaqPage = lazy(() => import("./pages/HelpFaqPage"));
@@ -35,7 +35,7 @@ function RoutePage({ route }: { route: RouteInfo }) {
   if(route.kind==="lessons")return <main className="page-shell"><LessonsPage/></main>;
   if(route.kind==="exam-practice")return <main className="page-shell"><PageIntro eyebrow="School learning" title={route.heading} description={route.subheading}/><ExamPracticePage/></main>;
   if(route.kind==="progress")return <main className="page-shell"><MyProgressPage/></main>;
-  if(route.kind==="sitemap")return <main className="page-shell"><SitemapPage/></main>;
+
   return <main className="page-shell"><InfoPage route={route}/></main>;
 }
 function NotFoundPage(){return <main className="page-shell"><PageIntro eyebrow="404" title="This page is not here." description="The address may have changed, or the page may not exist."/><a className="button button-primary" href="/">Return home</a></main>;}
