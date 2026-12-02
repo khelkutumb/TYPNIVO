@@ -850,3 +850,55 @@ p { text-wrap: pretty; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Homepage refinement: a clear scroll invitation and a single navigation menu. */
+.home-portal { min-height: 185svh; }
+.portal-scroll-cue {
+  position: absolute; z-index: 9; right: clamp(20px, 4vw, 54px); bottom: 52px;
+  display: flex; align-items: center; gap: 11px; color: rgba(237,231,220,.92);
+  font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+.portal-scroll-cue-line {
+  width: 34px; height: 1px; background: var(--accent-amber); transform-origin: left center;
+  animation: portal-scroll-line 1.8s ease-in-out infinite;
+}
+.portal-scroll-cue-arrow { color: var(--accent-amber); font-size: 16px; line-height: 1; }
+@keyframes portal-scroll-line {
+  0%, 100% { transform: scaleX(.45); opacity: .55; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+.pill-nav-desktop { display: none !important; }
+.pill-mobile-toggle { display: inline-flex !important; }
+.pill-nav-mobile {
+  position: fixed !important; z-index: 70 !important; top: 58px !important;
+  right: 0 !important; bottom: 0 !important; left: 0 !important;
+  max-height: calc(100svh - 58px); overflow-y: auto;
+  padding: clamp(24px, 5vh, 54px) clamp(22px, 6vw, 80px) 34px !important;
+  border: 0 !important; border-top: 1px solid var(--line) !important; background: var(--page) !important;
+}
+.pill-menu-content { position: relative; z-index: 2; width: min(100%, 1120px); margin: 0 auto; }
+.pill-menu-main-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(22px, 6vw, 90px); }
+.pill-menu-link {
+  min-height: clamp(52px, 8vh, 76px); display: flex; align-items: center; gap: 18px;
+  border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.pill-menu-index { color: var(--accent-amber); font-size: 10px; letter-spacing: .12em; }
+.pill-menu-label { font-family: var(--font-heading); font-size: clamp(17px, 2vw, 24px); font-weight: 650; }
+.pill-menu-arrow { margin-left: auto; color: var(--muted); }
+.pill-menu-resources { margin-top: 32px; }
+.pill-menu-resources > div { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.pill-menu-resource { color: var(--muted); font-size: 11px; }
+.pill-menu-resource:hover, .pill-menu-link:hover { color: var(--accent-amber); }
+.pill-menu-note { margin-top: 28px; color: var(--muted); font-size: 10px; }
+.footer-grid-compact { display: block !important; padding-top: 30px !important; padding-bottom: 24px !important; }
+.footer-grid-compact .footer-brand p { max-width: 420px; }
+@media (max-width: 640px) {
+  .portal-scroll-cue { right: 20px; bottom: 16px; font-size: 8px; }
+  .portal-copy { bottom: 76px; }
+  .pill-menu-main-links { grid-template-columns: 1fr; }
+  .pill-nav-mobile { padding: 26px 20px 30px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-scroll-cue-line { animation: none; transform: none; }
+}
