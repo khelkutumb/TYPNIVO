@@ -1182,3 +1182,73 @@ p { line-height: 1.75; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Homepage and navigation refinement — December 2026 */
+.home-portal { min-height: 118svh; }
+.portal-stage { min-height: 470px; }
+.portal-wordmark { top: 30%; font-size: clamp(72px, 15vw, 196px); }
+.portal-copy { bottom: clamp(54px, 7vh, 78px); width: min(590px, 58vw); }
+.portal-copy h1 { max-width: 11.5ch; font-size: clamp(34px, 4.25vw, 58px); line-height: 1.02; }
+.portal-copy .hero-lede { max-width: 480px; margin: 14px 0 18px; font-size: 13px; line-height: 1.7; }
+.portal-copy .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.portal-copy .button { min-height: 40px; padding-inline: 17px; font-size: 10px; }
+.portal-scroll-cue { top: 43%; right: auto; bottom: auto; left: 50%; transform: translateX(-50%); flex-direction: column; gap: 7px; color: rgba(237,231,220,.9); text-align: center; font-size: 8px; }
+.portal-scroll-cue-line { width: 1px; height: 24px; transform-origin: center top; }
+.portal-scroll-cue-arrow { font-size: 14px; }
+.pill-nav-actions { margin-left: auto; gap: 8px; }
+.pill-mobile-toggle { display: inline-flex !important; }
+.pill-theme-toggle, .pill-mobile-toggle { min-height: 34px; }
+.pill-nav-mobile { background: var(--page) !important; }
+.pill-menu-main-links { grid-column: 1 / -1; }
+
+/* A proper editorial footer replaces the resource list in the menu. */
+.typnivo-footer { border-top: 1px solid var(--line); background: var(--surface); }
+.typnivo-footer-grid { display: grid !important; grid-template-columns: minmax(220px,1.5fr) repeat(4,minmax(120px,1fr)); gap: clamp(20px,3vw,42px); padding: 54px 28px 42px; }
+.typnivo-footer-grid .footer-brand { grid-column: auto; }
+.typnivo-footer-grid .footer-brand p { max-width: 280px; margin-top: 15px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.typnivo-footer .footer-link-group { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.typnivo-footer .footer-link-group h3 { margin: 2px 0 8px; color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.typnivo-footer .footer-link-group a { color: var(--muted); font-size: 11px; line-height: 1.55; transition: color .18s ease, transform .18s ease; }
+.typnivo-footer .footer-link-group a:hover { color: var(--accent-amber); transform: translateX(3px); }
+.typnivo-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+.typnivo-footer-bottom a { color: var(--ink); font-weight: 650; }
+
+/* The portal must follow the selected theme; light mode is not a black card. */
+:root.light .portal-stage { background: var(--surface-soft); }
+:root.light .portal-panel { background: var(--surface-soft); }
+:root.light .portal-image { filter: saturate(.55) contrast(.9) brightness(1.12); opacity: .3; }
+:root.light .portal-wash { opacity: .1; mix-blend-mode: multiply; }
+:root.light .portal-veil { background: linear-gradient(180deg, rgba(243,240,233,.12), rgba(243,240,233,.86)); }
+:root.light .portal-wordmark { color: var(--ink); }
+:root.light .portal-copy { color: var(--ink); }
+:root.light .portal-copy .eyebrow, :root.light .portal-copy .hero-lede { color: var(--muted); }
+:root.light .portal-copy h1 span { color: var(--accent-amber); }
+:root.light .portal-meta { color: rgba(26,29,31,.72); }
+:root.light .portal-scroll-cue { color: var(--ink); }
+@media (max-width: 900px) {
+  .typnivo-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .typnivo-footer-grid .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .home-portal { min-height: 112svh; }
+  .portal-stage { min-height: 500px; }
+  .portal-wordmark { top: 25%; font-size: clamp(66px, 19vw, 112px); }
+  .portal-scroll-cue { top: 37%; font-size: 7px; }
+  .portal-copy { left: 20px; bottom: 48px; width: calc(100% - 40px); }
+  .portal-copy h1 { max-width: 12ch; font-size: clamp(34px, 9vw, 46px); }
+  .portal-copy .hero-lede { max-width: 390px; font-size: 11px; }
+  .portal-copy .hero-actions { flex-direction: row; align-items: center; }
+  .portal-copy .button { width: auto; min-height: 38px; padding-inline: 12px; font-size: 9px; }
+  .portal-copy .hero-proof { gap: 8px 12px; font-size: 8px; }
+  .portal-meta { font-size: 7px; }
+  .typnivo-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 18px; padding: 38px 20px 30px; }
+  .typnivo-footer-grid .footer-brand { grid-column: 1 / -1; }
+  .typnivo-footer .footer-link-group { gap: 8px; }
+  .typnivo-footer .footer-link-group h3 { font-size: 9px; }
+  .typnivo-footer .footer-link-group a { font-size: 10px; }
+  .typnivo-footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; padding: 16px 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-scroll-cue-line { animation: none; }
+  .typnivo-footer .footer-link-group a { transition: none; }
+}
