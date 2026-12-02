@@ -336,7 +336,7 @@ function QuickLaunchBar() {
 
 function HomePage() {
   const [languageSearch, setLanguageSearch] = useState("");
-  const filteredHomeLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code}`.toLocaleLowerCase().includes(languageSearch.trim().toLocaleLowerCase()));
+  const filteredHomeLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${"aliases" in option ? option.aliases : ""}`.toLocaleLowerCase().includes(languageSearch.trim().toLocaleLowerCase()));
   return (
     <>
       <section className="home-hero">
@@ -435,7 +435,8 @@ function TypingWorkspace({
 }) {
   const [language, setLanguage] = useState<Language>(defaultLanguage);
   const [languageQuery, setLanguageQuery] = useState("");
-  const filteredLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
+  const matchingLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${"aliases" in option ? option.aliases : ""}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
+  const filteredLanguages = matchingLanguages.some((option) => option.code === language) ? matchingLanguages : [languageOptions.find((option) => option.code === language)!, ...matchingLanguages];
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [mode, setMode] = useState<"practice" | "exam">(defaultMode);
   const [kind, setKind] = useState<TextKind>(defaultKind);
@@ -587,7 +588,7 @@ function TypingWorkspace({
   return (
     <div className="workspace">
       <div className="workspace-toolbar">
-        <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search 17 languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.length ? filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>) : <option value={language} disabled>No matching languages</option>}</select><small aria-live="polite">{filteredLanguages.length} matching languages</small></div>
+        <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search 17 languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}{option.code === language && !matchingLanguages.some((match) => match.code === language) ? " · current" : ""}</option>)}</select><small aria-live="polite">{matchingLanguages.length} matching languages</small></div>
         <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
         <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
