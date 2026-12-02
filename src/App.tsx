@@ -106,7 +106,7 @@ function Footer() {
           <p>Free typing practice for clearer, more confident work.</p>
         </div>
         <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT typing</Link><Link to="/exam-practice">School exam quiz</Link><Link to="/my-progress">My progress</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
-        <div><h3>Tools</h3><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/practice/government-exams">Government typing</Link><Link to="/exam-practice">School exam quiz</Link></div>
+        <div><h3>Tools</h3><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link></div>
         <div><h3>Typnivo</h3><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy-policy">Privacy</Link><Link to="/terms-and-conditions">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Typnivo</span><span>Made for focused practice. No account required.</span></div>
@@ -354,7 +354,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Platform benefits"><span>01 / PRACTISE</span><span>02 / MEASURE</span><span>03 / IMPROVE</span><span>NO ACCOUNT NEEDED</span></section>
       <RecentSessions />
 
       <section className="section-block challenge-section">
@@ -443,6 +442,8 @@ function TypingWorkspace({
   accuracyMode?: boolean;
 }) {
   const [language, setLanguage] = useState<Language>(defaultLanguage);
+  const [languageQuery, setLanguageQuery] = useState("");
+  const filteredLanguages = languageOptions.filter((option) => option.code === language || `${option.name} ${option.group} ${option.code}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [mode, setMode] = useState<"practice" | "exam">(defaultMode);
   const [kind, setKind] = useState<TextKind>(defaultKind);
@@ -594,7 +595,7 @@ function TypingWorkspace({
   return (
     <div className="workspace">
       <div className="workspace-toolbar">
-        <label className="field"><span>Language</span><select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{languageOptions.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select></label>
+        <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search 17 languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select><small>{filteredLanguages.length} matching languages</small></div>
         <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
         <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
