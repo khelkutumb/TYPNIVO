@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateTypingMetrics, formatClock, splitGraphemes } from "./typing";
+import { calculateTypingMetrics, formatClock, splitGraphemes, splitGraphemesFallback } from "./typing";
 
 describe("typing metrics", () => {
   it("calculates WPM and CPM from correct characters", () => {
@@ -56,4 +56,31 @@ describe("typing metrics", () => {
     expect(formatClock(65)).toBe("01:05");
     expect(formatClock(0)).toBe("00:00");
   });
+  it("keeps Kannada virama conjuncts together in the fallback segmenter", () => {
+    expect(splitGraphemesFallback("ಕ್ಕ")).toEqual(["ಕ್ಕ"]);
+  });
+
+  it("keeps Devanagari conjuncts together in the fallback segmenter", () => {
+    expect(splitGraphemesFallback("क्ष")).toEqual(["क्ष"]);
+  });
+
+  it("normalizes decomposed Japanese kana and Korean jamo", () => {
+    expect(splitGraphemesFallback("か\\u3099")).toEqual(["が"]);
+    expect(splitGraphemesFallback("\\u1100\\u1161\\u11a8")).toEqual(["각"]);
+  });
+
+  it("keeps emoji modifiers, zero-width joiners, variation selectors and flag pairs together", () => {
+    expect(splitGraphemesFallback("👩🏽‍💻")).toEqual(["👩🏽‍💻"]);
+    expect(splitGraphemesFallback("✈️")).toEqual(["✈️"]);
+    expect(splitGraphemesFallback("🇮🇳")).toEqual(["🇮🇳"]);
+    expect(splitGraphemesFallback("🇮🇳🇯🇵")).toEqual(["🇮🇳", "🇯🇵"]);
+  });
+
+  it("scores canonically equivalent Unicode input as correct", () => {
+    const result = calculateTypingMetrics("が각", "か\\u3099\\u1100\\u1161\\u11a8", 60_000);
+    expect(result.correctCharacters).toBe(2);
+    expect(result.incorrectCharacters).toBe(0);
+    expect(result.accuracy).toBe(100);
+  });
+
 });
