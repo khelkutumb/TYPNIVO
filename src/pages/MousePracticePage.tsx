@@ -9,11 +9,6 @@ const targets: Point[] = Array.from({ length: 20 }, (_, index) => ({
   y: 12 + ((index * 53 + 17) % 72)
 }));
 
-const guide: Point[] = [
-  { x: 40, y: 210 }, { x: 100, y: 88 }, { x: 180, y: 42 },
-  { x: 260, y: 112 }, { x: 340, y: 190 }, { x: 430, y: 208 }, { x: 560, y: 48 }
-];
-
 function distanceToSegment(point: Point, start: Point, end: Point): number {
   const dx = end.x - start.x;
   const dy = end.y - start.y;
