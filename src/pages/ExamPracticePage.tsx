@@ -20,7 +20,6 @@ export function ExamPracticePage() {
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [marked, setMarked] = useState<string[]>([]);
-  const [visited, setVisited] = useState<string[]>([]);
   const [active, setActive] = useState(0);
   const [remaining, setRemaining] = useState(0);
   const [startedAt, setStartedAt] = useState<number | null>(null);
