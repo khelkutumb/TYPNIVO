@@ -247,7 +247,8 @@ export const internetCulturePassages = [
   "The group project has one shared document and twelve people named Editor.",
   "You promise to check one notification after finishing work. The notification has become a conversation.",
   "The keyboard shortcut works perfectly after you stop trying to remember which keys it uses.",
-  "You finish a long task, take a breath, and notice the tiny checkbox that was there all along."
+  "You finish a long task, take a breath, and notice the tiny checkbox that was there all along.",
+  "You save a document, close the window, and immediately wonder whether you saved the right version."
 ];
 
 export function getPracticeText(
