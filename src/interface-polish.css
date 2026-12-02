@@ -357,13 +357,9 @@ p { line-height: 1.72; }
 }
 
 
-/* Scroll-scrubbed gravity letters stay inline with their original word flow. */
+/* Reversible per-glyph gravity motion for editorial section headings. */
 .gravity-word { display: inline-block; white-space: nowrap; }
-.gravity-letter {
-  display: inline-block;
-  transform-origin: 50% 100%;
-  will-change: transform, opacity;
-}
+.gravity-letter { display: inline-block; transform-origin: 50% 100%; will-change: transform, opacity, filter; }
 @media (prefers-reduced-motion: reduce) {
   .gravity-letter { will-change: auto; }
 }
