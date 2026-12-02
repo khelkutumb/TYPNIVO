@@ -20,7 +20,7 @@ const routes = JSON.parse(await readProjectFile("site-routes.json"));
 const sitemap = await readDistFile("sitemap.xml");
 const robots = await readDistFile("robots.txt");
 
-const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map((match) => match[1]);
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
 const expectedLocations = routes.map((route) => siteConfig.origin + route.path);
 assert(sitemapLocations.length === routes.length, "sitemap must contain exactly one URL per registered route");
 assert(new Set(sitemapLocations).size === sitemapLocations.length, "sitemap URLs must be unique");
