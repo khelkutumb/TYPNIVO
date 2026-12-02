@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type CompositionEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getPracticeText, languageOptions, type Difficulty, type Language, type TextKind } from "../lib/content";
+import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type Language, type TextKind } from "../lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "../engine/typing";
 import { BEST_KEY, HISTORY_KEY, defaultCustomText, PageIntro, RouteGuide, type RouteInfo } from "../app/shared";
+import { isKnownLesson, LESSON_PROGRESS_KEY, markLessonComplete, parseLessonProgress } from "../lib/lesson-progress";
 
 export function TypingPage({ route }: { route: RouteInfo }) {
   const [searchParams] = useSearchParams();
   const requestedKind = searchParams.get("kind");
   const allowedKinds: TextKind[] = ["paragraph", "sentence", "words", "numbers", "punctuation", "custom", "trivia", "internet", "random"];
   const initialKind = allowedKinds.includes(requestedKind as TextKind) ? requestedKind as TextKind : "paragraph";
+  const requestedLesson = searchParams.get("lesson");
+  const lessonId = requestedLesson && isKnownLesson(requestedLesson) ? requestedLesson : undefined;
+  const activeLesson = lessonGroups.flatMap((group) => group.lessons).find((lesson) => lesson.id === lessonId);
   return (
     <>
       <PageIntro eyebrow={route.layoutName ? route.layoutName + " workspace" : route.mode === "exam" ? "Examination preparation" : "Typing workspace"} title={route.heading} description={route.subheading} />
@@ -18,9 +22,11 @@ export function TypingPage({ route }: { route: RouteInfo }) {
         defaultLanguage={route.language || "en"}
         defaultMode={route.mode || "practice"}
         defaultKind={initialKind}
+        lessonId={lessonId}
         layoutName={route.layoutName}
         accuracyMode={route.path === "/tools/accuracy-test"}
       />
+      {activeLesson ? <div className="lesson-session-banner"><span className="eyebrow">GUIDED LESSON</span><strong>{activeLesson.title}</strong><p>{activeLesson.detail} Complete the full passage with at least 85% accuracy to save this lesson to your learning path.</p></div> : null}
       {route.mode === "exam" ? <div className="notice-box"><strong>Independent practice simulation</strong><p>This workspace is for preparation only. It is not official examination software and is not affiliated with CPCT, SSC or any government authority. Check the relevant authority's current instructions for actual test rules.</p></div> : null}
       {route.language && route.language !== "en" ? <div className="notice-box"><strong>{languageOptions.find((option) => option.code === route.language)?.name} input note</strong><p>Use the matching Unicode keyboard or input method configured on your device. Typnivo does not install or change keyboard layouts. For Japanese and Korean, allow your IME to compose and commit text before moving on.</p></div> : null}
       <RouteGuide path={route.path} />
@@ -33,6 +39,7 @@ function TypingWorkspace({
   defaultLanguage,
   defaultMode,
   defaultKind,
+  lessonId,
   layoutName,
   accuracyMode = false
 }: {
@@ -40,6 +47,7 @@ function TypingWorkspace({
   defaultLanguage: Language;
   defaultMode: "practice" | "exam";
   defaultKind: TextKind;
+  lessonId?: string;
   layoutName?: string;
   accuracyMode?: boolean;
 }) {
@@ -66,6 +74,7 @@ function TypingWorkspace({
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
   const [isPersonalBest, setIsPersonalBest] = useState(false);
+  const [lessonOutcome, setLessonOutcome] = useState<"completed" | "needs-work" | "storage-error" | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const composingRef = useRef(false);
   const savedRef = useRef(false);
@@ -81,8 +90,9 @@ function TypingWorkspace({
     setElapsedMs(0);
     setCopied(false);
     setIsPersonalBest(false);
+    setLessonOutcome(null);
     savedRef.current = false;
-  }, [target, durationSeconds, mode]);
+  }, [target, durationSeconds, mode, lessonId]);
 
   useEffect(() => {
     if (status !== "running" || startedAt === null) return;
@@ -130,8 +140,23 @@ function TypingWorkspace({
       setIsPersonalBest(false);
       // Private browsing or storage restrictions should never interrupt a test.
     }
+    if (lessonId) {
+      const completedThePassage = typedUnits.length >= targetUnits.length;
+      if (!completedThePassage || metrics.accuracy < 85) {
+        setLessonOutcome("needs-work");
+      } else {
+        try {
+          const current = parseLessonProgress(localStorage.getItem(LESSON_PROGRESS_KEY));
+          const next = markLessonComplete(current, lessonId);
+          localStorage.setItem(LESSON_PROGRESS_KEY, JSON.stringify(next));
+          setLessonOutcome("completed");
+        } catch {
+          setLessonOutcome("storage-error");
+        }
+      }
+    }
     savedRef.current = true;
-  }, [status, routeLabel, language, elapsedMs, metrics]);
+  }, [status, routeLabel, language, elapsedMs, metrics, lessonId, typedUnits.length, targetUnits.length]);
 
   function resetTest(): void {
     setValue("");
@@ -140,6 +165,7 @@ function TypingWorkspace({
     setElapsedMs(0);
     setCopied(false);
     setIsPersonalBest(false);
+    setLessonOutcome(null);
     setSeed((current) => current + 1);
     savedRef.current = false;
   }
@@ -319,6 +345,7 @@ function TypingWorkspace({
             <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
+          {lessonId ? <p className={"lesson-result-note" + (lessonOutcome === "completed" ? " is-complete" : "")} role="status">{lessonOutcome === "completed" ? "Lesson completed and saved to My Progress." : lessonOutcome === "storage-error" ? "Your result met the lesson target, but browser storage is unavailable. Keep this tab open and try again later." : "To complete this lesson, type the entire passage with at least 85% accuracy. Retake it to try again."}</p> : null}
           <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : null}
