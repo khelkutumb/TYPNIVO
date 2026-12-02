@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSelection, type GradeBand } from "../lib/exam";
+import { examSubjects, gradeBands, getQuestionsForExam, type ExamDifficultySelection, type ExamQuestion, type ExamSelection, type GradeBand } from "../lib/exam";
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
 import ExamQuestionSolver from "../components/ExamQuestionSolver";
 
-type ExamAttempt = { date: string; className: string; subject: ExamSelection; score: number; total: number; accuracy: number; seconds: number };
+type ExamAttempt = { date: string; className: string; subject: ExamSelection; difficulty?: ExamDifficultySelection; score: number; total: number; accuracy: number; seconds: number };
 type QuestionState = "current" | "answered" | "marked" | "unanswered";
 
 const DURATION_OPTIONS = [15, 20, 30, 45, 60];
@@ -13,6 +13,7 @@ const QUESTION_OPTIONS = [10, 20, 30, 40];
 export function ExamPracticePage() {
   const [className, setClassName] = useState("8");
   const [subject, setSubject] = useState<ExamSelection>("Mixed mock");
+  const [difficulty, setDifficulty] = useState<ExamDifficultySelection>("All levels");
   const [durationMinutes, setDurationMinutes] = useState(30);
   const [requestedCount, setRequestedCount] = useState(20);
   const [negativeMarking, setNegativeMarking] = useState(false);
@@ -31,7 +32,7 @@ export function ExamPracticePage() {
   const [showInstructions, setShowInstructions] = useState(true);
   const attemptSavedRef = useRef(false);
   const band: GradeBand = Number(className) <= 8 ? "6-8" : Number(className) <= 10 ? "9-10" : "11-12";
-  const available = useMemo(() => getQuestionsForExam(band, subject, seed), [band, subject, seed]);
+  const available = useMemo(() => getQuestionsForExam(band, subject, seed, difficulty), [band, subject, seed, difficulty]);
   const paperCount = Math.min(requestedCount, available.length);
   const correctCount = questions.filter((question) => answers[question.id] === question.answer).length;
   const answeredCount = questions.filter((question) => answers[question.id] !== undefined).length;
@@ -81,7 +82,7 @@ export function ExamPracticePage() {
     if (!finished || attemptSavedRef.current || questions.length === 0) return;
     attemptSavedRef.current = true;
     const attempt: ExamAttempt = {
-      date: new Date().toISOString(), className, subject, score: Number(rawMarks.toFixed(2)),
+      date: new Date().toISOString(), className, subject, difficulty, score: Number(rawMarks.toFixed(2)),
       total: maximumMarks, accuracy: scorePercent, seconds: elapsedSeconds
     };
     try {
@@ -94,7 +95,7 @@ export function ExamPracticePage() {
   }, [finished, questions.length, className, subject, rawMarks, maximumMarks, scorePercent, elapsedSeconds]);
 
   function startExam(nextSeed = seed) {
-    const pool = getQuestionsForExam(band, subject, nextSeed);
+    const pool = getQuestionsForExam(band, subject, nextSeed, difficulty);
     const selected = pool.slice(0, Math.min(requestedCount, pool.length));
     if (!selected.length) return;
     attemptSavedRef.current = false;
@@ -164,12 +165,13 @@ export function ExamPracticePage() {
             <label className="field"><span>Board / curriculum reference</span><input value="NCERT-aligned sample practice" readOnly aria-label="Curriculum reference" /></label>
             <label className="field"><span>Class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({ length: 7 }, (_, index) => String(index + 6)).map((grade) => <option value={grade} key={grade}>Class {grade}</option>)}</select></label>
             <label className="field"><span>Subject / paper</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item) => <option key={item} value={item}>{item === "Mixed mock" ? "Full mixed mock paper" : item}</option>)}</select></label>
+            <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as ExamDifficultySelection)}><option>All levels</option><option>Foundation</option><option>Balanced</option><option>Challenge</option></select></label>
             <div className="exam-config-grid">
               <label className="field"><span>Time allowed</span><select value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))}>{DURATION_OPTIONS.map((minutes) => <option value={minutes} key={minutes}>{minutes} minutes</option>)}</select></label>
               <label className="field"><span>Question target</span><select value={requestedCount} onChange={(event) => setRequestedCount(Number(event.target.value))}>{QUESTION_OPTIONS.map((count) => <option value={count} key={count}>{count} questions</option>)}</select></label>
             </div>
             <label className="exam-toggle-row"><span><strong>Negative marking</strong><small>Deduct 0.25 marks for each incorrect answer</small></span><input type="checkbox" checked={negativeMarking} onChange={(event) => setNegativeMarking(event.target.checked)} /></label>
-            <div className="exam-paper-info"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item) => item.value === band)?.label}</strong><small>{available.length} questions currently available in this selection. This paper will contain {paperCount}.</small></div>
+            <div className="exam-paper-info"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item) => item.value === band)?.label} · {difficulty}</strong><small>{available.length} questions are available for this setting. This paper will contain {paperCount}.</small></div>
             <button className="button button-primary exam-start-button" type="button" onClick={() => setShowInstructions((value) => !value)}>{showInstructions ? "Hide instructions" : "Read instructions"}</button>
             {showInstructions ? <div className="exam-instructions"><strong>Before you begin</strong><ol><li>The timer starts when you press Start exam.</li><li>Your selected answer is saved automatically as you move between questions.</li><li>Use Mark for review to flag a question and return to it later.</li><li>Submitting early is allowed. The paper auto-submits when time reaches zero.</li><li>Leaving this tab is counted as a focus warning; it does not automatically fail your attempt.</li></ol></div> : null}
             <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
@@ -187,7 +189,7 @@ export function ExamPracticePage() {
           <div className="exam-live-layout">
             <div className="exam-live-main">
               {activeQuestion ? <>
-                <div className="exam-question-meta"><span>QUESTION {active + 1}</span><span>{activeQuestion.subject.toUpperCase()}</span><span>1 MARK{negativeMarking ? " · −0.25 WRONG" : ""}</span></div>
+                <div className="exam-question-meta"><span>QUESTION {active + 1}</span><span>{activeQuestion.subject.toUpperCase()}</span><span>{(activeQuestion.difficulty ?? "easy").toUpperCase()} · 1 MARK{negativeMarking ? " · −0.25 WRONG" : ""}</span></div>
                 <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
                   {activeQuestion.options.map((option, index) => <button type="button" key={option} className={"exam-option" + (answers[activeQuestion.id] === index ? " is-selected" : "")} aria-pressed={answers[activeQuestion.id] === index} onClick={() => setAnswers((current) => ({ ...current, [activeQuestion.id]: index }))}><span className="option-letter">{String.fromCharCode(65 + index)}</span><span>{option}</span></button>)}
                 </div></div>
@@ -216,7 +218,7 @@ export function ExamPracticePage() {
 
       {finished ? (
         <section className="exam-results" aria-live="polite">
-          <div className="exam-result-heading"><div><span className="eyebrow">PAPER SUBMITTED</span><h2>Examination report</h2><p>Class {className} · {subject} · {new Date().toLocaleDateString()}</p></div><div className="exam-score-circle"><strong>{rawMarks.toFixed(2)}</strong><span>out of {maximumMarks}</span></div></div>
+          <div className="exam-result-heading"><div><span className="eyebrow">PAPER SUBMITTED</span><h2>Examination report</h2><p>Class {className} · {subject} · {difficulty} · {new Date().toLocaleDateString()}</p></div><div className="exam-score-circle"><strong>{rawMarks.toFixed(2)}</strong><span>out of {maximumMarks}</span></div></div>
           <div className="exam-result-stats"><div><span>FINAL SCORE</span><strong>{scorePercent}%</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>INCORRECT</span><strong>{wrongCount}</strong></div><div><span>UNANSWERED</span><strong>{unansweredCount}</strong></div><div><span>TIME USED</span><strong>{formatClock(elapsedSeconds)}</strong></div><div><span>FOCUS WARNINGS</span><strong>{tabWarnings}</strong></div></div>
           <div className="exam-feedback"><strong>{scorePercent >= 90 ? "Excellent performance." : scorePercent >= 70 ? "A strong attempt. Keep refining." : scorePercent >= 45 ? "A useful baseline. Review the weak areas." : "Keep learning and try another paper."}</strong><p>Marked questions: {marked.length} · Marking scheme: +1 correct{negativeMarking ? ", −0.25 incorrect" : ", 0 incorrect"} · Best score on this device: {Math.max(best, scorePercent)}%</p></div>
           <div className="exam-review"><h3>Detailed answer review</h3>{questions.map((question, index) => { const chosen = answers[question.id]; const correct = chosen === question.answer; return <article className={"exam-review-item " + (correct ? "is-correct" : "is-wrong")} key={question.id}><div className="review-title"><span>Q{index + 1}</span><strong>{question.question}</strong><b>{chosen === undefined ? "Not answered" : correct ? "Correct" : "Incorrect"}{marked.includes(question.id) ? " · Review" : ""}</b></div><p><strong>Your answer:</strong> {chosen === undefined ? "No answer" : question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p>{!correct ? <div className="improve-tip"><strong>Revision focus:</strong> {question.improve}</div> : null}</article>; })}</div>
@@ -225,8 +227,8 @@ export function ExamPracticePage() {
       ) : null}
 
       <ExamQuestionSolver />
-      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Recent attempts are stored privately in this browser. No account is required.</p></div>{history.length ? <div className="exam-history-list">{history.slice(0, 5).map((item, index) => <div key={item.date + index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {formatClock(item.seconds)}</span></div>)}</div> : <p className="small-note">Your completed papers will appear here.</p>}</section>
-      <div className="notice-box"><strong>About the question bank</strong><p>These are original practice questions written around school-level learning outcomes; they are not copied from an official board paper and are not endorsed by NCERT or CBSE. Use the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook portal</a> and <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a> to check your current chapter content. The question bank currently contains 8 questions per subject and 40 questions per mixed paper for each class band; available paper size is shown before you start.</p></div>
+      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Recent attempts are stored privately in this browser. No account is required.</p></div>{history.length ? <div className="exam-history-list">{history.slice(0, 5).map((item, index) => <div key={item.date + index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {item.difficulty ?? "All levels"} · {formatClock(item.seconds)}</span></div>)}</div> : <p className="small-note">Your completed papers will appear here.</p>}</section>
+      <div className="notice-box"><strong>About the question bank</strong><p>These are original practice questions written around school-level learning outcomes; they are not copied from an official board paper and are not endorsed by NCERT or CBSE. Use the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook portal</a> and <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a> to check your current chapter content. The question bank contains 12 original questions per subject and class band. All-level mixed papers can use 40 questions; difficulty presets build shorter, targeted sets; available paper size is shown before you start.</p></div>
     </div>
   );
 }
