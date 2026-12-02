@@ -193,13 +193,55 @@ const punctuation = [
 const triviaPassages = [
   "Quick question: What is the name of the famous cat who has served as Chief Mouser at 10 Downing Street? If you said Larry, good job — you got it.",
   "Quick question: Which planet has the most prominent ring system? Take a guess, then check your science notes after the test.",
-  "Quick question: What is the only mammal capable of true sustained flight? Hint: it is active at night."
+  "Quick question: What is the only mammal capable of true sustained flight? Hint: it is active at night.",
+  "Quick question: Which planet is the largest in our solar system? Think of the gas giant with a famous Great Red Spot.",
+  "Quick question: Which ocean is the largest on Earth? It stretches between Asia, Australia and the Americas.",
+  "Quick question: What is the name of the process plants use to turn light into chemical energy?",
+  "Quick question: How many sides does a regular hexagon have? Count each straight edge.",
+  "Quick question: Which instrument measures air pressure? It is useful when studying weather.",
+  "Quick question: What is the hardest naturally occurring mineral on the Mohs scale?",
+  "Quick question: Which gas makes up most of Earth's atmosphere: oxygen, nitrogen or carbon dioxide?",
+  "Quick question: What is the nearest star to Earth? It rises in the east and sets in the west.",
+  "Quick question: Which part of a computer performs most general processing instructions?",
+  "Quick question: What is the name of India's national space agency, commonly known by its four-letter abbreviation?",
+  "Quick question: Which blood cells help the body fight infections?",
+  "Quick question: What is the imaginary line at zero degrees latitude called?",
+  "Quick question: Which metal is liquid at ordinary room temperature? It was once common in thermometers.",
+  "Quick question: What is the basic unit of digital information: a bit or a byte?",
+  "Quick question: Which language is primarily used to structure the content of web pages?",
+  "Quick question: What do we call an animal that is active mainly at night?",
+  "Quick question: Which organ pumps blood around the human body?",
+  "Quick question: How many degrees are in a right angle?",
+  "Quick question: What is the name of the force that opposes motion between surfaces in contact?",
+  "Quick question: Which Indian festival is widely known as the festival of lights?",
+  "Quick question: What is the name of the first month of the year in the Gregorian calendar?",
+  "Quick question: Which shape has three sides and three angles?"
 ];
 const internetCulturePassages = [
   "POV: You opened one tab to check one thing. Somehow, twenty minutes later, you are reading about a topic you never knew existed.",
   "The plan was simple: finish the task, close the laptop, and get some rest. The group chat had other plans.",
   "When the Wi-Fi stops working, everyone in the house suddenly becomes a network engineer.",
-  "That moment when you confidently press submit, then notice the one tiny detail you missed. Deep breath. Learn, reset, repeat."
+  "That moment when you confidently press submit, then notice the one tiny detail you missed. Deep breath. Learn, reset, repeat.",
+  "You opened your notes to study for ten minutes. First you need water, a cleaner desk, and the perfect playlist.",
+  "The download says two seconds remaining. You make tea, return, and it still says two seconds.",
+  "You finally remember the password, but the website asks you to create a new one with a symbol you cannot find.",
+  "A notification appears while you are concentrating. You ignore it once, then spend a minute wondering what it said.",
+  "You make a to-do list, feel productive, and add finishing the to-do list to the list.",
+  "The meeting could have been an email, but at least you found a shortcut that saves three clicks.",
+  "You search for a file called final version. The folder contains final, final two, final latest and final really latest.",
+  "Your phone battery reaches one percent exactly when you need to show someone a map.",
+  "You sit down for a quick break and discover that the recommended video queue has other plans.",
+  "The printer is silent all morning, then chooses the busiest moment to request a paper tray adjustment.",
+  "You type a perfect message, reread it, and notice that autocorrect has invented a completely new sentence.",
+  "You close every tab to focus, then immediately need the one tab you did not bookmark.",
+  "The recipe says preparation takes five minutes. The chopping board disagrees.",
+  "You finally find the right cable, but it is connected to the device you need to charge.",
+  "A software update appears just as you are ready to begin. You choose remind me later with great confidence.",
+  "You organise your desktop icons, then forget where you placed the one you use every day.",
+  "The group project has one shared document and twelve people named Editor.",
+  "You promise to check one notification after finishing work. The notification has become a conversation.",
+  "The keyboard shortcut works perfectly after you stop trying to remember which keys it uses.",
+  "You finish a long task, take a breath, and notice the tiny checkbox that was there all along."
 ];
 
 export function getPracticeText(
