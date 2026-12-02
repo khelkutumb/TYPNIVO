@@ -299,7 +299,7 @@ function TypingWorkspace({
           <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : (
-        <div className="workspace-actions"><span className="small-note">Start typing in the passage field. The timer begins with your first committed character.</span></div>
+        <div className="workspace-actions">{status === "running" ? <button className="button button-secondary" type="button" onClick={resetTest}>Restart test</button> : <span className="small-note">Start typing in the passage field. The timer begins with your first committed character.</span>}</div>
       )}
     </div>
   );
