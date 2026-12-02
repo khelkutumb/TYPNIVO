@@ -14,8 +14,6 @@ export default function PortalHero() {
     if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     section.classList.add("motion-enabled");
-    const scope = section.closest(".home-page") ?? section;
-    const restoreHeadings: Array<() => void> = [];
     const context = gsap.context(() => {
       const opening = gsap.timeline({
         scrollTrigger: {
@@ -40,104 +38,12 @@ export default function PortalHero() {
         .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0)
         .fromTo(".portal-copy", { y: 0 }, { y: -28, ease: "none" }, 0);
 
-      // The hero copy appears to fall away onto the next section as the visitor scrolls.
-      // Scrubbing makes the motion fully reversible when scrolling upward.
-      gsap.to(".gravity-hero-text", {
-        y: 145,
-        rotation: 8,
-        rotationX: 42,
-        transformPerspective: 900,
-        opacity: 0,
-        stagger: 0.045,
-        transformOrigin: "left bottom",
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "bottom 38%",
-          end: "bottom top",
-          scrub: 0.65,
-          invalidateOnRefresh: true
-        }
-      });
-
-      // Split editorial headings into visual glyphs while keeping one accessible label.
-      const gravitySelector = [
-        ".statement-copy h2",
-        ".home-practice-copy h2",
-        ".home-section-heading h2",
-        ".home-exam-heading h2",
-      ].join(", ");
-      const gravityHeadings = Array.from(scope.querySelectorAll<HTMLElement>(gravitySelector));
-
-      gravityHeadings.forEach((heading) => {
-        const originalMarkup = heading.innerHTML;
-        const previousLabel = heading.getAttribute("aria-label");
-        const accessibleLabel = (heading.textContent ?? "").replace(/\s+/gu, " ").trim();
-        heading.setAttribute("aria-label", accessibleLabel);
-
-        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-        const textNodes: Text[] = [];
-        let currentNode = walker.nextNode();
-        while (currentNode) {
-          if (currentNode.textContent?.trim()) textNodes.push(currentNode as Text);
-          currentNode = walker.nextNode();
-        }
-
-        textNodes.forEach((textNode) => {
-          const fragment = document.createDocumentFragment();
-          const pieces = (textNode.textContent ?? "").split(/(\s+)/u);
-          pieces.forEach((piece) => {
-            if (!piece) return;
-            if (/^\s+$/u.test(piece)) {
-              fragment.append(document.createTextNode(piece));
-              return;
-            }
-            const word = document.createElement("span");
-            word.className = "gravity-word";
-            Array.from(piece).forEach((character) => {
-              const glyph = document.createElement("span");
-              glyph.className = "gravity-letter";
-              glyph.textContent = character;
-              word.append(glyph);
-            });
-            fragment.append(word);
-          });
-          textNode.replaceWith(fragment);
-        });
-
-        const glyphs = Array.from(heading.querySelectorAll<HTMLElement>(".gravity-letter"));
-        if (glyphs.length) {
-          gsap.to(glyphs, {
-            y: (index) => 34 + (index % 5) * 8,
-            x: (index) => ((index % 7) - 3) * 2.5,
-            rotation: (index) => ((index % 5) - 2) * 1.6,
-            opacity: 0.28,
-            filter: "blur(1px)",
-            stagger: { each: 0.006, from: "edges" },
-            ease: "none",
-            scrollTrigger: {
-              trigger: heading,
-              start: "top 70%",
-              end: "bottom 18%",
-              scrub: 0.65,
-              invalidateOnRefresh: true
-            }
-          });
-        }
-
-        restoreHeadings.push(() => {
-          heading.innerHTML = originalMarkup;
-          if (previousLabel === null) heading.removeAttribute("aria-label");
-          else heading.setAttribute("aria-label", previousLabel);
-        });
-      });
 
 
-    }, scope);
+    }, section);
 
     return () => {
       context.revert();
-      restoreHeadings.reverse().forEach((restore) => restore());
       section.classList.remove("motion-enabled");
     };
   }, []);
