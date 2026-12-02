@@ -5,7 +5,8 @@ import siteConfig from "../../site-config.json";
 import { formatClock, formatMetric } from "../lib/typing";
 
 import { routes, type RouteInfo } from "../data/siteRoutes";
-export { routes, type RouteInfo } from "../data/siteRoutes";
+export { routes };
+export type { RouteInfo };
 export type SavedMistake = { expected: string; actual: string; index: number };
 export type SavedSession = {
   date: string; route: string; language: Language; durationSeconds: number; wpm: number;
