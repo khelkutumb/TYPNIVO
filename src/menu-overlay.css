@@ -72,3 +72,63 @@
 @media(prefers-reduced-motion:reduce){
   .pill-toggle-mark i,.pill-menu-label,.pill-menu-arrow,.pill-menu-resource{transition:none}
 }
+
+/* Full-site menu: available at every viewport size. */
+.pill-nav-desktop{display:none!important}
+.pill-nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill-mobile-toggle{display:inline-flex!important}
+.pill-nav-mobile{top:58px!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important;z-index:70!important;padding:0!important}
+.pill-menu-content{grid-template-columns:minmax(220px,.78fr) minmax(0,1.72fr);align-content:start;gap:28px clamp(24px,4vw,54px);padding-top:clamp(26px,4vh,44px)}
+.pill-menu-intro{grid-column:1/-1}
+.pill-menu-main{min-width:0}
+.pill-menu-main .pill-menu-eyebrow{margin-bottom:10px}
+.pill-menu-main-links{grid-template-columns:1fr;column-gap:0}
+.pill-menu-link{min-height:54px}
+.pill-menu-label{font-size:clamp(18px,1.8vw,23px)}
+.pill-menu-directory{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;min-width:0}
+.pill-menu-directory-group{min-width:0}
+.pill-menu-directory-group>.pill-menu-eyebrow{min-height:28px;margin-bottom:8px}
+.pill-menu-directory-links{display:grid;gap:0}
+.pill-directory-link{display:flex;min-height:35px;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.35;text-decoration:none}
+.pill-directory-link:hover,.pill-directory-link:focus-visible,.pill-directory-link[aria-current=page]{color:var(--accent-amber)}
+.pill-directory-link span:last-child{flex:none;color:var(--muted)}
+.pill-menu-note{grid-column:1/-1}
+.pill-menu-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){
+  .pill-menu-content{grid-template-columns:1fr;gap:22px;padding:30px 24px 28px}
+  .pill-menu-main-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .pill-menu-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .pill-menu-intro{grid-column:auto}
+  .pill-menu-note{grid-column:auto}
+}
+@media(max-width:680px){
+  .pill-nav-mobile{top:58px!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important}
+  .pill-menu-content{gap:20px;padding:25px 20px 24px}
+  .pill-menu-main-links{grid-template-columns:1fr}
+  .pill-menu-directory{grid-template-columns:1fr;gap:18px}
+  .pill-menu-directory-group>.pill-menu-eyebrow{min-height:0}
+  .pill-directory-link{min-height:39px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pill-menu-layer{transform:none}
+}
+
+/* Homepage practice routine section. */
+.home-routine{max-width:1124px;margin:0 auto;padding:68px 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,84px);border-top:1px solid var(--line)}
+.home-routine-heading h2{margin:0;font-family:var(--font-heading);font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.08}
+.home-routine-heading h2 em{font-style:normal;color:var(--muted)}
+.home-routine-heading>p:not(.eyebrow){max-width:440px;margin:16px 0;color:var(--muted);font-size:13px;line-height:1.8}
+.home-routine-heading .text-link{margin-top:8px}
+.home-routine-steps{display:grid;align-content:start}
+.home-routine-steps article{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;padding:17px 0;border-top:1px solid var(--line)}
+.home-routine-steps article:first-child{border-top:0;padding-top:0}
+.home-routine-steps article>span{grid-row:1/3;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.home-routine-steps h3{margin:0;font-family:var(--font-heading);font-size:17px;letter-spacing:-.025em}
+.home-routine-steps p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.75}
+.pill-menu-subheading{margin-top:22px!important}
+@media(max-width:980px){.home-routine{margin:0 24px;grid-template-columns:1fr;gap:28px;padding:50px 0}}
+@media(max-width:680px){.home-routine{margin:0 20px;padding:42px 0}.home-routine-steps article{grid-template-columns:28px minmax(0,1fr)}}
+
+.footer-grid-minimal{grid-template-columns:minmax(0,1fr)}
+.footer-grid-minimal .footer-brand p{max-width:600px}
+.footer-grid-minimal .footer-menu-hint{font-size:11px}
