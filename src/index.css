@@ -627,6 +627,7 @@ body { font-size: 16px; line-height: 1.68; }
   --solid: #2563eb;
   --solid-text: #ffffff;
   --accent: #f59e0b;
+  --accent-text: #92400e;
   --accent-soft: #fff7e6;
   --good: #16a34a;
   --bad: #dc2626;
@@ -655,6 +656,7 @@ body { font-size: 16px; line-height: 1.68; }
   --solid: #3b82f6;
   --solid-text: #ffffff;
   --accent: #fbbf24;
+  --accent-text: #fcd34d;
   --accent-soft: #3b321d;
   --good: #86efac;
   --bad: #fca5a5;
@@ -894,4 +896,21 @@ body, .site-header, .site-footer, .record-card, .feature-card, .help-card,
 .home-language-search small, .language-picker small, .input-hint,
 .primary-nav a, .hero-start-panel .panel-topline {
   font-size: 12px;
+}
+
+/* Amber is decorative; use a darker companion shade wherever it becomes text. */
+.brand-mark { background: var(--accent-text); color: #fff; }
+.card-arrow, .challenge-tag, .challenge-card > span:last-child,
+.hero-note-icon, .falling-word, .drill-target strong,
+.legend-accuracy { color: var(--accent-text); }
+.chart-line-wpm { stroke: var(--solid); }
+.chart-dot-wpm { fill: var(--solid); }
+.legend-wpm { color: var(--solid); }
+.chart-line-accuracy { stroke: var(--accent); }
+.chart-dot-accuracy { fill: var(--accent); }
+.challenge-card-dark .challenge-tag,
+.challenge-card-dark > span:last-child { color: #fcd34d; }
+.practice-custom-text { width: 100%; margin: 0 0 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .falling-word, .route-enter, .result-panel, .button[aria-busy="true"]::after { animation: none !important; }
 }
