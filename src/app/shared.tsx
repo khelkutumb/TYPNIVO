@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import PillNav from "../components/PillNav";
 import { languageOptions, type Language } from "../lib/content";
 import siteConfig from "../../site-config.json";
 import { formatClock, formatMetric } from "../lib/typing";
@@ -62,21 +63,9 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   });
 }
 export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeToggle: () => void }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
-  return (
-    <header className="site-header">
-      <div className="nav-shell">
-        <Link to="/" className="brand" aria-label="Typnivo home" onClick={closeMenu}><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
-        <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
-        <nav id="primary-navigation" className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
-          <Link to="/typing-test" onClick={closeMenu}>Test</Link><Link to="/practice" onClick={closeMenu}>Practice</Link><Link to="/lessons" onClick={closeMenu}>Lessons</Link><Link to="/games" onClick={closeMenu}>Games</Link><Link to="/mouse-practice" onClick={closeMenu}>Mouse</Link><Link to="/exam-practice" onClick={closeMenu}>Exam Practice</Link><Link to="/my-progress" onClick={closeMenu}>Progress</Link>
-        </nav>
-        <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}><span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span><span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span></button>
-      </div>
-    </header>
-  );
+  return <PillNav theme={theme} onThemeToggle={onThemeToggle} />;
 }
+
 export function Footer() {
   return (
     <footer className="site-footer">
