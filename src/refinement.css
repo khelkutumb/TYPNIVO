@@ -154,3 +154,11 @@ body { font-size: 16px; line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .mouse-target, .button, .feature-card, .challenge-card { transition: none; }
 }
+
+.exam-question-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.exam-question-nav button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--ink); font-size: 12px; font-weight: 650; cursor: pointer; }
+.exam-question-nav button.is-answered { border-color: var(--strong-line); background: var(--surface-soft); }
+.exam-question-nav button.is-current { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.dark .exam-question-nav button { background: #080808; color: #ffffff; }
+.dark .exam-question-nav button.is-answered { background: #171717; border-color: #777777; }
+.dark .exam-question-nav button.is-current { border-color: #ffffff; box-shadow: inset 0 0 0 1px #ffffff; }
