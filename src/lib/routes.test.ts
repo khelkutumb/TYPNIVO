@@ -1,6 +1,9 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import routes from "../../site-routes.json";
+import sitemapXml from "../../public/sitemap.xml?raw";
+import robotsTxt from "../../public/robots.txt?raw";
+import indexHtml from "../../index.html?raw";
+import prerenderScript from "../../scripts/prerender.mjs?raw";
 
 const originalPaths = [
   "/", "/typing-test", "/typing-test/english", "/typing-test/hindi",
@@ -47,7 +50,7 @@ describe("site route registry", () => {
   });
 
   it("keeps the committed XML sitemap in sync with every registered route", () => {
-    const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
+    const xml = sitemapXml;
     const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
     const expected = routes.map((route) => "https://typnivo.pages.dev" + route.path);
     expect(locations).toHaveLength(routes.length);
@@ -57,15 +60,15 @@ describe("site route registry", () => {
   });
 
   it("points crawlers to the XML sitemap", () => {
-    const robots = readFileSync(new URL("../../public/robots.txt", import.meta.url), "utf8");
+    const robots = robotsTxt;
     expect(robots).toContain("User-agent: *");
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Sitemap: https://typnivo.pages.dev/sitemap.xml");
   });
 
   it("includes route-specific Twitter title and description metadata during prerender", () => {
-    const shell = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
-    const prerender = readFileSync(new URL("../../scripts/prerender.mjs", import.meta.url), "utf8");
+    const shell = indexHtml;
+    const prerender = prerenderScript;
     expect(shell).toContain('name="twitter:title"');
     expect(shell).toContain('name="twitter:description"');
     expect(prerender).toContain('name="twitter:title"');
