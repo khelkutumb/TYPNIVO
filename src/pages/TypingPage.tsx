@@ -61,7 +61,7 @@ function TypingWorkspace({
   const targetUnits = useMemo(() => splitGraphemes(target), [target]);
   const durationSeconds = durationChoice === "custom" ? customMinutes * 60 : Number(durationChoice);
   const [value, setValue] = useState("");
-  const [status, setStatus] = useState<"idle" | "running" | "complete">("idle");
+  const [status, setStatus] = useState<"idle" | "running" | "paused" | "complete">("idle");
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -176,6 +176,19 @@ function TypingWorkspace({
     window.requestAnimationFrame(() => inputRef.current?.focus());
   }
 
+  function pauseTest(): void {
+    if (status !== "running" || startedAt === null) return;
+    setElapsedMs(Math.min(Date.now() - startedAt, durationSeconds * 1000));
+    setStatus("paused");
+  }
+
+  function resumeTest(): void {
+    if (status !== "paused") return;
+    setStartedAt(Date.now() - elapsedMs);
+    setStatus("running");
+    window.requestAnimationFrame(() => inputRef.current?.focus());
+  }
+
   function preventPasteShortcut(event: KeyboardEvent<HTMLTextAreaElement>): void {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "v") event.preventDefault();
     if (event.shiftKey && event.key === "Insert") event.preventDefault();
@@ -246,14 +259,14 @@ function TypingWorkspace({
 
       {status !== "idle" ? <>
         <div className="test-dashboard">
-          <div className="timer-panel"><span className="stat-label">{status === "complete" ? "TIME USED" : "TIME REMAINING"}</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? elapsedMs / 1000 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
+          <div className="timer-panel"><span className="stat-label">{status === "complete" ? "TIME USED" : status === "paused" ? "TIME PAUSED" : "TIME REMAINING"}</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? elapsedMs / 1000 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
           <div className="live-stat"><span className="stat-label">WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong><span>Words per minute</span></div>
           <div className="live-stat"><span className="stat-label">ACCURACY</span><strong>{formatMetric(metrics.accuracy)}%</strong><span>Correct characters</span></div>
         </div>
       </> : null}
 
       <div className="passage-panel">
-        <div className="passage-heading"><span>PASSAGE</span><span>{targetUnits.length} characters</span>{status === "running" ? <button className="button button-secondary passage-restart" type="button" onClick={resetTest}>Restart</button> : null}</div>
+        <div className="passage-heading"><span>PASSAGE</span><span>{targetUnits.length} characters</span>{status === "running" ? <div className="passage-actions"><button className="button button-secondary" type="button" onClick={pauseTest}>Pause</button><button className="button button-secondary passage-restart" type="button" onClick={resetTest}>Restart</button></div> : status === "paused" ? <div className="passage-actions"><button className="button button-primary" type="button" onClick={resumeTest}>Resume</button><button className="button button-secondary passage-restart" type="button" onClick={resetTest}>Restart</button></div> : null}</div>
         <div className={language === "en" ? "target-text" : "target-text unicode-text"} aria-label="Text to type">
           {targetUnits.map((character, index) => {
             const isTyped = index < typedUnits.length;
@@ -279,7 +292,7 @@ function TypingWorkspace({
         onPaste={(event) => event.preventDefault()}
         onDrop={(event) => event.preventDefault()}
         onKeyDown={preventPasteShortcut}
-        placeholder={status === "complete" ? "This test has finished. Start a new attempt to continue." : "Type the passage to complete your timed test…"}
+        placeholder={status === "complete" ? "This test has finished. Start a new attempt to continue." : status === "paused" ? "Test paused. Resume when you are ready." : "Type the passage to complete your timed test…"}
         rows={5}
         spellCheck={false}
         autoCapitalize="off"
