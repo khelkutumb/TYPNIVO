@@ -1,18 +1,32 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { lessonGroups } from "../lib/content";
 import { PageIntro } from "../app/shared";
+import { getLessonProgressSummary, LESSON_PROGRESS_KEY, parseLessonProgress } from "../lib/lesson-progress";
 
 export function LessonsPage() {
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      setCompletedIds(parseLessonProgress(localStorage.getItem(LESSON_PROGRESS_KEY)).completedIds);
+    } catch { setCompletedIds([]); }
+  }, []);
+  const lessonProgress = getLessonProgressSummary({ completedIds, completedAt: {} });
+
   return (
     <>
       <PageIntro eyebrow="Guided practice" title="Typing practice lessons" description="Build good habits in small steps. Choose a level, practise a focused skill and use a timed test to review your progress." />
+      <section className="lessons-progress-card" aria-label="Your lesson progress">
+        <div className="lessons-progress-copy"><span className="eyebrow">YOUR LEARNING PATH</span><h2>{lessonProgress.completed} of {lessonProgress.total} lessons completed</h2><p>Finish the full passage with at least 85% accuracy to record a lesson as complete.</p></div>
+        <div className="lessons-progress-meter"><strong>{lessonProgress.percent}%</strong><div className="progress-track" role="progressbar" aria-label="Lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={lessonProgress.percent}><span style={{ width: lessonProgress.percent + "%" }} /></div><span>{lessonProgress.remaining} remaining</span></div>
+      </section>
       <div className="lesson-groups">
         {lessonGroups.map((group, groupIndex) => (
           <section className="lesson-group" key={group.level}>
             <div className="lesson-group-intro"><span>LEVEL 0{groupIndex + 1}</span><h2>{group.level}</h2><p>{group.description}</p></div>
             <div className="lesson-list">
               {group.lessons.map((lesson, lessonIndex) => (
-                <article className="lesson-row" key={lesson.title}><div className="lesson-number">{String(lessonIndex + 1).padStart(2, "0")}</div><div><h3>{lesson.title}</h3><p>{lesson.detail}</p></div><Link className="text-link" to={"/typing-test/english?kind=" + lesson.kind}>Practise →</Link></article>
+                <article className={"lesson-row" + (completedIds.includes(lesson.id) ? " is-complete" : "")} key={lesson.id}><div className="lesson-number">{String(lessonIndex + 1).padStart(2, "0")}</div><div className="lesson-row-copy"><div className="lesson-row-title"><h3>{lesson.title}</h3>{completedIds.includes(lesson.id) ? <span className="lesson-complete-label">COMPLETED</span> : null}</div><p>{lesson.detail}</p></div><Link className="text-link" to={"/typing-test/english?kind=" + lesson.kind + "&lesson=" + lesson.id}>{completedIds.includes(lesson.id) ? "Practise again →" : "Start lesson →"}</Link></article>
               ))}
             </div>
           </section>
