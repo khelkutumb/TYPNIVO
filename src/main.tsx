@@ -8,6 +8,7 @@ import "./editorial-theme.css";
 import "./menu-overlay.css";
 import "./interface-polish.css";
 import "./typnivo-quality-pass.css";
+import "./typography-system.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
