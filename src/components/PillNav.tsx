@@ -1,30 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Link, useLocation } from "react-router-dom";
-import { routes } from "../data/siteRoutes";
 
 type PillNavProps = { theme: "light" | "dark"; onThemeToggle: () => void };
 const items = [
+  { label: "Home", href: "/" },
   { label: "Test", href: "/typing-test" },
   { label: "Practice", href: "/typing-practice" },
   { label: "Lessons", href: "/lessons" },
   { label: "Games", href: "/games" },
-  { label: "Mouse", href: "/mouse-practice" },
+  { label: "Mouse practice", href: "/mouse-practice" },
   { label: "Exam prep", href: "/exam-practice" },
   { label: "Progress", href: "/my-progress" }
 ];
-const languageLinks = routes
-  .filter((route) => route.path.startsWith("/typing-test/"))
-  .map((route) => ({ label: route.heading.replace(/ typing (test|practice)( online)?$/iu, ""), href: route.path }));
-const guideLinks = routes
-  .filter((route) => ["/tools/speed-calculator", "/tools/accuracy-test", "/how-it-works", "/keyboard-guide", "/typing-speed-guide", "/typing-practice-plan", "/accessibility", "/about"].includes(route.path))
-  .map((route) => ({ label: route.heading, href: route.path }));
-const examTrackLinks = routes
-  .filter((route) => ["/practice/cpct", "/practice/ssc", "/practice/government-exams"].includes(route.path))
-  .map((route) => ({ label: route.heading, href: route.path }));
-const supportLinks = routes
-  .filter((route) => ["/help", "/contact", "/feedback", "/report-a-problem", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/disclaimer"].includes(route.path))
-  .map((route) => ({ label: route.heading, href: route.path }));
 
 export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,7 +20,9 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const location = useLocation();
-  const isActive = (href: string) => location.pathname === href || (href !== "/" && location.pathname.startsWith(href + "/"));
+  const isActive = (href: string) => href === "/"
+    ? location.pathname === "/"
+    : location.pathname === href || location.pathname.startsWith(href + "/");
 
   useLayoutEffect(() => {
     const menu = menuRef.current;
@@ -40,8 +30,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
     const context = gsap.context(() => {
       const layers = gsap.utils.toArray<HTMLElement>(".pill-menu-layer", menu);
       const intro = menu.querySelector<HTMLElement>(".pill-menu-intro");
-      const links = gsap.utils.toArray<HTMLElement>(".pill-menu-link, .pill-directory-link", menu);
-      const groups = gsap.utils.toArray<HTMLElement>(".pill-menu-directory-group", menu);
+      const links = gsap.utils.toArray<HTMLElement>(".pill-menu-link, .pill-menu-help-link", menu);
       const note = menu.querySelector<HTMLElement>(".pill-menu-note");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       gsap.set(menu, { autoAlpha: 0, pointerEvents: "none", clipPath: "inset(0 0 100% 0)" });
@@ -56,8 +45,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
         .to(menu, { clipPath: "inset(0 0 0% 0)", duration: reducedMotion ? 0 : 0.34, ease: "power3.inOut" }, 0)
         .to(layers, { yPercent: 0, duration: reducedMotion ? 0 : 0.68, stagger: reducedMotion ? 0 : 0.075, ease: "power4.out" }, 0);
       if (intro) timeline.fromTo(intro, { y: reducedMotion ? 0 : 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.42, ease: "power3.out" }, reducedMotion ? 0 : "-=0.24");
-      if (links.length) timeline.fromTo(links, { y: reducedMotion ? 0 : 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.34, stagger: reducedMotion ? 0 : 0.025, ease: "power3.out" }, reducedMotion ? 0 : "-=0.22");
-      if (groups.length) timeline.fromTo(groups, { y: reducedMotion ? 0 : 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.34, stagger: reducedMotion ? 0 : 0.07, ease: "power3.out" }, reducedMotion ? 0 : "-=0.18");
+      if (links.length) timeline.fromTo(links, { y: reducedMotion ? 0 : 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.34, stagger: reducedMotion ? 0 : 0.035, ease: "power3.out" }, reducedMotion ? 0 : "-=0.22");
       if (note) timeline.fromTo(note, { y: reducedMotion ? 0 : 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.3 }, reducedMotion ? 0 : "-=0.18");
       timelineRef.current = timeline;
     }, menu);
@@ -80,9 +68,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
         return;
       }
       if (event.key === "Tab") {
-        const focusableLinks = Array.from(
-          menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
-        );
+        const focusableLinks = Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []);
         const first = focusableLinks[0];
         const last = focusableLinks[focusableLinks.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -117,13 +103,6 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
       timelineRef.current?.play();
     }
   };
-  const renderDirectoryLinks = (links: { label: string; href: string }[]) => links.map((item) => (
-    <Link key={item.href} to={item.href} tabIndex={menuOpen ? 0 : -1}
-      className="pill-directory-link" onClick={closeMenu}
-      aria-current={isActive(item.href) ? "page" : undefined}>
-      <span>{item.label}</span><span aria-hidden="true">↗</span>
-    </Link>
-  ));
 
   return (
     <header className="site-header pill-site-header">
@@ -147,49 +126,36 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
         </div>
       </div>
       <nav ref={menuRef} id="pill-mobile-navigation" className="pill-nav-mobile"
-        aria-label="Full site navigation" aria-hidden={!menuOpen}>
+        aria-label="Main navigation" aria-hidden={!menuOpen}>
         <div className="pill-menu-layers" aria-hidden="true">
           <span className="pill-menu-layer pill-menu-layer-one" />
           <span className="pill-menu-layer pill-menu-layer-two" />
           <span className="pill-menu-layer pill-menu-layer-three" />
         </div>
-        <div className="pill-menu-content">
+        <div className="pill-menu-content pill-menu-content-compact">
           <div className="pill-menu-intro">
             <p className="pill-menu-eyebrow">TYPE / PRACTISE / IMPROVE</p>
-            <h2>Everything you need to move forward.</h2>
-            <p>Choose a focused tool, explore a language, learn a technique or find help. Your core practice tools are free and do not require an account.</p>
+            <h2>Find your next step.</h2>
+            <p>Everything essential, in one simple place. Choose a tool and get straight to practising.</p>
           </div>
-          <section className="pill-menu-main">
-            <p className="pill-menu-eyebrow">START A SESSION</p>
+          <section className="pill-menu-main" aria-label="Main destinations">
             <div className="pill-menu-main-links">
-              {items.map((item,index) => (
+              {items.map((item, index) => (
                 <Link key={item.href} to={item.href} tabIndex={menuOpen ? 0 : -1}
-                  className="pill-menu-link" onClick={closeMenu}
+                  className={"pill-menu-link" + (isActive(item.href) ? " is-active" : "")} onClick={closeMenu}
                   aria-current={isActive(item.href) ? "page" : undefined}>
-                  <span className="pill-menu-index">{String(index + 1).padStart(2,"0")}</span>
+                  <span className="pill-menu-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="pill-menu-label">{item.label}</span>
                   <span className="pill-menu-arrow" aria-hidden="true">↗</span>
                 </Link>
               ))}
             </div>
           </section>
-          <div className="pill-menu-directory">
-            <section className="pill-menu-directory-group pill-language-directory">
-              <p className="pill-menu-eyebrow">LANGUAGE TYPING TESTS</p>
-              <div className="pill-menu-directory-links">{renderDirectoryLinks(languageLinks)}</div>
-            </section>
-            <section className="pill-menu-directory-group">
-              <p className="pill-menu-eyebrow">GUIDES & TOOLS</p>
-              <div className="pill-menu-directory-links">{renderDirectoryLinks(guideLinks)}</div>
-            </section>
-            <section className="pill-menu-directory-group">
-              <p className="pill-menu-eyebrow">EXAM TYPING TRACKS</p>
-              <div className="pill-menu-directory-links">{renderDirectoryLinks(examTrackLinks)}</div>
-              <p className="pill-menu-eyebrow pill-menu-subheading">ABOUT, SUPPORT & POLICIES</p>
-              <div className="pill-menu-directory-links">{renderDirectoryLinks(supportLinks)}</div>
-            </section>
+          <div className="pill-menu-utility">
+            <Link className="pill-menu-help-link" to="/help" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}
+              aria-current={isActive("/help") ? "page" : undefined}>Help centre <span aria-hidden="true">↗</span></Link>
+            <p className="pill-menu-note">Free to use · No account needed · Your practice history stays on this device</p>
           </div>
-          <p className="pill-menu-note">Free to use · No account needed · Practice history stays on this device · Explore the menu to find every tool and guide.</p>
         </div>
       </nav>
     </header>
