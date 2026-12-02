@@ -60,7 +60,7 @@ export default function ExamQuestionSolver() {
         <div className="exam-selected-level"><span>LEVEL</span><strong>{gradeBands.find((item) => item.value === band)?.label}</strong><small>{questions.length} questions in this practice pool</small></div>
       </div>
       {question ? <div className="solver-question">
-        <div className="exam-question-meta"><span>QUESTION {(index % questions.length) + 1} OF {questions.length}</span><span>{question.subject}</span></div>
+        <div className="exam-question-meta"><span>QUESTION {(index % questions.length) + 1} OF {questions.length}</span><span>{question.subject}</span><span>{(question.difficulty ?? "easy").toUpperCase()}</span></div>
         <h3>{question.question}</h3>
         <ExamScratchpad />
         <div className="exam-options" role="group" aria-label="Choose your answer">
