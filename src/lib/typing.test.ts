@@ -30,6 +30,28 @@ describe("typing metrics", () => {
     expect(clusters.length).toBeLessThan(Array.from("नमस्ते").length + 1);
   });
 
+  it("treats a joined emoji sequence as one grapheme", () => {
+    const emoji = "👩‍💻";
+    expect(splitGraphemes(emoji)).toEqual([emoji]);
+    const result = calculateTypingMetrics(emoji + "a", emoji, 60_000);
+    expect(result.correctCharacters).toBe(1);
+    expect(result.typedCharacters).toBe(1);
+  });
+
+  it("compares Devanagari grapheme clusters as complete units", () => {
+    const text = "नमस्ते";
+    const result = calculateTypingMetrics(text, text, 60_000);
+    expect(result.correctCharacters).toBe(splitGraphemes(text).length);
+    expect(result.accuracy).toBe(100);
+  });
+
+  it("keeps zero-duration metrics finite for non-empty input", () => {
+    const result = calculateTypingMetrics("abc", "abc", 0);
+    expect(Number.isFinite(result.wordsPerMinute)).toBe(true);
+    expect(Number.isFinite(result.charactersPerMinute)).toBe(true);
+    expect(result.accuracy).toBe(100);
+  });
+
   it("formats remaining time consistently", () => {
     expect(formatClock(65)).toBe("01:05");
     expect(formatClock(0)).toBe("00:00");
