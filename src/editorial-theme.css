@@ -853,7 +853,7 @@ p { text-wrap: pretty; }
 
 
 /* Homepage refinement: a clear scroll invitation and a single navigation menu. */
-.home-portal { min-height: 185svh; }
+.home-portal { min-height: 145svh; }
 .portal-scroll-cue {
   position: absolute; z-index: 9; right: clamp(20px, 4vw, 54px); bottom: 52px;
   display: flex; align-items: center; gap: 11px; color: rgba(237,231,220,.92);
