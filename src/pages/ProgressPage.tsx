@@ -4,6 +4,7 @@ import { languageOptions } from "../lib/content";
 import { HISTORY_KEY, BEST_KEY, EXAM_HISTORY_KEY } from "../lib/site";
 import { formatClock, formatMetric } from "../lib/typing";
 import type { SavedSession, ExamAttempt } from "../types/site";
+import PageIntro from "../components/PageIntro";
 export default function MyProgressPage() {
   const [sessions, setSessions] = useState<SavedSession[]>([]);
   const [examAttempts, setExamAttempts] = useState<ExamAttempt[]>([]);
