@@ -39,6 +39,24 @@ export default function PortalHero() {
         .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0)
         .fromTo(".portal-copy", { y: 0 }, { y: -28, ease: "none" }, 0);
 
+      // The hero copy appears to fall away onto the next section as the visitor scrolls.
+      // Scrubbing makes the motion fully reversible when scrolling upward.
+      gsap.to(".gravity-hero-text", {
+        y: 150,
+        rotation: 8,
+        opacity: 0,
+        stagger: 0.045,
+        transformOrigin: "left bottom",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#practice-paths",
+          start: "top bottom",
+          end: "top 24%",
+          scrub: 0.65,
+          invalidateOnRefresh: true
+        }
+      });
+
     }, scope);
 
     return () => {
@@ -69,13 +87,13 @@ export default function PortalHero() {
         </div>
 
         <div className="portal-copy">
-          <p className="eyebrow">TYPE WITH CONFIDENCE</p>
-          <h1 id="home-title">Find your rhythm.<br /><span>Build your speed.</span></h1>
-          <p className="hero-lede">Free typing tests and focused practice in 17 languages. Start with a short test, then use your results to decide what to work on next.</p>
-          <div className="hero-actions">
+          <p className="eyebrow gravity-hero-text">TYPE WITH CONFIDENCE</p>
+          <h1 id="home-title" className="gravity-hero-text">Find your rhythm.<br /><span>Build your speed.</span></h1>
+          <p className="hero-lede gravity-hero-text">Free typing tests and focused practice in 17 languages. Start with a short test, then use your results to decide what to work on next.</p>
+          <div className="hero-actions gravity-hero-text">
             <a className="button button-primary" href="#practice-paths">EXPLORE TOOLS <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="hero-proof"><span>FREE</span><span>17 LANGUAGES</span><span>NO ACCOUNT NEEDED</span></div>
+          <div className="hero-proof gravity-hero-text"><span>FREE</span><span>17 LANGUAGES</span><span>NO ACCOUNT NEEDED</span></div>
         </div>
 
         <div className="portal-meta portal-meta-bottom">
