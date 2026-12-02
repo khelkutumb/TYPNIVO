@@ -80,7 +80,6 @@ export default function PortalHero() {
 
         <div className="portal-meta portal-meta-bottom">
           <span>ENGLISH · HINDI · 15 MORE</span>
-          <span>SCROLL TO EXPLORE <i aria-hidden="true">↓</i></span>
         </div>
         <a className="portal-scroll-cue" href="#practice-paths" aria-label="Scroll down to explore Typnivo">
           <span className="portal-scroll-cue-line" aria-hidden="true" />
