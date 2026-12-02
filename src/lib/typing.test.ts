@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateTypingMetrics, formatClock, getCharacterErrorSummary, splitGraphemes } from "./typing";
+import { calculateTypingMetrics, formatClock, getCharacterErrorSummary, splitGraphemes, splitGraphemesFallback } from "./typing";
 
 describe("typing metrics", () => {
   it("calculates WPM and CPM from correct characters", () => {
@@ -30,9 +30,16 @@ describe("typing metrics", () => {
     expect(clusters.length).toBeLessThan(Array.from("नमस्ते").length + 1);
   });
 
+  it("keeps combining marks, Indic conjuncts and joined emoji intact in the fallback", () => {
+    expect(splitGraphemesFallback("e\\u0301")).toEqual(["e\\u0301"]);
+    expect(splitGraphemesFallback("क्ष")).toEqual(["क्ष"]);
+    expect(splitGraphemesFallback("👩🏽‍💻")).toEqual(["👩🏽‍💻"]);
+    expect(splitGraphemesFallback("🇮🇳")).toEqual(["🇮🇳"]);
+  });
+
   it("summarises the target characters that caused typing errors", () => {
     expect(getCharacterErrorSummary("banana", "bxnaxa")).toEqual([
-      { character: "a", count: 2 },
+      { character: "a", count: 1 },
       { character: "n", count: 1 }
     ]);
   });
