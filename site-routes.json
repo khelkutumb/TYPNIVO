@@ -1,19 +1,287 @@
 [
-  {"path":"/","kind":"home","title":"Typnivo — Free Online Typing Test and Practice","description":"Take a free online typing test, practise English and Hindi, improve accuracy and prepare for Indian typing examinations. No account required.","heading":"Make every keystroke count.","subheading":"A calm, distraction-free place to build typing speed, accuracy and confidence."},
-  {"path":"/typing-test","kind":"typing","language":"en","title":"Free Online Typing Test — WPM, CPM and Accuracy | Typnivo","description":"Measure typing speed, characters per minute and accuracy with a free timed online typing test. Choose your duration and difficulty.","heading":"Online typing test","subheading":"Choose your time, practise at your pace and get a clear result."},
-  {"path":"/typing-test/english","kind":"typing","language":"en","title":"English Typing Test Online — Free WPM Test | Typnivo","description":"Test your English typing speed and accuracy for 1 to 15 minutes. Practise sentences, paragraphs, numbers and punctuation for free.","heading":"English typing test","subheading":"Build steady speed and accuracy with English passages and timed practice."},
-  {"path":"/typing-test/hindi","kind":"typing","language":"hi","title":"Hindi Typing Test Online — Free Devanagari Practice | Typnivo","description":"Practise Hindi typing in Unicode Devanagari, measure speed and accuracy, and build confidence with free timed Hindi typing tests.","heading":"Hindi typing test","subheading":"Practise Hindi Unicode text using the keyboard or IME configured on your device."},
-  {"path":"/typing-test/hindi-mangal","kind":"typing","language":"hi","layoutName":"Mangal / Unicode","title":"Hindi Mangal Typing Test — Unicode Devanagari Practice | Typnivo","description":"Practise Hindi Unicode typing for Mangal-font workflows. Use your configured Hindi keyboard or IME and measure speed and accuracy.","heading":"Hindi Mangal typing practice","subheading":"Unicode Devanagari practice for Mangal-font workflows."},
-  {"path":"/typing-test/hindi-remington","kind":"typing","language":"hi","layoutName":"Remington","title":"Hindi Remington Typing Practice — Free Online Test | Typnivo","description":"Practise Hindi passages for Remington-style keyboard workflows. Configure the matching system layout first, then measure your typing performance.","heading":"Hindi Remington typing practice","subheading":"Use the Remington variant configured on your device and practise with Unicode Hindi passages."},
-  {"path":"/practice/cpct","kind":"typing","language":"hi","mode":"exam","title":"CPCT Typing Practice — Hindi and English Mock Tests | Typnivo","description":"Prepare with CPCT-oriented Hindi and English typing practice, timed passages and transparent WPM and accuracy results. Independent practice simulation.","heading":"CPCT typing practice","subheading":"Build exam-day consistency with timed Hindi and English practice simulations."},
-  {"path":"/practice/ssc","kind":"typing","language":"en","mode":"exam","title":"SSC Typing Practice — English Typing Test | Typnivo","description":"Practise English typing with timed SSC-oriented passages, speed and accuracy tracking. An independent preparation tool, not official SSC software.","heading":"SSC typing practice","subheading":"Practise sustained English typing with a calm, timed examination-style workspace."},
-  {"path":"/practice/government-exams","kind":"typing","language":"en","mode":"exam","title":"Government Exam Typing Practice — Free Mock Tests | Typnivo","description":"Prepare for government recruitment typing tests with English and Hindi passages, configurable durations and detailed performance results.","heading":"Government exam typing practice","subheading":"Flexible typing practice for competitive examinations across India."},
-  {"path":"/tools/speed-calculator","kind":"speed","title":"Typing Speed Calculator — WPM and CPM | Typnivo","description":"Calculate typing speed in words per minute and characters per minute, with optional error adjustment and accuracy.","heading":"Typing speed calculator","subheading":"Turn a measured character count and time into a clear typing-speed estimate."},
-  {"path":"/tools/accuracy-test","kind":"typing","language":"en","title":"Typing Accuracy Test — Measure Your Accuracy | Typnivo","description":"Take a free typing accuracy test and see correct characters, errors, accuracy percentage and typing speed.","heading":"Typing accuracy test","subheading":"Slow down, type carefully and see where your accuracy stands."},
-  {"path":"/lessons","kind":"lessons","title":"Typing Lessons — Beginner to Advanced Practice | Typnivo","description":"Build typing fundamentals with beginner, intermediate and advanced lessons for words, sentences, punctuation and numbers.","heading":"Typing practice lessons","subheading":"A simple path from accurate fundamentals to confident, fluent typing."},
-  {"path":"/about","kind":"about","title":"About Typnivo — Free Typing Practice for Everyone","description":"Learn about Typnivo's goal to make useful, accessible typing practice available without mandatory registration.","heading":"About Typnivo","subheading":"Useful typing practice should be simple, accessible and open to everyone."},
-  {"path":"/contact","kind":"contact","title":"Contact Typnivo — Feedback and Support","description":"Share feedback, report an issue or request an improvement for the Typnivo typing practice platform.","heading":"Contact and feedback","subheading":"Help improve the practice experience by reporting a problem or sharing a suggestion."},
-  {"path":"/privacy-policy","kind":"privacy","title":"Privacy Policy | Typnivo","description":"Read how Typnivo handles typing text, local preferences, anonymous session history and website hosting data.","heading":"Privacy policy","subheading":"Your typing text stays in your browser during normal practice."},
-  {"path":"/terms-and-conditions","kind":"terms","title":"Terms and Conditions | Typnivo","description":"Review the terms for using Typnivo's free typing tests, learning tools and examination practice simulations.","heading":"Terms and conditions","subheading":"The rules that apply when you use Typnivo."},
-  {"path":"/disclaimer","kind":"disclaimer","title":"Typing Practice and Exam Disclaimer | Typnivo","description":"Important information about typing calculations, examination simulations, keyboard layouts and unofficial preparation material.","heading":"Disclaimer","subheading":"Understand what Typnivo measures and what its practice simulations do not represent."}
+  {
+    "path": "/",
+    "kind": "home",
+    "title": "Typnivo — Free Online Typing Test and Practice",
+    "description": "Take a free online typing test, practise English and Hindi, improve accuracy and prepare for Indian typing examinations. No account required.",
+    "heading": "Make every keystroke count.",
+    "subheading": "A calm, distraction-free place to build typing speed, accuracy and confidence."
+  },
+  {
+    "path": "/typing-test",
+    "kind": "typing",
+    "language": "en",
+    "title": "Free Online Typing Test — WPM, CPM and Accuracy | Typnivo",
+    "description": "Measure typing speed, characters per minute and accuracy with a free timed online typing test. Choose your duration and difficulty.",
+    "heading": "Online typing test",
+    "subheading": "Choose your time, practise at your pace and get a clear result."
+  },
+  {
+    "path": "/typing-test/english",
+    "kind": "typing",
+    "language": "en",
+    "title": "English Typing Test Online — Free WPM Test | Typnivo",
+    "description": "Test your English typing speed and accuracy for 1 to 15 minutes. Practise sentences, paragraphs, numbers and punctuation for free.",
+    "heading": "English typing test",
+    "subheading": "Build steady speed and accuracy with English passages and timed practice."
+  },
+  {
+    "path": "/typing-test/hindi",
+    "kind": "typing",
+    "language": "hi",
+    "title": "Hindi Typing Test Online — Free Devanagari Practice | Typnivo",
+    "description": "Practise Hindi typing in Unicode Devanagari, measure speed and accuracy, and build confidence with free timed Hindi typing tests.",
+    "heading": "Hindi typing test",
+    "subheading": "Practise Hindi Unicode text using the keyboard or IME configured on your device."
+  },
+  {
+    "path": "/typing-test/hindi-mangal",
+    "kind": "typing",
+    "language": "hi",
+    "layoutName": "Mangal / Unicode",
+    "title": "Hindi Mangal Typing Test — Unicode Devanagari Practice | Typnivo",
+    "description": "Practise Hindi Unicode typing for Mangal-font workflows. Use your configured Hindi keyboard or IME and measure speed and accuracy.",
+    "heading": "Hindi Mangal typing practice",
+    "subheading": "Unicode Devanagari practice for Mangal-font workflows."
+  },
+  {
+    "path": "/typing-test/hindi-remington",
+    "kind": "typing",
+    "language": "hi",
+    "layoutName": "Remington",
+    "title": "Hindi Remington Typing Practice — Free Online Test | Typnivo",
+    "description": "Practise Hindi passages for Remington-style keyboard workflows. Configure the matching system layout first, then measure your typing performance.",
+    "heading": "Hindi Remington typing practice",
+    "subheading": "Use the Remington variant configured on your device and practise with Unicode Hindi passages."
+  },
+  {
+    "path": "/practice/cpct",
+    "kind": "typing",
+    "language": "hi",
+    "mode": "exam",
+    "title": "CPCT Typing Practice — Hindi and English Mock Tests | Typnivo",
+    "description": "Prepare with CPCT-oriented Hindi and English typing practice, timed passages and transparent WPM and accuracy results. Independent practice simulation.",
+    "heading": "CPCT typing practice",
+    "subheading": "Build exam-day consistency with timed Hindi and English practice simulations."
+  },
+  {
+    "path": "/practice/ssc",
+    "kind": "typing",
+    "language": "en",
+    "mode": "exam",
+    "title": "SSC Typing Practice — English Typing Test | Typnivo",
+    "description": "Practise English typing with timed SSC-oriented passages, speed and accuracy tracking. An independent preparation tool, not official SSC software.",
+    "heading": "SSC typing practice",
+    "subheading": "Practise sustained English typing with a calm, timed examination-style workspace."
+  },
+  {
+    "path": "/practice/government-exams",
+    "kind": "typing",
+    "language": "en",
+    "mode": "exam",
+    "title": "Government Exam Typing Practice — Free Mock Tests | Typnivo",
+    "description": "Prepare for government recruitment typing tests with English and Hindi passages, configurable durations and detailed performance results.",
+    "heading": "Government exam typing practice",
+    "subheading": "Flexible typing practice for competitive examinations across India."
+  },
+  {
+    "path": "/tools/speed-calculator",
+    "kind": "speed",
+    "title": "Typing Speed Calculator — WPM and CPM | Typnivo",
+    "description": "Calculate typing speed in words per minute and characters per minute, with optional error adjustment and accuracy.",
+    "heading": "Typing speed calculator",
+    "subheading": "Turn a measured character count and time into a clear typing-speed estimate."
+  },
+  {
+    "path": "/tools/accuracy-test",
+    "kind": "typing",
+    "language": "en",
+    "title": "Typing Accuracy Test — Measure Your Accuracy | Typnivo",
+    "description": "Take a free typing accuracy test and see correct characters, errors, accuracy percentage and typing speed.",
+    "heading": "Typing accuracy test",
+    "subheading": "Slow down, type carefully and see where your accuracy stands."
+  },
+  {
+    "path": "/lessons",
+    "kind": "lessons",
+    "title": "Typing Lessons — Beginner to Advanced Practice | Typnivo",
+    "description": "Build typing fundamentals with beginner, intermediate and advanced lessons for words, sentences, punctuation and numbers.",
+    "heading": "Typing practice lessons",
+    "subheading": "A simple path from accurate fundamentals to confident, fluent typing."
+  },
+  {
+    "path": "/about",
+    "kind": "about",
+    "title": "About Typnivo — Free Typing Practice for Everyone",
+    "description": "Learn about Typnivo's goal to make useful, accessible typing practice available without mandatory registration.",
+    "heading": "About Typnivo",
+    "subheading": "Useful typing practice should be simple, accessible and open to everyone."
+  },
+  {
+    "path": "/contact",
+    "kind": "contact",
+    "title": "Contact Typnivo — Feedback and Support",
+    "description": "Share feedback, report an issue or request an improvement for the Typnivo typing practice platform.",
+    "heading": "Contact and feedback",
+    "subheading": "Help improve the practice experience by reporting a problem or sharing a suggestion."
+  },
+  {
+    "path": "/privacy-policy",
+    "kind": "privacy",
+    "title": "Privacy Policy | Typnivo",
+    "description": "Read how Typnivo handles typing text, local preferences, anonymous session history and website hosting data.",
+    "heading": "Privacy policy",
+    "subheading": "Your typing text stays in your browser during normal practice."
+  },
+  {
+    "path": "/terms-and-conditions",
+    "kind": "terms",
+    "title": "Terms and Conditions | Typnivo",
+    "description": "Review the terms for using Typnivo's free typing tests, learning tools and examination practice simulations.",
+    "heading": "Terms and conditions",
+    "subheading": "The rules that apply when you use Typnivo."
+  },
+  {
+    "path": "/disclaimer",
+    "kind": "disclaimer",
+    "title": "Typing Practice and Exam Disclaimer | Typnivo",
+    "description": "Important information about typing calculations, examination simulations, keyboard layouts and unofficial preparation material.",
+    "heading": "Disclaimer",
+    "subheading": "Understand what Typnivo measures and what its practice simulations do not represent."
+  },
+  {
+    "path": "/typing-test/kannada",
+    "kind": "typing",
+    "language": "kn",
+    "title": "Kannada Typing Test Online — Free Kannada Practice | Typnivo",
+    "description": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method.",
+    "heading": "Kannada Typing Test Online",
+    "subheading": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method."
+  },
+  {
+    "path": "/typing-test/tamil",
+    "kind": "typing",
+    "language": "ta",
+    "title": "Tamil Typing Test Online — Free Tamil Practice | Typnivo",
+    "description": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking.",
+    "heading": "Tamil Typing Test Online",
+    "subheading": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/telugu",
+    "kind": "typing",
+    "language": "te",
+    "title": "Telugu Typing Test Online — Free Telugu Practice | Typnivo",
+    "description": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking.",
+    "heading": "Telugu Typing Test Online",
+    "subheading": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/malayalam",
+    "kind": "typing",
+    "language": "ml",
+    "title": "Malayalam Typing Test Online — Free Malayalam Practice | Typnivo",
+    "description": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking.",
+    "heading": "Malayalam Typing Test Online",
+    "subheading": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/bengali",
+    "kind": "typing",
+    "language": "bn",
+    "title": "Bengali Typing Test Online — Free Bengali Practice | Typnivo",
+    "description": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking.",
+    "heading": "Bengali Typing Test Online",
+    "subheading": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/marathi",
+    "kind": "typing",
+    "language": "mr",
+    "title": "Marathi Typing Test Online — Free Marathi Practice | Typnivo",
+    "description": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking.",
+    "heading": "Marathi Typing Test Online",
+    "subheading": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/gujarati",
+    "kind": "typing",
+    "language": "gu",
+    "title": "Gujarati Typing Test Online — Free Gujarati Practice | Typnivo",
+    "description": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking.",
+    "heading": "Gujarati Typing Test Online",
+    "subheading": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/punjabi",
+    "kind": "typing",
+    "language": "pa",
+    "title": "Punjabi Typing Test Online — Free Gurmukhi Practice | Typnivo",
+    "description": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking.",
+    "heading": "Punjabi Typing Test Online",
+    "subheading": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/odia",
+    "kind": "typing",
+    "language": "or",
+    "title": "Odia Typing Test Online — Free Odia Practice | Typnivo",
+    "description": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking.",
+    "heading": "Odia Typing Test Online",
+    "subheading": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/japanese",
+    "kind": "typing",
+    "language": "ja",
+    "title": "Japanese Typing Practice — Free Japanese IME Test | Typnivo",
+    "description": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy.",
+    "heading": "Japanese Typing Practice",
+    "subheading": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy."
+  },
+  {
+    "path": "/typing-test/korean",
+    "kind": "typing",
+    "language": "ko",
+    "title": "Korean Typing Practice — Free Korean Hangul Test | Typnivo",
+    "description": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy.",
+    "heading": "Korean Typing Practice",
+    "subheading": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy."
+  },
+  {
+    "path": "/typing-test/spanish",
+    "kind": "typing",
+    "language": "es",
+    "title": "Spanish Typing Test Online — Free Spanish Practice | Typnivo",
+    "description": "Practise Spanish typing with accented characters, timed passages and accuracy tracking.",
+    "heading": "Spanish Typing Test Online",
+    "subheading": "Practise Spanish typing with accented characters, timed passages and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/french",
+    "kind": "typing",
+    "language": "fr",
+    "title": "French Typing Test Online — Free French Practice | Typnivo",
+    "description": "Practise French typing with accents, timed passages and accuracy tracking.",
+    "heading": "French Typing Test Online",
+    "subheading": "Practise French typing with accents, timed passages and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/german",
+    "kind": "typing",
+    "language": "de",
+    "title": "German Typing Test Online — Free German Practice | Typnivo",
+    "description": "Practise German typing with umlauts, ß, timed passages and accuracy tracking.",
+    "heading": "German Typing Test Online",
+    "subheading": "Practise German typing with umlauts, ß, timed passages and accuracy tracking."
+  },
+  {
+    "path": "/typing-test/portuguese",
+    "kind": "typing",
+    "language": "pt",
+    "title": "Portuguese Typing Test Online — Free Portuguese Practice | Typnivo",
+    "description": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking.",
+    "heading": "Portuguese Typing Test Online",
+    "subheading": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking."
+  }
 ]
