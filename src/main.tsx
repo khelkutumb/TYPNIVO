@@ -5,6 +5,7 @@ import App from "./App";
 import "./index.css";
 import "./refinement.css";
 import "./editorial-theme.css";
+import "./menu-overlay.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
