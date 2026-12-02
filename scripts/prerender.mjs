@@ -1,4 +1,6 @@
+import { log } from "node:console";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { URL } from "node:url";
 import { dirname, join } from "node:path";
 
 const base = "https://typnivo.pages.dev";
@@ -35,4 +37,4 @@ for (const route of routeData) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html, "utf8");
 }
-console.log("Prerendered " + routeData.length + " route-specific HTML documents.");
+log("Prerendered " + routeData.length + " route-specific HTML documents.");
