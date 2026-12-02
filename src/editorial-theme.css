@@ -1253,3 +1253,6 @@ p { line-height: 1.75; }
   .portal-scroll-cue-line { animation: none; }
   .typnivo-footer .footer-link-group a { transition: none; }
 }
+
+/* The primary menu uses the full canvas now that resources live in the footer. */
+.pill-menu-main-links { grid-column: 1 / -1; }
