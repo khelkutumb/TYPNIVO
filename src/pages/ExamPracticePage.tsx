@@ -55,6 +55,12 @@ export function ExamPracticePage() {
   }, []);
 
   useEffect(() => {
+    if (requestedCount <= available.length) return;
+    const closestSupportedSize = QUESTION_OPTIONS.filter((count) => count <= available.length).at(-1) ?? available.length;
+    setRequestedCount(closestSupportedSize);
+  }, [available.length, requestedCount]);
+
+  useEffect(() => {
     if (!isRunning) return;
     const timer = window.setInterval(() => {
       setRemaining((current) => {
