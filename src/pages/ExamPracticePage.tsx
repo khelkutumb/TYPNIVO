@@ -154,8 +154,8 @@ export function ExamPracticePage() {
               <span>✓ Optional negative marking</span>
               <span>✓ Results and attempt history saved on this device</span>
             </div>
-            <div className="exam-source-links">
-              <span>Study references:</span>
+            <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>\n            <div className="exam-source-links">
+              <span>Official study references:</span>
               <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbooks ↗</a>
               <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala ↗</a>
             </div>
