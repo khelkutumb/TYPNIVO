@@ -1,24 +1,38 @@
-import { useEffect, useMemo, useRef, useState, type CompositionEvent, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CompositionEvent } from "react";
 import { Link } from "react-router-dom";
 import PageIntro from "../components/PageIntro";
 import { getPracticeText, languageOptions, type Difficulty, type Language, type TextKind } from "../lib/content";
 import { calculateTypingMetrics, formatMetric, splitGraphemes } from "../lib/typing";
+import { defaultCustomText } from "../lib/site";
 
 export default function PracticePage() {
   const [language, setLanguage] = useState<Language>("en");
+  const [languageQuery, setLanguageQuery] = useState("");
+  const matchingLanguages = languageOptions.filter((item) => `${item.name} ${item.group} ${item.code} ${"aliases" in item ? item.aliases : ""}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
+  const filteredLanguages = matchingLanguages.some((item) => item.code === language) ? matchingLanguages : [languageOptions.find((item) => item.code === language)!, ...matchingLanguages];
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [kind, setKind] = useState<TextKind>("paragraph");
+  const [customText, setCustomText] = useState(defaultCustomText);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 10000));
   const [value, setValue] = useState("");
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const composing = useRef(false);
 
-  const target = useMemo(() => getPracticeText(language, difficulty, kind, seed), [language, difficulty, kind, seed]);
+  const target = useMemo(
+    () => kind === "custom" ? customText.trim() || defaultCustomText : getPracticeText(language, difficulty, kind, seed),
+    [language, difficulty, kind, customText, seed]
+  );
   const targetUnits = useMemo(() => splitGraphemes(target), [target]);
   const typedUnits = useMemo(() => splitGraphemes(value), [value]);
   const complete = targetUnits.length > 0 && typedUnits.length >= targetUnits.length;
   const metrics = useMemo(() => calculateTypingMetrics(target, value, elapsedMs), [target, value, elapsedMs]);
+
+  useEffect(() => {
+    setValue("");
+    setStartedAt(null);
+    setElapsedMs(0);
+  }, [target]);
 
   useEffect(() => {
     if (startedAt === null || complete) return;
@@ -35,10 +49,14 @@ export default function PracticePage() {
 
   function applyInput(raw: string) {
     const next = splitGraphemes(raw).slice(0, targetUnits.length).join("");
-    if (startedAt === null && next.length > 0) setStartedAt(Date.now());
+    let start = startedAt;
+    if (start === null && next.length > 0) {
+      start = Date.now();
+      setStartedAt(start);
+    }
     setValue(next);
-    if (next.length > 0 && splitGraphemes(next).length >= targetUnits.length && startedAt !== null) {
-      setElapsedMs(Date.now() - startedAt);
+    if (next.length > 0 && splitGraphemes(next).length >= targetUnits.length && start !== null) {
+      setElapsedMs(Date.now() - start);
     }
   }
 
@@ -57,11 +75,12 @@ export default function PracticePage() {
       <PageIntro eyebrow="Untimed practice" title="Practise without a countdown." description="Choose a language and exercise, then focus on clean, comfortable typing. There is no countdown and no pressure to finish within a set time." />
       <section className="practice-panel">
         <div className="practice-controls">
-          <label className="field"><span>Language</span><select value={language} onChange={(event) => { setLanguage(event.target.value as Language); reset(); }}>{languageOptions.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label>
-          <label className="field"><span>Exercise</span><select value={kind} onChange={(event) => { setKind(event.target.value as TextKind); reset(); }}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option>{language === "en" ? <><option value="trivia">Trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
+          <div className="field"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search languages…" /><select aria-label="Choose language" value={language} onChange={(event) => { setLanguage(event.target.value as Language); reset(); }}>{filteredLanguages.map((item) => <option key={item.code} value={item.code}>{item.name} · {item.group}</option>)}</select><small aria-live="polite">{matchingLanguages.length} matching languages</small></div>
+          <label className="field"><span>Exercise</span><select value={kind} onChange={(event) => { setKind(event.target.value as TextKind); reset(); }}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
           <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => { setDifficulty(event.target.value as Difficulty); reset(); }}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         </div>
-        <div className="practice-passage" aria-label="Practice passage">
+        {kind === "custom" ? <label className="field practice-custom-text"><span>Your custom passage</span><textarea rows={3} value={customText} onChange={(event) => setCustomText(event.target.value)} placeholder="Paste or write a passage to practise…" /></label> : null}
+        <div className={language === "en" ? "practice-passage" : "practice-passage unicode-text"} aria-label="Practice passage">
           {targetUnits.map((unit, index) => {
             const typed = index < typedUnits.length;
             const correct = typed && typedUnits[index] === unit;
@@ -70,7 +89,7 @@ export default function PracticePage() {
           })}
         </div>
         <label className="typing-input-label" htmlFor="free-practice-entry">TYPE THE PASSAGE</label>
-        <textarea id="free-practice-entry" className="typing-input" value={value} onChange={handleChange} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={handleCompositionEnd} rows={4} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Start typing when you are ready…" />
+        <textarea id="free-practice-entry" className={language === "en" ? "typing-input" : "typing-input unicode-text"} value={value} onChange={handleChange} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={handleCompositionEnd} onPaste={(event) => event.preventDefault()} onDrop={(event) => event.preventDefault()} rows={4} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Start typing when you are ready…" />
         <div className="practice-live-stats" aria-live="polite">
           <div><span>WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong></div>
           <div><span>ACCURACY</span><strong>{formatMetric(metrics.accuracy)}%</strong></div>
