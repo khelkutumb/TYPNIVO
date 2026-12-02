@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { dirname, join } from "node:path";
 
-const base = "https://typnivo.pages.dev";
+const base = process.env.SITE_URL || "https://typnivo.pages.dev";
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -37,4 +37,11 @@ for (const route of routeData) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html, "utf8");
 }
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routeData.map((route) => "  <url><loc>" + base + (route.path === "/" ? "/" : route.path) + "</loc></url>"),
+  "</urlset>"
+].join("\\n");
+await writeFile(join("dist", "sitemap.xml"), sitemap + "\\n", "utf8");
 log("Prerendered " + routeData.length + " route-specific HTML documents.");
