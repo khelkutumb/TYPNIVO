@@ -1,19 +1,121 @@
 import { useEffect, useState } from "react";
-type Mode="reverse"|"sudden"|"sentence";
-type Difficulty="easy"|"normal"|"hard"|"nightmare";
-const prompts:Record<Mode,string[]>={reverse:["keyboard","precision","practice","rhythm","typnivo"],sudden:["zxq","jkl;","vbnm","qazwsx","p0oiu"],sentence:["Accuracy beats speed when you are learning.","Small steps create strong habits.","Keep your eyes on the text and your hands relaxed."]};
-const modeNames:Record<Mode,string>={reverse:"Mirror Typing",sudden:"Key Smash",sentence:"Sentence Sprint"};
-const limits:Record<Difficulty,number>={easy:18,normal:12,hard:8,nightmare:5};
-export default function TypingGameModes(){
- const [mode,setMode]=useState<Mode>("reverse"),[difficulty,setDifficulty]=useState<Difficulty>("normal"),[level,setLevel]=useState(1),[index,setIndex]=useState(0),[entry,setEntry]=useState(""),[score,setScore]=useState(0),[playing,setPlaying]=useState(false),[time,setTime]=useState(12),[feedback,setFeedback]=useState("");
- const source=prompts[mode][index%prompts[mode].length];const target=mode==="reverse"?source.split("").reverse().join(""):source;
- useEffect(()=>{if(!playing)return;const id=window.setInterval(()=>setTime(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(id);},[playing]);
- useEffect(()=>{if(playing&&time===0){setPlaying(false);setFeedback("Time's up — try another run.");}},[playing,time]);
- function start(nextLevel=level){setIndex(0);setScore(0);setEntry("");setTime(Math.max(6,limits[difficulty]-(nextLevel-1)));setFeedback("");setPlaying(true);}
- function submit(){if(entry.trim()===target){setScore(v=>v+1);setFeedback("Clean hit!");setIndex(v=>v+1);setEntry("");setTime(Math.max(6,limits[difficulty]-(level-1)));if(score+1>=level*3){setPlaying(false);setFeedback("LEVEL CLEARED!");}}else{setFeedback("Not quite — check every character.");}}
- return <section className="game-panel typing-chaos-panel"><div className="game-panel-heading"><div><p className="eyebrow">GAME 03 · CHAOS LAB</p><h2>Typing chaos lab</h2><p>Three unusual drills, four difficulty settings and ten levels. Train accuracy under pressure.</p></div><div className="game-score"><strong>{score}/{level*3}</strong><span>level score</span></div></div>
- <div className="arcade-controls"><label>GAME<select value={mode} onChange={e=>{setMode(e.target.value as Mode);setPlaying(false);setIndex(0);}}><option value="reverse">Mirror Typing</option><option value="sudden">Key Smash</option><option value="sentence">Sentence Sprint</option></select></label><label>DIFFICULTY<select value={difficulty} onChange={e=>{setDifficulty(e.target.value as Difficulty);setPlaying(false);}}><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="nightmare">Nightmare</option></select></label><label>LEVEL<select value={level} onChange={e=>{setLevel(Number(e.target.value));setPlaying(false);}}>{Array.from({length:10},(_,i)=><option key={i+1} value={i+1}>Level {i+1}</option>)}</select></label></div>
- <div className="chaos-prompt"><span>{modeNames[mode]} · {difficulty.toUpperCase()} · {time}s</span><strong>{playing?target:"Press start to reveal your challenge"}</strong></div>
- {playing?<div className="game-entry"><label className="field"><span>{mode==="reverse"?"Type the word backwards":mode==="sudden"?"Copy the key sequence":"Copy the sentence exactly"}</span><input autoFocus value={entry} onChange={e=>setEntry(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")submit();}} placeholder="Your answer…"/></label><button className="button button-primary" type="button" onClick={submit}>Check</button></div>:<div className="game-result-row"><p>{feedback||"Complete three prompts to clear a level."}</p><button className="button button-primary" type="button" onClick={()=>{if(feedback==="LEVEL CLEARED!"){const nextLevel=Math.min(10,level+1);setLevel(nextLevel);start(nextLevel);}else start();}}>{feedback==="LEVEL CLEARED!"?"Next level":"Start challenge"}</button></div>}
- <p className="form-status" role="status">{feedback}</p></section>;
+
+type Mode = "reverse" | "sudden" | "sentence";
+type Difficulty = "easy" | "normal" | "hard" | "nightmare";
+const prompts: Record<Mode, string[]> = {
+  reverse: ["cat", "keyboard", "precision", "practice", "rhythm", "accuracy", "consistent", "concentration", "extraordinary", "responsibility"],
+  sudden: ["zx", "jkl", "vbnm", "qazwsx", "p0oiu", "mnbvcxz", "asdfjkl;", "q1w2e3r4", "zxcvbnm,./", "QAZwsxEDC!"],
+  sentence: [
+    "Type with care.",
+    "Accuracy comes before speed.",
+    "Keep your hands relaxed.",
+    "Small steps create strong habits.",
+    "Read ahead while your fingers move.",
+    "A steady rhythm improves control.",
+    "Focus on the text, not the keyboard.",
+    "Correct mistakes calmly and continue.",
+    "Consistent practice builds lasting confidence.",
+    "Precision under pressure is a skill you can train."
+  ]
+};
+const modeNames: Record<Mode, string> = {
+  reverse: "Mirror Typing",
+  sudden: "Key Smash",
+  sentence: "Sentence Sprint"
+};
+const limits: Record<Difficulty, number> = { easy: 18, normal: 12, hard: 8, nightmare: 5 };
+
+export default function TypingGameModes() {
+  const [mode, setMode] = useState<Mode>("reverse");
+  const [difficulty, setDifficulty] = useState<Difficulty>("normal");
+  const [level, setLevel] = useState(1);
+  const [index, setIndex] = useState(0);
+  const [entry, setEntry] = useState("");
+  const [score, setScore] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(12);
+  const [feedback, setFeedback] = useState("");
+  const targetSource = prompts[mode][(index + level - 1) % prompts[mode].length];
+  const target = mode === "reverse" ? targetSource.split("").reverse().join("") : targetSource;
+  const cleared = feedback === "LEVEL CLEARED!";
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setTime((value) => Math.max(0, value - 1)), 1000);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+
+  useEffect(() => {
+    if (playing && time === 0) {
+      setPlaying(false);
+      setFeedback("Time's up — try another run.");
+    }
+  }, [playing, time]);
+
+  function start(nextLevel = level) {
+    setIndex(0);
+    setScore(0);
+    setEntry("");
+    setTime(Math.max(6, limits[difficulty] - (nextLevel - 1)));
+    setFeedback("");
+    setPlaying(true);
+  }
+
+  function submit() {
+    if (entry.trim() === target) {
+      const nextScore = score + 1;
+      setScore(nextScore);
+      setFeedback(nextScore >= level * 3 ? "LEVEL CLEARED!" : "Clean hit!");
+      setIndex((value) => value + 1);
+      setEntry("");
+      if (nextScore >= level * 3) setPlaying(false);
+    } else {
+      setFeedback("Not quite — check every character.");
+    }
+  }
+
+  function advance() {
+    if (cleared && level < 10) {
+      const nextLevel = level + 1;
+      setLevel(nextLevel);
+      start(nextLevel);
+    } else {
+      const restartLevel = cleared && level === 10 ? 1 : level;
+      setLevel(restartLevel);
+      start(restartLevel);
+    }
+  }
+
+  return (
+    <section className="game-panel typing-chaos-panel">
+      <div className="game-panel-heading"><div><p className="eyebrow">GAME 03 · CHAOS LAB</p>
+        <h2>Typing chaos lab</h2>
+        <p>Three unusual drills, four difficulty settings and ten increasingly challenging levels.</p>
+      </div><div className="game-score"><strong>{score}/{level * 3}</strong><span>level score</span></div></div>
+      <div className="arcade-controls">
+        <label>GAME<select value={mode} onChange={(event) => { setMode(event.target.value as Mode); setPlaying(false); setIndex(0); setFeedback(""); }}>
+          <option value="reverse">Mirror Typing</option><option value="sudden">Key Smash</option><option value="sentence">Sentence Sprint</option>
+        </select></label>
+        <label>DIFFICULTY<select value={difficulty} onChange={(event) => { setDifficulty(event.target.value as Difficulty); setPlaying(false); setFeedback(""); }}>
+          <option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="nightmare">Nightmare</option>
+        </select></label>
+        <label>LEVEL<select value={level} onChange={(event) => { setLevel(Number(event.target.value)); setPlaying(false); setFeedback(""); setIndex(0); }}>
+          {Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={index + 1}>Level {index + 1}</option>)}
+        </select></label>
+      </div>
+      <div className="chaos-prompt"><span>{modeNames[mode]} · {difficulty.toUpperCase()} · {time}s</span>
+        <strong>{playing ? target : "Press start to reveal your challenge"}</strong></div>
+      {playing ? <div className="game-entry"><label className="field">
+        <span>{mode === "reverse" ? "Type the word backwards" : mode === "sudden" ? "Copy the key sequence" : "Copy the sentence exactly"}</span>
+        <input autoFocus value={entry} onChange={(event) => setEntry(event.target.value)}
+          onKeyDown={(event) => { if (event.key === "Enter") submit(); }} placeholder="Your answer…" />
+      </label><button className="button button-primary" type="button" onClick={submit}>Check</button></div> :
+        <div className="game-result-row"><p>{feedback || "Complete three prompts to clear a level."}</p>
+          <button className="button button-primary" type="button" onClick={advance}>
+            {cleared && level < 10 ? "Next level" : cleared ? "Restart campaign" : "Start challenge"}
+          </button>
+        </div>}
+      <p className="form-status" role="status">{feedback}</p>
+    </section>
+  );
 }
