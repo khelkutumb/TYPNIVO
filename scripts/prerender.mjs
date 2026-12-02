@@ -42,6 +42,6 @@ const sitemap = [
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...routeData.map((route) => "  <url><loc>" + base + (route.path === "/" ? "/" : route.path) + "</loc></url>"),
   "</urlset>"
-].join("\\n");
-await writeFile(join("dist", "sitemap.xml"), sitemap + "\\n", "utf8");
+].join("\n");
+await writeFile(join("dist", "sitemap.xml"), sitemap + "\n", "utf8");
 log("Prerendered " + routeData.length + " route-specific HTML documents.");
