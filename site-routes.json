@@ -291,5 +291,13 @@
     "description": "Choose a class and subject, answer practice questions, track marks and time, and review correct answers with explanations and revision tips.",
     "heading": "Class-wise exam practice",
     "subheading": "Choose Classes 6–12 and a subject. Take a timed question set, get marks, review correct and incorrect answers, and see what to revise."
+  },
+  {
+    "path": "/my-progress",
+    "kind": "progress",
+    "title": "My Typing Records and Exam Progress | Typnivo",
+    "description": "Review your highest typing speed, best accuracy, characters per minute, saved typing sessions and class-wise exam practice attempts.",
+    "heading": "My progress",
+    "subheading": "Your typing personal bests, completed tests and class-wise exam practice results in one private dashboard."
   }
 ]
