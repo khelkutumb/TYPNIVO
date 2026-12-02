@@ -1,5 +1,5 @@
 export type Language = (typeof languageOptions)[number]["code"];
-export type TextKind = "paragraph" | "sentence" | "words" | "numbers" | "punctuation" | "custom";
+export type TextKind = "paragraph" | "sentence" | "words" | "numbers" | "punctuation" | "custom" | "trivia" | "internet" | "random";
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
 
