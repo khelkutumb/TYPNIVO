@@ -299,5 +299,70 @@
     "description": "Review your highest typing speed, best accuracy, characters per minute, saved typing sessions and class-wise exam practice attempts.",
     "heading": "My progress",
     "subheading": "Your typing personal bests, completed tests and class-wise exam practice results in one private dashboard."
+  },
+  {
+    "path": "/practice",
+    "kind": "practice-hub",
+    "title": "Typing Practice Centre | Typnivo",
+    "description": "Choose untimed typing practice, a timed typing test or an exam preparation simulation on Typnivo.",
+    "heading": "Practice centre",
+    "subheading": "Choose a focused way to improve your typing."
+  },
+  {
+    "path": "/typing-practice",
+    "kind": "practice",
+    "language": "en",
+    "title": "Free Untimed Typing Practice | Typnivo",
+    "description": "Practise typing at your own pace with language choices, difficulty levels, categories and custom text. No countdown or account required.",
+    "heading": "Typing practice",
+    "subheading": "Build fluency at your own pace with no timer."
+  },
+  {
+    "path": "/games",
+    "kind": "games",
+    "title": "Typing Games | Accuracy and Error Drills | Typnivo",
+    "description": "Play typing games that build real accuracy skills, including a falling-words challenge and a personal error drill.",
+    "heading": "Typing games",
+    "subheading": "Short challenges that improve real typing skills."
+  },
+  {
+    "path": "/help",
+    "kind": "help",
+    "title": "Typnivo Help Centre",
+    "description": "Get help with typing tests, untimed practice, Hindi and other language input, privacy and local progress.",
+    "heading": "How can we help?",
+    "subheading": "Find guidance for tests, practice, languages and saved results."
+  },
+  {
+    "path": "/faq",
+    "kind": "faq",
+    "title": "Typnivo Frequently Asked Questions",
+    "description": "Answers to common questions about WPM, typing accuracy, IME input, local history and examination practice.",
+    "heading": "Frequently asked questions",
+    "subheading": "Clear answers to common questions about Typnivo."
+  },
+  {
+    "path": "/report-a-problem",
+    "kind": "report",
+    "title": "Report a Problem | Typnivo",
+    "description": "Report an issue with a Typnivo page or typing feature through the public project issue tracker.",
+    "heading": "Report a problem",
+    "subheading": "Describe what went wrong so it can be reproduced and fixed."
+  },
+  {
+    "path": "/feedback",
+    "kind": "feedback",
+    "title": "Share Feedback | Typnivo",
+    "description": "Share feedback and suggestions to help improve Typnivo typing practice.",
+    "heading": "Share feedback",
+    "subheading": "Tell us what works well and what could be better."
+  },
+  {
+    "path": "/cookie-policy",
+    "kind": "cookies",
+    "title": "Cookie Policy | Typnivo",
+    "description": "Learn how Typnivo uses browser storage and cookies, and how you can manage your local data.",
+    "heading": "Cookie policy",
+    "subheading": "How browser storage and cookies are handled on Typnivo."
   }
 ]
