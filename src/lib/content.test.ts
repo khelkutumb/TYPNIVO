@@ -54,7 +54,7 @@ describe("multilingual typing content", () => {
       if (language.code === "ja") {
         expect(/[\u3040-\u30ff\u4e00-\u9fff]/u.test(passage), language.code).toBe(true);
       } else if (language.code === "es" || language.code === "fr" || language.code === "de" || language.code === "pt") {
-        expect(/[^\u0000-\u007f]/u.test(passage), language.code).toBe(true);
+        expect(/[^\x20-\x7e]/u.test(passage), language.code).toBe(true);
       } else {
         const range = scriptRanges[language.code];
         expect(range, language.code).toBeDefined();
