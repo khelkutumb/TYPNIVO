@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { PageIntro } from "../app/shared";
 
 type Point = { x: number; y: number };
@@ -50,7 +50,7 @@ function ClickAccuracy() {
     setActive(true);
   }
 
-  function hit(event: React.MouseEvent<HTMLButtonElement>) {
+  function hit(event: MouseEvent<HTMLButtonElement>) {
     event.stopPropagation();
     if (!active) return;
     setHits((value) => value + 1);
