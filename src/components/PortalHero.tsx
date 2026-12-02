@@ -31,12 +31,8 @@ export default function PortalHero() {
         .fromTo(".portal-panel-right", { xPercent: 0 }, { xPercent: 112, ease: "none" }, 0)
         .fromTo(".portal-image", { scale: 1.14 }, { scale: 1, ease: "none" }, 0)
         .fromTo(".portal-wash", { opacity: 0 }, { opacity: 0.2, ease: "none" }, 0)
-        .fromTo(".portal-wordmark", { scale: 1, letterSpacing: "0.02em" }, { scale: 1.16, letterSpacing: "-0.045em", ease: "none" }, 0)
-        .fromTo(".portal-wordmark-first", { xPercent: 0 }, { xPercent: -48, ease: "none" }, 0)
-        .fromTo(".portal-wordmark-last", { xPercent: 0 }, { xPercent: 48, ease: "none" }, 0)
         .fromTo(".portal-dot-left", { left: "50%", top: "50%" }, { left: "19%", top: "26%", ease: "none" }, 0)
-        .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0)
-        .fromTo(".portal-copy", { y: 0 }, { y: -28, ease: "none" }, 0);
+        .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0);
 
 
 
