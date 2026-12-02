@@ -7,7 +7,7 @@ export default function HomePage() {
   const [languageSearch, setLanguageSearch] = useState("");
   const filteredHomeLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${"aliases" in option ? option.aliases : ""}`.toLocaleLowerCase().includes(languageSearch.trim().toLocaleLowerCase()));
   return (
-    <>
+    <main className="home-page">
       <section className="home-hero">
         <div className="hero-copy">
           <p className="eyebrow">A better way to practise</p>
@@ -58,6 +58,6 @@ export default function HomePage() {
         <div className="lesson-levels"><div><span>LEVEL 01</span><h3>Beginner</h3><p>Comfort, posture and common words.</p></div><div><span>LEVEL 02</span><h3>Intermediate</h3><p>Sentence flow and punctuation.</p></div><div><span>LEVEL 03</span><h3>Advanced</h3><p>Long-form accuracy and endurance.</p></div></div>
       </section>
 
-    </>
+    </main>
   );
 }
