@@ -16,6 +16,7 @@ export function TypingPage({ route }: { route: RouteInfo }) {
   return (
     <>
       <PageIntro eyebrow={route.layoutName ? route.layoutName + " workspace" : route.mode === "exam" ? "Examination preparation" : "Typing workspace"} title={route.heading} description={route.subheading} />
+      {activeLesson ? <div className="lesson-session-banner"><span className="eyebrow">GUIDED LESSON</span><strong>{activeLesson.title}</strong><p>{activeLesson.detail} Complete the full passage with at least 85% accuracy to save this lesson to your learning path.</p></div> : null}
       <TypingWorkspace
         key={route.path}
         routeLabel={route.heading}
@@ -26,7 +27,6 @@ export function TypingPage({ route }: { route: RouteInfo }) {
         layoutName={route.layoutName}
         accuracyMode={route.path === "/tools/accuracy-test"}
       />
-      {activeLesson ? <div className="lesson-session-banner"><span className="eyebrow">GUIDED LESSON</span><strong>{activeLesson.title}</strong><p>{activeLesson.detail} Complete the full passage with at least 85% accuracy to save this lesson to your learning path.</p></div> : null}
       {route.mode === "exam" ? <div className="notice-box"><strong>Independent practice simulation</strong><p>This workspace is for preparation only. It is not official examination software and is not affiliated with CPCT, SSC or any government authority. Check the relevant authority's current instructions for actual test rules.</p></div> : null}
       {route.language && route.language !== "en" ? <div className="notice-box"><strong>{languageOptions.find((option) => option.code === route.language)?.name} input note</strong><p>Use the matching Unicode keyboard or input method configured on your device. Typnivo does not install or change keyboard layouts. For Japanese and Korean, allow your IME to compose and commit text before moving on.</p></div> : null}
       <RouteGuide path={route.path} />
