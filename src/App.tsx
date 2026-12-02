@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import siteRoutes from "../site-routes.json";
-import { getPracticeText, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
+import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "./lib/typing";
 
 type RouteInfo = {
@@ -491,7 +491,7 @@ function TypingWorkspace({
     return [
       "Typnivo typing result",
       "Test: " + routeLabel,
-      "Language: " + (language === "hi" ? "Hindi" : "English"),
+      "Language: " + languageOptions.find((option) => option.code === language)?.name,
       "Mode: " + mode,
       "Duration: " + Math.round(elapsedMs / 1000) + " seconds",
       "WPM: " + formatMetric(metrics.wordsPerMinute),
@@ -531,7 +531,7 @@ function TypingWorkspace({
   return (
     <div className="workspace">
       <div className="workspace-toolbar">
-        <label className="field"><span>Language</span><select value={language} onChange={(event) => setLanguage(event.target.value as Language)}><option value="en">English</option><option value="hi">Hindi</option></select></label>
+        <label className="field"><span>Language</span><select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{languageOptions.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select></label>
         <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
         <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option></select></label>
@@ -541,7 +541,7 @@ function TypingWorkspace({
 
       {kind === "custom" ? <label className="field custom-passage"><span>Your practice passage</span><textarea rows={3} value={customText} onChange={(event) => setCustomText(event.target.value)} /></label> : null}
 
-      {language === "hi" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Hindi Unicode input"}</strong><span>{layoutName === "Remington" ? "Choose the Remington variant configured on your device. Typnivo does not convert legacy keyboard mappings to Unicode." : "Use the Hindi keyboard or IME configured on your device. Typnivo measures the Unicode text it receives."}</span></div> : null}
+      {language !== "en" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Hindi Unicode input"}</strong><span>{layoutName === "Remington" ? "Choose the Remington variant configured on your device. Typnivo does not convert legacy keyboard mappings to Unicode." : "Use the Hindi keyboard or IME configured on your device. Typnivo measures the Unicode text it receives."}</span></div> : null}
 
       <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span></div>
 
