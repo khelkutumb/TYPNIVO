@@ -1014,3 +1014,28 @@ p { line-height: 1.75; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Compact portal homepage: retain a clear scroll invitation without excess height. */
+.home-portal { min-height: 145svh; }
+.portal-scroll-cue {
+  position: absolute; z-index: 9; right: clamp(20px, 4vw, 54px); bottom: 52px;
+  display: flex; align-items: center; gap: 11px; color: rgba(237,231,220,.92);
+  font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+.portal-scroll-cue-line {
+  width: 34px; height: 1px; background: var(--accent-amber); transform-origin: left center;
+  animation: portal-scroll-line 1.8s ease-in-out infinite;
+}
+.portal-scroll-cue-arrow { color: var(--accent-amber); font-size: 16px; line-height: 1; }
+@keyframes portal-scroll-line {
+  0%, 100% { transform: scaleX(.45); opacity: .55; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+@media (max-width: 640px) {
+  .home-practice-compact { width: calc(100% - 40px); padding: 58px 0; }
+  .home-practice-compact .practice-deck { min-height: 340px; }
+  .portal-scroll-cue { right: 20px; bottom: 16px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-scroll-cue-line { animation: none; transform: none; }
+}

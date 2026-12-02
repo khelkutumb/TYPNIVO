@@ -3,12 +3,12 @@ import { PageIntro } from "../app/shared";
 import { routes } from "../data/siteRoutes";
 
 const groups = [
-  { title:"Start here", description:"The main entry points for choosing a practice path.", items:routes.filter(route=>["/","/practice","/typing-practice","/how-it-works"].includes(route.path)) },
+  { title:"Start here", description:"The main entry points for choosing a practice path.", items:routes.filter(route=>["/","/typing-practice","/how-it-works"].includes(route.path)) },
   { title:"Typing tests and languages", description:"Timed tests and language-specific typing routes.", items:routes.filter(route=>route.path.startsWith("/typing-test")) },
   { title:"Practice, lessons and exams", description:"Guided learning, class-wise questions and independent exam preparation.", items:routes.filter(route=>route.path.startsWith("/practice/")||["/lessons","/exam-practice"].includes(route.path)) },
   { title:"Games, mouse and progress", description:"Interactive skill practice and your locally saved results.", items:routes.filter(route=>["/games","/mouse-practice","/my-progress"].includes(route.path)) },
-  { title:"Tools and guides", description:"Calculators, keyboard setup guidance and explanations of typing measurements.", items:routes.filter(route=>route.path.startsWith("/tools/")||["/keyboard-guide","/typing-speed-guide","/accessibility"].includes(route.path)) },
-  { title:"About, support and policies", description:"Product information, help, feedback and the terms that apply to the site.", items:routes.filter(route=>["/about","/contact","/privacy-policy","/terms-and-conditions","/disclaimer","/help","/faq","/report-a-problem","/feedback","/cookie-policy","/sitemap"].includes(route.path)) }
+  { title:"Tools and guides", description:"Calculators, keyboard setup guidance and explanations of typing measurements.", items:routes.filter(route=>route.path.startsWith("/tools/")||["/keyboard-guide","/typing-speed-guide","/typing-practice-plan","/accessibility"].includes(route.path)) },
+  { title:"About, support and policies", description:"Product information, help, feedback and the terms that apply to the site.", items:routes.filter(route=>["/about","/contact","/privacy-policy","/terms-and-conditions","/disclaimer","/help","/report-a-problem","/feedback","/cookie-policy","/sitemap"].includes(route.path)) }
 ];
 
 export default function SitemapPage() {

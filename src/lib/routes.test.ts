@@ -18,7 +18,8 @@ const originalPaths = [
 describe("site route registry", () => {
   it("preserves all original routes and adds complete site pages", () => {
     const paths = new Set(routes.map((route) => route.path));
-    expect(paths.size).toBe(48);
+    expect(paths.size).toBe(47);
+    expect(paths.has("/typing-practice-plan")).toBe(true);
     for (const path of originalPaths) expect(paths.has(path), path).toBe(true);
   });
 
@@ -29,7 +30,7 @@ describe("site route registry", () => {
 
   it("includes separate practice, games, help and policy pages", () => {
     const paths = new Set(routes.map((route) => route.path));
-    for (const path of ["/practice", "/typing-practice", "/games", "/help", "/faq", "/report-a-problem", "/feedback", "/cookie-policy", "/mouse-practice", "/how-it-works", "/keyboard-guide", "/typing-speed-guide", "/accessibility", "/sitemap"]) {
+    for (const path of ["/typing-practice", "/games", "/help", "/report-a-problem", "/feedback", "/cookie-policy", "/mouse-practice", "/how-it-works", "/keyboard-guide", "/typing-speed-guide", "/accessibility", "/sitemap"]) {
       expect(paths.has(path), path).toBe(true);
     }
   });

@@ -11,6 +11,7 @@ A free, local-first practice workspace for typing, language input, mouse control
 - Build pointer control through mouse practice.
 - Solve class-wise exam-practice questions, check answers and read explanations.
 - Review local result history and export a JSON backup.
+- Follow a practical 15-minute typing routine with beginner, intermediate and advanced guidance.
 - Read keyboard setup, typing-speed, accessibility and help guides.
 
 ## Product principles
@@ -25,7 +26,7 @@ A free, local-first practice workspace for typing, language input, mouse control
 
 ## Routes, SEO and navigation
 
-The `site-routes.json` registry is the source of truth for public routes, titles and descriptions. The build-time sitemap generator uses this registry for the XML sitemap. The `/sitemap` page provides a human-readable directory of the same routes. Route-level metadata is updated during navigation.
+The public site currently exposes 47 canonical routes. The `site-routes.json` registry is the source of truth for public routes, titles and descriptions. The build-time sitemap generator uses this registry for the XML sitemap. The `/sitemap` page provides a human-readable directory of the same routes. Route-level metadata is updated during navigation.
 
 The desktop navigation keeps its existing pill links. The Menu button opens a full-height, layered GSAP reveal with staggered links and resources. It supports Escape to close and respects the reduced-motion preference.
 

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import RouteLoading from "./components/RouteLoading";
 import { routes, type RouteInfo } from "./data/siteRoutes";
@@ -9,7 +9,6 @@ import { PageIntro, updateSeo } from "./app/shared";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const TypingPage = lazy(() => import("./pages/TypingPage").then((module) => ({ default: module.TypingPage })));
 const PracticePage = lazy(() => import("./pages/PracticePage"));
-const PracticeHubPage = lazy(() => import("./pages/PracticeHubPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const MousePracticePage = lazy(() => import("./pages/MousePracticePage"));
 const HelpFaqPage = lazy(() => import("./pages/HelpFaqPage"));
@@ -27,7 +26,6 @@ function RoutePage({ route }: { route: RouteInfo }) {
   if(route.kind==="home")return <main><HomePage/></main>;
   if(route.kind==="typing")return <main className="page-shell"><TypingPage route={route}/></main>;
   if(route.kind==="practice")return <main className="page-shell"><PracticePage/></main>;
-  if(route.kind==="practice-hub")return <main className="page-shell"><PracticeHubPage/></main>;
   if(route.kind==="games")return <main className="page-shell"><GamesPage/></main>;
   if(route.kind==="mouse-practice")return <main className="page-shell"><MousePracticePage/></main>;
   if(route.kind==="help"||route.kind==="faq")return <main className="page-shell"><HelpFaqPage mode={route.kind}/></main>;
@@ -47,6 +45,8 @@ export default function App(){
     <div id="main-content">
       <Suspense fallback={<RouteLoading/>}>
         <Routes>{routes.map(route=><Route key={route.path} path={route.path} element={<RoutePage route={route}/>}/>)}
+          <Route path="/practice" element={<Navigate to="/typing-practice" replace/>}/>
+          <Route path="/faq" element={<Navigate to="/help" replace/>}/>
           <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
       </Suspense>
