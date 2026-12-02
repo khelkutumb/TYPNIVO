@@ -31,7 +31,7 @@ describe("typing metrics", () => {
   });
 
   it("keeps combining marks, Indic conjuncts and joined emoji intact in the fallback", () => {
-    expect(splitGraphemesFallback("e\\u0301")).toEqual(["e\\u0301"]);
+    expect(splitGraphemesFallback("e\u0301")).toEqual(["e\u0301"]);
     expect(splitGraphemesFallback("क्ष")).toEqual(["क्ष"]);
     expect(splitGraphemesFallback("👩🏽‍💻")).toEqual(["👩🏽‍💻"]);
     expect(splitGraphemesFallback("🇮🇳")).toEqual(["🇮🇳"]);
