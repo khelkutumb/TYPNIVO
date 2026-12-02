@@ -162,3 +162,10 @@ body { font-size: 16px; line-height: 1.7; }
 .dark .exam-question-nav button { background: #080808; color: #ffffff; }
 .dark .exam-question-nav button.is-answered { background: #171717; border-color: #777777; }
 .dark .exam-question-nav button.is-current { border-color: #ffffff; box-shadow: inset 0 0 0 1px #ffffff; }
+
+.practice-hub-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.dark .challenge-card-dark { background: #111111; border-color: #333333; }
+.dark .challenge-card-dark p, .dark .challenge-card-dark .challenge-tag { color: #dddddd; }
+.dark .challenge-card-dark > span:last-child { color: #ffffff; }
+@media (max-width: 900px) { .practice-hub-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) { .practice-hub-grid { grid-template-columns: 1fr; } }
