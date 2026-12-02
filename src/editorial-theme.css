@@ -223,7 +223,7 @@ p { text-wrap: pretty; }
   z-index: 1;
   inset: 0;
   background: linear-gradient(115deg, rgba(46,107,114,.6), rgba(232,145,60,.3));
-  mix-blend-mode: color;
+  mix-blend-mode: overlay;
   opacity: .2;
   pointer-events: none;
 }
@@ -277,6 +277,18 @@ p { text-wrap: pretty; }
 }
 .portal-dot-left { top: 26%; left: 19%; background: var(--accent-amber); }
 .portal-dot-right { top: 74%; left: 81%; background: var(--accent-teal); }
+/* JavaScript-enabled initial state: start closed, then scrub to the finished open layout. */
+.home-portal.motion-enabled .portal-panel-left,
+.home-portal.motion-enabled .portal-panel-right { transform: translateX(0); }
+.home-portal.motion-enabled .portal-image { transform: scale(1.14); }
+.home-portal.motion-enabled .portal-wash { opacity: 0; }
+.home-portal.motion-enabled .portal-wordmark { transform: translate(-50%, -50%) scale(1); letter-spacing: .02em; }
+.home-portal.motion-enabled .portal-wordmark-first,
+.home-portal.motion-enabled .portal-wordmark-last { transform: translateX(0); }
+.home-portal.motion-enabled .portal-dot-left,
+.home-portal.motion-enabled .portal-dot-right { top: 50%; left: 50%; }
+.home-portal.motion-enabled .portal-copy { transform: translateY(0); }
+
 .portal-meta {
   position: absolute;
   z-index: 7;
