@@ -656,7 +656,7 @@ body { font-size: 16px; line-height: 1.68; }
 body.typing-focus-mode { overflow-x: hidden; }
 body.typing-focus-mode .site-header,
 body.typing-focus-mode .site-footer,
-body.typing-focus-mode .quick-launch-bar,
+body.typing-focus-mode .quick-launch,
 body.typing-focus-mode .page-intro { display: none !important; }
 body.typing-focus-mode .page-shell { width: min(100% - 28px, 980px); padding-top: 18px; padding-bottom: 28px; }
 body.typing-focus-mode .workspace-toolbar,
