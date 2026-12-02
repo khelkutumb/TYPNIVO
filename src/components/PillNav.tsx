@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Link, useLocation } from "react-router-dom";
 
@@ -12,46 +12,131 @@ const items = [
   { label: "Exam prep", href: "/exam-practice" },
   { label: "Progress", href: "/my-progress" }
 ];
+const resources = [
+  { label: "Speed calculator", href: "/tools/speed-calculator" },
+  { label: "Keyboard guide", href: "/keyboard-guide" },
+  { label: "Help centre", href: "/help" },
+  { label: "Sitemap", href: "/sitemap" },
+  { label: "About Typnivo", href: "/about" }
+];
 
 export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const mobileNavRef = useRef<HTMLElement | null>(null);
+  const menuRef = useRef<HTMLElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const location = useLocation();
-  const closeMenu = () => setMenuOpen(false);
+
   const isActive = (href: string) =>
     location.pathname === href ||
     (href !== "/" && location.pathname.startsWith(href + "/"));
 
   useLayoutEffect(() => {
-    if (!menuOpen || !mobileNavRef.current) return;
-    const nav = mobileNavRef.current;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const menu = menuRef.current;
+    if (!menu) return;
+
     const context = gsap.context(() => {
-      const links = gsap.utils.toArray<HTMLElement>(".pill-nav-mobile-link", nav);
-      gsap.fromTo(
-        links,
-        { y: reduceMotion ? 0 : 18, autoAlpha: reduceMotion ? 1 : 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: reduceMotion ? 0 : 0.36,
-          stagger: reduceMotion ? 0 : 0.045,
-          ease: "power3.out",
-          clearProps: "transform,opacity,visibility"
-        }
+      const layers = gsap.utils.toArray<HTMLElement>(".pill-menu-layer", menu);
+      const intro = menu.querySelector<HTMLElement>(".pill-menu-intro");
+      const links = gsap.utils.toArray<HTMLElement>(".pill-menu-link", menu);
+      const resourceLinks = gsap.utils.toArray<HTMLElement>(".pill-menu-resource", menu);
+      const note = menu.querySelector<HTMLElement>(".pill-menu-note");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      gsap.set(menu, { autoAlpha: 0, pointerEvents: "none", clipPath: "inset(0 0 100% 0)" });
+      gsap.set(layers, { yPercent: -110 });
+
+      const timeline = gsap.timeline({
+        paused: true,
+        onReverseComplete: () => gsap.set(menu, { autoAlpha: 0, pointerEvents: "none" })
+      });
+      timeline
+        .set(menu, { autoAlpha: 1, pointerEvents: "auto" }, 0)
+        .to(menu, {
+          clipPath: "inset(0 0 0% 0)",
+          duration: reducedMotion ? 0 : 0.34,
+          ease: "power3.inOut"
+        }, 0)
+        .to(layers, {
+          yPercent: 0,
+          duration: reducedMotion ? 0 : 0.68,
+          stagger: reducedMotion ? 0 : 0.075,
+          ease: "power4.out"
+        }, 0);
+
+      if (intro) timeline.fromTo(intro,
+        { y: reducedMotion ? 0 : 18, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.42, ease: "power3.out" },
+        reducedMotion ? 0 : "-=0.24"
       );
-    }, nav);
-    return () => context.revert();
+      if (links.length) timeline.fromTo(links,
+        { y: reducedMotion ? 0 : 24, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.42, stagger: reducedMotion ? 0 : 0.055, ease: "power3.out" },
+        reducedMotion ? 0 : "-=0.24"
+      );
+      if (resourceLinks.length) timeline.fromTo(resourceLinks,
+        { y: reducedMotion ? 0 : 12, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.34, stagger: reducedMotion ? 0 : 0.045, ease: "power3.out" },
+        reducedMotion ? 0 : "-=0.22"
+      );
+      if (note) timeline.fromTo(note,
+        { y: reducedMotion ? 0 : 10, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: reducedMotion ? 0 : 0.3 },
+        reducedMotion ? 0 : "-=0.18"
+      );
+      timelineRef.current = timeline;
+    }, menu);
+
+    return () => {
+      timelineRef.current?.kill();
+      timelineRef.current = null;
+      context.revert();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        timelineRef.current?.reverse();
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    timelineRef.current?.reverse();
+  }, [location.pathname]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    timelineRef.current?.reverse();
+  };
+  const toggleMenu = () => {
+    if (menuOpen) closeMenu();
+    else {
+      setMenuOpen(true);
+      timelineRef.current?.play();
+    }
+  };
 
   return (
     <header className="site-header pill-site-header">
       <div className="nav-shell pill-nav-shell">
         <Link to="/" className="brand pill-brand" aria-label="Typnivo home" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span>
+          <span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
         </Link>
         <nav className="pill-nav-desktop" aria-label="Main navigation">
-          {items.map((item) => (
+          {items.map(item => (
             <Link key={item.href} to={item.href}
               className={isActive(item.href) ? "pill-nav-link is-active" : "pill-nav-link"}
               aria-current={isActive(item.href) ? "page" : undefined}>
@@ -65,24 +150,50 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
             <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
             <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
           </button>
-          <button className="mobile-menu-toggle pill-mobile-toggle" type="button"
+          <button ref={buttonRef} className="mobile-menu-toggle pill-mobile-toggle" type="button"
             aria-expanded={menuOpen} aria-controls="pill-mobile-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setMenuOpen((open) => !open)}>
-            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span><span>{menuOpen ? "Close" : "Menu"}</span>
+            onClick={toggleMenu}>
+            <span className="pill-toggle-mark" aria-hidden="true"><i /><i /><i /></span>
+            <span>{menuOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
-      <nav ref={mobileNavRef} id="pill-mobile-navigation"
-        className={menuOpen ? "pill-nav-mobile is-open" : "pill-nav-mobile"}
-        aria-label="Mobile navigation" aria-hidden={!menuOpen}>
-        {items.map((item) => (
-          <Link key={item.href} to={item.href} tabIndex={menuOpen ? 0 : -1}
-            className={isActive(item.href) ? "pill-nav-mobile-link is-active" : "pill-nav-mobile-link"}
-            aria-current={isActive(item.href) ? "page" : undefined} onClick={closeMenu}>
-            {item.label}<span aria-hidden="true">↗</span>
-          </Link>
-        ))}
+      <nav ref={menuRef} id="pill-mobile-navigation" className="pill-nav-mobile"
+        aria-label="Expanded navigation menu" aria-hidden={!menuOpen}>
+        <div className="pill-menu-layers" aria-hidden="true">
+          <span className="pill-menu-layer pill-menu-layer-one" />
+          <span className="pill-menu-layer pill-menu-layer-two" />
+          <span className="pill-menu-layer pill-menu-layer-three" />
+        </div>
+        <div className="pill-menu-content">
+          <div className="pill-menu-intro">
+            <p className="pill-menu-eyebrow">TYPE / PRACTISE / IMPROVE</p>
+            <h2>Find your next session.</h2>
+            <p>Choose a tool, build a routine and keep your progress moving forward.</p>
+          </div>
+          <div className="pill-menu-main-links">
+            {items.map((item,index) => (
+              <Link key={item.href} to={item.href} tabIndex={menuOpen ? 0 : -1}
+                className="pill-menu-link" onClick={closeMenu}
+                aria-current={isActive(item.href) ? "page" : undefined}>
+                <span className="pill-menu-index">{String(index + 1).padStart(2,"0")}</span>
+                <span className="pill-menu-label">{item.label}</span>
+                <span className="pill-menu-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+          <div className="pill-menu-resources">
+            <p className="pill-menu-eyebrow">MORE FROM TYPNIVO</p>
+            <div>{resources.map(item=>(
+              <Link key={item.href} to={item.href} tabIndex={menuOpen ? 0 : -1}
+                className="pill-menu-resource" onClick={closeMenu}>
+                {item.label}<span aria-hidden="true">↗</span>
+              </Link>
+            ))}</div>
+          </div>
+          <p className="pill-menu-note">Free to use · No account needed · Practice history stays on this device</p>
+        </div>
       </nav>
     </header>
   );

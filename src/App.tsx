@@ -19,6 +19,7 @@ const MyProgressPage = lazy(() => import("./pages/MyProgressPage"));
 const SpeedCalculator = lazy(() => import("./pages/SpeedCalculator"));
 const LessonsPage = lazy(() => import("./pages/LessonsPage"));
 const InfoPage = lazy(() => import("./pages/InfoPage"));
+const SitemapPage = lazy(() => import("./pages/SitemapPage"));
 
 function RoutePage({ route }: { route: RouteInfo }) {
   const location=useLocation();
@@ -35,6 +36,7 @@ function RoutePage({ route }: { route: RouteInfo }) {
   if(route.kind==="lessons")return <main className="page-shell"><LessonsPage/></main>;
   if(route.kind==="exam-practice")return <main className="page-shell"><PageIntro eyebrow="School learning" title={route.heading} description={route.subheading}/><ExamPracticePage/></main>;
   if(route.kind==="progress")return <main className="page-shell"><MyProgressPage/></main>;
+  if(route.kind==="sitemap")return <main className="page-shell"><SitemapPage/></main>;
   return <main className="page-shell"><InfoPage route={route}/></main>;
 }
 function NotFoundPage(){return <main className="page-shell"><PageIntro eyebrow="404" title="This page is not here." description="The address may have changed, or the page may not exist."/><a className="button button-primary" href="/">Return home</a></main>;}

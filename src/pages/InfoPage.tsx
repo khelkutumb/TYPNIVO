@@ -4,7 +4,92 @@ export function InfoPage({ route }: { route: RouteInfo }) {
   if (route.kind === "about") return (
     <>
       <PageIntro eyebrow="Our purpose" title={route.heading} description={route.subheading} />
-      <section className="content-section"><h2>Typing practice without barriers</h2><p>Typnivo is designed to make useful typing practice easy to access. The core tools work without an account, and routine typing tests are processed in your browser.</p><h2>Built for different goals</h2><p>Practise English or Hindi, work through skill-based lessons, or use independent CPCT-oriented and SSC-oriented simulations as part of your preparation. The platform is intended for learners worldwide, with practical routes for Indian students and job aspirants.</p><h2>Our approach</h2><p>We favour clear measurement, accessible controls, fast pages and honest explanations over distracting features. Typnivo does not claim affiliation with any examination authority.</p></section>
+      <section className="content-section content-rich">
+        <h2>Typing practice should be useful, not complicated</h2>
+        <p>Typnivo is a free practice workspace for people who want to become more comfortable and capable with computers. It brings typing tests, untimed exercises, lessons, language input routes, typing games, mouse-control practice and class-wise question practice into one place. You can begin with a single exercise and use the rest of the site when your learning goal changes.</p>
+        <h2>Made for learners with different goals</h2>
+        <p>Some visitors want to measure their English typing speed. Others need Unicode Hindi or another language input workflow, want to improve accuracy, are learning basic computer skills, or are preparing for a recruitment typing assessment. Students can use the exam-practice area to answer questions, review explanations and identify topics that need revision.</p>
+        <h2>Local-first by design</h2>
+        <p>The core tools do not require an account. During ordinary typing practice, the text and live calculations are handled in your browser. Session summaries, exam attempts and preferences are saved locally on your device so you can review them later. This release does not include a cloud account or synchronised profile, so export your progress before clearing browser data or moving to another device.</p>
+        <h2>Clear measurements and honest boundaries</h2>
+        <p>Typnivo displays speed, characters per minute and accuracy as practice measurements. Those numbers are useful for comparing your own sessions, but they are not certified examination scores. CPCT-oriented, SSC-oriented and other exam-preparation pages are independent learning tools; they are not official examination software and do not guarantee a result.</p>
+        <h2>Designed to stay approachable</h2>
+        <p>We aim for readable pages, responsive layouts, visible keyboard focus, reduced-motion support and clear explanations. We would rather explain what a tool measures than imply that it can replace an official notification, a teacher or a recognised assessment.</p>
+        <h2>Help shape what comes next</h2>
+        <p>Use the feedback and problem-report pages to describe an improvement or explain what went wrong. Helpful reports include the page address, the steps you took, what you expected and what happened instead. Please do not include passwords or sensitive personal information.</p>
+      </section>
+    </>
+  );
+  if (route.kind === "how-it-works") return (
+    <>
+      <PageIntro eyebrow="A repeatable learning loop" title={route.heading} description={route.subheading} />
+      <section className="content-section content-rich">
+        <h2>1. Start with a clear goal</h2>
+        <p>Decide what you want from the session before opening a tool. A typing test gives you a baseline. Untimed practice helps when you are learning a new letter pattern or keyboard layout. Lessons provide a sequence of small exercises. Games make short repetitions more engaging, while exam practice helps you check subject knowledge.</p>
+        <h2>2. Match the exercise to your current level</h2>
+        <p>Choose a language and a difficulty that lets you stay attentive. A passage that is far too easy may not reveal the errors you need to work on; a passage that is too difficult can make every keystroke feel like a correction. Adjust the challenge so that you can practise deliberately.</p>
+        <h2>3. Look beyond one number</h2>
+        <p>Words per minute is only one part of a typing result. Check accuracy and characters per minute alongside speed. A faster attempt with many errors may be less useful than a slower attempt that you can repeat consistently.</p>
+        <h2>4. Review patterns, not just individual mistakes</h2>
+        <p>Notice whether errors cluster around punctuation, number rows, capital letters, language input, or a small set of frequently mistyped words. Focus your next session on one recurring pattern rather than trying to fix everything at once.</p>
+        <h2>5. Keep the routine sustainable</h2>
+        <p>Short sessions that you can repeat are often easier to maintain than occasional marathon sessions. Take breaks when your hands or attention feel tired. Increase difficulty gradually and use fresh passages so that you practise reading and typing, not only memorising one text.</p>
+        <p className="info-inline-links"><a href="/typing-test">Take a baseline test</a><a href="/typing-practice">Practise without a timer</a><a href="/my-progress">Review saved progress</a></p>
+      </section>
+    </>
+  );
+  if (route.kind === "keyboard-guide") return (
+    <>
+      <PageIntro eyebrow="Language and input setup" title={route.heading} description={route.subheading} />
+      <section className="content-section content-rich">
+        <h2>A font is not a keyboard layout</h2>
+        <p>A font controls how characters look on screen. A keyboard layout or input method controls how your keystrokes, taps or composition choices produce those characters. Installing or selecting a font does not automatically configure the language input method required for a typing test.</p>
+        <h2>Before starting a language test</h2>
+        <ol><li>Open your device's keyboard or language settings and add the input method you intend to use.</li><li>Switch to that input method and type a short sample in another text field first.</li><li>Check that the sample produces the script and characters required by your course or examination.</li><li>Return to Typnivo and choose the matching language route. If the output is wrong, correct the operating-system input setting before continuing.</li></ol>
+        <h2>Hindi Unicode, Mangal and Remington</h2>
+        <p>Typnivo's Hindi passages use Unicode Devanagari text. Mangal is a font commonly used to display Unicode Hindi text; the font alone does not install a keyboard layout. Remington refers to a family of keyboard layouts and variants. Configure the specific variant required by your preparation and confirm the output before a timed attempt.</p>
+        <h2>Japanese, Korean and other IME-based input</h2>
+        <p>Input method editors can build a word or character through a composition step before committing the final text. Complete the composition using your device's normal IME workflow. Typnivo measures the text that is committed to the practice field, not the intermediate keystrokes used by the IME.</p>
+        <h2>Phones and tablets</h2>
+        <p>On touch devices, open the on-screen keyboard and select the language from its language switcher. Some external keyboards and mobile browsers behave differently, so try a short untimed exercise first. A physical keyboard may be more comfortable for longer timed sessions.</p>
+        <p className="info-inline-links"><a href="/typing-test/hindi">Hindi typing practice</a><a href="/typing-test/hindi-mangal">Hindi Mangal workflow</a><a href="/typing-test/hindi-remington">Hindi Remington workflow</a></p>
+      </section>
+    </>
+  );
+  if (route.kind === "speed-guide") return (
+    <>
+      <PageIntro eyebrow="Read your results" title={route.heading} description={route.subheading} />
+      <section className="content-section content-rich">
+        <h2>Words per minute (WPM)</h2>
+        <p>Typing tests commonly treat five characters, including spaces, as one standard word. Typnivo's WPM measurement is based on correctly matched characters: divide the correct character count by five, then divide by elapsed minutes. Different tests may use different rules for errors, pauses and incomplete passages, so compare results from the same tool when tracking progress.</p>
+        <h2>Characters per minute (CPM)</h2>
+        <p>CPM reports the number of correctly matched characters entered per minute. It can be easier to interpret when practising languages where a visible word does not map neatly to five Latin characters. WPM and CPM are estimates, not a universal measure of writing quality.</p>
+        <h2>Accuracy</h2>
+        <p>Accuracy shows the share of typed character clusters that match the corresponding passage positions. A reliable routine balances speed with accuracy. If your speed rises while accuracy falls sharply, slow down and work on the repeated error pattern before increasing pace again.</p>
+        <h2>A practical practice cycle</h2>
+        <ol><li>Take a short test to establish a starting point.</li><li>Use untimed words, sentences or punctuation exercises to work on one weakness.</li><li>Take a fresh timed test and compare speed and accuracy together.</li><li>Review saved sessions periodically rather than judging progress from one unusually good or bad attempt.</li></ol>
+        <h2>Set a target that belongs to your goal</h2>
+        <p>There is no single WPM number that defines a good typist. A learner typing notes, a multilingual writer and a recruitment candidate may need different skills. For examination preparation, use the current official notification for required language, duration, speed and error rules.</p>
+        <p className="info-inline-links"><a href="/tools/speed-calculator">Open the speed calculator</a><a href="/tools/accuracy-test">Take an accuracy test</a><a href="/typing-test">Start a typing test</a></p>
+      </section>
+    </>
+  );
+  if (route.kind === "accessibility") return (
+    <>
+      <PageIntro eyebrow="Access for different ways of learning" title={route.heading} description={route.subheading} />
+      <section className="content-section content-rich">
+        <h2>Keyboard access and visible focus</h2>
+        <p>Navigation and forms are designed to work with standard keyboard controls. Use Tab and Shift+Tab to move between controls, Enter or Space to activate buttons and links, and Escape to close the expanded navigation menu. A visible focus outline helps show which control is active.</p>
+        <h2>Reduced motion</h2>
+        <p>Animated navigation and interface transitions check your operating system's reduced-motion preference. When reduced motion is requested, the menu content is shown without the staggered movement. You can also avoid the games and motion-based exercises and use the text-based practice tools instead.</p>
+        <h2>Responsive layouts</h2>
+        <p>Pages adapt to smaller screens and touch devices. Some longer exercises are more comfortable with a physical keyboard, but you can use the available untimed activities to check your setup and practise in shorter sessions.</p>
+        <h2>Readable instructions</h2>
+        <p>Important tools include descriptions and help text to explain their purpose, input requirements and result calculations. Exam-practice content includes answer review so a score can be followed by an explanation.</p>
+        <h2>Report an access barrier</h2>
+        <p>Accessibility is ongoing work. If a page is hard to read, a control cannot be reached, or an animation causes difficulty, please tell us which page and device you used and what happened. Do not include sensitive personal information in a report.</p>
+        <p className="info-inline-links"><a href="/help">Visit the help centre</a><a href="/feedback">Share accessibility feedback</a><a href="/report-a-problem">Report a problem</a></p>
+      </section>
     </>
   );
   if (route.kind === "contact") return (

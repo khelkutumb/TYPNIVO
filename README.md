@@ -1,11 +1,39 @@
 # Typnivo
 
-A fast, accessible, anonymous-first typing practice and typing test platform for worldwide learners, with dedicated practice routes for Indian typing examinations.
+A free, local-first practice workspace for typing, language input, mouse control and school/exam preparation. Built for learners worldwide, with practical routes for Indian typing and recruitment-exam preparation.
+
+## What visitors can do
+
+- Take timed typing tests and review WPM, CPM and accuracy.
+- Practise without a timer using words, sentences, paragraphs, numbers, punctuation or custom text.
+- Follow typing lessons and use focused typing games.
+- Practise English, Hindi and other Unicode language input workflows.
+- Build pointer control through mouse practice.
+- Solve class-wise exam-practice questions, check answers and read explanations.
+- Review local result history and export a JSON backup.
+- Read keyboard setup, typing-speed, accessibility and help guides.
+
+## Product principles
+
+- No mandatory registration for core tools.
+- Typing text is processed in the browser during ordinary practice.
+- Session summaries and preferences are stored in local browser storage on the device.
+- This release does not provide cloud profiles or cross-device history synchronisation.
+- Exam pages are independent learning simulations, not official examination software.
+- Hindi and other language input depends on the keyboard or IME configured on the visitor's device.
+- Practice measurements are learning aids, not certified examination scores.
+
+## Routes, SEO and navigation
+
+The `site-routes.json` registry is the source of truth for public routes, titles and descriptions. The build-time sitemap generator uses this registry for the XML sitemap. The `/sitemap` page provides a human-readable directory of the same routes. Route-level metadata is updated during navigation.
+
+The desktop navigation keeps its existing pill links. The Menu button opens a full-height, layered GSAP reveal with staggered links and resources. It supports Escape to close and respects the reduced-motion preference.
 
 ## Stack
 
 - React + TypeScript + Vite
-- Tailwind CSS
+- React Router
+- GSAP for motion
 - Cloudflare Pages
 - Client-side typing engine and local session history
 
@@ -19,13 +47,3 @@ npm run lint
 npm test
 npm run build
 ```
-
-## Product principles
-
-- No mandatory registration.
-- Typing text is processed in the browser.
-- Exam pages are independent practice simulations, not official exam software.
-- Hindi input uses the user's configured system IME/keyboard. Layout reference material does not replace OS input configuration.
-- No database, Worker or object storage is required for core typing features.
-
-See the repository for implementation details and release checks.
