@@ -12,7 +12,7 @@ export type ExamScore = {
 
 /** A wrong answer costs 0.25 marks only when negative marking is enabled. */
 export function calculateExamScore(
-  questions: readonly ExamQuestion[],
+  questions: readonly Pick<ExamQuestion, "id" | "answer">[],
   answers: Readonly<Record<string, number>>,
   negativeMarking: boolean
 ): ExamScore {
