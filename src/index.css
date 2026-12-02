@@ -650,3 +650,50 @@ body { font-size: 16px; line-height: 1.68; }
   .result-panel { animation: none; }
   .progress-track > span { transition: none; }
 }
+
+
+/* Focus mode keeps only the passage, timer, live metrics and a clear exit. */
+body.typing-focus-mode { overflow-x: hidden; }
+body.typing-focus-mode .site-header,
+body.typing-focus-mode .site-footer,
+body.typing-focus-mode .quick-launch-bar,
+body.typing-focus-mode .page-intro { display: none !important; }
+body.typing-focus-mode .page-shell { width: min(100% - 28px, 980px); padding-top: 18px; padding-bottom: 28px; }
+body.typing-focus-mode .workspace-toolbar,
+body.typing-focus-mode .custom-passage,
+body.typing-focus-mode .input-hint,
+body.typing-focus-mode .workspace-actions { display: none !important; }
+.test-topline-actions { display: flex; align-items: center; gap: 12px; }
+.focus-toggle { min-height: 34px; padding: 6px 11px; font-size: 12px; }
+body.typing-focus-mode .test-topline { margin-top: 0; }
+body.typing-focus-mode .passage-panel { margin-top: 18px; }
+body.typing-focus-mode .typing-input { min-height: 150px; }
+body.typing-focus-mode .test-dashboard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.progress-chart {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: 190px;
+  padding: 18px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.progress-chart-column { display: flex; min-width: 0; height: 158px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.progress-chart-value { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.progress-chart-track { display: flex; width: min(100%, 32px); height: 112px; align-items: flex-end; overflow: hidden; border-radius: 6px; background: var(--surface-soft); }
+.progress-chart-track > span { display: block; width: 100%; min-height: 4px; border-radius: 5px 5px 2px 2px; background: var(--good); }
+.progress-chart-date { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.progress-action-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+@media(max-width:640px) {
+  .test-topline-actions { gap: 7px; }
+  .test-topline-actions > span { display: none; }
+  body.typing-focus-mode .test-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .progress-chart { gap: 5px; padding-inline: 8px; }
+  .progress-chart-value { font-size: 10px; }
+  .progress-chart-date { font-size: 9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .progress-chart-track > span { transition: none; }
+}
