@@ -878,3 +878,20 @@ body, .site-header, .site-footer, .record-card, .feature-card, .help-card,
   }
   .result-actions .button-primary { flex: 1 1 100%; }
 }
+
+/* Audit follow-up: all secondary UI copy stays at a readable 12px minimum. */
+.eyebrow, .hero-proof, .hero-panel-bottom span, .panel-note, .trust-strip,
+.card-arrow, .exam-list a > span:first-child, .live-stat > span:last-child,
+.result-primary-grid span, .result-detail-grid span, .validation-note,
+.lesson-group-intro > span, .lesson-group-intro p, .lesson-row p,
+.lesson-number, .recent-session-row span, .record-card > span, .record-card p,
+.exam-facts, .exam-selected-level span, .exam-countdown span,
+.exam-selected-level small, .exam-question-meta, .option-letter,
+.exam-question-actions > span, .exam-unanswered-note, .exam-score-circle span,
+.exam-result-stats span, .review-title > span, .review-title b, .improve-tip,
+.exam-history-panel p, .exam-history-list strong, .exam-history-list span,
+.quick-launch-button strong, .quick-launch-group, .progress-row span,
+.home-language-search small, .language-picker small, .input-hint,
+.primary-nav a, .hero-start-panel .panel-topline {
+  font-size: 12px;
+}
