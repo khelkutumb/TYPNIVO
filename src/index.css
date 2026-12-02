@@ -309,3 +309,9 @@ button { color: inherit; }
 
 /* Unicode scripts used by the multilingual typing workspaces. */
 .unicode-text { font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans JP", "Noto Sans KR", system-ui, sans-serif; font-kerning: normal; }
+
+.language-link-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.language-link { min-height: 48px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 13px; text-decoration: none; transition: border-color .16s ease, background .16s ease; }
+.language-link:hover { border-color: var(--strong-line); background: var(--surface); }
+.language-link span:last-child { color: var(--muted); }
+@media (max-width: 760px) { .language-link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
