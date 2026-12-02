@@ -8,14 +8,14 @@ export function useTheme() {
       const saved=localStorage.getItem("typnivo-theme");
       if(saved==="light"||saved==="dark")return saved;
     } catch { /* Use system preference when storage is unavailable. */ }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+    return "dark";
   });
 
   useEffect(()=>{
     document.documentElement.classList.toggle("dark",theme==="dark");
     document.documentElement.style.colorScheme=theme;
     const themeMeta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    themeMeta?.setAttribute("content",theme==="dark"?"#000000":"#fafafa");
+    themeMeta?.setAttribute("content",theme==="dark"?"#0A0C0E":"#fafafa");
     try { localStorage.setItem("typnivo-theme",theme); } catch { /* Ignore storage restrictions. */ }
   },[theme]);
 
