@@ -20,8 +20,13 @@ describe("multilingual typing content", () => {
   });
 
   it("includes native-script passages for Kannada, Japanese and Korean", () => {
-    expect(getPracticeText("kn", "beginner", "paragraph")).toMatch(/[\\u0c80-\\u0cff]/u);
-    expect(getPracticeText("ja", "beginner", "paragraph")).toMatch(/[\\u3040-\\u30ff\\u4e00-\\u9fff]/u);
-    expect(getPracticeText("ko", "beginner", "paragraph")).toMatch(/[\\uac00-\\ud7af]/u);
+    const hasCodePointInRange = (value: string, start: number, end: number) =>
+      Array.from(value).some((character) => {
+        const codePoint = character.codePointAt(0) ?? 0;
+        return codePoint >= start && codePoint <= end;
+      });
+    expect(hasCodePointInRange(getPracticeText("kn", "beginner", "paragraph"), 0x0c80, 0x0cff)).toBe(true);
+    expect(hasCodePointInRange(getPracticeText("ja", "beginner", "paragraph"), 0x3040, 0x30ff)).toBe(true);
+    expect(hasCodePointInRange(getPracticeText("ko", "beginner", "paragraph"), 0xac00, 0xd7af)).toBe(true);
   });
 });
