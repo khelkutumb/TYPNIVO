@@ -1,0 +1,6 @@
+import PageIntro from "../components/PageIntro";
+export default function CookiePolicyPage() {
+  return <main className="page-shell"><PageIntro eyebrow="Privacy and storage" title="Cookie policy" description="How Typnivo uses browser storage and whether the site sets tracking cookies." />
+    <section className="content-section"><p className="policy-date">Last updated: 2 December 2026</p><h2>Cookies</h2><p>The current Typnivo application does not intentionally set advertising or analytics cookies. It does not use third-party advertising scripts in the current release.</p><h2>Local browser storage</h2><p>Typnivo uses browser local storage to remember your theme preference and to keep typing and school-practice result summaries on the device you use. This is browser storage, not a server-side account. You can clear it through My Progress or your browser's site-data settings.</p><h2>Hosting and delivery</h2><p>Cloudflare Pages delivers the website. Hosting and security providers may use technical mechanisms necessary to provide and protect their services. Refer to the provider's privacy documentation for details about its processing.</p><h2>Changes</h2><p>This policy will be updated if future product features introduce cookies or additional storage. Advertising or analytics will not be added to the typing workspace.</p></section>
+  </main>;
+}
