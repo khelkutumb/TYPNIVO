@@ -74,38 +74,18 @@ export function Footer() {
           <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
           <p>Free typing, language, mouse and exam-practice tools. Start without an account and build skills one focused session at a time.</p>
         </div>
-        <div>
-          <h3>Practise</h3>
-          <Link to="/typing-test">Typing test</Link>
-          <Link to="/typing-practice">Typing practice</Link>
-          <Link to="/lessons">Lessons</Link>
-          <Link to="/games">Typing games</Link>
-          <Link to="/mouse-practice">Mouse practice</Link>
-          <Link to="/exam-practice">Exam practice</Link>
-        </div>
-        <div>
-          <h3>Learn & explore</h3>
-          <Link to="/my-progress">My progress</Link>
-          <Link to="/tools/speed-calculator">Speed calculator</Link>
-          <Link to="/how-it-works">How Typnivo works</Link>
-          <Link to="/typing-speed-guide">Typing speed guide</Link>
-          <Link to="/keyboard-guide">Keyboard setup guide</Link>
-          <Link to="/about">About Typnivo</Link>
-          <Link to="/accessibility">Accessibility</Link>
-          <Link to="/help">Help centre</Link>
-          <Link to="/faq">FAQs</Link>
-          <Link to="/sitemap">Full sitemap</Link>
-        </div>
-        <div>
-          <h3>Support</h3>
-          <Link to="/contact">Contact</Link>
-          <Link to="/report-a-problem">Report a problem</Link>
-          <Link to="/feedback">Share feedback</Link>
+        <div className="footer-support">
+          <h3>Support &amp; policies</h3>
+          <div className="footer-support-links">
+            <Link to="/contact">Contact</Link>
+            <Link to="/report-a-problem">Report a problem</Link>
+            <Link to="/feedback">Share feedback</Link>
+            <Link to="/privacy-policy">Privacy policy</Link>
+            <Link to="/terms-and-conditions">Terms</Link>
+            <Link to="/cookie-policy">Cookies</Link>
+            <Link to="/disclaimer">Disclaimer</Link>
+          </div>
           <a className="footer-contact-email" href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a>
-          <Link to="/privacy-policy">Privacy policy</Link>
-          <Link to="/terms-and-conditions">Terms</Link>
-          <Link to="/cookie-policy">Cookies</Link>
-          <Link to="/disclaimer">Disclaimer</Link>
         </div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Typnivo</span><span>Independent practice tools. Your results stay on this device.</span></div>
