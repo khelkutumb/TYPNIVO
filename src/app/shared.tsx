@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import PillNav from "../components/PillNav";
 import { languageOptions, type Language } from "../lib/content";
 import siteConfig from "../../site-config.json";
 import { formatClock, formatMetric } from "../lib/typing";
@@ -63,90 +63,9 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   });
 }
 export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeToggle: () => void }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const navRef = useRef<HTMLElement | null>(null);
-  const openTimelineRef = useRef<gsap.core.Timeline | null>(null);
-
-  useLayoutEffect(() => {
-    if (!menuOpen || !navRef.current || window.matchMedia("(min-width: 681px)").matches) return;
-    const nav = navRef.current;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ctx = gsap.context(() => {
-      const layers = gsap.utils.toArray<HTMLElement>(".nav-reveal-layer", nav);
-      const links = gsap.utils.toArray<HTMLElement>(".primary-nav-link", nav);
-      gsap.set(layers, { xPercent: 100 });
-      gsap.set(links, { y: 18, opacity: 0 });
-      const timeline = gsap.timeline();
-      timeline.to(layers, {
-        xPercent: 0,
-        duration: reduceMotion ? 0 : 0.48,
-        ease: "power3.out",
-        stagger: reduceMotion ? 0 : 0.075
-      });
-      timeline.to(links, {
-        y: 0,
-        opacity: 1,
-        duration: reduceMotion ? 0 : 0.38,
-        ease: "power3.out",
-        stagger: reduceMotion ? 0 : 0.055
-      }, "-=0.18");
-      openTimelineRef.current = timeline;
-    }, nav);
-    return () => {
-      ctx.revert();
-      openTimelineRef.current = null;
-    };
-  }, [menuOpen]);
-
-  const closeMenu = () => {
-    if (!menuOpen || !navRef.current) {
-      setMenuOpen(false);
-      return;
-    }
-    openTimelineRef.current?.kill();
-    const nav = navRef.current;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const links = gsap.utils.toArray<HTMLElement>(".primary-nav-link", nav);
-    const layers = gsap.utils.toArray<HTMLElement>(".nav-reveal-layer", nav);
-    gsap.timeline({
-      onComplete: () => setMenuOpen(false)
-    })
-      .to(links, {
-        y: reduceMotion ? 0 : -10,
-        opacity: 0,
-        duration: reduceMotion ? 0 : 0.18,
-        ease: "power2.in",
-        stagger: { each: reduceMotion ? 0 : 0.025, from: "end" }
-      })
-      .to(layers, {
-        xPercent: 100,
-        duration: reduceMotion ? 0 : 0.28,
-        ease: "power3.in",
-        stagger: reduceMotion ? 0 : 0.05
-      }, "-=0.04");
-  };
-
-  const toggleMenu = () => {
-    if (menuOpen) closeMenu();
-    else setMenuOpen(true);
-  };
-
-  return (
-    <header className="site-header">
-      <div className="nav-shell">
-        <Link to="/" className="brand" aria-label="Typnivo home" onClick={closeMenu}><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
-        <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={toggleMenu}>{menuOpen ? "Close" : "Menu"}</button>
-        <nav ref={navRef} id="primary-navigation" className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
-          <span className="nav-reveal-layer" aria-hidden="true" />
-          <span className="nav-reveal-layer" aria-hidden="true" />
-          <span className="nav-reveal-layer" aria-hidden="true" />
-          <Link className="primary-nav-link" to="/typing-test" onClick={closeMenu}>Test</Link><Link className="primary-nav-link" to="/practice" onClick={closeMenu}>Practice</Link><Link className="primary-nav-link" to="/lessons" onClick={closeMenu}>Lessons</Link><Link className="primary-nav-link" to="/games" onClick={closeMenu}>Games</Link><Link className="primary-nav-link" to="/mouse-practice" onClick={closeMenu}>Mouse</Link><Link className="primary-nav-link" to="/exam-practice" onClick={closeMenu}>Exam Practice</Link><Link className="primary-nav-link" to="/my-progress" onClick={closeMenu}>Progress</Link>
-        </nav>
-        <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}><span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span><span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span></button>
-      </div>
-    </header>
-  );
+  return <PillNav theme={theme} onThemeToggle={onThemeToggle} />;
 }
+
 export function Footer() {
   return (
     <footer className="site-footer">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSelection, type GradeBand } from "../lib/exam";
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
+import ExamQuestionSolver from "../components/ExamQuestionSolver";
 
 type ExamAttempt = { date: string; className: string; subject: ExamSelection; score: number; total: number; accuracy: number; seconds: number };
 
@@ -119,6 +120,7 @@ export function ExamPracticePage() {
         </section>
       ) : null}
 
+      <ExamQuestionSolver />
       <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Practice attempts are stored in this browser only. No account is required.</p></div>{history.length?<div className="exam-history-list">{history.slice(0,3).map((item,index)=><div key={item.date+index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {formatClock(item.seconds)}</span></div>)}</div>:<p className="small-note">Your completed exam attempts will appear here.</p>}</section>
       <div className="notice-box"><strong>Practice material, not an official paper</strong><p>These are original sample questions for independent learning. Syllabuses and chapter coverage vary by board and school; use your textbook and teacher's guidance as the source of truth.</p></div>
     </div>

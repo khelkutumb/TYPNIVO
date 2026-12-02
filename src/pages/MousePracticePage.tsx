@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { PageIntro } from "../app/shared";
+import MouseArcade from "../components/MouseArcade";
 
 type Point = { x: number; y: number };
 
@@ -128,6 +129,7 @@ export default function MousePracticePage() {
   return (
     <>
       <PageIntro eyebrow="Mouse and trackpad skills" title="Mouse practice" description="Improve pointer control with short, hands-on exercises. Works with a mouse, trackpad or touchscreen." />
+      <MouseArcade />
       <div className="mouse-practice-layout"><ClickAccuracy /><LineTracing /></div>
       <p className="mouse-accessibility-note">Tip: On a touchscreen, use your finger in place of the mouse. On a laptop, a trackpad works just as well.</p>
     </>
