@@ -283,5 +283,13 @@
     "description": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking.",
     "heading": "Portuguese Typing Test Online",
     "subheading": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking."
+  },
+  {
+    "path": "/exam-practice",
+    "kind": "exam-practice",
+    "title": "Class-wise Exam Practice for Classes 6–12 | Typnivo",
+    "description": "Choose a class and subject, answer practice questions, track marks and time, and review correct answers with explanations and revision tips.",
+    "heading": "Class-wise exam practice",
+    "subheading": "Choose Classes 6–12 and a subject. Take a timed question set, get marks, review correct and incorrect answers, and see what to revise."
   }
 ]
