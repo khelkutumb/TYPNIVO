@@ -476,3 +476,33 @@ p { line-height: 1.72; }
   .trace-game-footer .arcade-actions { width: 100%; flex-direction: column; }
   .trace-game-footer .arcade-actions .button { width: 100%; }
 }
+
+/* Exam provenance: make the distinction between original practice and official sources explicit. */
+.exam-source-note {
+  margin: 16px 0 18px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-teal);
+  border-radius: var(--ui-radius-sm);
+  background: var(--surface-soft);
+}
+.exam-source-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 13px;
+}
+.exam-source-note p, .exam-question-provenance, .exam-review-reference {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.exam-question-provenance { margin: -7px 0 16px; }
+.exam-question-provenance a, .exam-review-reference a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.exam-review-reference { margin-top: 10px; }
