@@ -277,21 +277,11 @@ export function getQuestionsForExam(
       ];
     }
 
-    if (subject !== "Mixed mock") {
-      return [
-        ...questionsAtLevel(pool, "easy", 3, offset + 17),
-        ...questionsAtLevel(pool, "medium", 2, offset + 37),
-        ...questionsAtLevel(pool, "hard", 1, offset + 59)
-      ];
-    }
-
-    const core = [
-      ...questionsAtLevel(pool, "easy", 1, offset + 19),
-      ...questionsAtLevel(pool, "medium", 1, offset + 41),
-      ...questionsAtLevel(pool, "hard", 1, offset + 67)
+    return [
+      ...questionsAtLevel(pool, "easy", 4, offset + 17),
+      ...questionsAtLevel(pool, "medium", 2, offset + 37),
+      ...questionsAtLevel(pool, "hard", 2, offset + 59)
     ];
-    const remaining = pool.filter((question) => !core.some((selectedQuestion) => selectedQuestion.id === question.id));
-    return [...core, ...seededShuffle(remaining, offset + 83).slice(0, 1)];
   });
 
   return seededShuffle(selected, seed + 101);
