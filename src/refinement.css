@@ -796,3 +796,9 @@ body { font-size: 16px; line-height: 1.7; }
 .solver-reveal{margin-top:14px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
 .solver-answer-key{padding:12px;border:1px dashed var(--line)}
 @media(max-width:650px){.arcade-controls,.exam-solver-controls{grid-template-columns:1fr}.mouse-arcade-head,.exam-solver-heading{flex-direction:column}.mouse-arcade-board{min-height:250px}.arcade-actions{flex-wrap:wrap}.mouse-arcade .mouse-game-footer{align-items:flex-start;flex-direction:column}}
+
+/* Functional arcade state styling */
+.mode-chaos .arcade-target:not(.is-decoy) { background: var(--accent-teal); }
+.mode-chaos .arcade-target:not(.is-decoy)::after { background: var(--page); }
+.arcade-target.is-decoy { background: var(--accent-amber); }
+.arcade-target.is-decoy::after { background: var(--page); }
