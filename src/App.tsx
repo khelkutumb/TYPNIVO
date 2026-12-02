@@ -455,6 +455,7 @@ function TypingWorkspace({
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [isFocusMode, setIsFocusMode] = useState(false);
   const savedRef = useRef(false);
   const isComposingRef = useRef(false);
   const typedUnits = useMemo(() => splitGraphemes(value), [value]);
@@ -462,6 +463,11 @@ function TypingWorkspace({
   const characterErrors = useMemo(() => getCharacterErrorSummary(target, value, 4), [target, value]);
   const remainingSeconds = Math.max(0, durationSeconds - elapsedMs / 1000);
   const progress = targetUnits.length === 0 ? 0 : Math.min(100, (typedUnits.length / targetUnits.length) * 100);
+
+  useEffect(() => {
+    document.body.classList.toggle("typing-focus-mode", isFocusMode);
+    return () => document.body.classList.remove("typing-focus-mode");
+  }, [isFocusMode]);
 
   useEffect(() => {
     setValue("");
@@ -627,7 +633,7 @@ function TypingWorkspace({
 
       {language !== "en" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Hindi Unicode input"}</strong><span>{layoutName === "Remington" ? "Choose the Remington variant configured on your device. Typnivo does not convert legacy keyboard mappings to Unicode." : "Use the Hindi keyboard or IME configured on your device. Typnivo measures the Unicode text it receives."}</span></div> : null}
 
-      <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span></div>
+      <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><div className="test-topline-actions"><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span><button className="button button-secondary focus-toggle" type="button" aria-pressed={isFocusMode} onClick={() => setIsFocusMode((current) => !current)}>{isFocusMode ? "Exit focus mode" : "Focus mode"}</button></div></div>
 
       <div className="test-dashboard">
         <div className="timer-panel"><span className="stat-label">{status === "complete" ? "TIME USED" : "TIME REMAINING"}</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? elapsedMs / 1000 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
@@ -836,6 +842,22 @@ function MyProgressPage() {
       if (saved) setRecords({ totalTests: 0, highestWpm: 0, highestCpm: 0, bestAccuracy: 0, ...JSON.parse(saved) });
     } catch { /* Keep the page usable when browser storage is blocked. */ }
   }, []);
+  const averageWpm = sessions.length ? sessions.reduce((total, item) => total + item.wpm, 0) / sessions.length : 0;
+  const averageAccuracy = sessions.length ? sessions.reduce((total, item) => total + item.accuracy, 0) / sessions.length : 0;
+  const recentTrend = sessions.slice(0, 10).reverse();
+  const chartMax = Math.max(1, ...recentTrend.map((item) => item.wpm));
+
+  function exportProgress(): void {
+    const payload = { exportedAt: new Date().toISOString(), records, typingSessions: sessions, examAttempts };
+    const file = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(file);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "typnivo-progress.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   function clearAll(): void {
     if (!window.confirm("Clear all saved Typnivo results and personal records from this browser?")) return;
     for (const key of [HISTORY_KEY, BEST_KEY, EXAM_HISTORY_KEY]) localStorage.removeItem(key);
@@ -853,14 +875,20 @@ function MyProgressPage() {
         <div className="record-card"><span>TYPING TESTS</span><strong>{records.totalTests}</strong><p>Completed attempts</p></div>
       </div>
       <section className="progress-history">
-        <div className="section-heading"><div><p className="eyebrow">Typing performance</p><h2>Saved typing sessions</h2><p className="section-copy">Showing up to 250 recent completed sessions. Your personal-best totals remain saved separately.</p></div><span className="progress-count">{sessions.length} saved</span></div>
+        <div className="section-heading"><div><p className="eyebrow">Typing performance</p><h2>Your recent trend</h2><p className="section-copy">Average speed {formatMetric(averageWpm)} WPM · Average accuracy {formatMetric(averageAccuracy)}% across saved sessions.</p></div><span className="progress-count">{sessions.length} saved</span></div>
+        {recentTrend.length ? <div className="progress-chart" role="img" aria-label={"Typing speed for the latest " + recentTrend.length + " sessions. Average " + formatMetric(averageWpm) + " words per minute."}>
+          {recentTrend.map((item, index) => <div className="progress-chart-column" key={item.date + index}><span className="progress-chart-value">{formatMetric(item.wpm)}</span><div className="progress-chart-track"><span style={{ height: Math.max(5, item.wpm / chartMax * 100) + "%" }} /></div><span className="progress-chart-date">{new Date(item.date).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span></div>)}
+        </div> : <div className="recent-session-empty"><p>Complete a typing test to start your personal trend chart.</p></div>}
+      </section>
+      <section className="progress-history">
+        <div className="section-heading"><div><p className="eyebrow">Typing history</p><h2>Saved typing sessions</h2><p className="section-copy">Showing up to 250 recent completed sessions. Your personal-best totals remain saved separately.</p></div><span className="progress-count">{sessions.length} saved</span></div>
         {sessions.length ? <div className="progress-table">{sessions.map((item,index)=><div className="progress-row" key={item.date+index}><div><strong>{item.route}</strong><span>{new Date(item.date).toLocaleString()} · {languageOptions.find((option)=>option.code===item.language)?.name || item.language}</span></div><b>{formatMetric(item.wpm)} WPM</b><b>{Math.round(item.cpm)} CPM</b><b>{formatMetric(item.accuracy)}%</b><span>{item.errors} errors</span></div>)}</div>:<div className="recent-session-empty"><p>No typing tests saved yet.</p><Link className="text-link" to="/typing-test">Start a typing test →</Link></div>}
       </section>
       <section className="progress-history">
         <div className="section-heading"><div><p className="eyebrow">School practice</p><h2>Exam attempts</h2><p className="section-copy">Each completed quiz saves its marks, accuracy and time taken.</p></div><span className="progress-count">{examAttempts.length} saved</span></div>
         {examAttempts.length ? <div className="progress-table">{examAttempts.map((item,index)=><div className="progress-row exam-progress-row" key={item.date+index}><div><strong>Class {item.className} · {item.subject}</strong><span>{new Date(item.date).toLocaleString()}</span></div><b>{item.score}/{item.total} marks</b><b>{item.accuracy}%</b><b>{formatClock(item.seconds)}</b><span>Time taken</span></div>)}</div>:<div className="recent-session-empty"><p>No exam attempts saved yet.</p><Link className="text-link" to="/exam-practice">Start class-wise practice →</Link></div>}
       </section>
-      <div className="progress-actions"><p>Clear saved records from this browser if you no longer want to keep them.</p><button className="button button-secondary" type="button" onClick={clearAll}>Clear all saved records</button></div>
+      <div className="progress-actions"><p>Your records stay on this device. Export a copy before clearing browser data.</p><div className="progress-action-buttons"><button className="button button-secondary" type="button" onClick={exportProgress} disabled={!sessions.length && !examAttempts.length}>Export my data</button><button className="button button-secondary" type="button" onClick={clearAll}>Clear all saved records</button></div></div>
     </>
   );
 }
