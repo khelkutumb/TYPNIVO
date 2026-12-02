@@ -43,7 +43,7 @@ export default function PracticePage() {
   }
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
-    if (composing.current || event.nativeEvent.isComposing) return;
+    if (composing.current || (event.nativeEvent as InputEvent).isComposing) return;
     applyInput(event.currentTarget.value);
   }
 
