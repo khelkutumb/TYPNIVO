@@ -17,6 +17,8 @@ describe("class-wise exam question bank", () => {
   it("keeps every answer index inside its option list and explanations useful", () => {
     for (const question of examQuestions) {
       expect(question.options.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(question.options).size).toBe(question.options.length);
+      expect(question.question.trim().length).toBeGreaterThan(12);
       expect(question.answer).toBeGreaterThanOrEqual(0);
       expect(question.answer).toBeLessThan(question.options.length);
       expect(question.explanation.length).toBeGreaterThan(10);
@@ -66,6 +68,16 @@ describe("class-wise exam question bank", () => {
       expect(getQuestionsForExam(band.value, "Mixed mock", 7, "Balanced")).toHaveLength(20);
       expect(getQuestionsForExam(band.value, "Mixed mock", 7, "Challenge")).toHaveLength(20);
       expect(getQuestionsForExam(band.value, "Mixed mock", 7, "All levels")).toHaveLength(40);
+    }
+  });
+
+  it("keeps question stems distinct within each grade-band and subject pool", () => {
+    for (const band of gradeBands) {
+      for (const subject of examSubjects.filter((item) => item !== "Mixed mock")) {
+        const pool = examQuestions.filter((question) => question.band === band.value && question.subject === subject);
+        const stems = pool.map((question) => question.question.trim().toLocaleLowerCase());
+        expect(new Set(stems).size).toBe(stems.length);
+      }
     }
   });
 
