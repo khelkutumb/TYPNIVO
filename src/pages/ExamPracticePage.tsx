@@ -24,7 +24,8 @@ export function ExamPracticePage() {
   const answeredCount = questions.filter((question) => answers[question.id] !== undefined).length;
   const wrongCount = answeredCount - correctCount;
   const scorePercent = questions.length ? Math.round(correctCount / questions.length * 100) : 0;
-  const totalDuration = questions.length * 90;\n  const elapsed = startedAt === null ? 0 : Math.max(0, totalDuration - remaining);
+  const totalDuration = questions.length * 90;
+  const elapsed = startedAt === null ? 0 : Math.max(0, totalDuration - remaining);
 
   useEffect(() => {
     try {
@@ -98,7 +99,8 @@ export function ExamPracticePage() {
         <section className="exam-question-panel" aria-live="polite">
           <div className="exam-session-top"><div><span className="eyebrow">YOUR TEST</span><strong>{subject} · Class {className}</strong></div><div className="exam-countdown"><span>TIME LEFT</span><strong>{formatClock(remaining)}</strong></div></div>
           <div className="exam-progress"><span style={{width: ((active+1)/questions.length*100)+"%"}} /></div>
-          <div className="exam-question-meta"><span>QUESTION {active+1} OF {questions.length}</span><span>{answeredCount} answered</span></div>\n          <div className="exam-question-nav" aria-label="Jump to a question">{questions.map((question,index)=><button type="button" key={question.id} className={(index===active?"is-current ":"")+(answers[question.id]!==undefined?"is-answered":"")} aria-label={"Go to question "+(index+1)} aria-current={index===active?"step":undefined} onClick={()=>setActive(index)}>{index+1}</button>)}</div>
+          <div className="exam-question-meta"><span>QUESTION {active+1} OF {questions.length}</span><span>{answeredCount} answered</span></div>
+          <div className="exam-question-nav" aria-label="Jump to a question">{questions.map((question,index)=><button type="button" key={question.id} className={(index===active?"is-current ":"")+(answers[question.id]!==undefined?"is-answered":"")} aria-label={"Go to question "+(index+1)} aria-current={index===active?"step":undefined} onClick={()=>setActive(index)}>{index+1}</button>)}</div>
           {activeQuestion ? <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
             {activeQuestion.options.map((option,index)=><button type="button" key={option} className={"exam-option"+(answers[activeQuestion.id]===index?" is-selected":"")} aria-pressed={answers[activeQuestion.id]===index} onClick={()=>setAnswers((current)=>({...current,[activeQuestion.id]:index}))}><span className="option-letter">{String.fromCharCode(65+index)}</span><span>{option}</span></button>)}
           </div></div> : null}
