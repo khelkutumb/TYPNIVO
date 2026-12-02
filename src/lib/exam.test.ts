@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { examQuestions, examSubjects, getQuestionsForExam, gradeBands } from "./exam";
 
 describe("class-wise exam question bank", () => {
-  it("has questions for every supported class band and individual subject", () => {
+  it("has a substantial question pool for every supported class band and individual subject", () => {
     for (const band of gradeBands) {
       for (const subject of examSubjects.filter((item) => item !== "Mixed mock")) {
-        expect(examQuestions.some((question) => question.band === band.value && question.subject === subject)).toBe(true);
+        expect(examQuestions.filter((question) => question.band === band.value && question.subject === subject).length).toBeGreaterThanOrEqual(8);
       }
     }
   });
 
-  it("keeps every answer index inside its option list", () => {
+  it("keeps every answer index inside its option list and explanations useful", () => {
     for (const question of examQuestions) {
       expect(question.options.length).toBeGreaterThanOrEqual(2);
       expect(question.answer).toBeGreaterThanOrEqual(0);
@@ -20,22 +20,30 @@ describe("class-wise exam question bank", () => {
     }
   });
 
-  it("returns four unique questions for an individual subject", () => {
+  it("returns eight unique questions for an individual subject", () => {
     for (const band of gradeBands) {
       for (const subject of examSubjects.filter((item) => item !== "Mixed mock")) {
         const questions = getQuestionsForExam(band.value, subject, 2);
-        expect(questions).toHaveLength(4);
-        expect(new Set(questions.map((question) => question.id)).size).toBe(questions.length);
+        expect(questions).toHaveLength(8);
+        expect(new Set(questions.map((question) => question.id)).size).toBe(8);
       }
     }
   });
 
-  it("returns a 20-question mixed mock for every class band", () => {
+  it("returns a 40-question mixed mock for every class band", () => {
     for (const band of gradeBands) {
       const questions = getQuestionsForExam(band.value, "Mixed mock", 2);
-      expect(questions).toHaveLength(20);
-      expect(new Set(questions.map((question) => question.id)).size).toBe(20);
+      expect(questions).toHaveLength(40);
+      expect(new Set(questions.map((question) => question.id)).size).toBe(40);
       expect(new Set(questions.map((question) => question.subject)).size).toBe(5);
     }
+  });
+
+  it("produces repeatable but differently ordered papers for different seeds", () => {
+    const first = getQuestionsForExam("9-10", "Mixed mock", 12).map((item) => item.id);
+    const repeated = getQuestionsForExam("9-10", "Mixed mock", 12).map((item) => item.id);
+    const another = getQuestionsForExam("9-10", "Mixed mock", 13).map((item) => item.id);
+    expect(repeated).toEqual(first);
+    expect(another).not.toEqual(first);
   });
 });
