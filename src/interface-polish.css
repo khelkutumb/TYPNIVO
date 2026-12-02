@@ -222,3 +222,136 @@ p { line-height: 1.72; }
   .home-hero-simple .hero-actions { gap: 8px; }
   .home-hero-simple .hero-actions .button { width: auto; }
 }
+
+
+/* Homepage refinement — selectors match the current portal/editorial components. */
+.home-statement {
+  min-height: clamp(500px, 68svh, 680px);
+  padding: clamp(56px, 7vh, 88px) 0;
+}
+.home-practice,
+.home-capabilities,
+.home-exam {
+  padding-top: clamp(52px, 7vh, 78px);
+  padding-bottom: clamp(52px, 7vh, 78px);
+}
+.home-close {
+  padding-top: clamp(52px, 7vh, 76px);
+}
+.recent-sessions {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+.statement-copy h2,
+.home-practice-copy h2,
+.home-section-heading h2,
+.home-exam-heading h2,
+.home-close h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.statement-copy > p:not(.eyebrow),
+.home-practice-copy > p:not(.eyebrow),
+.home-exam-heading p:not(.eyebrow),
+.home-close-top p:not(.eyebrow) {
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+.home-roster-row {
+  min-height: 92px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.home-roster-description p,
+.home-exam-table td {
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.home-exam-table td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.home-exam-table td:first-child {
+  font-size: 17px;
+}
+.home-exam-note {
+  font-size: 11px;
+}
+.text-link { font-size: 12px; }
+.home-close-wordmark { margin-top: 18px; }
+.home-exam-table-wrap {
+  overflow: hidden;
+  border-radius: var(--ui-radius-md);
+}
+.practice-deck-card {
+  border-radius: var(--ui-radius-lg);
+}
+.footer-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 76px);
+  padding-top: 36px;
+  padding-bottom: 30px;
+}
+.footer-support { min-width: 0; }
+.footer-support-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+.footer-support .footer-contact-email {
+  display: inline-flex;
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .home-statement {
+    min-height: clamp(440px, 66svh, 540px);
+    padding: 54px 0;
+    align-items: center;
+  }
+  .statement-copy {
+    width: min(100%, 620px);
+    padding-top: 0;
+  }
+  .statement-copy h2,
+  .home-practice-copy h2,
+  .home-section-heading h2,
+  .home-exam-heading h2,
+  .home-close h2 {
+    font-size: clamp(31px, 7vw, 45px);
+  }
+  .home-practice,
+  .home-capabilities,
+  .home-exam {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .home-close { padding-top: 48px; }
+  .recent-sessions { padding: 24px 0; }
+  .home-roster-row { min-height: 86px; }
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 26px;
+    padding: 30px 20px 25px;
+  }
+  .footer-support-links { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .home-statement {
+    min-height: 440px;
+    padding: 46px 0;
+  }
+  .statement-copy h2,
+  .home-practice-copy h2,
+  .home-section-heading h2,
+  .home-exam-heading h2,
+  .home-close h2 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .footer-support-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
