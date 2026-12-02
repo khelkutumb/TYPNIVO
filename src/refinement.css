@@ -726,3 +726,38 @@ body { font-size: 16px; line-height: 1.7; }
   :root.dark *::before,
   :root.dark *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Accent discipline: amber and teal remain typography, dots and rules only. */
+:root.dark .button-primary:hover {
+  border-color: var(--accent-amber);
+  background: var(--ink);
+  color: var(--accent-amber);
+}
+:root.dark .score-rule span,
+:root.dark .progress-track span { background: var(--ink); }
+:root.dark .target-current {
+  border-bottom: 1px solid var(--accent-teal);
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+:root.dark .mouse-target {
+  border-color: var(--muted);
+  background: var(--ink);
+}
+:root.dark .mouse-target::after { background: var(--page); }
+:root.dark .trace-start,
+:root.dark .trace-end {
+  fill: var(--surface);
+  stroke: var(--accent-amber);
+}
+:root.dark .exam-option.is-selected {
+  border-color: var(--accent-teal);
+  background: transparent;
+  box-shadow: none;
+}
+:root.dark .confetti-burst i,
+:root.dark .confetti-burst i:nth-child(2),
+:root.dark .confetti-burst i:nth-child(3),
+:root.dark .confetti-burst i:nth-child(4),
+:root.dark .confetti-burst i:nth-child(5) { background: var(--ink); }
