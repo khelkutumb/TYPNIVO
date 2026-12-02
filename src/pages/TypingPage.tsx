@@ -163,7 +163,7 @@ function TypingWorkspace({
   }
 
   function onTypingChange(event: ChangeEvent<HTMLTextAreaElement>): void {
-    if (composingRef.current || event.nativeEvent.isComposing) return;
+    if (composingRef.current || (event.nativeEvent as InputEvent).isComposing) return;
     applyTypingValue(event.currentTarget.value);
   }
 
