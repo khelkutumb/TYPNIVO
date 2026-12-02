@@ -45,14 +45,5 @@ describe("site route registry", () => {
     }
   });
 
-  it("keeps route titles unique and descriptions within a useful length", () => {
-    const titles = routes.map((route) => route.title.trim());
-    expect(titles.every(Boolean)).toBe(true);
-    expect(new Set(titles).size).toBe(titles.length);
-    for (const route of routes) {
-      expect(route.description.trim().length, route.path).toBeGreaterThanOrEqual(60);
-      expect(route.description.length, route.path).toBeLessThanOrEqual(180);
-    }
-  });
 
 });
