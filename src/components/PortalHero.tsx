@@ -16,6 +16,7 @@ export default function PortalHero() {
 
     section.classList.add("motion-enabled");
     const scope = section.closest(".home-page") ?? section;
+    const restoreHeadings: Array<() => void> = [];
     const context = gsap.context(() => {
       const opening = gsap.timeline({
         scrollTrigger: {
@@ -66,7 +67,6 @@ export default function PortalHero() {
         ".home-close h2"
       ].join(", ");
       const gravityHeadings = Array.from(scope.querySelectorAll<HTMLElement>(gravitySelector));
-      const restoreHeadings: Array<() => void> = [];
 
       gravityHeadings.forEach((heading) => {
         const originalMarkup = heading.innerHTML;
