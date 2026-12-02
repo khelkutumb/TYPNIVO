@@ -23,6 +23,12 @@ export const languageOptions = [
   { code: "pt", name: "Português", group: "International", aliases: "Portuguese Português" }
 ] as const;
 
+export function searchLanguages(query: string): (typeof languageOptions)[number][] {
+  const normalized = query.trim().toLocaleLowerCase();
+  if (!normalized) return [...languageOptions];
+  return languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${option.aliases}`.toLocaleLowerCase().includes(normalized));
+}
+
 type AdditionalLanguage = Exclude<(typeof languageOptions)[number]["code"], "en" | "hi">;
 const additionalPassages: Record<AdditionalLanguage, { beginner: string; intermediate: string; advanced: string; sentences: string[]; words: string[] }> = {
   kn: {
@@ -190,7 +196,7 @@ const punctuation = [
   "Numbers (123), commas, and symbols should feel familiar."
 ];
 
-const triviaPassages = [
+export const triviaPassages = [
   "Quick question: What is the name of the famous cat who has served as Chief Mouser at 10 Downing Street? If you said Larry, good job — you got it.",
   "Quick question: Which planet has the most prominent ring system? Take a guess, then check your science notes after the test.",
   "Quick question: What is the only mammal capable of true sustained flight? Hint: it is active at night.",
@@ -217,7 +223,7 @@ const triviaPassages = [
   "Quick question: What is the name of the first month of the year in the Gregorian calendar?",
   "Quick question: Which shape has three sides and three angles?"
 ];
-const internetCulturePassages = [
+export const internetCulturePassages = [
   "POV: You opened one tab to check one thing. Somehow, twenty minutes later, you are reading about a topic you never knew existed.",
   "The plan was simple: finish the task, close the laptop, and get some rest. The group chat had other plans.",
   "When the Wi-Fi stops working, everyone in the house suddenly becomes a network engineer.",
