@@ -13,16 +13,16 @@ function validSession(v:unknown):v is SavedSession {
   if(!v||typeof v!=="object")return false;
   const x=v as Record<string,unknown>;
   return validDate(x.date)&&typeof x.route==="string"&&typeof x.language==="string"&&
-    Number.isFinite(x.durationSeconds)&&Number(x.durationSeconds)>=0&&Number.isFinite(x.wpm)&&Number(x.wpm)>=0&&
-    Number.isFinite(x.cpm)&&Number(x.cpm)>=0&&Number.isFinite(x.accuracy)&&Number(x.accuracy)>=0&&Number(x.accuracy)<=100&&
-    Number.isFinite(x.errors)&&Number(x.errors)>=0;
+    typeof x.durationSeconds==="number"&&Number.isFinite(x.durationSeconds)&&x.durationSeconds>=0&&typeof x.wpm==="number"&&Number.isFinite(x.wpm)&&x.wpm>=0&&
+    typeof x.cpm==="number"&&Number.isFinite(x.cpm)&&x.cpm>=0&&typeof x.accuracy==="number"&&Number.isFinite(x.accuracy)&&x.accuracy>=0&&x.accuracy<=100&&
+    typeof x.errors==="number"&&Number.isFinite(x.errors)&&x.errors>=0;
 }
 function validExam(v:unknown):v is ExamAttempt {
   if(!v||typeof v!=="object")return false;
   const x=v as Record<string,unknown>;
   return validDate(x.date)&&typeof x.className==="string"&&typeof x.subject==="string"&&
-    Number.isFinite(x.score)&&Number.isFinite(x.total)&&Number(x.total)>0&&Number.isFinite(x.accuracy)&&
-    Number(x.accuracy)>=0&&Number(x.accuracy)<=100&&Number.isFinite(x.seconds)&&Number(x.seconds)>=0;
+    typeof x.score==="number"&&Number.isFinite(x.score)&&typeof x.total==="number"&&Number.isFinite(x.total)&&x.total>0&&typeof x.accuracy==="number"&&Number.isFinite(x.accuracy)&&
+    x.accuracy>=0&&x.accuracy<=100&&typeof x.seconds==="number"&&Number.isFinite(x.seconds)&&x.seconds>=0;
 }
 function points(values:number[],max:number){return values.map((v,i)=>({x:24+i/Math.max(1,values.length-1)*552,y:126-Math.max(0,Math.min(max,v))/max*104}));}
 function TrendChart({sessions}:{sessions:SavedSession[]}){
