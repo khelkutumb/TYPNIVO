@@ -114,3 +114,17 @@ p, li, dd, dt, blockquote, figcaption { font-family: var(--font-body); font-size
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
 }
+
+
+/* Homepage gravity: transformed glyphs travel above the footer and settle inside it. */
+#main-content { position: relative; z-index: 2; }
+.site-footer { position: relative; z-index: 1; }
+.home-page .gravity-letter {
+  display: inline-block;
+  position: relative;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .gravity-letter { will-change: auto !important; }
+}
