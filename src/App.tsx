@@ -449,7 +449,7 @@ function TypingWorkspace({
   const [durationChoice, setDurationChoice] = useState(accuracyMode ? "60" : "180");
   const [customMinutes, setCustomMinutes] = useState(5);
   const [customText, setCustomText] = useState(defaultCustomText);
-  const [seed, setSeed] = useState(0);
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 10000));
   const target = useMemo(
     () => kind === "custom" ? customText.trim() || defaultCustomText : getPracticeText(language, difficulty, kind, seed),
     [language, difficulty, kind, customText, seed]
@@ -677,7 +677,7 @@ type ExamAttempt = { date: string; className: string; subject: ExamSubject; scor
 function ExamPracticePage() {
   const [className, setClassName] = useState("8");
   const [subject, setSubject] = useState<ExamSubject>("Mathematics");
-  const [seed, setSeed] = useState(0);
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1000));
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [active, setActive] = useState(0);
@@ -754,7 +754,7 @@ function ExamPracticePage() {
   return (
     <div className="exam-practice">
       <section className="exam-setup">
-        <div className="exam-setup-copy"><span className="eyebrow">CLASS-WISE PRACTICE</span><h2>Study smart. Check what you know.</h2><p>Select your class and subject. Answer the questions, submit your test and get a marked review with explanations and revision tips.</p><div className="exam-facts"><span>✓ 4 questions per set</span><span>✓ 8-minute timer</span><span>✓ Marks + answer review</span><span>✓ Saved on this device</span></div></div>
+        <div className="exam-setup-copy"><span className="eyebrow">CLASS-WISE PRACTICE</span><h2>Study smart. Check what you know.</h2><p>Select your class and subject. Answer the questions, submit your test and get a marked review with explanations and revision tips.</p><div className="exam-facts"><span>✓ 4 questions per set</span><span>✓ 8-minute timer</span><span>✓ 1 mark each · no negative marking</span><span>✓ Saved on this device</span></div></div>
         <div className="exam-setup-form">
           <label className="field"><span>Select class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({length:7},(_,i)=>String(i+6)).map((grade)=><option value={grade} key={grade}>Class {grade}</option>)}</select></label>
           <label className="field"><span>Select subject</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSubject)}>{examSubjects.map((item)=><option key={item}>{item}</option>)}</select></label>
