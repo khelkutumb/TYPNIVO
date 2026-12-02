@@ -13,6 +13,7 @@ export function useTheme() {
 
   useEffect(()=>{
     document.documentElement.classList.toggle("dark",theme==="dark");
+    document.documentElement.classList.toggle("light",theme==="light");
     document.documentElement.style.colorScheme=theme;
     const themeMeta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     themeMeta?.setAttribute("content",theme==="dark"?"#0A0C0E":"#fafafa");
