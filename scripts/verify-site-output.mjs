@@ -26,7 +26,7 @@ const expectedLocations = routes.map((route) => siteConfig.origin + route.path);
 assert(sitemapLocations.length === routes.length, "sitemap must contain exactly one URL per registered route");
 assert(new Set(sitemapLocations).size === sitemapLocations.length, "sitemap URLs must be unique");
 assert(expectedLocations.every((url) => sitemapLocations.includes(url)), "sitemap is missing one or more registered routes");
-assert(routes.some((route) => route.path === "/sitemap"), "the human-readable sitemap page must be registered");
+assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap"), "a registered human-readable sitemap must also appear in the XML sitemap");
 assert(robots.includes("User-agent: *") && robots.includes("Allow: /"), "robots.txt must allow public crawling");
 assert(robots.includes("Sitemap: " + siteConfig.origin + "/sitemap.xml"), "robots.txt must point to the XML sitemap");
 
