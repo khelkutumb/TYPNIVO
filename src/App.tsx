@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CompositionEvent, type KeyboardEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import siteRoutes from "../site-routes.json";
-import { getPracticeText, languageOptions, searchLanguages, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
+import { getPracticeText, getTriviaAnswer, languageOptions, searchLanguages, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, getCharacterErrorSummary, splitGraphemes } from "./lib/typing";
 import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSubject, type GradeBand } from "./lib/exam";
 
@@ -694,6 +694,7 @@ function TypingWorkspace({
             <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
+          {kind === "trivia" ? <div className="trivia-answer"><span className="eyebrow">TRIVIA ANSWER</span><p>{getTriviaAnswer(seed)}</p></div> : null}
           {characterErrors.length > 0 ? (
             <div className="error-review" aria-labelledby="error-review-title">
               <div><h3 id="error-review-title">Characters to practise next</h3><p>These are the passage characters you mistyped most often in this session.</p></div>
