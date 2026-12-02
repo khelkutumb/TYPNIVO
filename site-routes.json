@@ -301,6 +301,14 @@
     "subheading": "Your typing personal bests, completed tests and class-wise exam practice results in one private dashboard."
   },
   {
+    "path": "/practice",
+    "kind": "practice-hub",
+    "title": "Typing Practice Centre | Typnivo",
+    "description": "Choose untimed typing practice, a timed typing test or an exam preparation simulation on Typnivo.",
+    "heading": "Practice centre",
+    "subheading": "Choose a focused way to improve your typing."
+  },
+  {
     "path": "/typing-practice",
     "kind": "practice",
     "language": "en",
@@ -332,6 +340,14 @@
     "description": "Get help with typing tests, untimed practice, Hindi and other language input, privacy and local progress.",
     "heading": "How can we help?",
     "subheading": "Find guidance for tests, practice, languages and saved results."
+  },
+  {
+    "path": "/faq",
+    "kind": "faq",
+    "title": "Typnivo Frequently Asked Questions",
+    "description": "Answers to common questions about WPM, typing accuracy, IME input, local history and examination practice.",
+    "heading": "Frequently asked questions",
+    "subheading": "Clear answers to common questions about Typnivo."
   },
   {
     "path": "/report-a-problem",
