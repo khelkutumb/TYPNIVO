@@ -22,10 +22,10 @@ export default function PracticeDeck() {
   const [throwing, setThrowing] = useState(false);
   const [direction, setDirection] = useState(1);
 
-  function throwCard(nextDirection: number) {
+  function throwCard(nextDirection: number, suppressNavigation = true) {
     if (throwing) return;
     const width = deckRef.current?.getBoundingClientRect().width ?? 420;
-    suppressClick.current = true;
+    if (suppressNavigation) suppressClick.current = true;
     setDirection(nextDirection);
     setDragging(false);
     setThrowing(true);
@@ -67,7 +67,7 @@ export default function PracticeDeck() {
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    throwCard(event.key === "ArrowLeft" ? -1 : 1);
+    throwCard(event.key === "ArrowLeft" ? -1 : 1, false);
   }
 
   function handleTransitionEnd(event: TransitionEvent<HTMLAnchorElement>, position: number) {
@@ -77,6 +77,7 @@ export default function PracticeDeck() {
     setDragging(false);
     setThrowing(false);
     setDirection(1);
+    suppressClick.current = false;
     dragStart.current = null;
   }
 
@@ -144,6 +145,7 @@ export default function PracticeDeck() {
               aria-label={"Show " + card.title}
               aria-pressed={index === active}
               onClick={() => {
+                suppressClick.current = false;
                 setActive(index);
                 setOffset(0);
                 setDragging(false);
