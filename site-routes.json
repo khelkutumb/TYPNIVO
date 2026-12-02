@@ -404,13 +404,5 @@
     "description": "Read about Typnivo's accessibility approach, keyboard focus, responsive layouts, reduced-motion support and ways to report barriers.",
     "heading": "A more accessible practice space",
     "subheading": "Typing practice should be usable across different devices, preferences and ways of interacting."
-  },
-  {
-    "path": "/sitemap",
-    "kind": "sitemap",
-    "title": "Typnivo Sitemap — All Typing Tests, Tools and Pages",
-    "description": "Browse every public Typnivo page, including typing tests, language practice, games, learning tools, support pages and policies.",
-    "heading": "Explore the whole site",
-    "subheading": "A complete, organised list of Typnivo's public pages and learning tools."
   }
 ]
