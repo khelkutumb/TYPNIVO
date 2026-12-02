@@ -12,8 +12,8 @@ export interface TypingMetrics {
 
 let graphemeSegmenter: Intl.Segmenter | null = null;
 
-const unicodeMark = /\\p{Mark}/u;
-const unicodeLetter = /\\p{Letter}/u;
+const unicodeMark = new RegExp("\\p{Mark}", "u");
+const unicodeLetter = new RegExp("\\p{Letter}", "u");
 const viramaCodePoints = new Set([
   0x094d, 0x09cd, 0x0a4d, 0x0acd, 0x0b4d, 0x0bcd, 0x0c4d,
   0x0ccd, 0x0d3b, 0x0d3c, 0x0d4d, 0x0dca, 0x0e3a, 0x0f84,
