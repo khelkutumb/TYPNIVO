@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { languageOptions } from "../lib/content";
 import { HISTORY_KEY, BEST_KEY } from "../lib/site";
 import { formatClock, formatMetric } from "../lib/typing";
 import type { SavedSession } from "../types/site";
