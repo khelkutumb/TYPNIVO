@@ -28,7 +28,8 @@ export function setMeta(selector: string, attribute: string, value: string, crea
   if (!element) {
     element = document.createElement(createTag);
     if (attribute === "name" || attribute === "property" || attribute === "rel") {
-      element.setAttribute(attribute, selector.includes("property=") ? selector.split('"')[1] : selector.includes("name=") ? selector.split('"')[1] : value);
+      const selectedAttribute = selector.split('"')[1];
+      if (selectedAttribute) element.setAttribute(attribute, selectedAttribute);
     }
     document.head.appendChild(element);
   }
@@ -44,7 +45,7 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   setMeta('meta[property="og:url"]', "property", SITE_ORIGIN + (pathname === "/" ? "/" : pathname));
   setMeta('meta[name="twitter:title"]', "name", route.title);
   setMeta('meta[name="twitter:description"]', "name", route.description);
-  setMeta('link[rel="canonical"]', "rel", SITE_ORIGIN + (pathname === "/" ? "" : pathname), "link");
+  setMeta('link[rel="canonical"]', "rel", SITE_ORIGIN + (pathname === "/" ? "/" : pathname), "link");
 
   let schema = document.getElementById("typnivo-structured-data") as HTMLScriptElement | null;
   if (!schema) {
