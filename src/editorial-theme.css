@@ -850,3 +850,28 @@ p { text-wrap: pretty; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Minimal header: the navigation links live in the Menu only. */
+.pill-nav-desktop { display: none !important; }
+.pill-mobile-toggle { display: inline-flex !important; }
+.pill-nav-shell { justify-content: space-between; }
+.pill-nav-actions { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+
+/* Tighten the homepage rhythm without removing any existing practice tools. */
+.home-page .recent-sessions { padding-top: 28px; padding-bottom: 28px; }
+.home-statement { min-height: 0; padding-top: clamp(58px, 8vh, 88px); padding-bottom: clamp(58px, 8vh, 88px); }
+.home-practice, .home-capabilities, .home-exam { padding-top: clamp(52px, 7vh, 78px); padding-bottom: clamp(52px, 7vh, 78px); }
+.home-close { padding-top: clamp(52px, 7vh, 78px); }
+.footer-grid-minimal { grid-template-columns: 1.5fr 1fr 1fr; }
+@media (max-width: 820px) {
+  .footer-grid-minimal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .home-page .recent-sessions { width: calc(100% - 40px); padding-top: 24px; padding-bottom: 24px; }
+  .home-statement { min-height: 0; padding: 54px 0; }
+  .statement-copy { padding-top: 18px; }
+  .home-practice, .home-capabilities, .home-exam { padding-top: 48px; padding-bottom: 48px; }
+  .home-close { padding-top: 48px; }
+  .footer-grid-minimal { grid-template-columns: 1fr 1fr; }
+}
