@@ -1,0 +1,569 @@
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+import siteRoutes from "../site-routes.json";
+import { getPracticeText, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
+import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "./lib/typing";
+
+type RouteInfo = {
+  path: string;
+  kind: string;
+  title: string;
+  description: string;
+  heading: string;
+  subheading: string;
+  language?: Language;
+  mode?: "practice" | "exam";
+  layoutName?: string;
+};
+
+const routes = siteRoutes as RouteInfo[];
+const HISTORY_KEY = "typnivo-history-v1";
+const defaultCustomText = "Practice makes progress. Read carefully, type steadily, and let accuracy lead your speed.";
+
+function getRoute(path: string): RouteInfo | undefined {
+  const cleanPath = path.replace(/\/+$/u, "") || "/";
+  return routes.find((route) => route.path === cleanPath);
+}
+
+function setMeta(selector: string, attribute: string, value: string, createTag = "meta"): void {
+  let element = document.head.querySelector(selector) as HTMLElement | null;
+  if (!element) {
+    element = document.createElement(createTag);
+    if (attribute === "name" || attribute === "property" || attribute === "rel") {
+      element.setAttribute(attribute, selector.includes("property=") ? selector.split('"')[1] : selector.includes("name=") ? selector.split('"')[1] : value);
+    }
+    document.head.appendChild(element);
+  }
+  if (attribute === "rel") element.setAttribute("href", value);
+  else element.setAttribute("content", value);
+}
+
+function updateSeo(route: RouteInfo, pathname: string): void {
+  document.title = route.title;
+  setMeta('meta[name="description"]', "name", route.description);
+  setMeta('meta[property="og:title"]', "property", route.title);
+  setMeta('meta[property="og:description"]', "property", route.description);
+  setMeta('meta[property="og:url"]', "property", "https://typnivo.pages.dev" + (pathname === "/" ? "" : pathname));
+  setMeta('meta[name="twitter:title"]', "name", route.title);
+  setMeta('meta[name="twitter:description"]', "name", route.description);
+  setMeta('link[rel="canonical"]', "rel", "https://typnivo.pages.dev" + (pathname === "/" ? "" : pathname), "link");
+
+  let schema = document.getElementById("typnivo-structured-data") as HTMLScriptElement | null;
+  if (!schema) {
+    schema = document.createElement("script");
+    schema.id = "typnivo-structured-data";
+    schema.type = "application/ld+json";
+    document.head.appendChild(schema);
+  }
+  schema.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": pathname === "/" ? "WebSite" : "WebPage",
+    name: route.heading,
+    description: route.description,
+    url: "https://typnivo.pages.dev" + (pathname === "/" ? "" : pathname),
+    isPartOf: { "@type": "WebSite", name: "Typnivo", url: "https://typnivo.pages.dev/" }
+  });
+}
+
+function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeToggle: () => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+  return (
+    <header className="site-header">
+      <div className="nav-shell">
+        <Link to="/" className="brand" aria-label="Typnivo home" onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true">t.</span>
+          <span>typnivo</span>
+        </Link>
+        <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+        <nav id="primary-navigation" className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
+          <Link to="/typing-test" onClick={closeMenu}>Typing test</Link>
+          <Link to="/typing-test/hindi" onClick={closeMenu}>Hindi</Link>
+          <Link to="/lessons" onClick={closeMenu}>Lessons</Link>
+          <Link to="/practice/cpct" onClick={closeMenu}>Exam practice</Link>
+          <Link to="/tools/speed-calculator" onClick={closeMenu}>Speed calculator</Link>
+        </nav>
+        <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}>
+          <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+          <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
+          <p>Free typing practice for clearer, more confident work.</p>
+        </div>
+        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT practice</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
+        <div><h3>Tools</h3><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/practice/government-exams">Government exams</Link></div>
+        <div><h3>Typnivo</h3><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy-policy">Privacy</Link><Link to="/terms-and-conditions">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
+      </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Typnivo</span><span>Made for focused practice. No account required.</span></div>
+    </footer>
+  );
+}
+
+function PageIntro({ eyebrow, title, description }: { eyebrow?: string; title: string; description: string }) {
+  return (
+    <div className="page-intro">
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+      <h1>{title}</h1>
+      <p className="page-lede">{description}</p>
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <section className="home-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">A better way to practise</p>
+          <h1>Make every<br /><span>keystroke count.</span></h1>
+          <p className="hero-lede">A calm, distraction-free place to build typing speed, accuracy and confidence — in English and Hindi, on any device.</p>
+          <div className="hero-actions"><Link className="button button-primary" to="/typing-test">Start a typing test <span aria-hidden="true">→</span></Link><Link className="button button-secondary" to="/lessons">Explore lessons</Link></div>
+          <div className="hero-proof"><span>Free to use</span><span>No sign-up</span><span>Mobile friendly</span></div>
+        </div>
+        <div className="hero-panel" aria-label="Typing practice preview">
+          <div className="panel-topline"><span className="dot-row"><i></i><i></i><i></i></span><span>YOUR NEXT SESSION</span></div>
+          <div className="hero-score"><strong>42</strong><span>WPM</span></div>
+          <div className="score-rule"><span></span></div>
+          <div className="hero-panel-bottom"><div><strong>98.4%</strong><span>Accuracy</span></div><div><strong>5 min</strong><span>Practice</span></div><div><strong>English</strong><span>Language</span></div></div>
+          <p className="panel-note">A sample layout — your results are calculated from your own typing.</p>
+        </div>
+      </section>
+
+      <section className="trust-strip" aria-label="Platform benefits"><span>01 / PRACTISE</span><span>02 / MEASURE</span><span>03 / IMPROVE</span><span>NO ACCOUNT NEEDED</span></section>
+
+      <section className="section-block">
+        <div className="section-heading"><div><p className="eyebrow">Choose your practice</p><h2>Start where you are.</h2></div><Link className="text-link" to="/typing-test">All typing tests <span aria-hidden="true">→</span></Link></div>
+        <div className="feature-grid">
+          <Link className="feature-card" to="/typing-test/english"><span className="card-index">01</span><h3>English typing</h3><p>Build a steady rhythm with timed passages, sentences and word practice.</p><span className="card-arrow">Start practice →</span></Link>
+          <Link className="feature-card" to="/typing-test/hindi"><span className="card-index">02</span><h3>Hindi typing</h3><p>Practise Unicode Devanagari using the Hindi keyboard configured on your device.</p><span className="card-arrow">शुरू करें →</span></Link>
+          <Link className="feature-card" to="/tools/speed-calculator"><span className="card-index">03</span><h3>Speed calculator</h3><p>Convert a character count and time into WPM, CPM and an accuracy estimate.</p><span className="card-arrow">Calculate speed →</span></Link>
+        </div>
+      </section>
+
+      <section className="split-section">
+        <div><p className="eyebrow">For focused preparation</p><h2>Practise with a purpose.</h2><p className="section-copy">Build the consistency needed for timed typing tasks. Choose a dedicated practice space and review a clear breakdown after each attempt.</p><Link className="text-link" to="/practice/government-exams">Explore exam practice <span aria-hidden="true">→</span></Link></div>
+        <div className="exam-list">
+          <Link to="/practice/cpct"><span>CPCT</span><strong>Hindi and English practice</strong><span aria-hidden="true">↗</span></Link>
+          <Link to="/practice/ssc"><span>SSC</span><strong>English typing practice</strong><span aria-hidden="true">↗</span></Link>
+          <Link to="/practice/government-exams"><span>OTHER</span><strong>Government exam preparation</strong><span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
+
+      <section className="section-block lessons-teaser">
+        <div className="section-heading"><div><p className="eyebrow">Learn step by step</p><h2>Progress comes from practice.</h2><p className="section-copy">Short exercises for the fundamentals, followed by longer work that develops rhythm and endurance.</p></div><Link className="button button-secondary" to="/lessons">View all lessons</Link></div>
+        <div className="lesson-levels"><div><span>LEVEL 01</span><h3>Beginner</h3><p>Comfort, posture and common words.</p></div><div><span>LEVEL 02</span><h3>Intermediate</h3><p>Sentence flow and punctuation.</p></div><div><span>LEVEL 03</span><h3>Advanced</h3><p>Long-form accuracy and endurance.</p></div></div>
+      </section>
+
+      <section className="cta-band"><div><p className="eyebrow">Your next session starts here</p><h2>One minute can move you forward.</h2><p>Start a free test and see where you stand.</p></div><Link className="button button-primary" to="/typing-test">Take a test <span aria-hidden="true">→</span></Link></section>
+    </>
+  );
+}
+
+function TypingPage({ route }: { route: RouteInfo }) {
+  const [searchParams] = useSearchParams();
+  const requestedKind = searchParams.get("kind");
+  const allowedKinds: TextKind[] = ["paragraph", "sentence", "words", "numbers", "punctuation", "custom"];
+  const initialKind = allowedKinds.includes(requestedKind as TextKind) ? requestedKind as TextKind : "paragraph";
+  return (
+    <>
+      <PageIntro eyebrow={route.layoutName ? route.layoutName + " workspace" : route.mode === "exam" ? "Examination preparation" : "Typing workspace"} title={route.heading} description={route.subheading} />
+      <TypingWorkspace
+        key={route.path}
+        routeLabel={route.heading}
+        defaultLanguage={route.language || "en"}
+        defaultMode={route.mode || "practice"}
+        defaultKind={initialKind}
+        layoutName={route.layoutName}
+        accuracyMode={route.path === "/tools/accuracy-test"}
+      />
+      {route.mode === "exam" ? <div className="notice-box"><strong>Independent practice simulation</strong><p>This workspace is for preparation only. It is not official examination software and is not affiliated with CPCT, SSC or any government authority. Check the relevant authority's current instructions for actual test rules.</p></div> : null}
+      {route.language === "hi" ? <div className="notice-box"><strong>Hindi input note</strong><p>Typnivo reads the Unicode text produced by your device's Hindi keyboard or IME. It does not install, switch or translate keyboard layouts. Check your operating-system settings before starting, especially for Mangal or Remington workflows.</p></div> : null}
+      <section className="content-section">
+        <h2>How this typing test works</h2>
+        <p>Choose a duration and difficulty, then type the displayed passage into the practice area. The timer begins with your first input. Your result shows correct characters, errors, typing speed and accuracy. Pasting and dropping text into the test area are disabled so the result reflects typed input.</p>
+        <h2>How to improve your result</h2>
+        <p>Start at a comfortable pace. Keep your hands relaxed, look at the passage rather than the keyboard where practical, and review repeated errors. A consistent score with high accuracy is more useful than a single rushed attempt.</p>
+      </section>
+    </>
+  );
+}
+
+function TypingWorkspace({
+  routeLabel,
+  defaultLanguage,
+  defaultMode,
+  defaultKind,
+  layoutName,
+  accuracyMode = false
+}: {
+  routeLabel: string;
+  defaultLanguage: Language;
+  defaultMode: "practice" | "exam";
+  defaultKind: TextKind;
+  layoutName?: string;
+  accuracyMode?: boolean;
+}) {
+  const [language, setLanguage] = useState<Language>(defaultLanguage);
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
+  const [mode, setMode] = useState<"practice" | "exam">(defaultMode);
+  const [kind, setKind] = useState<TextKind>(defaultKind);
+  const [durationChoice, setDurationChoice] = useState(accuracyMode ? "60" : "180");
+  const [customMinutes, setCustomMinutes] = useState(5);
+  const [customText, setCustomText] = useState(defaultCustomText);
+  const [seed, setSeed] = useState(0);
+  const target = useMemo(
+    () => kind === "custom" ? customText.trim() || defaultCustomText : getPracticeText(language, difficulty, kind, seed),
+    [language, difficulty, kind, customText, seed]
+  );
+  const targetUnits = useMemo(() => splitGraphemes(target), [target]);
+  const durationSeconds = durationChoice === "custom" ? customMinutes * 60 : Number(durationChoice);
+  const [value, setValue] = useState("");
+  const [status, setStatus] = useState<"idle" | "running" | "complete">("idle");
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const savedRef = useRef(false);
+  const typedUnits = useMemo(() => splitGraphemes(value), [value]);
+  const metrics = useMemo(() => calculateTypingMetrics(target, value, elapsedMs), [target, value, elapsedMs]);
+  const remainingSeconds = Math.max(0, durationSeconds - elapsedMs / 1000);
+  const progress = targetUnits.length === 0 ? 0 : Math.min(100, (typedUnits.length / targetUnits.length) * 100);
+
+  useEffect(() => {
+    setValue("");
+    setStatus("idle");
+    setStartedAt(null);
+    setElapsedMs(0);
+    setCopied(false);
+    savedRef.current = false;
+  }, [target, durationSeconds, mode]);
+
+  useEffect(() => {
+    if (status !== "running" || startedAt === null) return;
+    const timer = window.setInterval(() => {
+      const elapsed = Math.max(0, Date.now() - startedAt);
+      const completedByTime = elapsed >= durationSeconds * 1000;
+      const completedByText = splitGraphemes(value).length >= targetUnits.length;
+      setElapsedMs(Math.min(elapsed, durationSeconds * 1000));
+      if (completedByTime || completedByText) setStatus("complete");
+    }, 150);
+    return () => window.clearInterval(timer);
+  }, [status, startedAt, durationSeconds, value, targetUnits.length]);
+
+  useEffect(() => {
+    if (status !== "complete" || savedRef.current) return;
+    const record = {
+      date: new Date().toISOString(),
+      route: routeLabel,
+      language,
+      durationSeconds: Math.round(elapsedMs / 1000),
+      wpm: Number(formatMetric(metrics.wordsPerMinute)),
+      cpm: Math.round(metrics.charactersPerMinute),
+      accuracy: Number(formatMetric(metrics.accuracy)),
+      errors: metrics.incorrectCharacters
+    };
+    try {
+      const oldValue = localStorage.getItem(HISTORY_KEY);
+      const oldHistory = oldValue ? JSON.parse(oldValue) as typeof record[] : [];
+      const nextHistory = [record, ...oldHistory].slice(0, 20);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
+    } catch {
+      // Private browsing or storage restrictions should never interrupt a test.
+    }
+    savedRef.current = true;
+  }, [status, routeLabel, language, elapsedMs, metrics]);
+
+  function resetTest(): void {
+    setValue("");
+    setStatus("idle");
+    setStartedAt(null);
+    setElapsedMs(0);
+    setCopied(false);
+    savedRef.current = false;
+  }
+
+  function onTypingChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+    if (status === "complete") return;
+    const entered = splitGraphemes(event.currentTarget.value);
+    const nextValue = entered.slice(0, targetUnits.length).join("");
+    setValue(nextValue);
+    let start = startedAt;
+    if (start === null && nextValue.length > 0) {
+      start = Date.now();
+      setStartedAt(start);
+      setStatus("running");
+    }
+    if (splitGraphemes(nextValue).length >= targetUnits.length && nextValue.length > 0) {
+      setElapsedMs(Math.min(Date.now() - (start || Date.now()), durationSeconds * 1000));
+      setStatus("complete");
+    }
+  }
+
+  function preventPasteShortcut(event: KeyboardEvent<HTMLTextAreaElement>): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "v") event.preventDefault();
+    if (event.shiftKey && event.key === "Insert") event.preventDefault();
+  }
+
+  function resultText(): string {
+    return [
+      "Typnivo typing result",
+      "Test: " + routeLabel,
+      "Language: " + (language === "hi" ? "Hindi" : "English"),
+      "Mode: " + mode,
+      "Duration: " + Math.round(elapsedMs / 1000) + " seconds",
+      "WPM: " + formatMetric(metrics.wordsPerMinute),
+      "CPM: " + Math.round(metrics.charactersPerMinute),
+      "Accuracy: " + formatMetric(metrics.accuracy) + "%",
+      "Correct characters: " + metrics.correctCharacters,
+      "Incorrect characters: " + metrics.incorrectCharacters,
+      "Correct words: " + metrics.correctWords,
+      "Incorrect words: " + metrics.incorrectWords
+    ].join("\n");
+  }
+
+  async function copyResult(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(resultText());
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function downloadResult(): void {
+    const file = new Blob([resultText() + "\n"], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "typnivo-typing-result.txt";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const durationOptions = [
+    ["60", "1 minute"], ["120", "2 minutes"], ["180", "3 minutes"],
+    ["300", "5 minutes"], ["600", "10 minutes"], ["900", "15 minutes"]
+  ];
+
+  return (
+    <div className="workspace">
+      <div className="workspace-toolbar">
+        <label className="field"><span>Language</span><select value={language} onChange={(event) => setLanguage(event.target.value as Language)}><option value="en">English</option><option value="hi">Hindi</option></select></label>
+        <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+        <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
+        <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option></select></label>
+        <label className="field"><span>Duration</span><select value={durationChoice} onChange={(event) => setDurationChoice(event.target.value)}>{durationOptions.map(([valueOption, label]) => <option key={valueOption} value={valueOption}>{label}</option>)}<option value="custom">Custom</option></select></label>
+        {durationChoice === "custom" ? <label className="field custom-duration"><span>Minutes (1–60)</span><input type="number" min="1" max="60" value={customMinutes} onChange={(event) => setCustomMinutes(Math.max(1, Math.min(60, Number(event.target.value) || 1)))} /></label> : null}
+      </div>
+
+      {kind === "custom" ? <label className="field custom-passage"><span>Your practice passage</span><textarea rows={3} value={customText} onChange={(event) => setCustomText(event.target.value)} /></label> : null}
+
+      {language === "hi" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Hindi Unicode input"}</strong><span>{layoutName === "Remington" ? "Choose the Remington variant configured on your device. Typnivo does not convert legacy keyboard mappings to Unicode." : "Use the Hindi keyboard or IME configured on your device. Typnivo measures the Unicode text it receives."}</span></div> : null}
+
+      <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : status === "complete" ? "TEST COMPLETE" : "READY WHEN YOU ARE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span></div>
+
+      <div className="test-dashboard">
+        <div className="timer-panel"><span className="stat-label">TIME REMAINING</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? 0 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
+        <div className="live-stat"><span className="stat-label">WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong><span>Words per minute</span></div>
+        <div className="live-stat"><span className="stat-label">ACCURACY</span><strong>{formatMetric(metrics.accuracy)}%</strong><span>Correct characters</span></div>
+        <div className="live-stat"><span className="stat-label">ERRORS</span><strong>{metrics.incorrectCharacters}</strong><span>Incorrect characters</span></div>
+      </div>
+
+      <div className="passage-panel">
+        <div className="passage-heading"><span>PASSAGE</span><span>{targetUnits.length} characters</span></div>
+        <div className={language === "hi" ? "target-text devanagari" : "target-text"} aria-label="Text to type">
+          {targetUnits.map((character, index) => {
+            const isTyped = index < typedUnits.length;
+            const isCorrect = isTyped && typedUnits[index] === character;
+            const className = !isTyped ? (index === typedUnits.length ? "target-current" : "") : isCorrect ? "target-correct" : "target-incorrect";
+            return <span className={className} key={index}>{character}</span>;
+          })}
+        </div>
+      </div>
+
+      <label className="typing-input-label" htmlFor="typing-entry">TYPE THE PASSAGE HERE</label>
+      <textarea
+        id="typing-entry"
+        className={language === "hi" ? "typing-input devanagari" : "typing-input"}
+        value={value}
+        onChange={onTypingChange}
+        onPaste={(event) => event.preventDefault()}
+        onDrop={(event) => event.preventDefault()}
+        onKeyDown={preventPasteShortcut}
+        placeholder={status === "complete" ? "This test has finished. Start a new attempt to continue." : "Start typing here. The timer begins with your first character…"}
+        rows={5}
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
+        autoComplete="off"
+        readOnly={status === "complete"}
+        aria-describedby="typing-input-help"
+      />
+      <div className="input-footer" id="typing-input-help"><span>Paste and drag-and-drop are disabled during the test.</span><span>{typedUnits.length} / {targetUnits.length} characters</span></div>
+
+      {status === "complete" ? (
+        <section className="result-panel" aria-live="polite">
+          <div className="result-heading"><div><p className="eyebrow">Session complete</p><h2>Your result</h2></div><span className="result-badge">Saved on this device</span></div>
+          <div className="result-primary-grid">
+            <div><span>WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong></div>
+            <div><span>Accuracy</span><strong>{formatMetric(metrics.accuracy)}%</strong></div>
+            <div><span>CPM</span><strong>{Math.round(metrics.charactersPerMinute)}</strong></div>
+          </div>
+          <div className="result-detail-grid">
+            <div><span>Correct characters</span><strong>{metrics.correctCharacters}</strong></div>
+            <div><span>Incorrect characters</span><strong>{metrics.incorrectCharacters}</strong></div>
+            <div><span>Correct words</span><strong>{metrics.correctWords}</strong></div>
+            <div><span>Incorrect words</span><strong>{metrics.incorrectWords}</strong></div>
+            <div><span>Errors</span><strong>{metrics.incorrectCharacters}</strong></div>
+            <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
+          </div>
+          <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
+        </section>
+      ) : (
+        <div className="workspace-actions"><button className="button button-primary" type="button" onClick={resetTest}>Reset test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><span className="small-note">Your recent results stay in this browser only.</span></div>
+      )}
+    </div>
+  );
+}
+
+function SpeedCalculator() {
+  const [characters, setCharacters] = useState("1200");
+  const [minutes, setMinutes] = useState("5");
+  const [errors, setErrors] = useState("12");
+  const characterCount = Math.max(0, Number(characters) || 0);
+  const errorCount = Math.max(0, Math.min(characterCount, Number(errors) || 0));
+  const time = Math.max(0, Number(minutes) || 0);
+  const correct = Math.max(0, characterCount - errorCount);
+  const wpm = time > 0 ? correct / 5 / time : 0;
+  const cpm = time > 0 ? correct / time : 0;
+  const accuracy = characterCount > 0 ? correct / characterCount * 100 : 0;
+  return (
+    <div className="calculator-layout">
+      <div className="calculator-form">
+        <label className="field"><span>Total characters typed</span><input type="number" min="0" inputMode="numeric" value={characters} onChange={(event) => setCharacters(event.target.value)} /></label>
+        <label className="field"><span>Time taken (minutes)</span><input type="number" min="0" step="0.1" inputMode="decimal" value={minutes} onChange={(event) => setMinutes(event.target.value)} /></label>
+        <label className="field"><span>Incorrect characters (optional)</span><input type="number" min="0" inputMode="numeric" value={errors} onChange={(event) => setErrors(event.target.value)} /></label>
+        <p className="small-note">This calculator uses five characters, including spaces, as one standard word for WPM estimation.</p>
+      </div>
+      <div className="calculator-results">
+        <p className="eyebrow">Your calculated speed</p>
+        <div className="calculator-main"><strong>{time > 0 ? formatMetric(wpm) : "—"}</strong><span>WPM</span></div>
+        <div className="result-detail-grid">
+          <div><span>Characters per minute</span><strong>{time > 0 ? Math.round(cpm) : "—"}</strong></div>
+          <div><span>Accuracy</span><strong>{characterCount > 0 ? formatMetric(accuracy) + "%" : "—"}</strong></div>
+          <div><span>Correct characters</span><strong>{correct}</strong></div>
+          <div><span>Estimated errors</span><strong>{errorCount}</strong></div>
+        </div>
+        {time <= 0 ? <p className="validation-note">Enter a time greater than zero to calculate your speed.</p> : null}
+      </div>
+    </div>
+  );
+}
+
+function LessonsPage() {
+  return (
+    <>
+      <PageIntro eyebrow="Guided practice" title="Typing practice lessons" description="Build good habits in small steps. Choose a level, practise a focused skill and use a timed test to review your progress." />
+      <div className="lesson-groups">
+        {lessonGroups.map((group, groupIndex) => (
+          <section className="lesson-group" key={group.level}>
+            <div className="lesson-group-intro"><span>LEVEL 0{groupIndex + 1}</span><h2>{group.level}</h2><p>{group.description}</p></div>
+            <div className="lesson-list">
+              {group.lessons.map((lesson, lessonIndex) => (
+                <article className="lesson-row" key={lesson.title}><div className="lesson-number">{String(lessonIndex + 1).padStart(2, "0")}</div><div><h3>{lesson.title}</h3><p>{lesson.detail}</p></div><Link className="text-link" to={"/typing-test/english?kind=" + lesson.kind}>Practise →</Link></article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div className="notice-box"><strong>Tip</strong><p>Practise slowly enough to stay accurate. Increase speed after your accuracy becomes consistent across different passages.</p></div>
+    </>
+  );
+}
+
+function InfoPage({ route }: { route: RouteInfo }) {
+  if (route.kind === "about") return (
+    <>
+      <PageIntro eyebrow="Our purpose" title={route.heading} description={route.subheading} />
+      <section className="content-section"><h2>Typing practice without barriers</h2><p>Typnivo is designed to make useful typing practice easy to access. The core tools work without an account, and routine typing tests are processed in your browser.</p><h2>Built for different goals</h2><p>Practise English or Hindi, work through skill-based lessons, or use independent CPCT-oriented and SSC-oriented simulations as part of your preparation. The platform is intended for learners worldwide, with practical routes for Indian students and job aspirants.</p><h2>Our approach</h2><p>We favour clear measurement, accessible controls, fast pages and honest explanations over distracting features. Typnivo does not claim affiliation with any examination authority.</p></section>
+    </>
+  );
+  if (route.kind === "contact") return (
+    <>
+      <PageIntro eyebrow="We welcome useful feedback" title={route.heading} description={route.subheading} />
+      <section className="contact-card"><div><h2>Report a problem or suggest an improvement</h2><p>For now, the public project issue tracker is the support channel. Include the page URL, your device and browser, what you expected to happen, and what happened instead. Do not post passwords or private information.</p><a className="button button-primary" href="https://github.com/khelkutumb/TYPNIVO/issues/new" target="_blank" rel="noreferrer">Open Typnivo issue tracker ↗</a></div><div className="contact-note"><span className="eyebrow">Before you report</span><p>Try refreshing the page and note whether the issue occurs with another browser or keyboard. This helps us reproduce it.</p></div></section>
+    </>
+  );
+  if (route.kind === "privacy") return (
+    <>
+      <PageIntro eyebrow="Your data" title={route.heading} description={route.subheading} />
+      <section className="content-section"><p className="policy-date">Last updated: 2 December 2026</p><h2>Typing text and test results</h2><p>During ordinary practice, the passage you type and the live typing calculations are processed in your browser. Typing text is not sent to a Typnivo application server. Recent result summaries and your theme preference may be stored in your browser's local storage so they remain available on that device. You can clear this information through your browser's site-data settings.</p><h2>Accounts and databases</h2><p>Typnivo does not require registration to use the core tools. No account profile or cloud-synced typing history is part of this release.</p><h2>Hosting and technical information</h2><p>The website is delivered through Cloudflare Pages. Cloudflare may process connection, security and delivery information as part of providing its services. Refer to Cloudflare's own privacy materials for information about its processing.</p><h2>Analytics and advertising</h2><p>This release does not intentionally load third-party advertising or analytics scripts. If advertising or analytics are added later, this policy and any required consent controls will be updated before they are enabled.</p><h2>Children and personal information</h2><p>Do not enter personal, confidential or sensitive information into custom practice passages. The custom passage feature is intended for typing exercises, not for storing personal records.</p><h2>Policy updates</h2><p>This policy may be revised when the product's data practices change. The date at the top indicates the latest published revision.</p></section>
+    </>
+  );
+  if (route.kind === "terms") return (
+    <>
+      <PageIntro eyebrow="Using the platform" title={route.heading} description={route.subheading} />
+      <section className="content-section"><p className="policy-date">Last updated: 2 December 2026</p><h2>Permitted use</h2><p>You may use Typnivo for personal learning, typing practice and preparation. Do not misuse the service, attempt to disrupt its availability, or use it to upload or distribute unlawful material.</p><h2>Practice results</h2><p>Typing measurements are estimates based on the text entered in the browser and the time recorded by the page. They are learning aids, not certified examination scores or proof of eligibility.</p><h2>Examination preparation</h2><p>CPCT-oriented, SSC-oriented and other government-exam practice pages are independent simulations. Typnivo is not an official examination platform and does not guarantee that a practice passage or setting matches a future examination.</p><h2>Availability and changes</h2><p>We aim to keep the tools available and accurate, but features may be changed, interrupted or removed as the service evolves. We do not promise uninterrupted availability or a particular result.</p><h2>Third-party services</h2><p>The site is hosted by Cloudflare. Links to external websites are provided for convenience; their content and policies are controlled by those providers.</p><h2>Contact</h2><p>Use the public issue tracker linked on the Contact page for product questions and feedback.</p></section>
+    </>
+  );
+  return (
+    <>
+      <PageIntro eyebrow="Important information" title={route.heading} description={route.subheading} />
+      <section className="content-section"><p className="policy-date">Last updated: 2 December 2026</p><h2>Typing calculations</h2><p>WPM is calculated using five correctly typed characters as one standard word. CPM counts correct characters per minute. Accuracy is the proportion of typed characters that match the corresponding passage characters. Results can differ from examination authorities' scoring methods.</p><h2>Keyboard layouts and Hindi text</h2><p>Hindi Mangal refers to a Unicode font workflow, not a keyboard installer. Remington layouts have variants and may require operating-system configuration. Typnivo measures the Unicode text received from your configured keyboard or input method and does not convert layouts.</p><h2>Exam simulations</h2><p>All examination practice is independent and unofficial. Names such as CPCT and SSC are used only to describe the intended preparation context. Typnivo is not endorsed by or affiliated with the relevant authorities. Always confirm current eligibility, instructions, duration, language and scoring rules with the official authority.</p><h2>No guarantee</h2><p>Practice tools are provided for educational use. We do not guarantee a particular typing speed, examination result, appointment or selection outcome.</p></section>
+    </>
+  );
+}
+
+function AppRouter() {
+  const location = useLocation();
+  const route = getRoute(location.pathname);
+  useEffect(() => {
+    if (route) updateSeo(route, location.pathname.replace(/\/+$/u, "") || "/");
+  }, [route, location.pathname]);
+
+  if (!route) return <main className="page-shell"><PageIntro eyebrow="404" title="This page is not here." description="The address may have changed, or the page may not exist." /><Link className="button button-primary" to="/">Return home</Link></main>;
+  if (route.kind === "home") return <HomePage />;
+  if (route.kind === "typing") return <main className="page-shell"><TypingPage route={route} /></main>;
+  if (route.kind === "speed") return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading} /><SpeedCalculator /><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correct characters, including spaces, as one standard word. Divide your correct characters by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
+  if (route.kind === "lessons") return <main className="page-shell"><LessonsPage /></main>;
+  return <main className="page-shell"><InfoPage route={route} /></main>;
+}
+
+export default function App() {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try {
+      const saved = localStorage.getItem("typnivo-theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {
+      // Use the system preference when storage is unavailable.
+    }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
+    try { localStorage.setItem("typnivo-theme", theme); } catch { /* Ignore storage restrictions. */ }
+  }, [theme]);
+
+  return (
+    <div className="app-frame">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header theme={theme} onThemeToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
+      <div id="main-content"><AppRouter /></div>
+      <Footer />
+    </div>
+  );
+}
