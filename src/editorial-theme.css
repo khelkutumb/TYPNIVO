@@ -1019,3 +1019,167 @@ p { text-wrap: pretty; }
 .exam-pro .exam-results .exam-score-circle span{font-size:10px}
 @media(max-width:900px){.exam-pro .exam-setup{grid-template-columns:1fr}.exam-live-layout{grid-template-columns:1fr}.exam-question-sidebar{order:-1}.exam-question-sidebar .exam-question-nav{grid-template-columns:repeat(10,minmax(0,1fr))}}
 @media(max-width:600px){.exam-live-header{align-items:flex-start;flex-direction:column}.exam-countdown-large{width:100%;display:flex;justify-content:space-between;align-items:center}.exam-countdown-large strong{font-size:21px}.exam-question-sidebar .exam-question-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.exam-live-actions{display:grid;grid-template-columns:1fr 1fr}.exam-action-spacer{display:none}.exam-live-actions button{width:100%}.exam-config-grid{grid-template-columns:1fr 1fr}}
+
+
+/* =========================================================
+   TYPNIVO — refined type scale, compact components & soft geometry
+   Final shared layer; preserves routes, content and interactions.
+   ========================================================= */
+:root {
+  --font-heading: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-xs: 7px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+}
+:root, :root.dark, :root.light {
+  font-family: var(--font-ui);
+}
+body, button, input, select, textarea {
+  font-family: var(--font-ui);
+}
+body {
+  font-size: 15px;
+  line-height: 1.72;
+}
+h1, h2, h3, h4, h5, h6,
+.brand-wordmark, .portal-wordmark,
+.statement-copy h2, .home-practice-copy h2,
+.home-section-heading h2, .home-exam-heading h2,
+.home-close h2, .deck-card-copy strong {
+  font-family: var(--font-heading);
+  font-feature-settings: "ss01" on;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.35rem, 5.4vw, 4.5rem); line-height: 1.04; letter-spacing: -.055em; }
+h2 { font-size: clamp(1.75rem, 3.3vw, 2.65rem); line-height: 1.12; letter-spacing: -.045em; }
+h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.25; letter-spacing: -.03em; }
+p { line-height: 1.75; }
+.eyebrow, .stat-label, .field, .small-note, .portal-meta,
+.home-roster-count small, .home-exam-table th, .home-close-fineprint,
+.practice-deck-caption, .deck-card-kicker {
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.button, .theme-toggle, .mobile-menu-toggle,
+.pill-theme-toggle, .pill-mobile-toggle {
+  min-height: 40px;
+  padding-inline: 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: .035em;
+}
+.button { font-weight: 600; }
+.button-primary { box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
+.button:active { transform: translateY(1px); }
+.feature-card, .record-card, .workspace, .hero-panel,
+.cta-band, .result-panel, .calculator-form, .calculator-results,
+.mouse-game-card, .finger-placement-lesson, .practice-workspace,
+.game-panel, .feedback-form, .progress-chart-panel, .history-tools,
+.practice-hub-card, .practice-hub-grid > a, .exam-solver-panel,
+.passage-panel, .timer-panel, .calculator-main,
+.result-primary-grid > div, .result-detail-grid > div,
+.faq-item, .exam-option, .quick-launch-button,
+.contact-note, .exam-setup-form, .notice-box,
+.keyboard-guide, .practice-passage, .more-options,
+.help-links a, .game-score, .drill-character-row > div {
+  border-radius: var(--radius-lg);
+}
+.feature-card, .record-card, .workspace, .hero-panel,
+.cta-band, .result-panel, .calculator-form, .calculator-results,
+.mouse-game-card, .finger-placement-lesson, .practice-workspace,
+.game-panel, .feedback-form, .progress-chart-panel, .history-tools,
+.practice-hub-card, .exam-solver-panel, .passage-panel,
+.timer-panel, .faq-item, .exam-option, .quick-launch-button,
+.contact-note, .exam-setup-form, .notice-box, .practice-passage,
+.help-links a, .drill-character-row > div {
+  padding: clamp(16px, 2.1vw, 22px);
+}
+.feature-card, .practice-hub-card { min-height: 0; }
+.practice-hub-card { gap: 10px; }
+.practice-hub-card h2 { margin: 10px 0 4px; }
+.practice-hub-grid { gap: 14px; }
+.record-grid { gap: 12px; }
+.record-card { padding: 17px 18px; }
+.record-card strong { font-family: var(--font-heading); font-size: clamp(25px, 3vw, 32px); line-height: 1.1; }
+.workspace-toolbar, .practice-settings, .exam-solver-controls { gap: 12px; }
+.field input, .field select, .field textarea,
+.workspace-toolbar input, .workspace-toolbar select,
+.typing-input, .home-language-search input,
+.language-picker input, .arcade-controls select {
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+.typing-input { border-radius: var(--radius-md); }
+.exam-question-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.passage-panel, .timer-panel { padding: clamp(16px, 2.4vw, 24px); }
+.start-action .button { min-width: 0; min-height: 44px; }
+.passage-actions .button { min-height: 38px; }
+.mouse-target-board, .mouse-arcade-board, .trace-board,
+.falling-stage, .keyboard-guide { border-radius: var(--radius-lg); }
+.mouse-game-card { padding: clamp(16px, 2vw, 22px); }
+.arcade-controls select { border-radius: var(--radius-sm); }
+.chaos-prompt { padding: 18px; border-radius: var(--radius-lg); }
+.exam-solver-panel { margin: 22px 0; }
+.solver-explanation { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.pill-nav-link { border-radius: 999px; }
+.pill-nav-mobile { border-radius: var(--radius-xl); }
+.pill-nav-mobile-link { border-radius: var(--radius-sm); }
+.site-footer { border-radius: 0; }
+.portal-copy .hero-lede { font-size: 15px; }
+.portal-copy .button { min-height: 42px; font-size: 12px; }
+.portal-copy .hero-proof { font-size: 11px; }
+.statement-copy > p:not(.eyebrow),
+.home-practice-copy > p:not(.eyebrow),
+.home-exam-heading p:not(.eyebrow),
+.home-close-top p:not(.eyebrow) { font-size: 15px; }
+.text-link { font-size: 12px; }
+.home-roster-description p, .home-exam-table td { font-size: 13px; }
+.home-exam-table td:first-child { font-size: 18px; }
+.home-roster-row { min-height: 100px; }
+.deck-card-copy > span { font-size: 14px; }
+.deck-card-kicker, .practice-deck-caption { font-size: 10px; }
+.pill-nav-link { font-size: 11px; letter-spacing: .09em; }
+.brand-wordmark { font-size: 17px; }
+.stat-label, .live-stat > span:last-child,
+.result-primary-grid span, .result-detail-grid span,
+.exam-question-meta, .exam-countdown > span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+  h1 { font-size: clamp(2.15rem, 10vw, 3.35rem); }
+  h2 { font-size: clamp(1.6rem, 7vw, 2.25rem); }
+  .feature-card, .record-card, .workspace, .hero-panel,
+  .cta-band, .result-panel, .calculator-form, .calculator-results,
+  .mouse-game-card, .finger-placement-lesson, .practice-workspace,
+  .game-panel, .feedback-form, .progress-chart-panel, .history-tools,
+  .practice-hub-card, .exam-solver-panel, .passage-panel,
+  .timer-panel, .faq-item, .exam-option, .quick-launch-button,
+  .contact-note, .exam-setup-form, .notice-box, .practice-passage {
+    padding: 16px;
+  }
+  .button, .result-actions .button { width: auto; }
+  .start-action .button { width: 100%; }
+  .home-practice, .home-capabilities, .home-exam, .home-close,
+  .home-statement { width: min(100% - 40px, 1180px); }
+}
+@media (max-width: 480px) {
+  .button { min-height: 42px; padding-inline: 14px; }
+  .record-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .record-card { padding: 14px; }
+  .record-card strong { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
