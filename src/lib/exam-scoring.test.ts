@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { ExamQuestion } from "./exam";
 import { calculateExamScore } from "./exam-scoring";
 
-const questions = [
+const questions: Pick<ExamQuestion, "id" | "answer">[] = [
   { id: "q1", answer: 0 },
   { id: "q2", answer: 1 },
   { id: "q3", answer: 2 },
   { id: "q4", answer: 3 }
-] as ExamQuestion[];
+];
 
 describe("exam scoring", () => {
   it("scores correct, incorrect and unanswered questions without negative marking", () => {
