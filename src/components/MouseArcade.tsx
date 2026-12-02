@@ -39,7 +39,7 @@ export default function MouseArcade(){
     return ()=>window.clearInterval(mover);
   },[playing,mode,config.moveMs,level]);
   useEffect(()=>{if(playing&&(seconds===0||lives<=0||score>=targetCount))setPlaying(false);},[playing,seconds,lives,score,targetCount]);
-  function start(){setScore(0);setMisses(0);setLives(config.life);setSeconds(Math.max(15,config.seconds-(level-1)*2));setPosition(randomPoint());setTargetKind("good");setPlaying(true);}
+  function start(nextLevel=level){setScore(0);setMisses(0);setLives(config.life);setSeconds(Math.max(15,config.seconds-(nextLevel-1)*2));setPosition(randomPoint());setTargetKind("good");setPlaying(true);}
   function clickTarget(){if(!playing)return;if(targetKind==="bad"){setLives(v=>Math.max(0,v-1));setMisses(v=>v+1);}else{setScore(v=>v+1);}setPosition(randomPoint());setTargetKind(mode==="chaos"&&Math.random()<.34?"bad":"good");}
   function miss(){if(!playing)return;setMisses(v=>v+1);if(mode!=="rush")setLives(v=>Math.max(0,v-1));}
   return <section className="mouse-arcade mouse-game-card">
@@ -54,6 +54,6 @@ export default function MouseArcade(){
       {playing?<button type="button" className={"arcade-target "+(targetKind==="bad"?"is-decoy":"")} style={{left:position.x+"%",top:position.y+"%",width:config.size+"px",height:config.size+"px"}} onClick={e=>{e.stopPropagation();clickTarget();}} aria-label={targetKind==="bad"?"Avoid this decoy":"Hit target"} />:<div className="arcade-board-message"><strong>{completed?(score>=targetCount?"LEVEL CLEARED!":"ROUND OVER"):"READY PLAYER ONE?"}</strong><span>{completed?"Run it back, change difficulty or unlock the next level.":"Choose your mode, difficulty and level, then start."}</span></div>}
       <div className="arcade-hud"><span>TIME {seconds}s</span><span>MISS {misses}</span><span>LIVES {"♥".repeat(Math.max(0,lives))}</span></div>
     </div>
-    <div className="mouse-game-footer"><span>Best next move: {mode==="chaos"?"watch the target colour before clicking":mode==="precision"?"slow down and aim for the centre":"keep your pointer moving"}.</span><div className="arcade-actions"><button className="button button-secondary" type="button" onClick={()=>setLevel(v=>Math.max(1,v-1))} disabled={level===1}>Previous level</button><button className="button button-primary" type="button" onClick={()=>{if(completed&&score>=targetCount)setLevel(v=>Math.min(10,v+1));start();}}>{playing?"Restart round":completed&&score>=targetCount?"Next level":"Start game"}</button></div></div>
+    <div className="mouse-game-footer"><span>Best next move: {mode==="chaos"?"watch the target colour before clicking":mode==="precision"?"slow down and aim for the centre":"keep your pointer moving"}.</span><div className="arcade-actions"><button className="button button-secondary" type="button" onClick={()=>setLevel(v=>Math.max(1,v-1))} disabled={level===1}>Previous level</button><button className="button button-primary" type="button" onClick={()=>{if(completed&&score>=targetCount){const nextLevel=Math.min(10,level+1);setLevel(nextLevel);start(nextLevel);}else start();}}>{playing?"Restart round":completed&&score>=targetCount?"Next level":"Start game"}</button></div></div>
   </section>;
 }
