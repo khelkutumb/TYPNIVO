@@ -25,7 +25,7 @@ export default function GamesPage() {
       const totals = new Map<string, number>();
       for (const session of sessions) {
         for (const [character, count] of Object.entries(session.mistakeKeys || {})) {
-          totals.set(character, (totals.get(character) || 0) + count);
+          if (character.trim()) totals.set(character, (totals.get(character) || 0) + count);
         }
       }
       setDrillKeys(Array.from(totals.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8));
