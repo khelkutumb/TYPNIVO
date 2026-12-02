@@ -85,6 +85,7 @@ function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeTogg
           <Link to="/typing-test" onClick={closeMenu}>Typing test</Link>
           <Link to="/typing-test/hindi" onClick={closeMenu}>Hindi</Link>
           <Link to="/lessons" onClick={closeMenu}>Lessons</Link>
+          <Link to="/challenges" onClick={closeMenu}>Challenges</Link>
           <Link to="/exam-practice" onClick={closeMenu}>School exam practice</Link><Link to="/my-progress" onClick={closeMenu}>My progress</Link>
           <Link to="/tools/speed-calculator" onClick={closeMenu}>Speed calculator</Link>
         </nav>
@@ -105,7 +106,7 @@ function Footer() {
           <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
           <p>Free typing practice for clearer, more confident work.</p>
         </div>
-        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT typing</Link><Link to="/exam-practice">School exam quiz</Link><Link to="/my-progress">My progress</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
+        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT typing</Link><Link to="/exam-practice">School exam quiz</Link><Link to="/my-progress">My progress</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link><Link to="/challenges">Typing challenges</Link></div>
         <div><h3>Tools</h3><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link></div>
         <div><h3>Typnivo</h3><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy-policy">Privacy</Link><Link to="/terms-and-conditions">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
       </div>
@@ -893,6 +894,28 @@ function MyProgressPage() {
   );
 }
 
+function ChallengesPage() {
+  const challenges = [
+    { title: "Quick trivia", count: "25 original prompts", detail: "Short knowledge questions across science, technology, nature and everyday facts. Type the prompt, then check what you know afterwards.", kind: "trivia", tag: "Curiosity" },
+    { title: "Internet culture", count: "25 original prompts", detail: "Relatable, light-hearted situations about tabs, notifications, updates and everyday digital life. No copied memes or distracting game mechanics.", kind: "internet", tag: "Light practice" },
+    { title: "Surprise me", count: "A mixed selection", detail: "Switch between original challenges, short sentences and practice passages for a varied typing session.", kind: "random", tag: "Mixed" }
+  ];
+  return (
+    <>
+      <PageIntro eyebrow="Original practice library" title="Typing challenges" description="Choose a short, original prompt set when you want a change from standard passages. Your normal typing metrics and private session history still apply." />
+      <div className="challenge-grid">
+        {challenges.map((challenge) => <article className="challenge-card" key={challenge.kind}>
+          <span className="challenge-tag">{challenge.tag}</span>
+          <h2>{challenge.title}</h2>
+          <p>{challenge.detail}</p>
+          <div className="challenge-card-footer"><span>{challenge.count}</span><Link className="button button-primary" to={"/typing-test/english?kind=" + challenge.kind}>Start challenge</Link></div>
+        </article>)}
+      </div>
+      <p className="small-note">These are original, locally bundled practice prompts, not a live news or trending feed. Start a new passage in the typing workspace to rotate the selection.</p>
+    </>
+  );
+}
+
 function SpeedCalculator() {
   const [characters, setCharacters] = useState("1200");
   const [minutes, setMinutes] = useState("5");
@@ -990,6 +1013,7 @@ function AppRouter() {
 
   if (!route) return <main className="page-shell"><PageIntro eyebrow="404" title="This page is not here." description="The address may have changed, or the page may not exist." /><Link className="button button-primary" to="/">Return home</Link></main>;
   if (route.kind === "home") return <HomePage />;
+  if (route.kind === "challenges") return <main className="page-shell"><ChallengesPage /></main>;
   if (route.kind === "typing") return <main className="page-shell"><TypingPage route={route} /></main>;
   if (route.kind === "speed") return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading} /><SpeedCalculator /><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correct characters, including spaces, as one standard word. Divide your correct characters by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
   if (route.kind === "lessons") return <main className="page-shell"><LessonsPage /></main>;
