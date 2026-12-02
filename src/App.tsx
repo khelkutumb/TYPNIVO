@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import siteRoutes from "../site-routes.json";
 import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "./lib/typing";
+import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSubject, type GradeBand } from "./lib/exam";
 
 type RouteInfo = {
   path: string;
@@ -18,6 +19,8 @@ type RouteInfo = {
 
 const routes = siteRoutes as RouteInfo[];
 const HISTORY_KEY = "typnivo-history-v1";
+const BEST_KEY = "typnivo-records-v1";
+const EXAM_HISTORY_KEY = "typnivo-exam-history-v1";
 const defaultCustomText = "Practice makes progress. Read carefully, type steadily, and let accuracy lead your speed.";
 
 function getRoute(path: string): RouteInfo | undefined {
@@ -82,7 +85,7 @@ function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeTogg
           <Link to="/typing-test" onClick={closeMenu}>Typing test</Link>
           <Link to="/typing-test/hindi" onClick={closeMenu}>Hindi</Link>
           <Link to="/lessons" onClick={closeMenu}>Lessons</Link>
-          <Link to="/practice/cpct" onClick={closeMenu}>Exam practice</Link>
+          <Link to="/exam-practice" onClick={closeMenu}>School exam practice</Link>
           <Link to="/tools/speed-calculator" onClick={closeMenu}>Speed calculator</Link>
         </nav>
         <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} aria-pressed={theme === "dark"}>
@@ -102,8 +105,8 @@ function Footer() {
           <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">t.</span><span>typnivo</span></Link>
           <p>Free typing practice for clearer, more confident work.</p>
         </div>
-        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT practice</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
-        <div><h3>Tools</h3><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/practice/government-exams">Government exams</Link></div>
+        <div><h3>Practice</h3><Link to="/typing-test/english">English test</Link><Link to="/typing-test/hindi">Hindi test</Link><Link to="/practice/cpct">CPCT typing</Link><Link to="/exam-practice">School exam quiz</Link><Link to="/practice/ssc">SSC practice</Link><Link to="/lessons">Lessons</Link></div>
+        <div><h3>Tools</h3><Link to="/typing-test/hindi-mangal">Mangal practice</Link><Link to="/typing-test/hindi-remington">Remington practice</Link><Link to="/tools/speed-calculator">Speed calculator</Link><Link to="/tools/accuracy-test">Accuracy test</Link><Link to="/practice/government-exams">Government typing</Link><Link to="/exam-practice">School exam quiz</Link></div>
         <div><h3>Typnivo</h3><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy-policy">Privacy</Link><Link to="/terms-and-conditions">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Typnivo</span><span>Made for focused practice. No account required.</span></div>
@@ -258,11 +261,14 @@ function RouteGuide({ path }: { path: string }) {
 
 function RecentSessions() {
   const [sessions, setSessions] = useState<SavedSession[]>([]);
+  const [records, setRecords] = useState({ totalTests: 0, highestWpm: 0, highestCpm: 0, bestAccuracy: 0 });
   useEffect(() => {
     try {
       const value = localStorage.getItem(HISTORY_KEY);
       const parsed: unknown = value ? JSON.parse(value) : [];
       if (Array.isArray(parsed)) setSessions(parsed.slice(0, 5) as SavedSession[]);
+      const saved = localStorage.getItem(BEST_KEY);
+      if (saved) setRecords({ totalTests: 0, highestWpm: 0, highestCpm: 0, bestAccuracy: 0, ...JSON.parse(saved) });
     } catch {
       setSessions([]);
     }
@@ -276,11 +282,18 @@ function RecentSessions() {
   return (
     <section className="recent-sessions section-block" aria-labelledby="recent-sessions-title">
       <div className="section-heading">
-        <div><p className="eyebrow">Private on this device</p><h2 id="recent-sessions-title">Your recent sessions.</h2><p className="section-copy">Your latest typing results are saved locally in this browser. They are not uploaded to an account.</p></div>
-        {sessions.length > 0 ? <button className="button button-secondary" type="button" onClick={clearSessions}>Clear history</button> : null}
+        <div><p className="eyebrow">Your private progress dashboard</p><h2 id="recent-sessions-title">Your records, at a glance.</h2><p className="section-copy">Results stay on this device. Personal bests are kept separately from your recent-session list.</p></div>
+        {sessions.length > 0 ? <button className="button button-secondary" type="button" onClick={clearSessions}>Clear recent list</button> : null}
+      </div>
+      <div className="record-grid">
+        <div className="record-card"><span>HIGHEST SPEED</span><strong>{formatMetric(records.highestWpm)} <small>WPM</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>BEST ACCURACY</span><strong>{formatMetric(records.bestAccuracy)}<small>%</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>BEST CHARACTER RATE</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>TESTS COMPLETED</span><strong>{records.totalTests}</strong><p>Saved on this device</p></div>
       </div>
       {sessions.length > 0 ? (
         <div className="recent-session-list">
+          <div className="recent-list-heading"><strong>Recent typing sessions</strong><span>Latest 5</span></div>
           {sessions.map((session, index) => (
             <div className="recent-session-row" key={session.date + session.route + index}>
               <div><strong>{session.route}</strong><span>{new Date(session.date).toLocaleDateString(undefined, { day: "numeric", month: "short" })} · {languageOptions.find((option) => option.code === session.language)?.name ?? session.language}</span></div>
@@ -291,8 +304,31 @@ function RecentSessions() {
           ))}
         </div>
       ) : (
-        <div className="recent-session-empty"><p>No typing sessions saved on this device yet.</p><Link className="text-link" to="/typing-test">Take your first test →</Link></div>
+        <div className="recent-session-empty"><p>Your personal records will appear after your first completed typing test.</p><Link className="text-link" to="/typing-test">Start your first test →</Link></div>
       )}
+    </section>
+  );
+}
+
+function QuickLaunchBar() {
+  const links = [
+    { label: "Typing test", to: "/typing-test", group: "Practice" },
+    { label: "Typing lessons", to: "/lessons", group: "Practice" },
+    { label: "School exam quiz", to: "/exam-practice", group: "Practice" },
+    { label: "CPCT typing", to: "/practice/cpct", group: "Practice" },
+    { label: "SSC typing", to: "/practice/ssc", group: "Practice" },
+    { label: "Speed calculator", to: "/tools/speed-calculator", group: "Tools" },
+    { label: "Accuracy test", to: "/tools/accuracy-test", group: "Tools" },
+    { label: "Hindi Mangal", to: "/typing-test/hindi-mangal", group: "Tools" }
+  ];
+  return (
+    <section className="quick-launch" aria-label="Quick access to practice and tools">
+      <div className="quick-launch-inner">
+        <div className="quick-launch-heading"><span>KEEP LEARNING</span><strong>Practice & tools</strong></div>
+        <div className="quick-launch-links">
+          {links.map((link) => <Link className="quick-launch-button" key={link.to} to={link.to}><span className="quick-launch-group">{link.group}</span><strong>{link.label}</strong><span aria-hidden="true">↗</span></Link>)}
+        </div>
+      </div>
     </section>
   );
 }
@@ -320,6 +356,15 @@ function HomePage() {
       <section className="trust-strip" aria-label="Platform benefits"><span>01 / PRACTISE</span><span>02 / MEASURE</span><span>03 / IMPROVE</span><span>NO ACCOUNT NEEDED</span></section>
       <RecentSessions />
 
+      <section className="section-block challenge-section">
+        <div className="section-heading"><div><p className="eyebrow">A little more fun</p><h2>Pick a quick challenge.</h2><p className="section-copy">Fresh trivia, internet-culture prompts and surprise passages make practice feel less repetitive.</p></div></div>
+        <div className="challenge-grid">
+          <Link className="challenge-card" to="/typing-test/english?kind=trivia"><span className="challenge-tag">QUICK TRIVIA</span><strong>Type what you know.</strong><p>Short questions with a satisfying answer reveal.</p><span>Try trivia →</span></Link>
+          <Link className="challenge-card" to="/typing-test/english?kind=internet"><span className="challenge-tag">INTERNET CULTURE</span><strong>Online, but make it productive.</strong><p>Original meme-style prompts and relatable moments.</p><span>Try a culture prompt →</span></Link>
+          <Link className="challenge-card challenge-card-dark" to="/typing-test/english?kind=random"><span className="challenge-tag">SURPRISE ME</span><strong>No two sessions need to feel alike.</strong><p>Get a random mix of facts, questions and short passages.</p><span>Get a random passage →</span></Link>
+        </div>
+      </section>
+
       <section className="section-block">
         <div className="section-heading"><div><p className="eyebrow">Choose your practice</p><h2>Start where you are.</h2></div><Link className="text-link" to="/typing-test">All typing tests <span aria-hidden="true">→</span></Link></div>
         <div className="feature-grid">
@@ -339,7 +384,7 @@ function HomePage() {
         </div>
       </section>
       <section className="split-section">
-        <div><p className="eyebrow">For focused preparation</p><h2>Practise with a purpose.</h2><p className="section-copy">Build the consistency needed for timed typing tasks. Choose a dedicated practice space and review a clear breakdown after each attempt.</p><Link className="text-link" to="/practice/government-exams">Explore exam practice <span aria-hidden="true">→</span></Link></div>
+        <div><p className="eyebrow">For school learners</p><h2>Choose a class. Pick a subject. Get tested.</h2><p className="section-copy">Take short MCQ practice sets for Classes 6–12, see marks and time taken, review every answer, and get clear suggestions on what to revise next.</p><Link className="text-link" to="/exam-practice">Explore class-wise exam practice <span aria-hidden="true">→</span></Link></div>
         <div className="exam-list">
           <Link to="/practice/cpct"><span>CPCT</span><strong>Hindi and English practice</strong><span aria-hidden="true">↗</span></Link>
           <Link to="/practice/ssc"><span>SSC</span><strong>English typing practice</strong><span aria-hidden="true">↗</span></Link>
@@ -457,8 +502,16 @@ function TypingWorkspace({
     try {
       const oldValue = localStorage.getItem(HISTORY_KEY);
       const oldHistory = oldValue ? JSON.parse(oldValue) as typeof record[] : [];
-      const nextHistory = [record, ...oldHistory].slice(0, 20);
+      const nextHistory = [record, ...oldHistory].slice(0, 250);
       localStorage.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
+      const oldBest = localStorage.getItem(BEST_KEY);
+      const best = oldBest ? JSON.parse(oldBest) as { totalTests?: number; highestWpm?: number; highestCpm?: number; bestAccuracy?: number } : {};
+      localStorage.setItem(BEST_KEY, JSON.stringify({
+        totalTests: (best.totalTests || 0) + 1,
+        highestWpm: Math.max(best.highestWpm || 0, record.wpm),
+        highestCpm: Math.max(best.highestCpm || 0, record.cpm),
+        bestAccuracy: Math.max(best.bestAccuracy || 0, record.accuracy)
+      }));
     } catch {
       // Private browsing or storage restrictions should never interrupt a test.
     }
@@ -543,7 +596,7 @@ function TypingWorkspace({
         <label className="field"><span>Language</span><select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{languageOptions.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select></label>
         <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
-        <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option></select></label>
+        <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
         <label className="field"><span>Duration</span><select value={durationChoice} onChange={(event) => setDurationChoice(event.target.value)}>{durationOptions.map(([valueOption, label]) => <option key={valueOption} value={valueOption}>{label}</option>)}<option value="custom">Custom</option></select></label>
         {durationChoice === "custom" ? <label className="field custom-duration"><span>Minutes (1–60)</span><input type="number" min="1" max="60" value={customMinutes} onChange={(event) => setCustomMinutes(Math.max(1, Math.min(60, Number(event.target.value) || 1)))} /></label> : null}
       </div>
@@ -615,6 +668,119 @@ function TypingWorkspace({
       ) : (
         <div className="workspace-actions"><button className="button button-primary" type="button" onClick={resetTest}>Reset test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><span className="small-note">Your recent results stay in this browser only.</span></div>
       )}
+    </div>
+  );
+}
+
+type ExamAttempt = { date: string; className: string; subject: ExamSubject; score: number; total: number; accuracy: number; seconds: number };
+function ExamPracticePage() {
+  const [className, setClassName] = useState("8");
+  const [subject, setSubject] = useState<ExamSubject>("Mathematics");
+  const [seed, setSeed] = useState(0);
+  const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [active, setActive] = useState(0);
+  const [remaining, setRemaining] = useState(480);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [history, setHistory] = useState<ExamAttempt[]>([]);
+  const [best, setBest] = useState(0);
+
+  const band: GradeBand = Number(className) <= 8 ? "6-8" : Number(className) <= 10 ? "9-10" : "11-12";
+  const correctCount = questions.filter((question) => answers[question.id] === question.answer).length;
+  const answeredCount = questions.filter((question) => answers[question.id] !== undefined).length;
+  const wrongCount = answeredCount - correctCount;
+  const scorePercent = questions.length ? Math.round(correctCount / questions.length * 100) : 0;
+  const elapsed = startedAt === null ? 0 : Math.min(480, 480 - remaining);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(EXAM_HISTORY_KEY);
+      const parsed: ExamAttempt[] = saved ? JSON.parse(saved) : [];
+      setHistory(parsed.slice(0, 5));
+      setBest(parsed.reduce((highest, attempt) => Math.max(highest, attempt.accuracy), 0));
+    } catch { setHistory([]); }
+  }, []);
+
+  useEffect(() => {
+    if (startedAt === null || finished) return;
+    const timer = window.setInterval(() => {
+      setRemaining((current) => {
+        if (current <= 1) {
+          window.clearInterval(timer);
+          setFinished(true);
+          return 0;
+        }
+        return current - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [startedAt, finished]);
+
+  function startExam(): void {
+    const next = getQuestionsForExam(band, subject, seed);
+    setQuestions(next);
+    setAnswers({});
+    setActive(0);
+    setRemaining(480);
+    setStartedAt(Date.now());
+    setFinished(false);
+  }
+
+  function finishExam(): void {
+    if (finished || questions.length === 0) return;
+    setFinished(true);
+    const seconds = 480 - remaining;
+    const attempt: ExamAttempt = { date: new Date().toISOString(), className, subject, score: correctCount, total: questions.length, accuracy: scorePercent, seconds };
+    try {
+      const old: ExamAttempt[] = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]");
+      const next = [attempt, ...old].slice(0, 100);
+      localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(next));
+      setHistory(next.slice(0, 5));
+      setBest(Math.max(best, scorePercent));
+    } catch { /* Results remain visible even if storage is unavailable. */ }
+  }
+
+  const activeQuestion = questions[active];
+  const savedTime = finished ? Math.max(0, elapsed) : elapsed;
+
+  return (
+    <div className="exam-practice">
+      <section className="exam-setup">
+        <div className="exam-setup-copy"><span className="eyebrow">CLASS-WISE PRACTICE</span><h2>Study smart. Check what you know.</h2><p>Select your class and subject. Answer the questions, submit your test and get a marked review with explanations and revision tips.</p><div className="exam-facts"><span>✓ 4 questions per set</span><span>✓ 8-minute timer</span><span>✓ Marks + answer review</span><span>✓ Saved on this device</span></div></div>
+        <div className="exam-setup-form">
+          <label className="field"><span>Select class</span><select value={className} onChange={(event) => setClassName(event.target.value)}>{Array.from({length:7},(_,i)=>String(i+6)).map((grade)=><option value={grade} key={grade}>Class {grade}</option>)}</select></label>
+          <label className="field"><span>Select subject</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSubject)}>{examSubjects.map((item)=><option key={item}>{item}</option>)}</select></label>
+          <div className="exam-selected-level"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item)=>item.value===band)?.label}</strong><small>Questions are selected from this class band.</small></div>
+          <button className="button button-primary exam-start-button" type="button" onClick={startExam}>{questions.length && !finished ? "Restart practice set" : "Start practice test"} <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      {questions.length > 0 && !finished ? (
+        <section className="exam-question-panel" aria-live="polite">
+          <div className="exam-session-top"><div><span className="eyebrow">YOUR TEST</span><strong>{subject} · Class {className}</strong></div><div className="exam-countdown"><span>TIME LEFT</span><strong>{formatClock(remaining)}</strong></div></div>
+          <div className="exam-progress"><span style={{width: ((active+1)/questions.length*100)+"%"}} /></div>
+          <div className="exam-question-meta"><span>QUESTION {active+1} OF {questions.length}</span><span>{answeredCount} answered</span></div>
+          {activeQuestion ? <div className="exam-question"><h3>{activeQuestion.question}</h3><div className="exam-options" role="group" aria-label="Answer options">
+            {activeQuestion.options.map((option,index)=><button type="button" key={option} className={"exam-option"+(answers[activeQuestion.id]===index?" is-selected":"")} aria-pressed={answers[activeQuestion.id]===index} onClick={()=>setAnswers((current)=>({...current,[activeQuestion.id]:index}))}><span className="option-letter">{String.fromCharCode(65+index)}</span><span>{option}</span></button>)}
+          </div></div> : null}
+          <div className="exam-question-actions"><button className="button button-secondary" type="button" disabled={active===0} onClick={()=>setActive((value)=>Math.max(0,value-1))}>Previous</button><span>{answeredCount} / {questions.length} answered</span>{active<questions.length-1?<button className="button button-primary" type="button" onClick={()=>setActive((value)=>Math.min(questions.length-1,value+1))}>Next question →</button>:<button className="button button-primary" type="button" onClick={finishExam}>Submit answers</button>}</div>
+          {active===questions.length-1 && answeredCount<questions.length ? <p className="exam-unanswered-note">You still have unanswered questions. You can submit now or go back and complete them.</p> : null}
+        </section>
+      ) : null}
+
+      {finished ? (
+        <section className="exam-results" aria-live="polite">
+          <div className="exam-result-heading"><div><span className="eyebrow">TEST FINISHED</span><h2>Your result</h2><p>Class {className} · {subject}</p></div><div className="exam-score-circle"><strong>{correctCount}/{questions.length}</strong><span>{scorePercent}%</span></div></div>
+          <div className="exam-result-stats"><div><span>MARKS</span><strong>{correctCount} / {questions.length}</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>WRONG</span><strong>{wrongCount}</strong></div><div><span>NOT ANSWERED</span><strong>{questions.length-answeredCount}</strong></div><div><span>TIME TAKEN</span><strong>{formatClock(savedTime)}</strong></div></div>
+          <div className="exam-feedback"><strong>{scorePercent===100?"Excellent work.":scorePercent>=75?"Good progress.":"Keep practising — you can improve this."}</strong><p>{scorePercent>=75?"Review the explanations to strengthen what you already know.":"Start with the improvement tips below, then try another set to measure your progress."}</p></div>
+          <div className="exam-review"><h3>Answer review & what to improve</h3>{questions.map((question,index)=>{const chosen=answers[question.id];const correct=chosen===question.answer;return <article className={"exam-review-item "+(correct?"is-correct":"is-wrong")} key={question.id}><div className="review-title"><span>Q{index+1}</span><strong>{question.question}</strong><b>{chosen===undefined?"Not answered":correct?"Correct":"Incorrect"}</b></div><p><strong>Your answer:</strong> {chosen===undefined?"No answer":question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p>{!correct?<div className="improve-tip"><strong>Revise this:</strong> {question.improve}</div>:null}</article>;})}</div>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={()=>{setSeed((value)=>value+1);startExam();}}>Try another set</button><button className="button button-secondary" type="button" onClick={()=>{setQuestions([]);setFinished(false);setStartedAt(null);}}>Change class or subject</button></div>
+        </section>
+      ) : null}
+
+      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Practice attempts are stored in this browser only. No account is required.</p></div>{history.length?<div className="exam-history-list">{history.slice(0,3).map((item,index)=><div key={item.date+index}><strong>Class {item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {formatClock(item.seconds)}</span></div>)}</div>:<p className="small-note">Your completed exam attempts will appear here.</p>}</section>
+      <div className="notice-box"><strong>Practice material, not an official paper</strong><p>These are original sample questions for independent learning. Syllabuses and chapter coverage vary by board and school; use your textbook and teacher's guidance as the source of truth.</p></div>
     </div>
   );
 }
@@ -719,6 +885,7 @@ function AppRouter() {
   if (route.kind === "typing") return <main className="page-shell"><TypingPage route={route} /></main>;
   if (route.kind === "speed") return <main className="page-shell"><PageIntro eyebrow="Free typing tool" title={route.heading} description={route.subheading} /><SpeedCalculator /><section className="content-section"><h2>How WPM is estimated</h2><p>Typnivo uses five correct characters, including spaces, as one standard word. Divide your correct characters by five and then by the number of minutes taken. CPM is correct characters divided by minutes. Accuracy is correct characters divided by all typed characters.</p></section></main>;
   if (route.kind === "lessons") return <main className="page-shell"><LessonsPage /></main>;
+  if (route.kind === "exam-practice") return <main className="page-shell"><PageIntro eyebrow="School learning" title={route.heading} description={route.subheading} /><ExamPracticePage /></main>;
   return <main className="page-shell"><InfoPage route={route} /></main>;
 }
 
@@ -744,6 +911,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header theme={theme} onThemeToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
       <div id="main-content"><AppRouter /></div>
+      <QuickLaunchBar />
       <Footer />
     </div>
   );
