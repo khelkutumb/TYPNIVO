@@ -13,6 +13,8 @@ export default function HomePage() {
       gsap.to(".gravity-practice-text", {
         y: 125,
         rotation: 7,
+        rotationX: 38,
+        transformPerspective: 850,
         opacity: 0,
         stagger: 0.06,
         transformOrigin: "left bottom",
