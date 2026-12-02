@@ -20,6 +20,25 @@ export function splitGraphemes(value: string): string[] {
   return Array.from(value);
 }
 
+export type CharacterError = { character: string; count: number };
+
+export function getCharacterErrorSummary(target: string, typed: string, limit = 5): CharacterError[] {
+  const expected = splitGraphemes(target);
+  const entered = splitGraphemes(typed);
+  const counts = new Map<string, number>();
+
+  entered.forEach((character, index) => {
+    const expectedCharacter = expected[index];
+    if (expectedCharacter && character !== expectedCharacter) {
+      counts.set(expectedCharacter, (counts.get(expectedCharacter) ?? 0) + 1);
+    }
+  });
+
+  return Array.from(counts, ([character, count]) => ({ character, count }))
+    .sort((left, right) => right.count - left.count || left.character.localeCompare(right.character))
+    .slice(0, Math.max(0, limit));
+}
+
 export function calculateTypingMetrics(
   target: string,
   typed: string,
