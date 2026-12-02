@@ -894,7 +894,6 @@ p { text-wrap: pretty; }
 .footer-grid-compact { display: block !important; padding-top: 30px !important; padding-bottom: 24px !important; }
 .footer-grid-compact .footer-brand p { max-width: 420px; }
 @media (max-width: 640px) {
-  @media (max-width: 640px) {
   .home-practice-compact { width: calc(100% - 40px); padding: 58px 0; }
   .home-practice-compact .practice-deck { min-height: 340px; }
   .portal-scroll-cue { right: 20px; bottom: 16px; font-size: 8px; }
