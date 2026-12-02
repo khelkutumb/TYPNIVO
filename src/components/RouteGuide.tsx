@@ -99,7 +99,7 @@ const guideContent: Record<string, GuideContent> = {
   }
 };
 
-export default function RouteGuide({ path }: { path: string }) {
+export default export default function RouteGuide({ path }: { path: string }) {
   const guide = guideContent[path];
   if (!guide) return null;
   return (
