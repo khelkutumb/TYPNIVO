@@ -244,27 +244,27 @@ export const lessonGroups = [
     level: "Beginner",
     description: "Build comfort with common letters, short words and simple sentences.",
     lessons: [
-      { title: "Home-row awareness", detail: "Learn a relaxed hand position and return to the home row after each reach.", kind: "words" as TextKind },
-      { title: "Common words", detail: "Practise everyday words at a pace that keeps errors low.", kind: "words" as TextKind },
-      { title: "Short sentences", detail: "Build rhythm with clear, familiar sentences.", kind: "sentence" as TextKind }
+      { id: "home-row-awareness", title: "Home-row awareness", detail: "Learn a relaxed hand position and return to the home row after each reach.", kind: "words" as TextKind },
+      { id: "common-words", title: "Common words", detail: "Practise everyday words at a pace that keeps errors low.", kind: "words" as TextKind },
+      { id: "short-sentences", title: "Short sentences", detail: "Build rhythm with clear, familiar sentences.", kind: "sentence" as TextKind }
     ]
   },
   {
     level: "Intermediate",
     description: "Improve rhythm, punctuation and longer sentence accuracy.",
     lessons: [
-      { title: "Sentence flow", detail: "Reduce pauses between words and keep a consistent rhythm.", kind: "sentence" as TextKind },
-      { title: "Punctuation practice", detail: "Practise commas, full stops, questions and capitals.", kind: "punctuation" as TextKind },
-      { title: "Paragraph practice", detail: "Maintain attention over longer passages.", kind: "paragraph" as TextKind }
+      { id: "sentence-flow", title: "Sentence flow", detail: "Reduce pauses between words and keep a consistent rhythm.", kind: "sentence" as TextKind },
+      { id: "punctuation-practice", title: "Punctuation practice", detail: "Practise commas, full stops, questions and capitals.", kind: "punctuation" as TextKind },
+      { id: "paragraph-practice", title: "Paragraph practice", detail: "Maintain attention over longer passages.", kind: "paragraph" as TextKind }
     ]
   },
   {
     level: "Advanced",
     description: "Develop consistency for long sessions and unfamiliar material.",
     lessons: [
-      { title: "Long-form endurance", detail: "Work through a longer passage without losing accuracy.", kind: "paragraph" as TextKind },
-      { title: "Numbers and sequences", detail: "Practise dates, figures and number patterns.", kind: "numbers" as TextKind },
-      { title: "Exam simulation", detail: "Use a timed test and review your result after each attempt.", kind: "paragraph" as TextKind }
+      { id: "long-form-endurance", title: "Long-form endurance", detail: "Work through a longer passage without losing accuracy.", kind: "paragraph" as TextKind },
+      { id: "numbers-and-sequences", title: "Numbers and sequences", detail: "Practise dates, figures and number patterns.", kind: "numbers" as TextKind },
+      { id: "exam-simulation", title: "Exam simulation", detail: "Use a timed test and review your result after each attempt.", kind: "paragraph" as TextKind }
     ]
   }
 ];
