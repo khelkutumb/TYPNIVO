@@ -1,5 +1,3 @@
-import {   } from "react";
-import type { } from "react";
 type GuideContent = {
   title: string;
   body: string;
