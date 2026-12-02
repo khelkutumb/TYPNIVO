@@ -21,7 +21,7 @@ function useSitewideGravity(pathname: string) {
         const textElements = gsap.utils.toArray<HTMLElement>(
           "#main-content main h1, #main-content main h2, #main-content main h3, #main-content main h4, #main-content main h5, #main-content main h6, #main-content main p, #main-content main li, #main-content main blockquote, #main-content main summary, #main-content main td, #main-content main th, #main-content main label, #main-content main .eyebrow, #main-content main .small-note, #main-content main a:not(.button), .site-footer h3, .site-footer p, .site-footer a, .deck-card-kicker, .deck-card-copy, .deck-card-open",
           root
-        ).filter((element) => !(element.tagName === "A" && element.closest("li")));
+        ).filter((element) => !(element.tagName === "A" && element.closest("li, p")));
 
         textElements.forEach((element, index) => {
           gsap.set(element, { transformOrigin: "left bottom", force3D: true });
