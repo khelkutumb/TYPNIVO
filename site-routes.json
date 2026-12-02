@@ -372,5 +372,45 @@
     "description": "Learn how Typnivo uses browser storage and cookies, and how you can manage your local data.",
     "heading": "Cookie policy",
     "subheading": "How browser storage and cookies are handled on Typnivo."
+  },
+  {
+    "path": "/how-it-works",
+    "kind": "how-it-works",
+    "title": "How Typnivo Works — A Practical Typing Routine",
+    "description": "Learn how to choose a typing exercise, review speed and accuracy, and turn your results into a focused practice routine.",
+    "heading": "A clearer way to practise",
+    "subheading": "Choose a goal, complete a focused session, review what happened and decide what to practise next."
+  },
+  {
+    "path": "/keyboard-guide",
+    "kind": "keyboard-guide",
+    "title": "Keyboard Setup Guide — English, Hindi and Unicode Input | Typnivo",
+    "description": "Understand keyboard layouts, Hindi input methods, Unicode text, Mangal font workflows and IME composition before practising.",
+    "heading": "Set up your keyboard",
+    "subheading": "A practical guide to language input, keyboard layouts and the difference between fonts and input methods."
+  },
+  {
+    "path": "/typing-speed-guide",
+    "kind": "speed-guide",
+    "title": "Typing Speed Guide — WPM, CPM and Accuracy Explained | Typnivo",
+    "description": "Understand words per minute, characters per minute, typing accuracy and a balanced routine for improving your results.",
+    "heading": "Understand your typing speed",
+    "subheading": "Learn what the numbers mean and how to use them to guide steady, accurate improvement."
+  },
+  {
+    "path": "/accessibility",
+    "kind": "accessibility",
+    "title": "Accessibility at Typnivo — Keyboard Access and Reduced Motion",
+    "description": "Read about Typnivo's accessibility approach, keyboard focus, responsive layouts, reduced-motion support and ways to report barriers.",
+    "heading": "A more accessible practice space",
+    "subheading": "Typing practice should be usable across different devices, preferences and ways of interacting."
+  },
+  {
+    "path": "/sitemap",
+    "kind": "sitemap",
+    "title": "Typnivo Sitemap — All Typing Tests, Tools and Pages",
+    "description": "Browse every public Typnivo page, including typing tests, language practice, games, learning tools, support pages and policies.",
+    "heading": "Explore the whole site",
+    "subheading": "A complete, organised list of Typnivo's public pages and learning tools."
   }
 ]
