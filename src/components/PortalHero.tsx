@@ -15,6 +15,7 @@ export default function PortalHero() {
     if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     section.classList.add("motion-enabled");
+    const scope = section.closest(".home-page") ?? section;
     const context = gsap.context(() => {
       const opening = gsap.timeline({
         scrollTrigger: {
@@ -54,7 +55,7 @@ export default function PortalHero() {
           }
         }
       );
-    }, section);
+    }, scope);
 
     return () => {
       context.revert();
