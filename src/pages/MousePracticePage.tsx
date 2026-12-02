@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { PageIntro } from "../app/shared";
 import MouseArcade from "../components/MouseArcade";
-
-type Point = { x: number; y: number };
-
-const targets: Point[] = Array.from({ length: 20 }, (_, index) => ({
-  x: 8 + ((index * 37 + 19) % 82),
-  y: 12 + ((index * 53 + 17) % 72)
-}));
+import { createSurpriseRoute, createTargetSequence, type Point } from "../lib/mouse-practice";
 
 function distanceToSegment(point: Point, start: Point, end: Point): number {
   const dx = end.x - start.x;
@@ -21,6 +15,7 @@ function distanceToSegment(point: Point, start: Point, end: Point): number {
 function ClickAccuracy() {
   const [active, setActive] = useState(false);
   const [index, setIndex] = useState(0);
+  const [targets, setTargets] = useState<Point[]>(createTargetSequence);
   const [hits, setHits] = useState(0);
   const [misses, setMisses] = useState(0);
   const [seconds, setSeconds] = useState(30);
@@ -40,6 +35,7 @@ function ClickAccuracy() {
 
   function start() {
     setIndex(0);
+    setTargets(createTargetSequence());
     setHits(0);
     setMisses(0);
     setSeconds(30);
@@ -118,23 +114,68 @@ const traceLevels: TraceLevel[] = [
     detail: "Maintain a consistent pace through a long flowing S-shaped route.",
     tolerance: 18,
     points: [{x:38,y:48},{x:100,y:48},{x:162,y:78},{x:224,y:134},{x:286,y:190},{x:348,y:214},{x:410,y:184},{x:472,y:128},{x:530,y:72},{x:560,y:48}]
+  },
+  {
+    id: "6",
+    name: "Narrow corridor",
+    difficulty: "Advanced",
+    detail: "Stay centred through a long route with alternating narrow passages.",
+    tolerance: 17,
+    points: [{x:38,y:130},{x:100,y:86},{x:162,y:86},{x:224,y:130},{x:286,y:174},{x:348,y:174},{x:410,y:130},{x:472,y:86},{x:530,y:86},{x:560,y:130}]
+  },
+  {
+    id: "7",
+    name: "Double loop",
+    difficulty: "Advanced",
+    detail: "Follow two compact loops without cutting across the corners.",
+    tolerance: 16,
+    points: [{x:38,y:130},{x:88,y:52},{x:150,y:52},{x:194,y:130},{x:150,y:208},{x:88,y:208},{x:150,y:130},{x:250,y:52},{x:330,y:52},{x:390,y:130},{x:330,y:208},{x:250,y:208},{x:390,y:130},{x:560,y:130}]
+  },
+  {
+    id: "8",
+    name: "Zigzag precision",
+    difficulty: "Advanced",
+    detail: "Make quick, controlled reversals while keeping the pointer on the guide.",
+    tolerance: 15,
+    points: [{x:38,y:220},{x:86,y:40},{x:134,y:220},{x:182,y:40},{x:230,y:220},{x:278,y:40},{x:326,y:220},{x:374,y:40},{x:422,y:220},{x:470,y:40},{x:518,y:220},{x:560,y:130}]
+  },
+  {
+    id: "9",
+    name: "Offset staircase",
+    difficulty: "Expert",
+    detail: "Move through short horizontal runs and tight vertical changes.",
+    tolerance: 14,
+    points: [{x:38,y:220},{x:92,y:220},{x:92,y:180},{x:164,y:180},{x:164,y:140},{x:236,y:140},{x:236,y:100},{x:308,y:100},{x:308,y:60},{x:380,y:60},{x:380,y:100},{x:452,y:100},{x:452,y:140},{x:560,y:140}]
+  },
+  {
+    id: "10",
+    name: "Serpentine",
+    difficulty: "Expert",
+    detail: "Control a long sequence of alternating curves with minimal overshoot.",
+    tolerance: 13,
+    points: [{x:38,y:130},{x:82,y:52},{x:126,y:32},{x:170,y:52},{x:214,y:130},{x:258,y:208},{x:302,y:228},{x:346,y:208},{x:390,y:130},{x:434,y:52},{x:478,y:32},{x:522,y:52},{x:560,y:130}]
+  },
+  {
+    id: "11",
+    name: "Cross-current",
+    difficulty: "Expert",
+    detail: "Change direction across a series of offset diagonals and narrow turns.",
+    tolerance: 12,
+    points: [{x:38,y:48},{x:110,y:210},{x:176,y:70},{x:242,y:190},{x:308,y:90},{x:374,y:170},{x:440,y:110},{x:500,y:150},{x:560,y:130}]
+  },
+  {
+    id: "12",
+    name: "Final control",
+    difficulty: "Expert",
+    detail: "Combine tight corners, rapid direction changes and a precise finish.",
+    tolerance: 11,
+    points: [{x:38,y:220},{x:38,y:42},{x:118,y:42},{x:118,y:218},{x:198,y:218},{x:198,y:42},{x:278,y:42},{x:278,y:218},{x:358,y:218},{x:358,y:42},{x:438,y:42},{x:438,y:218},{x:518,y:218},{x:560,y:130}]
   }
 ];
 
-function makeSurpriseRoute(): Point[] {
-  const points: Point[] = [{ x: 38, y: 130 }];
-  let previousY = 130;
-  for (let index = 1; index < 8; index += 1) {
-    previousY = Math.max(28, Math.min(232, previousY + (Math.random() - 0.5) * 170));
-    points.push({ x: 38 + index * 66, y: previousY });
-  }
-  points.push({ x: 560, y: Math.max(28, Math.min(232, previousY + (Math.random() - 0.5) * 120)) });
-  return points;
-}
-
 function LineTracing() {
   const [levelId, setLevelId] = useState("1");
-  const [surpriseRoute, setSurpriseRoute] = useState<Point[]>(makeSurpriseRoute);
+  const [surpriseRoute, setSurpriseRoute] = useState<Point[]>(createSurpriseRoute);
   const [drawing, setDrawing] = useState(false);
   const [stroke, setStroke] = useState<Point[]>([]);
   const strokeRef = useRef<Point[]>([]);
@@ -160,12 +201,12 @@ function LineTracing() {
 
   function chooseLevel(nextId: string): void {
     setLevelId(nextId);
-    if (nextId === "surprise") setSurpriseRoute(makeSurpriseRoute());
+    if (nextId === "surprise") setSurpriseRoute(createSurpriseRoute());
     resetTrace();
   }
 
   function newSurpriseRoute(): void {
-    setSurpriseRoute(makeSurpriseRoute());
+    setSurpriseRoute(createSurpriseRoute());
     setLevelId("surprise");
     resetTrace();
   }
@@ -259,7 +300,7 @@ function LineTracing() {
         <div>
           <span className="eyebrow">EXERCISE 02 · POINTER CONTROL</span>
           <h2>Trace the line</h2>
-          <p>Build precision through five designed levels, then test yourself against a route generated at random.</p>
+          <p>Build pointer precision through 12 designed levels, then switch to computer-generated surprise routes.</p>
         </div>
         <div className="mouse-score" aria-live="polite">
           <strong>{score === null ? "—" : score + "%"}</strong>

@@ -1,0 +1,243 @@
+/*
+ * Typnivo quality pass
+ * A restrained editorial type scale and a single soft-surface system.
+ * The portal reveal and gravity typography remain the site's motion signature;
+ * this file deliberately adds no new product features or animation layers.
+ */
+:root {
+  --ui-radius-sm: 10px;
+  --ui-radius-md: 15px;
+  --ui-radius-lg: 20px;
+  --ui-radius-xl: 24px;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+.eyebrow,
+.stat-label,
+.field,
+.small-note,
+.portal-meta,
+.panel-topline,
+.passage-heading,
+.typing-input-label,
+.card-index,
+.practice-deck-caption,
+.deck-card-kicker,
+.home-exam-table th {
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .095em;
+}
+
+.page-shell {
+  max-width: 1120px;
+  padding: clamp(38px, 4.6vw, 60px) 24px 76px;
+}
+
+.page-intro {
+  max-width: 800px;
+  margin-bottom: 34px;
+}
+
+.page-intro h1 {
+  font-size: clamp(2.25rem, 4.7vw, 3.7rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+.page-lede {
+  max-width: 680px;
+  margin-top: 15px;
+  font-size: 15px;
+  line-height: 1.78;
+}
+
+.content-section p,
+.feature-card p,
+.practice-hub-card p,
+.notice-box p,
+.faq-item p {
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.button,
+:root.dark .button {
+  min-height: 42px;
+  padding-inline: 16px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.button:focus-visible,
+.pill-theme-toggle:focus-visible,
+.pill-mobile-toggle:focus-visible {
+  outline-offset: 3px;
+}
+
+.field input,
+.field select,
+.field textarea,
+.workspace-toolbar input,
+.workspace-toolbar select,
+.language-picker input {
+  min-height: 42px;
+  border-radius: var(--ui-radius-sm);
+  font-size: 14px;
+}
+
+.workspace,
+.result-panel,
+.practice-workspace,
+.passage-panel,
+.timer-panel,
+.feature-card,
+.record-card,
+.practice-hub-card,
+.exam-solver-panel,
+.mouse-game-card,
+.faq-item,
+.notice-box {
+  border-radius: var(--ui-radius-md);
+}
+
+.workspace {
+  padding: clamp(16px, 2.2vw, 22px);
+}
+
+.result-panel {
+  padding: clamp(17px, 2.2vw, 22px);
+}
+
+.result-primary-grid > div,
+.result-detail-grid > div {
+  border-radius: var(--ui-radius-sm);
+}
+
+.result-primary-grid strong {
+  font-size: clamp(28px, 3vw, 34px);
+}
+
+.target-text {
+  font-size: clamp(16px, 1.55vw, 18px);
+  line-height: 1.9;
+}
+
+.typing-input {
+  min-height: 124px;
+  padding: 16px;
+  border-radius: var(--ui-radius-md);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.home-practice-copy > p:not(.eyebrow) {
+  font-size: 15px;
+  line-height: 1.82;
+}
+
+.portal-copy .hero-lede {
+  font-size: 14.5px;
+  line-height: 1.78;
+}
+
+.portal-meta {
+  font-size: 9.5px;
+}
+
+.practice-deck-card {
+  border-radius: var(--ui-radius-lg);
+  padding: clamp(22px, 3.6vw, 36px);
+}
+
+.deck-card-copy > span {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.practice-deck-caption {
+  font-size: 9.5px;
+}
+
+.feature-card,
+.practice-hub-card,
+.record-card {
+  transition: border-color .2s ease, transform .2s ease, background-color .2s ease;
+}
+
+.feature-card:hover,
+.practice-hub-card:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  body { font-size: 14.5px; }
+
+  .page-shell {
+    padding: 34px 20px 60px;
+  }
+
+  .page-intro { margin-bottom: 26px; }
+
+  .page-intro h1 {
+    font-size: clamp(2rem, 8.5vw, 2.9rem);
+  }
+
+  .page-lede { font-size: 14px; }
+
+  .content-section p,
+  .feature-card p,
+  .practice-hub-card p,
+  .notice-box p,
+  .faq-item p {
+    font-size: 13.5px;
+  }
+
+  .home-practice-copy > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+
+  .portal-copy .hero-lede {
+    font-size: 13px;
+  }
+
+  .portal-meta {
+    font-size: 8.5px;
+  }
+
+  .deck-card-copy > span {
+    font-size: 12px;
+  }
+
+  .typing-input {
+    min-height: 116px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-shell { padding-inline: 17px; }
+  .button, :root.dark .button { min-height: 41px; padding-inline: 14px; }
+  .portal-copy .hero-lede { font-size: 12.5px; }
+  .deck-card-copy > span { font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card,
+  .practice-hub-card,
+  .record-card {
+    transition: none;
+  }
+  .feature-card:hover,
+  .practice-hub-card:hover {
+    transform: none;
+  }
+}
