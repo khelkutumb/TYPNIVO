@@ -71,7 +71,7 @@ export default function PortalHero() {
       gravityHeadings.forEach((heading) => {
         const originalMarkup = heading.innerHTML;
         const previousLabel = heading.getAttribute("aria-label");
-        const accessibleLabel = (heading.textContent ?? "").replace(/\\s+/gu, " ").trim();
+        const accessibleLabel = (heading.textContent ?? "").replace(/\s+/gu, " ").trim();
         heading.setAttribute("aria-label", accessibleLabel);
 
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
@@ -84,10 +84,10 @@ export default function PortalHero() {
 
         textNodes.forEach((textNode) => {
           const fragment = document.createDocumentFragment();
-          const pieces = (textNode.textContent ?? "").split(/(\\s+)/u);
+          const pieces = (textNode.textContent ?? "").split(/(\s+)/u);
           pieces.forEach((piece) => {
             if (!piece) return;
-            if (/^\\s+$/u.test(piece)) {
+            if (/^\s+$/u.test(piece)) {
               fragment.append(document.createTextNode(piece));
               return;
             }
