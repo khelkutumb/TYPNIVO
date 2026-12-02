@@ -69,23 +69,10 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-grid">
+      <div className="footer-grid footer-grid-compact">
         <div className="footer-brand">
           <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
           <p>Free typing, language, mouse and exam-practice tools. Start without an account and build skills one focused session at a time.</p>
-        </div>
-        <div className="footer-support">
-          <h3>Support &amp; policies</h3>
-          <div className="footer-support-links">
-            <Link to="/contact">Contact</Link>
-            <Link to="/report-a-problem">Report a problem</Link>
-            <Link to="/feedback">Share feedback</Link>
-            <Link to="/privacy-policy">Privacy policy</Link>
-            <Link to="/terms-and-conditions">Terms</Link>
-            <Link to="/cookie-policy">Cookies</Link>
-            <Link to="/disclaimer">Disclaimer</Link>
-          </div>
-          <a className="footer-contact-email" href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a>
         </div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Typnivo</span><span>Independent practice tools. Your results stay on this device.</span></div>
