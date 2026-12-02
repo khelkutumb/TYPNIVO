@@ -18,7 +18,7 @@ function isRegionalIndicator(character: string): boolean {
 }
 
 function isVirama(character: string): boolean {
-  return /[\\u094d\\u09cd\\u0a4d\\u0acd\\u0b4d\\u0bcd\\u0c4d\\u0ccd\\u0d4d\\u0dca]/u.test(character);
+  return /[\u094d\u09cd\u0a4d\u0acd\u0b4d\u0bcd\u0c4d\u0ccd\u0d4d\u0dca]/u.test(character);
 }
 
 export function splitGraphemesFallback(value: string): string[] {
@@ -29,12 +29,12 @@ export function splitGraphemesFallback(value: string): string[] {
     const previous = segments[segments.length - 1] ?? "";
     const previousPoints = Array.from(previous);
     const joinsPrevious = previous.length > 0 && (
-      /^\\p{M}$/u.test(character) ||
-      /[\\ufe00-\\ufe0f\\u{e0100}-\\u{e01ef}]/u.test(character) ||
-      /[\\u{1f3fb}-\\u{1f3ff}]/u.test(character) ||
-      /[\\u{e0020}-\\u{e007f}]/u.test(character) ||
-      character === "\\u200d" ||
-      previous.endsWith("\\u200d") ||
+      /^\p{M}$/u.test(character) ||
+      /[\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/u.test(character) ||
+      /[\u{1f3fb}-\u{1f3ff}]/u.test(character) ||
+      /[\u{e0020}-\u{e007f}]/u.test(character) ||
+      character === "\u200d" ||
+      previous.endsWith("\u200d") ||
       isVirama(previousPoints[previousPoints.length - 1] ?? "") ||
       (isRegionalIndicator(character) && previousPoints.length % 2 === 1 && previousPoints.every(isRegionalIndicator))
     );
