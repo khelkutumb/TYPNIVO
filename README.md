@@ -25,7 +25,7 @@ A free, local-first practice workspace for typing, language input, mouse control
 
 ## Routes, SEO and navigation
 
-The `site-routes.json` registry is the source of truth for public routes, titles and descriptions. The build-time sitemap generator uses this registry for the XML sitemap. The `/sitemap` page provides a human-readable directory of the same routes. Route-level metadata is updated during navigation.
+The `site-routes.json` registry is the source of truth for public routes, titles and descriptions. The build-time sitemap generator uses this registry for the XML sitemap. The public `/sitemap.xml` file lists the public routes for search engines. Route-level metadata is updated during navigation.
 
 The desktop navigation keeps its existing pill links. The Menu button opens a full-height, layered GSAP reveal with staggered links and resources. It supports Escape to close and respects the reduced-motion preference.
 
