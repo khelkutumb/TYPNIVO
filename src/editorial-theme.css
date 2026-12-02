@@ -1252,3 +1252,59 @@ p { line-height: 1.75; }
   .portal-scroll-cue-line { animation: none; }
   .typnivo-footer .footer-link-group a { transition: none; }
 }
+
+
+/* Homepage-only gravity scope and balanced desktop/mobile split section. */
+.home-practice-copy {
+  min-height: clamp(420px, 42vw, 532px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.home-practice-copy h2 {
+  max-width: 12ch;
+  font-size: clamp(38px, 4.2vw, 58px);
+  line-height: 1.02;
+}
+.home-practice-copy > p:not(.eyebrow) {
+  max-width: 42ch;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.8;
+}
+@media (max-width: 900px) {
+  .home-practice {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);
+    gap: clamp(24px, 4vw, 42px);
+  }
+  .home-practice-copy { min-height: 0; }
+}
+@media (max-width: 680px) {
+  .home-practice {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 28px;
+  }
+  .home-practice-copy {
+    min-height: 0;
+    padding: 0;
+    justify-content: flex-start;
+  }
+  .home-practice-copy h2 {
+    max-width: 13ch;
+    font-size: clamp(34px, 8.5vw, 44px);
+    line-height: 1.04;
+  }
+  .home-practice-copy > p:not(.eyebrow) {
+    max-width: 48ch;
+    margin: 14px 0 0;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .home-practice-compact .practice-deck {
+    width: min(100%, 430px);
+    min-height: 0;
+    margin-inline: auto;
+  }
+}

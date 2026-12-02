@@ -163,7 +163,6 @@ export function ExamPracticePage() {
               <span>✓ Results and attempt history saved on this device</span>
             </div>
             <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
-            <div className="exam-source-note"><strong>Grade-band coverage</strong><p>The question bank groups Classes 9–10 into one shared pool; it is not yet mapped question-by-question to a particular class, board or the revised NCERT Grade 9 syllabus for 2026–27. Check your current school or board syllabus before using it for formal examination preparation. <a href="https://ncert.nic.in/pdf/announcement/Syllabus_Secondary_Stage_Phase_I_Grade_9_Part_2.pdf" target="_blank" rel="noreferrer">NCERT Grade 9 syllabus, 2026–27 ↗</a></p></div>
             <div className="exam-source-links">
               <span>Official study references:</span>
               <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbooks ↗</a>

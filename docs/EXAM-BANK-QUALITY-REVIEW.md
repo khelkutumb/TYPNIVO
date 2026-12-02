@@ -38,16 +38,6 @@ These are **original Typnivo practice questions**. They are not copied from Goog
 
 This review confirms the bank's structure and checks its internal answer/option data. It does not certify complete curriculum alignment for every board, state, textbook edition, or 2026–27 syllabus. A future source-backed content release should attach a board, grade, textbook, chapter/learning outcome, source URL and review date to each question before describing it as syllabus-verified or textbook-sourced.
 
-
-## Current curriculum warning (2026–27)
-
-NCERT has published a revised Grade 9 syllabus for the 2026–27 academic session, including Science, Mathematics and Social Science in the Secondary Stage, Phase I Part 2 syllabus. The current Typnivo bank still combines Classes 9 and 10 into one shared pool and has not been mapped question-by-question to that revised Grade 9 syllabus. It should therefore be treated as general practice, not a certified Grade 9/10 board-aligned mock paper.
-
-- NCERT Grade 9 syllabus (2026–27), Science, Mathematics and Social Science: https://ncert.nic.in/pdf/announcement/Syllabus_Secondary_Stage_Phase_I_Grade_9_Part_2.pdf
-- NCERT syllabus landing page: https://ncert.nic.in/syllabus_nep.php?ln=en
-
-NCERT's online textbook portal states that its textbooks are copyrighted: downloads may be used as textbooks or for reference, but republication or redistribution of textbook copies is prohibited. The appropriate path for Typnivo is to write original questions, map each to a source textbook/chapter/learning outcome, and link learners to the official source rather than reproducing textbook pages or exercises wholesale. See the NCERT online textbook portal: https://ncert.nic.in/textbook.php.
-
 ## Official study references
 
 - NCERT online textbook catalogue: https://ncert.nic.in/textbook.php
