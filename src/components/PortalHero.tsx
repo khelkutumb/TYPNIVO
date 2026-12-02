@@ -35,8 +35,8 @@ export default function PortalHero() {
         .fromTo(".portal-wordmark", { scale: 1, letterSpacing: "0.02em" }, { scale: 1.16, letterSpacing: "-0.045em", ease: "none" }, 0)
         .fromTo(".portal-wordmark-first", { xPercent: 0 }, { xPercent: -48, ease: "none" }, 0)
         .fromTo(".portal-wordmark-last", { xPercent: 0 }, { xPercent: 48, ease: "none" }, 0)
-        .fromTo(".portal-dot-left", { x: 0, y: 0 }, { x: "-31vw", y: "-24vh", ease: "none" }, 0)
-        .fromTo(".portal-dot-right", { x: 0, y: 0 }, { x: "31vw", y: "24vh", ease: "none" }, 0)
+        .fromTo(".portal-dot-left", { left: "50%", top: "50%" }, { left: "19%", top: "26%", ease: "none" }, 0)
+        .fromTo(".portal-dot-right", { left: "50%", top: "50%" }, { left: "81%", top: "74%", ease: "none" }, 0)
         .fromTo(".portal-copy", { y: 0 }, { y: -28, ease: "none" }, 0);
 
       gsap.fromTo(
@@ -80,7 +80,7 @@ export default function PortalHero() {
 
         <div className="portal-meta portal-meta-top">
           <span>FREE TYPING PRACTICE</span>
-          <span>WORLDWIDE · SINCE DAY ONE</span>
+          <span>OPEN PRACTICE · NO ACCOUNT</span>
         </div>
 
         <div className="portal-copy">
