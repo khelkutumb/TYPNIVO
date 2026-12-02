@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CompositionEvent, type KeyboardEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import siteRoutes from "../site-routes.json";
-import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
+import { getPracticeText, languageOptions, searchLanguages, lessonGroups, type Difficulty, type Language, type TextKind } from "./lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, getCharacterErrorSummary, splitGraphemes } from "./lib/typing";
 import { examSubjects, gradeBands, getQuestionsForExam, type ExamQuestion, type ExamSubject, type GradeBand } from "./lib/exam";
 
@@ -337,7 +337,7 @@ function QuickLaunchBar() {
 
 function HomePage() {
   const [languageSearch, setLanguageSearch] = useState("");
-  const filteredHomeLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${"aliases" in option ? option.aliases : ""}`.toLocaleLowerCase().includes(languageSearch.trim().toLocaleLowerCase()));
+  const filteredHomeLanguages = searchLanguages(languageSearch);
   return (
     <>
       <section className="home-hero">
@@ -436,7 +436,7 @@ function TypingWorkspace({
 }) {
   const [language, setLanguage] = useState<Language>(defaultLanguage);
   const [languageQuery, setLanguageQuery] = useState("");
-  const matchingLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${"aliases" in option ? option.aliases : ""}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
+  const matchingLanguages = searchLanguages(languageQuery);
   const filteredLanguages = matchingLanguages.some((option) => option.code === language) ? matchingLanguages : [languageOptions.find((option) => option.code === language)!, ...matchingLanguages];
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [mode, setMode] = useState<"practice" | "exam">(defaultMode);
