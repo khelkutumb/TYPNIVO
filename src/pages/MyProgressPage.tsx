@@ -2,21 +2,27 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { formatClock, formatMetric } from "../lib/typing";
 import { BEST_KEY, EXAM_HISTORY_KEY, HISTORY_KEY, PageIntro, type SavedSession } from "../app/shared";
+import { lessonGroups } from "../lib/content";
+import { emptyLessonProgress, getLessonProgressSummary, LESSON_PROGRESS_KEY, parseLessonProgress, type LessonProgress } from "../lib/lesson-progress";
 
 type ExamAttempt = { date:string; className:string; subject:string; score:number; total:number; accuracy:number; seconds:number };
+function safeRecordNumber(value: unknown): number { return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : 0; }
+function validDate(value: unknown): value is string { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
 type Records = { totalTests:number; highestWpm:number; highestCpm:number; bestAccuracy:number };
 function validSession(v:unknown):v is SavedSession {
   if(!v||typeof v!=="object")return false;
   const x=v as Record<string,unknown>;
-  return typeof x.date==="string"&&typeof x.route==="string"&&typeof x.language==="string"&&
-    typeof x.durationSeconds==="number"&&typeof x.wpm==="number"&&typeof x.cpm==="number"&&
-    typeof x.accuracy==="number"&&typeof x.errors==="number";
+  return validDate(x.date)&&typeof x.route==="string"&&typeof x.language==="string"&&
+    Number.isFinite(x.durationSeconds)&&Number(x.durationSeconds)>=0&&Number.isFinite(x.wpm)&&Number(x.wpm)>=0&&
+    Number.isFinite(x.cpm)&&Number(x.cpm)>=0&&Number.isFinite(x.accuracy)&&Number(x.accuracy)>=0&&Number(x.accuracy)<=100&&
+    Number.isFinite(x.errors)&&Number(x.errors)>=0;
 }
 function validExam(v:unknown):v is ExamAttempt {
   if(!v||typeof v!=="object")return false;
   const x=v as Record<string,unknown>;
-  return typeof x.date==="string"&&typeof x.className==="string"&&typeof x.subject==="string"&&
-    typeof x.score==="number"&&typeof x.total==="number"&&typeof x.accuracy==="number"&&typeof x.seconds==="number";
+  return validDate(x.date)&&typeof x.className==="string"&&typeof x.subject==="string"&&
+    Number.isFinite(x.score)&&Number.isFinite(x.total)&&Number(x.total)>0&&Number.isFinite(x.accuracy)&&
+    Number(x.accuracy)>=0&&Number(x.accuracy)<=100&&Number.isFinite(x.seconds)&&Number(x.seconds)>=0;
 }
 function points(values:number[],max:number){return values.map((v,i)=>({x:24+i/Math.max(1,values.length-1)*552,y:126-Math.max(0,Math.min(max,v))/max*104}));}
 function TrendChart({sessions}:{sessions:SavedSession[]}){
@@ -35,6 +41,7 @@ function TrendChart({sessions}:{sessions:SavedSession[]}){
 export default function MyProgressPage(){
   const [sessions,setSessions]=useState<SavedSession[]>([]);
   const [exams,setExams]=useState<ExamAttempt[]>([]);
+  const [lessonProgress,setLessonProgress]=useState<LessonProgress>(emptyLessonProgress());
   const [records,setRecords]=useState<Records>({totalTests:0,highestWpm:0,highestCpm:0,bestAccuracy:0});
   const [message,setMessage]=useState("");
   useEffect(()=>{
@@ -43,17 +50,18 @@ export default function MyProgressPage(){
       const examRaw:unknown=JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY)||"[]");
       setSessions(Array.isArray(raw)?raw.filter(validSession).slice(0,250):[]);
       setExams(Array.isArray(examRaw)?examRaw.filter(validExam).slice(0,100):[]);
+      setLessonProgress(parseLessonProgress(localStorage.getItem(LESSON_PROGRESS_KEY)));
       const rawRecords=JSON.parse(localStorage.getItem(BEST_KEY)||"{}") as Partial<Records>;
-      setRecords({totalTests:Number(rawRecords.totalTests)||0,highestWpm:Number(rawRecords.highestWpm)||0,highestCpm:Number(rawRecords.highestCpm)||0,bestAccuracy:Number(rawRecords.bestAccuracy)||0});
+      setRecords({totalTests:safeRecordNumber(rawRecords.totalTests),highestWpm:safeRecordNumber(rawRecords.highestWpm),highestCpm:safeRecordNumber(rawRecords.highestCpm),bestAccuracy:Math.min(100,safeRecordNumber(rawRecords.bestAccuracy))});
     }catch{/* Keep this page usable if browser storage is unavailable. */}
   },[]);
   function clearAll(){
     if(!window.confirm("Clear all saved Typnivo results and personal records from this browser?"))return;
-    [HISTORY_KEY,BEST_KEY,EXAM_HISTORY_KEY].forEach(key=>localStorage.removeItem(key));
-    setSessions([]);setExams([]);setRecords({totalTests:0,highestWpm:0,highestCpm:0,bestAccuracy:0});
+    [HISTORY_KEY,BEST_KEY,EXAM_HISTORY_KEY,LESSON_PROGRESS_KEY].forEach(key=>localStorage.removeItem(key));
+    setSessions([]);setExams([]);setLessonProgress(emptyLessonProgress());setRecords({totalTests:0,highestWpm:0,highestCpm:0,bestAccuracy:0});
   }
   function exportJson(){
-    const payload={application:"Typnivo",format:"typnivo-history",version:1,exportedAt:new Date().toISOString(),sessions,examAttempts:exams,records};
+    const payload={application:"Typnivo",format:"typnivo-history",version:2,exportedAt:new Date().toISOString(),sessions,examAttempts:exams,records,lessons:lessonProgress};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const anchor=document.createElement("a");anchor.href=url;anchor.download="typnivo-history.json";anchor.click();URL.revokeObjectURL(url);
   }
@@ -61,14 +69,17 @@ export default function MyProgressPage(){
     const input=event.currentTarget,file=input.files?.[0];if(!file)return;
     try{
       const data:unknown=JSON.parse(await file.text());
-      if(!data||typeof data!=="object"||(data as {format?:string}).format!=="typnivo-history"||(data as {version?:number}).version!==1)throw new Error("This is not a supported Typnivo history file.");
-      const payload=data as {sessions?:unknown;examAttempts?:unknown;records?:Partial<Records>};
+      if(!data||typeof data!=="object"||(data as {format?:string}).format!=="typnivo-history"||![1,2].includes((data as {version?:number}).version ?? 0))throw new Error("This is not a supported Typnivo history file.");
+      const payload=data as {sessions?:unknown;examAttempts?:unknown;records?:Partial<Records>;lessons?:unknown};
       const nextSessions=Array.isArray(payload.sessions)?payload.sessions.filter(validSession).slice(0,250):[];
       const nextExams=Array.isArray(payload.examAttempts)?payload.examAttempts.filter(validExam).slice(0,100):[];
       const source=payload.records||{};
-      const nextRecords:Records={totalTests:Number(source.totalTests)||0,highestWpm:Number(source.highestWpm)||0,highestCpm:Number(source.highestCpm)||0,bestAccuracy:Number(source.bestAccuracy)||0};
-      localStorage.setItem(HISTORY_KEY,JSON.stringify(nextSessions));localStorage.setItem(EXAM_HISTORY_KEY,JSON.stringify(nextExams));localStorage.setItem(BEST_KEY,JSON.stringify(nextRecords));
-      setSessions(nextSessions);setExams(nextExams);setRecords(nextRecords);setMessage("History imported successfully.");
+      const nextRecords:Records={totalTests:safeRecordNumber(source.totalTests),highestWpm:safeRecordNumber(source.highestWpm),highestCpm:safeRecordNumber(source.highestCpm),bestAccuracy:Math.min(100,safeRecordNumber(source.bestAccuracy))};
+      const nextLessons=payload.lessons===undefined?parseLessonProgress(localStorage.getItem(LESSON_PROGRESS_KEY)):parseLessonProgress(JSON.stringify(payload.lessons));
+      localStorage.setItem(HISTORY_KEY,JSON.stringify(nextSessions));localStorage.setItem(EXAM_HISTORY_KEY,JSON.stringify(nextExams));localStorage.setItem(BEST_KEY,JSON.stringify(nextRecords));localStorage.setItem(LESSON_PROGRESS_KEY,JSON.stringify(nextLessons));
+      setSessions(nextSessions);setExams(nextExams);setLessonProgress(nextLessons);setRecords(nextRecords);
+      const dropped=(Array.isArray(payload.sessions)?payload.sessions.length-nextSessions.length:0)+(Array.isArray(payload.examAttempts)?payload.examAttempts.length-nextExams.length:0);
+      setMessage(dropped>0?`History imported. ${dropped} invalid record(s) were skipped.`:"History imported successfully.");
     }catch(error){setMessage(error instanceof Error?error.message:"Could not read this history file.");}
     finally{input.value="";}
   }
@@ -80,6 +91,10 @@ export default function MyProgressPage(){
       <div className="record-card"><span>BEST CHARACTER RATE</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
       <div className="record-card"><span>TYPING TESTS</span><strong>{records.totalTests}</strong><p>Completed attempts</p></div>
     </div>
+    <section className="progress-history lessons-progress-summary"><div className="section-heading"><div><p className="eyebrow">Guided learning</p><h2>Lesson progress</h2><p className="section-copy">Your completed lessons stay on this device and are included in your JSON backup.</p></div><span className="progress-count">{lessonProgress.completedIds.length} / {getLessonProgressSummary(lessonProgress).total} complete</span></div>
+      <div className="lessons-progress-card"><div className="lessons-progress-copy"><h2>{getLessonProgressSummary(lessonProgress).percent}% of the learning path complete</h2><p>{getLessonProgressSummary(lessonProgress).remaining} lessons left to finish.</p></div><div className="lessons-progress-meter"><strong>{getLessonProgressSummary(lessonProgress).completed}/{getLessonProgressSummary(lessonProgress).total}</strong><div className="progress-track" role="progressbar" aria-label="Lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={getLessonProgressSummary(lessonProgress).percent}><span style={{width:getLessonProgressSummary(lessonProgress).percent+"%"}}/></div><span><Link className="text-link" to="/lessons">Continue lessons →</Link></span></div></div>
+      {lessonProgress.completedIds.length ? <div className="completed-lesson-list">{lessonGroups.flatMap(group=>group.lessons.map(lesson=>({...lesson,level:group.level}))).filter(lesson=>lessonProgress.completedIds.includes(lesson.id)).map(lesson=><div className="completed-lesson-item" key={lesson.id}><strong>{lesson.title}</strong><span>{lesson.level} · Completed{lessonProgress.completedAt[lesson.id]?" "+new Date(lessonProgress.completedAt[lesson.id]).toLocaleDateString():""}</span></div>)}</div> : <div className="recent-session-empty"><p>No lessons completed yet.</p><Link className="text-link" to="/lessons">Start guided lessons →</Link></div>}
+    </section>
     <TrendChart sessions={sessions}/>
     <section className="progress-history"><div className="section-heading"><div><p className="eyebrow">Typing performance</p><h2>Saved typing sessions</h2><p className="section-copy">Showing up to 250 recent completed sessions.</p></div><span className="progress-count">{sessions.length} saved</span></div>
       {sessions.length?<div className="progress-table">{sessions.map((x,i)=><div className="progress-row" key={x.date+i}><div><strong>{x.route}</strong><span>{new Date(x.date).toLocaleString()} · {x.language}</span></div><b>{formatMetric(x.wpm)} WPM</b><b>{Math.round(x.cpm)} CPM</b><b>{formatMetric(x.accuracy)}%</b><span>{x.errors} errors</span></div>)}</div>:<div className="recent-session-empty"><p>No typing tests saved yet.</p><Link className="text-link" to="/typing-test">Start a typing test →</Link></div>}
