@@ -79,8 +79,6 @@ export function Footer() {
           <Link to="/contact">Contact</Link>
           <Link to="/report-a-problem">Report a problem</Link>
           <Link to="/feedback">Share feedback</Link>
-          <Link to="/about">About Typnivo</Link>
-          <Link to="/help">Help centre</Link>
         </div>
         <div className="footer-legal">
           <h3>Legal</h3>
