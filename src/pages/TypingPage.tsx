@@ -53,7 +53,7 @@ function TypingWorkspace({
   const [durationChoice, setDurationChoice] = useState(accuracyMode ? "60" : "180");
   const [customMinutes, setCustomMinutes] = useState(5);
   const [customText, setCustomText] = useState(defaultCustomText);
-  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 10000));
+  const [seed] = useState(() => Math.floor(Math.random() * 10000));
   const target = useMemo(
     () => kind === "custom" ? customText.trim() || defaultCustomText : getPracticeText(language, difficulty, kind, seed),
     [language, difficulty, kind, customText, seed]
