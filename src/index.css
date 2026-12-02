@@ -913,3 +913,6 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 .finger-home-row strong { color: var(--ink); }
 .finger-placement-lesson > .button { justify-self: start; }
 @media (max-width: 600px) { .finger-placement-lesson { padding: 16px; }.keyboard-guide { margin-inline: -4px; padding: 12px 8px; }.finger-placement-lesson > .button { width: 100%; } }
+
+/* Keep the policy metadata readable at the global 12px minimum. */
+.policy-date { font-size: 12px !important; }
