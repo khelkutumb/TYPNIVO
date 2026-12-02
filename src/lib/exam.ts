@@ -1,4 +1,5 @@
 export type ExamSubject = "Mathematics" | "Science" | "English" | "Social Studies" | "Computer";
+export type ExamSelection = ExamSubject | "Mixed mock";
 export type GradeBand = "6-8" | "9-10" | "11-12";
 export type ExamQuestion = {
   id: string;
@@ -11,7 +12,7 @@ export type ExamQuestion = {
   improve: string;
 };
 
-export const examSubjects: ExamSubject[] = ["Mathematics", "Science", "English", "Social Studies", "Computer"];
+export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer"];
 export const gradeBands: { value: GradeBand; label: string }[] = [
   { value: "6-8", label: "Classes 6–8" },
   { value: "9-10", label: "Classes 9–10" },
