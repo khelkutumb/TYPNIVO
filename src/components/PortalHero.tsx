@@ -97,8 +97,13 @@ export default function PortalHero() {
 
         <div className="portal-meta portal-meta-bottom">
           <span>ENGLISH · HINDI · 15 MORE</span>
-          <span>SCROLL TO OPEN <i aria-hidden="true">↓</i></span>
+          <span>17 LANGUAGES · FREE PRACTICE</span>
         </div>
+        <a className="portal-scroll-cue" href="#home-statement" aria-label="Scroll down to explore Typnivo">
+          <span className="portal-scroll-cue-line" aria-hidden="true" />
+          <span>SCROLL TO EXPLORE</span>
+          <span className="portal-scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   );
