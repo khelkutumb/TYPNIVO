@@ -966,6 +966,23 @@ function LessonsPage() {
           </section>
         ))}
       </div>
+      <section className="keyboard-guide" aria-labelledby="keyboard-guide-title">
+        <p className="eyebrow">Beginner reference</p>
+        <h2 id="keyboard-guide-title">A simple touch-typing finger guide</h2>
+        <p>Rest your fingers lightly on the home row. Reach for nearby keys with the same finger, then return to the home row. This is a standard QWERTY reference; keyboard layouts and accessibility needs can vary.</p>
+        <dl className="key-guide-grid">
+          <div><dt>Left little finger</dt><dd>Q · A · Z</dd></div>
+          <div><dt>Left ring finger</dt><dd>W · S · X</dd></div>
+          <div><dt>Left middle finger</dt><dd>E · D · C</dd></div>
+          <div><dt>Left index finger</dt><dd>R · F · V · T · G · B</dd></div>
+          <div><dt>Right index finger</dt><dd>Y · H · N · U · J · M</dd></div>
+          <div><dt>Right middle finger</dt><dd>I · K · ,</dd></div>
+          <div><dt>Right ring finger</dt><dd>O · L · .</dd></div>
+          <div><dt>Right little finger</dt><dd>P · ; · / and nearby modifier keys</dd></div>
+          <div><dt>Thumbs</dt><dd>Space bar</dd></div>
+        </dl>
+        <p className="small-note">Start with the home row: A S D F and J K L ;. Keep wrists relaxed and avoid forcing a finger position that causes discomfort.</p>
+      </section>
       <div className="notice-box"><strong>Tip</strong><p>Practise slowly enough to stay accurate. Increase speed after your accuracy becomes consistent across different passages.</p></div>
     </>
   );
