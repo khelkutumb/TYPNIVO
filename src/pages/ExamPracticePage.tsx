@@ -102,7 +102,6 @@ export function ExamPracticePage() {
     setQuestions(selected);
     setAnswers({});
     setMarked([]);
-    setVisited([selected[0].id]);
     setActive(0);
     setRemaining(durationMinutes * 60);
     setStartedAt(Date.now());
@@ -114,8 +113,6 @@ export function ExamPracticePage() {
   function goTo(index: number) {
     const next = Math.max(0, Math.min(questions.length - 1, index));
     setActive(next);
-    const id = questions[next]?.id;
-    if (id) setVisited((items) => items.includes(id) ? items : [...items, id]);
   }
 
   function toggleMark() {
