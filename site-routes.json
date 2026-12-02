@@ -299,5 +299,13 @@
     "description": "Review your highest typing speed, best accuracy, characters per minute, saved typing sessions and class-wise exam practice attempts.",
     "heading": "My progress",
     "subheading": "Your typing personal bests, completed tests and class-wise exam practice results in one private dashboard."
+  },
+  {
+    "path": "/challenges",
+    "kind": "challenges",
+    "title": "Free Typing Challenges — Trivia and Original Prompts | Typnivo",
+    "description": "Practise typing with original trivia questions, light-hearted internet culture prompts and mixed passages. Free, private and distraction-free.",
+    "heading": "Typing challenges",
+    "subheading": "Choose original short prompts and build typing consistency with a little variety."
   }
 ]
