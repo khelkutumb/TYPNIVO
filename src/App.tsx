@@ -25,7 +25,7 @@ const CookiePolicyPage = lazy(() => import("./pages/CookiePolicyPage"));
 function RoutePage({ route }: { route: RouteInfo }) {
   const location = useLocation();
   useEffect(() => {
-    updateSeo(route, location.pathname.replace(/\\/+$/u, "") || "/");
+    updateSeo(route, location.pathname.replace(/\/+$/u, "") || "/");
   }, [route, location.pathname]);
 
   switch (route.kind) {
