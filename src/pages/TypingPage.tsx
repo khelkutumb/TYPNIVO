@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type CompositionEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import { getPracticeText, languageOptions, type Difficulty, type Language, type TextKind } from "../lib/content";
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "../engine/typing";
 import { BEST_KEY, HISTORY_KEY, defaultCustomText, PageIntro, RouteGuide, type RouteInfo } from "../app/shared";
@@ -239,7 +240,6 @@ function TypingWorkspace({
       ) : null}
 
       {status !== "idle" ? <>
-        <div className="test-topline"><div><span className="live-dot"></span><span>{status === "running" ? "TEST IN PROGRESS" : "TEST COMPLETE"}</span></div><span>{mode === "exam" ? "EXAM SIMULATION" : "PRACTICE MODE"}</span></div>
         <div className="test-dashboard">
           <div className="timer-panel"><span className="stat-label">{status === "complete" ? "TIME USED" : "TIME REMAINING"}</span><strong className={remainingSeconds <= 10 && status === "running" ? "timer-value timer-warning" : "timer-value"}>{formatClock(status === "complete" ? elapsedMs / 1000 : remainingSeconds)}</strong><div className="progress-track" role="progressbar" aria-label="Typing progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{ width: progress + "%" }}></span></div><span className="small-note">{Math.round(progress)}% of passage typed</span></div>
           <div className="live-stat"><span className="stat-label">WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong><span>Words per minute</span></div>
@@ -274,7 +274,7 @@ function TypingWorkspace({
         onPaste={(event) => event.preventDefault()}
         onDrop={(event) => event.preventDefault()}
         onKeyDown={preventPasteShortcut}
-        placeholder={status === "complete" ? "This test has finished. Start a new attempt to continue." : "Start typing here. The timer begins with your first character…"}
+        placeholder={status === "complete" ? "This test has finished. Start a new attempt to continue." : "Type the passage to complete your timed test…"}
         rows={5}
         spellCheck={false}
         autoCapitalize="off"
@@ -289,21 +289,17 @@ function TypingWorkspace({
       {status === "complete" ? (
         <section className="result-panel" aria-live="polite">
           <div className="result-heading"><div><p className="eyebrow">Session complete</p><h2>Your result</h2></div><span className="result-badge">Saved on this device</span></div>
-          <div className="result-primary-grid">
+          <div className="result-primary-grid result-primary-grid-compact">
             <div><span>WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong></div>
             <div><span>Accuracy</span><strong>{formatMetric(metrics.accuracy)}%</strong></div>
-            <div><span>CPM</span><strong>{Math.round(metrics.charactersPerMinute)}</strong></div>
           </div>
           <div className="result-detail-grid">
             <div><span>Correct characters</span><strong>{metrics.correctCharacters}</strong></div>
             <div><span>Incorrect characters</span><strong>{metrics.incorrectCharacters}</strong></div>
-            <div><span>Correct words</span><strong>{metrics.correctWords}</strong></div>
-            <div><span>Incorrect words</span><strong>{metrics.incorrectWords}</strong></div>
-            <div><span>Errors</span><strong>{metrics.incorrectCharacters}</strong></div>
             <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
-          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={() => { resetTest(); setSeed(seed + 1); }}>New passage</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : null}
     </div>

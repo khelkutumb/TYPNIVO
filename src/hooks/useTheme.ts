@@ -14,6 +14,8 @@ export function useTheme() {
   useEffect(()=>{
     document.documentElement.classList.toggle("dark",theme==="dark");
     document.documentElement.style.colorScheme=theme;
+    const themeMeta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    themeMeta?.setAttribute("content",theme==="dark"?"#0f172a":"#f8fafc");
     try { localStorage.setItem("typnivo-theme",theme); } catch { /* Ignore storage restrictions. */ }
   },[theme]);
 

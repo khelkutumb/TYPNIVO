@@ -1,12 +1,10 @@
-import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import RouteLoading from "./components/RouteLoading";
 import { routes, type RouteInfo } from "./data/siteRoutes";
 import { useTheme } from "./hooks/useTheme";
 import { PageIntro, updateSeo } from "./app/shared";
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const TypingPage = lazy(() => import("./pages/TypingPage").then((module) => ({ default: module.TypingPage })));

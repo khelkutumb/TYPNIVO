@@ -842,3 +842,27 @@ main { animation: typnivo-page-in 180ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   main { animation: none !important; }
 }
+
+/* Consistent small-text floor and final font hierarchy */
+.eyebrow,.hero-proof,.panel-topline,.hero-panel-bottom span,.panel-note,.trust-strip,
+.card-index,.card-arrow,.exam-list a > span:first-child,.lesson-levels span,.footer-grid h3,
+.footer-grid a:not(.brand),.footer-bottom,.field,.input-hint,.test-topline,.stat-label,
+.small-note,.live-stat > span:last-child,.passage-heading,.typing-input-label,.input-footer,
+.result-badge,.result-primary-grid span,.result-detail-grid span,.validation-note,
+.lesson-group-intro > span,.lesson-group-intro p,.lesson-row p,.lesson-number,.primary-nav a,
+.recent-session-row span,.record-card > span,.record-card p,.challenge-tag,
+.quick-launch-heading span,.quick-launch-group,.exam-facts,.exam-selected-level span,
+.exam-countdown span,.exam-selected-level small,.exam-question-meta,.option-letter,
+.exam-question-actions > span,.exam-unanswered-note,.exam-score-circle span,
+.exam-result-stats span,.review-title > span,.review-title b,.improve-tip,
+.exam-history-panel p,.exam-history-list strong,.exam-history-list span,
+.quick-launch-button strong,.progress-count,.progress-row span,.home-language-search small,
+.language-picker small { font-size: 12px; }
+.eyebrow { font-size: 13px; }
+h1,h2,h3,h4 { font-family: var(--font-heading); font-weight: 800; }
+.button { font-family: var(--font-ui); font-weight: 600; }
+.result-primary-grid-compact { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.result-detail-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (max-width: 600px) {
+  .result-detail-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
