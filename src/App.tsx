@@ -283,7 +283,7 @@ function RecentSessions() {
         <div className="recent-session-list">
           {sessions.map((session, index) => (
             <div className="recent-session-row" key={session.date + session.route + index}>
-              <div><strong>{session.route}</strong><span>{new Date(session.date).toLocaleDateString(undefined, { day: "numeric", month: "short" })} · {session.language === "hi" ? "Hindi" : "English"}</span></div>
+              <div><strong>{session.route}</strong><span>{new Date(session.date).toLocaleDateString(undefined, { day: "numeric", month: "short" })} · {languageOptions.find((option) => option.code === session.language)?.name ?? session.language}</span></div>
               <div><strong>{formatMetric(session.wpm)} WPM</strong><span>{Math.round(session.cpm)} CPM</span></div>
               <div><strong>{formatMetric(session.accuracy)}%</strong><span>{session.errors} errors</span></div>
               <div><strong>{formatClock(session.durationSeconds)}</strong><span>Time used</span></div>
@@ -366,7 +366,7 @@ function TypingPage({ route }: { route: RouteInfo }) {
         accuracyMode={route.path === "/tools/accuracy-test"}
       />
       {route.mode === "exam" ? <div className="notice-box"><strong>Independent practice simulation</strong><p>This workspace is for preparation only. It is not official examination software and is not affiliated with CPCT, SSC or any government authority. Check the relevant authority's current instructions for actual test rules.</p></div> : null}
-      {route.language === "hi" ? <div className="notice-box"><strong>Hindi input note</strong><p>Typnivo reads the Unicode text produced by your device's Hindi keyboard or IME. It does not install, switch or translate keyboard layouts. Check your operating-system settings before starting, especially for Mangal or Remington workflows.</p></div> : null}
+      {route.language && route.language !== "en" ? <div className="notice-box"><strong>{languageOptions.find((option) => option.code === route.language)?.name} input note</strong><p>Use the matching Unicode keyboard or input method configured on your device. Typnivo does not install or change keyboard layouts. For Japanese and Korean, allow your IME to compose and commit text before moving on.</p></div> : null}
       <RouteGuide path={route.path} />
     </>
   );
@@ -554,7 +554,7 @@ function TypingWorkspace({
 
       <div className="passage-panel">
         <div className="passage-heading"><span>PASSAGE</span><span>{targetUnits.length} characters</span></div>
-        <div className={language === "hi" ? "target-text devanagari" : "target-text"} aria-label="Text to type">
+        <div className={language === "en" ? "target-text" : "target-text unicode-text"} aria-label="Text to type">
           {targetUnits.map((character, index) => {
             const isTyped = index < typedUnits.length;
             const isCorrect = isTyped && typedUnits[index] === character;
@@ -567,7 +567,7 @@ function TypingWorkspace({
       <label className="typing-input-label" htmlFor="typing-entry">TYPE THE PASSAGE HERE</label>
       <textarea
         id="typing-entry"
-        className={language === "hi" ? "typing-input devanagari" : "typing-input"}
+        className={language === "en" ? "typing-input" : "typing-input unicode-text"}
         value={value}
         onChange={onTypingChange}
         onPaste={(event) => event.preventDefault()}
