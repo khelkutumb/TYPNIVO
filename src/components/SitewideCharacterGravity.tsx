@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EXCLUDED = "script,style,noscript,textarea,input,select,option,svg,canvas,[aria-hidden='true'],[data-no-gravity],.gravity-letter";
+const EXCLUDED = "script,style,noscript,textarea,input,select,option,svg,canvas,[data-no-gravity],.gravity-letter";
 
 function splitIntoGraphemes(value: string): string[] {
   const Segmenter = (Intl as unknown as {
