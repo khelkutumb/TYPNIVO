@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 
-type Operation = "+" | "−" | "×" | "÷";
+type Operation = "+" | "-" | "×" | "÷";
 
 export default function ExamScratchpad() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -10,7 +10,7 @@ export default function ExamScratchpad() {
   const [result, setResult] = useState<string | null>(null);
   const [note, setNote] = useState("");
 
-  function point(event: React.PointerEvent<HTMLCanvasElement>) {
+  function point(event: PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
@@ -72,7 +72,7 @@ export default function ExamScratchpad() {
         <div className="scratchpad-calculator-copy"><span className="eyebrow">QUICK CALCULATOR</span><strong>Need a quick calculation?</strong></div>
         <div className="scratchpad-calculator-controls">
           <input aria-label="Calculation" inputMode="decimal" value={expression} onChange={(event) => { setExpression(event.target.value); setResult(null); }} onKeyDown={(event) => { if (event.key === "Enter") calculate(); }} placeholder="e.g. 24 × 6" />
-          <div className="scratchpad-operators">{(["+", "−", "×", "÷"] as Operation[]).map((op) => <button type="button" key={op} onClick={() => append(` ${op} `)}>{op}</button>)}</div>
+          <div className="scratchpad-operators">{(["+", "-", "×", "÷"] as Operation[]).map((op) => <button type="button" key={op} onClick={() => append(` ${op} `)}>{op === "-" ? "−" : op}</button>)}</div>
           <button type="button" className="button button-primary" onClick={calculate}>Calculate</button>
         </div>
         {result !== null ? <p className="scratchpad-result" role="status">Result: <strong>{result}</strong></p> : null}
