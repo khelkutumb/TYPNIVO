@@ -193,9 +193,9 @@ export function ExamPracticePage() {
       {!questions.length && !finished ? (
         <section className="exam-setup">
           <div className="exam-setup-copy">
-            <span className="eyebrow">CLASSWISE PRACTICE · CLASSES 1 TO 12</span>
-            <h2>Build a paper for your class.</h2>
-            <p>Choose a class, subject and chapter. Practise with a ready-made question set or add questions from your own notebook.</p>
+            <span className="eyebrow">CLASS-WISE PRACTICE · CLASSES 1–12</span>
+            <h2>Choose what to practise.</h2>
+            <p>Select a class, subject and chapter. Use the available questions or add your own.</p>
             <div className="exam-facts"><span>✓ Class 1 to 12</span><span>✓ Chapter-focused questions</span><span>✓ Your own questions and notes</span></div>
           </div>
           <div className="exam-setup-form">
@@ -218,7 +218,7 @@ export function ExamPracticePage() {
               <button className="button button-secondary" type="button" onClick={addCustomQuestion} disabled={!customQuestionText.trim()||customOptions.some(value=>!value.trim())}>Save custom question</button>
               <small>{customQuestions.filter(item=>item.classNumber===classNumber&&item.subject===subject).length} custom questions saved for this class and subject.</small>
             </section>
-            <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
+            <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start practice</span><span aria-hidden="true">→</span></button>
           </div>
         </section>
       ) : null}
@@ -253,12 +253,12 @@ export function ExamPracticePage() {
               <div className="exam-palette-legend"><span><i className="palette-dot dot-answered" /> Answered</span><span><i className="palette-dot dot-marked" /> Review</span><span><i className="palette-dot dot-empty" /> Not answered</span></div>
               <div className="exam-question-nav" aria-label="Question navigation">{questions.map((question, index) => <button type="button" key={question.id} className={"palette-question " + stateFor(question, index)} aria-label={"Go to question " + (index + 1) + ", " + stateFor(question, index)} aria-current={index === active ? "step" : undefined} onClick={() => goTo(index)}>{index + 1}</button>)}</div>
               <div className="exam-sidebar-summary"><span>Marked for review <strong>{marked.length}</strong></span><span>Unanswered <strong>{unansweredCount}</strong></span></div>
-              <button className="button button-secondary exam-submit-sidebar" type="button" onClick={() => setConfirmSubmit(true)}>Submit exam</button>
+              <button className="button button-secondary exam-submit-sidebar" type="button" onClick={() => setConfirmSubmit(true)}>Finish practice</button>
               <button className="exam-fullscreen" type="button" onClick={startFullscreen}>Enter fullscreen ↗</button>
             </aside>
           </div>
           <ExamScratchpad/>
-          {confirmSubmit ? <div className="exam-submit-confirm" role="alertdialog" aria-labelledby="submit-confirm-title"><div><strong id="submit-confirm-title">Submit this paper?</strong><p>{unansweredCount} unanswered · {marked.length} marked for review. You cannot change answers after submission.</p><div><button className="button button-secondary" type="button" onClick={() => setConfirmSubmit(false)}>Continue exam</button><button className="button button-primary" type="button" onClick={finishExam}>Confirm submission</button></div></div></div> : null}
+          {confirmSubmit ? <div className="exam-submit-confirm" role="alertdialog" aria-labelledby="submit-confirm-title"><div><strong id="submit-confirm-title">Finish this paper?</strong><p>{unansweredCount} unanswered · {marked.length} marked for review. You cannot change answers after submission.</p><div><button className="button button-secondary" type="button" onClick={() => setConfirmSubmit(false)}>Continue exam</button><button className="button button-primary" type="button" onClick={finishExam}>Finish paper</button></div></div></div> : null}
         </section>
       ) : null}
 
