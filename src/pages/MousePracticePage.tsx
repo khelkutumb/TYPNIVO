@@ -321,7 +321,7 @@ function LineTracing() {
           <p>Build pointer precision through 12 designed levels, then switch to computer-generated surprise routes.</p>
         </div>
         <div className="mouse-score" aria-live="polite">
-          <strong>{score === null ? "—" : score + "%"}</strong>
+          <strong>{score === null ? "Not set" : score + "%"}</strong>
           <span>trace score</span>
         </div>
       </div>
