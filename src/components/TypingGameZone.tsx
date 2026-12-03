@@ -33,7 +33,7 @@ function readProgress():SavedProgress { try { const value=JSON.parse(localStorag
 function targetFor(game:TypingGame,level:number,index:number):string {
  const sentences=Array.from({length:Math.min(1+Math.floor((level-1)/10),5)},(_,i)=>getFunSentence(level,index+i)).join(" ");
  const base=sentences+" "+getFunWord(level,index)+" "+getFunSentence(level,index+3);
- const expanded=repeat(base,Math.min(22+level*4,230));
+ const expanded=repeat(base,Math.min(20+Math.floor(level*1.6),100));
  return game.transform(expanded,level,index);
 }
 export default function TypingGameZone(){
@@ -51,14 +51,14 @@ export default function TypingGameZone(){
  const [cleared,setCleared]=useState(false);
  const [flashVisible,setFlashVisible]=useState(true);
  const game=gameModes.find(item=>item.id===selected)??gameModes[0];
- const promptsToClear=Math.min(7,2+Math.floor((level-1)/8));
+ const promptsToClear=Math.min(5,1+Math.floor(level/12));
  const visibleTarget=selected==="memory"&&!flashVisible?"The prompt has vanished. Type what you memorised.":target;
  useEffect(()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));},[selected]);
  useEffect(()=>{const refresh=()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typnivo:fun-run-change",refresh);return()=>window.removeEventListener("typnivo:fun-run-change",refresh);},[selected]);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setSeconds(value=>{if(value<=1){window.clearInterval(timer);setPlaying(false);setFeedback("Time expired. Retry this level.");return 0;}return value-1;}),1000);return()=>window.clearInterval(timer);},[playing]);
  useEffect(()=>{if(!playing||selected!=="memory")return;setFlashVisible(true);const timer=window.setTimeout(()=>setFlashVisible(false),Math.max(700,2600-level*35));return()=>window.clearTimeout(timer);},[playing,selected,promptIndex,level]);
  useEffect(()=>{if(!cleared)return;const next=window.setTimeout(()=>{if(level>=50){setFeedback("50 LEVELS CLEARED. This game is conquered.");setCleared(false);setPlaying(false);return;}const nextLevel=level+1;const next={...progress,[selected]:nextLevel};setProgress(next);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch{/* Browser storage may be unavailable. */}setLevel(nextLevel);start(nextLevel);},1100);return()=>window.clearTimeout(next);},[cleared]);
- function start(nextLevel=level){setPromptIndex(0);setTarget(targetFor(game,nextLevel,0));setEntry("");setSeconds(Math.max(9,34-Math.floor(nextLevel*.48)));setLives(nextLevel>=40?1:nextLevel>=20?2:3);setFeedback("");setCleared(false);setFlashVisible(true);setPlaying(true);}
+ function start(nextLevel=level){setPromptIndex(0);setTarget(targetFor(game,nextLevel,0));setEntry("");setSeconds(Math.max(12,40-Math.floor(nextLevel*.5)));setLives(nextLevel>=40?1:nextLevel>=20?2:3);setFeedback("");setCleared(false);setFlashVisible(true);setPlaying(true);}
  function submit(){if(!playing)return;if(entry===target){const next=promptIndex+1;if(next>=promptsToClear){setPlaying(false);setCleared(true);setFeedback("LEVEL CLEARED. Loading the next level…");completeFunTask();}else{setPromptIndex(next);setTarget(targetFor(game,level,next));setEntry("");setFeedback("Clean. Next prompt.");setFlashVisible(true);}}else{const left=lives-1;setLives(left);setEntry("");setFeedback("Not exact. "+left+" retries left.");if(left<=0){setPlaying(false);setFeedback("Run failed. Retry the same level.");}}}
  function chooseGame(id:string){setPlaying(false);setCleared(false);setFeedback("");setSelected(id);}
  function selectLevel(value:number){setLevel(value);setPlaying(false);setCleared(false);setFeedback("Level selected. Start when ready.");}
