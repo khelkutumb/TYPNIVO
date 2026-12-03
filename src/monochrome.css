@@ -257,3 +257,160 @@ h2, h3, h4, h5, h6, .feature-card h3, .practice-hub-card h2, .practice-hub-card 
   .practice-deck-card, .deck-card-open > span, .deck-nav-button { transition: none; }
   .practice-deck-card:hover .deck-card-open > span, .deck-nav-button:hover { transform: none; }
 }
+
+
+/* Final typography system — one source of truth for font roles and scale. */
+:root {
+  --font-display: "Space Grotesk", "Manrope", sans-serif;
+  --font-heading: "Outfit", "Manrope", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-ui: "Manrope", "Segoe UI", sans-serif;
+  --font-editorial: "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-typing: "IBM Plex Mono", ui-monospace, monospace;
+  --type-body: clamp(16.5px, .32vw + 15.5px, 18px);
+  --type-label: 11px;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+}
+body {
+  font-size: var(--type-body);
+  line-height: 1.72;
+  letter-spacing: -.012em;
+}
+h1, h2, h3, h4, h5, h6,
+.brand, .brand-wordmark, .home-close-wordmark,
+.pill-menu-label, .deck-card-copy strong {
+  font-family: var(--font-heading);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+h1, .page-intro h1, .home-close h1,
+.home-hero-simple .hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.15rem, 6.4vw, 5.8rem);
+  font-weight: 700;
+  line-height: .99;
+  letter-spacing: -.065em;
+}
+h2, .home-practice-copy h2, .home-section-heading h2,
+.home-exam-heading h2, .statement-copy h2, .home-close h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+h3, h4, h5, h6 { font-family: var(--font-heading); }
+p, li, dd, dt, figcaption {
+  font-family: var(--font-body);
+  font-size: 1em;
+  line-height: 1.75;
+}
+.page-lede, .home-close-top p:not(.eyebrow),
+.home-practice-copy > p:not(.eyebrow),
+.statement-copy > p:not(.eyebrow),
+.home-exam-heading p:not(.eyebrow) {
+  max-width: 62ch;
+  font-size: clamp(17px, 1.15vw, 19px);
+  line-height: 1.78;
+}
+.content-rich, .lesson-content, .help-content, .policy-content,
+.article-content, .about-content, blockquote {
+  font-family: var(--font-editorial);
+  font-size: clamp(17px, .3vw + 16px, 19px);
+  line-height: 1.85;
+}
+.eyebrow, .stat-label, .field, .small-note, .portal-meta,
+.panel-topline, .passage-heading, .typing-input-label,
+.card-index, .practice-deck-caption, .deck-card-kicker,
+.home-exam-table th, .test-topline, .footer-grid h3 {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: .075em;
+  line-height: 1.5;
+}
+.primary-nav a, .pill-nav-link, .pill-nav-mobile-link,
+.pill-theme-toggle, .pill-mobile-toggle {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+.button, .button-primary, .button-secondary,
+.workspace-actions button, .result-actions button {
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.feature-card h3, .lesson-levels h3,
+.practice-hub-card h2, .practice-hub-card h3,
+.faq-item h3, .faq-item summary, .notice-box h3,
+.exam-list strong, .result-detail-grid h3 {
+  font-family: var(--font-heading);
+}
+.feature-card h3, .lesson-levels h3 { font-size: clamp(22px, 1.7vw, 26px); }
+.feature-card p, .practice-hub-card p,
+.content-section p, .faq-item p, .notice-box p {
+  font-size: 16px;
+  line-height: 1.78;
+}
+.footer-grid a:not(.brand), .footer-contact-email,
+.footer-brand p { font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+.typing-input, .target-text, .typing-passage, .passage-text,
+.code-text, .test-passage, .practice-passage {
+  font-family: var(--font-typing);
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.85;
+  letter-spacing: .005em;
+}
+.typing-input { font-size: clamp(17px, 1.2vw, 19px); }
+input, select, textarea, .field input, .field select, .field textarea {
+  font-family: var(--font-ui);
+  font-size: 16px;
+}
+.deck-card-copy strong {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: .98;
+}
+.deck-card-copy > span { font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+
+@media (max-width: 760px) {
+  :root { --type-body: 16.5px; --type-label: 10.5px; }
+  body { font-size: 16.5px; line-height: 1.7; }
+  h1, .page-intro h1, .home-close h1,
+  .home-hero-simple .hero-copy h1 {
+    font-size: clamp(2.7rem, 10.2vw, 4rem);
+    line-height: 1;
+  }
+  h2, .home-practice-copy h2, .home-section-heading h2,
+  .home-exam-heading h2, .statement-copy h2, .home-close h2 {
+    font-size: clamp(2.15rem, 8vw, 3.15rem);
+    line-height: 1.05;
+  }
+  .page-lede, .home-close-top p:not(.eyebrow),
+  .home-practice-copy > p:not(.eyebrow),
+  .statement-copy > p:not(.eyebrow),
+  .home-exam-heading p:not(.eyebrow) { font-size: 16.5px; }
+  .feature-card p, .practice-hub-card p,
+  .content-section p, .faq-item p, .notice-box p { font-size: 15.5px; }
+  .button, .button-primary, .button-secondary { min-height: 46px; font-size: 14.5px; }
+  .deck-card-copy strong { font-size: clamp(37px, 9vw, 48px); }
+  .deck-card-copy > span { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  h1, .page-intro h1, .home-close h1,
+  .home-hero-simple .hero-copy h1 { font-size: clamp(2.45rem, 10.5vw, 3.2rem); }
+  h2, .home-practice-copy h2, .home-section-heading h2,
+  .home-exam-heading h2, .statement-copy h2, .home-close h2 {
+    font-size: clamp(2rem, 8.7vw, 2.65rem);
+  }
+  body { font-size: 16px; }
+  .deck-card-copy strong { font-size: 36px; }
+  .deck-card-copy > span { font-size: 14px; }
+}
