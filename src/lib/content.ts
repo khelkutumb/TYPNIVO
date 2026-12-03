@@ -231,7 +231,7 @@ export function getPracticeText(
 ): string {
   const index = Math.abs(seed);
   if (language === "en" && kind === "trivia") return triviaPassages[index % triviaPassages.length];
-  if (language === "en" && kind === "internet") return internetCulturePassages[index % internetCulturePassages.length];
+  if (language === "en" && kind === "internet") { const mix = [...internetCulturePassages, ...culturePassages[difficulty]]; return mix[index % mix.length]; }
   if (language === "en" && kind === "random") {
     const mix = [...triviaPassages, ...internetCulturePassages, ...culturePassages[difficulty], ...englishParagraphs[difficulty], ...englishSentences];
     return mix[index % mix.length];
