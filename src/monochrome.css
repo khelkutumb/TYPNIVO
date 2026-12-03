@@ -1,0 +1,88 @@
+/*
+ * Typnivo monochrome system
+ * Keep every page, component, control and state strictly black, white or grey.
+ */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f2f2f2;
+  --ink: #111111;
+  --muted: #666666;
+  --line: #dedede;
+  --strong-line: #999999;
+  --solid: #111111;
+  --solid-text: #ffffff;
+  --good: #222222;
+  --bad: #555555;
+  --accent-amber: #111111;
+  --accent-teal: #111111;
+}
+:root.dark {
+  color-scheme: dark;
+  --page: #080808;
+  --surface: #111111;
+  --surface-soft: #1d1d1d;
+  --ink: #f7f7f7;
+  --muted: #aaaaaa;
+  --line: #363636;
+  --strong-line: #777777;
+  --solid: #f7f7f7;
+  --solid-text: #080808;
+  --good: #f7f7f7;
+  --bad: #bdbdbd;
+  --accent-amber: #f7f7f7;
+  --accent-teal: #f7f7f7;
+}
+:root, :root.dark {
+  --focus-ring: var(--ink);
+}
+:root.dark .target-correct,
+:root.dark .target-incorrect,
+:root.dark .personal-best-announcement,
+:root.dark .trace-start,
+:root.dark .trace-end,
+:root.dark .exam-question-nav button.is-current,
+:root.dark .pill-menu-content-compact .pill-menu-link.is-active .pill-menu-label {
+  color: var(--ink);
+}
+:root.dark .live-dot,
+:root.dark .score-rule span,
+:root.dark .progress-track span,
+:root.dark .mouse-target,
+:root.dark .mouse-target.is-decoy,
+:root.dark .arcade-target,
+:root.dark .arcade-target.is-decoy,
+:root.dark .confetti-burst i,
+:root.dark .confetti-burst i:nth-child(n) {
+  background: var(--ink);
+}
+:root.dark .mouse-target::after,
+:root.dark .arcade-target::after { background: var(--page); }
+:root.dark .trace-user-path { stroke: var(--ink); }
+:root.dark .trace-start,
+:root.dark .trace-end { fill: var(--surface); stroke: var(--ink); }
+:root.dark .target-correct { color: var(--ink); }
+:root.dark .target-incorrect { color: var(--muted); }
+:root.dark .solver-correct,
+:root.dark .solver-wrong { border-color: var(--strong-line) !important; }
+:root.dark .solver-explanation,
+:root.dark .solver-explanation.is-wrong { border-left-color: var(--strong-line); }
+:root.dark .button:hover,
+:root.dark .text-link:hover,
+:root.dark .primary-nav a:hover,
+:root.dark .footer-grid a:hover,
+:root.dark .pill-menu-help-link:hover,
+:root.dark .pill-menu-content-compact .pill-menu-link.is-active .pill-menu-label {
+  color: var(--ink);
+}
+:root.dark .practice-deck-card:focus-visible,
+:root.dark :focus-visible { outline-color: var(--ink); }
+:root.dark .deck-card-rule { background: var(--ink); }
+:root.dark .practice-deck-dots button.is-active { background: var(--ink); }
+:root.dark .arcade-target.is-decoy { background: var(--ink); }
+:root.dark .mode-chaos .arcade-target:not(.is-decoy) { background: var(--ink); }
+:root.dark .mode-chaos .arcade-target:not(.is-decoy)::after { background: var(--page); }
+
+/* Media remains legible while removing any non-monochrome artwork. */
+img, video, canvas { filter: grayscale(1); }
