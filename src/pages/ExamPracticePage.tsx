@@ -4,6 +4,7 @@ import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
 import ExamQuestionSolver from "../components/ExamQuestionSolver";
 import { calculateExamScore } from "../lib/exam-scoring";
+import { completeFunTask } from "../lib/fun-run";
 
 type ExamAttempt = { date: string; className: string; subject: ExamSelection; difficulty?: ExamDifficultySelection; score: number; total: number; accuracy: number; seconds: number };
 type QuestionState = "current" | "answered" | "marked" | "unanswered";
