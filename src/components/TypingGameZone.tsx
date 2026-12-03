@@ -16,15 +16,15 @@ const gameModes:TypingGame[] = [
  {id:"consonants",name:"Consonant Extraction",rule:"Type only consonants, in the exact order shown.",transform:t=>(t.match(/[bcdfghjklmnpqrstvwxyz]/gi)||[]).join("")},
  {id:"vowel-delete",name:"Vowel-Free Mode",rule:"Rewrite the prompt with every vowel removed.",transform:t=>t.replace(/[aeiou]/gi,"")},
  {id:"punctuation",name:"Punctuation Surgeon",rule:"Punctuation is the boss. Copy every comma, apostrophe, dash and full stop.",transform:t=>t},
- {id:"numbers",name:"Number Row Ninja",rule:"Type the number sequence exactly. Watch repeated digits.",transform:(t,l)=>repeat("9073146285",Math.min(18+l*3,168))},
- {id:"symbols",name:"Symbol Storm",rule:"Reproduce the symbol sequence exactly, including shifted characters.",transform:(t,l)=>repeat("!@#$%^&*()_+-={}[]:;<>?",Math.min(12+l*2,112))},
- {id:"left-hand",name:"Left-Hand Lock",rule:"Only left-hand keyboard letters. Keep the sequence exact.",transform:(t,l)=>repeat("qwertasdfgzxcvb",Math.min(16+l*3,166))},
- {id:"right-hand",name:"Right-Hand Lock",rule:"Only right-hand keyboard letters. Keep the sequence exact.",transform:(t,l)=>repeat("yuiophjklnm",Math.min(16+l*3,166))},
+ {id:"numbers",name:"Number Row Ninja",rule:"Type the number sequence exactly. Watch repeated digits.",transform:(_text,l)=>repeat("9073146285",Math.min(18+l*3,168))},
+ {id:"symbols",name:"Symbol Storm",rule:"Reproduce the symbol sequence exactly, including shifted characters.",transform:(_text,l)=>repeat("!@#$%^&*()_+-={}[]:;<>?",Math.min(12+l*2,112))},
+ {id:"left-hand",name:"Left-Hand Lock",rule:"Only left-hand keyboard letters. Keep the sequence exact.",transform:(_text,l)=>repeat("qwertasdfgzxcvb",Math.min(16+l*3,166))},
+ {id:"right-hand",name:"Right-Hand Lock",rule:"Only right-hand keyboard letters. Keep the sequence exact.",transform:(_text,l)=>repeat("yuiophjklnm",Math.min(16+l*3,166))},
  {id:"keyboard-mirror",name:"Keyboard Mirror",rule:"The prompt has been mirrored across the keyboard. Type the mirrored result.",transform:t=>mirrorKeys(t)},
  {id:"word-sort",name:"Word Sorter",rule:"Sort the words alphabetically, then type the sorted sequence.",transform:t=>t.split(/\s+/).sort((a,b)=>a.localeCompare(b)).join(" ")},
- {id:"code",name:"Code Syntax Sprint",rule:"Copy the code exactly. Brackets, quotes and semicolons matter.",transform:(t,l,i)=>{const n=l+i+1;return "const level"+n+" = { accuracy: 100, retries: "+(n%7+1)+", focus: true };\nif (level"+n+".accuracy === 100) { practise(); }";}},
+ {id:"code",name:"Code Syntax Sprint",rule:"Copy the code exactly. Brackets, quotes and semicolons matter.",transform:(_text,l,i)=>{const n=l+i+1;return "const level"+n+" = { accuracy: 100, retries: "+(n%7+1)+", focus: true };\nif (level"+n+".accuracy === 100) { practise(); }";}},
  {id:"memory",name:"Flash Memory",rule:"Memorise the prompt. It disappears after a short flash.",transform:t=>t},
- {id:"longform",name:"Long-Form Endurance",rule:"Type a long passage without losing accuracy or rhythm.",transform:(t,l,i)=>Array.from({length:Math.min(2+Math.ceil(l/10),7)},(_,n)=>getFunSentence(l,i+n)).join(" ")},
+ {id:"longform",name:"Long-Form Endurance",rule:"Type a long passage without losing accuracy or rhythm.",transform:(_text,l,i)=>Array.from({length:Math.min(2+Math.ceil(l/10),7)},(_,n)=>getFunSentence(l,i+n)).join(" ")},
 ];
 
 type SavedProgress = Record<string,number>;
