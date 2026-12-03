@@ -52,7 +52,6 @@ export default function TypingGameZone(){
  const [flashVisible,setFlashVisible]=useState(true);
  const game=gameModes.find(item=>item.id===selected)??gameModes[0];
  const promptsToClear=Math.min(7,2+Math.floor((level-1)/8));
- const timeLimit=Math.max(9,34-Math.floor(level*.48));
  const visibleTarget=selected==="memory"&&!flashVisible?"The prompt has vanished. Type what you memorised.":target;
  useEffect(()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));},[selected]);
  useEffect(()=>{const refresh=()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typnivo:fun-run-change",refresh);return()=>window.removeEventListener("typnivo:fun-run-change",refresh);},[selected]);
