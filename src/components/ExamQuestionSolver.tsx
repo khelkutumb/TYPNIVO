@@ -44,9 +44,9 @@ export default function ExamQuestionSolver() {
   return (
     <section className="exam-solver-panel">
       <div className="exam-solver-heading">
-        <div><span className="eyebrow">OPEN PRACTICE · NO TIMER</span>
-          <h2>Try solving a question</h2>
-          <p>Work through one question at a time. Choose an answer, check it, retry if needed, and read the explanation before moving on.</p>
+        <div><span className="eyebrow">PRACTICE QUESTIONS</span>
+          <h2>Work through a question</h2>
+          <p>Choose an answer, check it and read the explanation. You can try again before moving to the next question.</p>
         </div>
         <div className="mouse-score"><strong>{solvedCount}</strong><span>questions solved</span></div>
       </div>
@@ -76,10 +76,10 @@ export default function ExamQuestionSolver() {
         </div>
         {checked ? <div className={"solver-explanation " + (choice === question.answer ? "is-correct" : "is-wrong")} role="status">
           <strong>{choice === question.answer ? "Correct. Nicely solved." : "Not quite. Learn from this one."}</strong>
-          <p>{question.explanation}</p><p><b>Revision tip:</b> {question.improve}</p>
+          <p>{question.explanation}</p><p><b>Study tip:</b> {question.improve}</p>
         </div> : null}
         <div className="exam-question-actions">
-          {!checked ? <><span>{choice === null ? "Select one answer to begin" : "Ready to check your answer"}</span>
+          {!checked ? <><span>{choice === null ? "Choose an answer" : "Ready to check"}</span>
             <button className="button button-primary" type="button" disabled={choice === null} onClick={check}>Check answer</button></> :
             <><button className="button button-secondary" type="button" onClick={() => { setChoice(null); setChecked(false); }}>Try again</button>
               <button className="button button-primary" type="button" onClick={next}>Next question →</button></>}
