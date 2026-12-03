@@ -37,7 +37,7 @@ export default function TypingGameModes() {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(12);
   const [feedback, setFeedback] = useState("");
-  const targetSource = mode === "sentence" ? getFunSentence(run.level,index+level-1) : mode === "reverse" ? getFunWord(run.level,index+level-1).replaceAll(" ","") : prompts[mode].sudden[(index + level - 1) % prompts[mode].sudden.length];
+  const targetSource = mode === "sentence" ? getFunSentence(run.level,index+level-1) : mode === "reverse" ? getFunWord(run.level,index+level-1).replaceAll(" ","") : prompts.sudden[(index + level - 1) % prompts.sudden.length];
   const target = mode === "reverse" ? targetSource.split("").reverse().join("") : targetSource;
   const cleared = feedback === "LEVEL CLEARED!";
   useEffect(()=>{if(!cleared)return;completeFunTask();const timer=window.setTimeout(()=>{const nextLevel=level<10?level+1:1;setLevel(nextLevel);start(nextLevel);},900);return()=>window.clearTimeout(timer);},[cleared,level]);
