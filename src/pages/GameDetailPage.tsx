@@ -3,15 +3,41 @@ import { Link, useParams } from "react-router-dom";
 import { PageIntro } from "../app/shared";
 import TypingGameModes from "../components/TypingGameModes";
 import TypingGameZone from "../components/TypingGameZone";
+import ArcadeChallenge from "../components/ArcadeChallenge";
 
 type GameInfo = { id: string; title: string; genre: string; description: string; controls: string; };
 const games: GameInfo[] = [
+] = [
   { id:"word-racer", title:"Word Racer", genre:"ARCADE RACING", description:"Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.", controls:"Type LEFT, STAY or RIGHT, then press Enter." },
   { id:"meteor-defense", title:"Meteor Defense", genre:"WORD SHOOTER", description:"Incoming meteors carry words. Type a meteor's word to destroy it before it reaches your base.", controls:"Type the target word and press Enter to fire." },
   { id:"memory-grid", title:"Memory Grid", genre:"MEMORY + SEQUENCE", description:"Watch the grid light up, remember the sequence, then reproduce it under pressure as the pattern grows.", controls:"Memorise the numbered tiles, then type the sequence." },
   { id:"word-maze", title:"Word Maze", genre:"PUZZLE + NAVIGATION", description:"Guide your explorer through a blocked grid by typing directional commands. Plan the route and avoid blocked cells.", controls:"Type UP, DOWN, LEFT or RIGHT, then press Enter." },
   { id:"typing-duel", title:"Typing Duel", genre:"RACE + REFLEX", description:"Race an adaptive rival through three rounds of live typing. Accuracy keeps your engine running; mistakes slow you down.", controls:"Type the passage as quickly and accurately as you can." },
-  { id:"typing-lab", title:"Typing Lab", genre:"SKILL ARCADE", description:"A separate home for classic typing challenges, level campaigns and focused keyboard drills.", controls:"Choose a drill and follow its on-screen instructions." }
+  { id:"typing-lab", title:"Typing Lab", genre:"SKILL ARCADE", description:"A separate home for classic typing challenges, level campaigns and focused keyboard drills.", controls:"Choose a drill and follow its on-screen instructions." },
+  { id:"spell-forge", title:"Spell Forge", genre:"WORD CRAFT", description:"Rebuild scrambled spells from letter runes.", controls:"Unscramble the letters and submit the word." },
+  { id:"letter-blitz", title:"Letter Blitz", genre:"REACTION", description:"Find the called target among decoys.", controls:"Choose the correct target before time runs out." },
+  { id:"code-breaker", title:"Code Breaker", genre:"LOGIC", description:"Crack a four-digit vault code using clues.", controls:"Enter the code that satisfies the clues." },
+  { id:"word-sniper", title:"Word Sniper", genre:"TARGETING", description:"Lock onto the exact target word.", controls:"Select the exact target and ignore decoys." },
+  { id:"rhythm-keys", title:"Rhythm Keys", genre:"MUSIC + TIMING", description:"Repeat a growing beat sequence.", controls:"Tap the symbols in the displayed order." },
+  { id:"comet-catcher", title:"Comet Catcher", genre:"CATCH + DODGE", description:"Catch bonus objects and avoid hazards.", controls:"Choose safe bonus targets." },
+  { id:"word-chef", title:"Word Chef", genre:"WORD PUZZLE", description:"Combine letter ingredients to cook the word.", controls:"Unscramble the requested dish." },
+  { id:"quick-draw", title:"Quick Draw", genre:"REACTION DUEL", description:"Wait for the signal, then draw.", controls:"Click only when GO appears." },
+  { id:"keyboard-quest", title:"Keyboard Quest", genre:"ADVENTURE", description:"Choose commands to cross each obstacle.", controls:"Pick the safe route through each mission." },
+  { id:"syntax-surge", title:"Syntax Surge", genre:"CODE RUNNER", description:"Fill missing code tokens while racing.", controls:"Choose the correct token." },
+  { id:"anagram-arena", title:"Anagram Arena", genre:"WORD BATTLE", description:"Unscramble words before the arena timer expires.", controls:"Rearrange the letters." },
+  { id:"laser-lanes", title:"Laser Lanes", genre:"DODGE RUNNER", description:"Choose safe lanes through laser gates.", controls:"Avoid the marked danger lane." },
+  { id:"treasure-type", title:"Treasure Type", genre:"TREASURE HUNT", description:"Decode clues to unlock treasure chests.", controls:"Solve the word clue." },
+  { id:"pattern-pilot", title:"Pattern Pilot", genre:"PATTERN LOGIC", description:"Predict the next symbol in a sequence.", controls:"Repeat the pattern." },
+  { id:"word-volcano", title:"Word Volcano", genre:"SURVIVAL", description:"Defuse rising lava with rescue words.", controls:"Select the correct rescue target." },
+  { id:"pixel-painter", title:"Pixel Painter", genre:"CREATIVE", description:"Recreate a pixel path tile by tile.", controls:"Select the safe tiles in order." },
+  { id:"signal-hacker", title:"Signal Hacker", genre:"CODE + MEMORY", description:"Decode signal bursts before the transmission ends.", controls:"Memorise and repeat the signal." },
+  { id:"shadow-match", title:"Shadow Match", genre:"VISUAL PUZZLE", description:"Match silhouettes to the right object.", controls:"Choose the matching object." },
+  { id:"dragon-tamer", title:"Dragon Tamer", genre:"FANTASY", description:"Master command combos to tame a dragon.", controls:"Repeat the command sequence." },
+  { id:"portal-panic", title:"Portal Panic", genre:"SPATIAL PUZZLE", description:"Find safe portals and avoid traps.", controls:"Reveal safe tiles to reach the portal." },
+  { id:"word-fishing", title:"Word Fishing", genre:"CASUAL", description:"Catch only words from the target category.", controls:"Choose only fish words." },
+  { id:"neon-survivor", title:"Neon Survivor", genre:"ENDLESS SURVIVAL", description:"Survive increasingly fast signal waves.", controls:"React only when the signal is ready." },
+  { id:"treasure-grid", title:"Treasure Grid", genre:"MOUSE + LOGIC", description:"Reveal treasure while avoiding hidden traps.", controls:"Find all safe treasure tiles." },
+  { id:"boss-battle", title:"Boss Battle", genre:"FINAL SHOWDOWN", description:"Break a boss shield with mixed challenges.", controls:"Master the pattern rounds." }
 ];
 const wordSets = ["HELLO","GOODBYE","TYPING","NIMBLE","FOCUS","TURBO","RHYTHM","QUICK","STEADY","LASER","BOOST","DRIVER"];
 const lanes = ["LEFT","CENTER","RIGHT"] as const;
@@ -93,5 +119,5 @@ export default function GameDetailPage(){
   const game=games.find(item=>item.id===gameId);
   useEffect(()=>{if(game){window.scrollTo({top:0,behavior:"instant"});document.title=game.title+" | Typnivo Arcade";const meta=document.querySelector('meta[name="description"]');meta?.setAttribute("content",game.description);}},[game]);
   if(!game)return <main className="page-shell"><PageIntro eyebrow="ARCADE" title="Game not found" description="Choose a game from the arcade."/><Link className="button button-primary" to="/games">Back to Game Zone</Link></main>;
-  return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:<div className="typing-lab-page"><TypingGameModes/><TypingGameZone/></div>}</main>;
+  return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:gameId==="typing-lab"?<div className="typing-lab-page"><TypingGameModes/><TypingGameZone/></div>:<ArcadeChallenge gameId={gameId}/>}</main>;
 }
