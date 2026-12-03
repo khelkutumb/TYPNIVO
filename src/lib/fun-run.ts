@@ -12,7 +12,7 @@ function readState(): FunRunState {
     const parsed = JSON.parse(raw) as Partial<FunRunState>;
     return {
       completed: Math.max(0, Math.floor(Number(parsed.completed) || 0)),
-      level: Math.max(1, Math.min(10, Math.floor(Number(parsed.level) || 1)))
+      level: Math.max(1, Math.floor(Number(parsed.level) || 1))
     };
   } catch { return initialState; }
 }
@@ -28,7 +28,7 @@ export function getFunRunState(): FunRunState {
 }
 export function completeFunTask(): FunRunState {
   const current = getFunRunState();
-  return publish({ completed: current.completed + 1, level: Math.min(10, current.level + 1) });
+  return publish({ completed: current.completed + 1, level: current.level + 1 });
 }
 export function resetFunRun(): FunRunState { return publish(initialState); }
 
