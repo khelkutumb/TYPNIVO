@@ -1,0 +1,90 @@
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Link, useParams } from "react-router-dom";
+import { PageIntro } from "../app/shared";
+
+type GameInfo = { id: string; title: string; genre: string; description: string; controls: string; };
+const games: GameInfo[] = [
+  { id:"word-racer", title:"Word Racer", genre:"ARCADE RACING", description:"Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.", controls:"Type LEFT, STAY or RIGHT, then press Enter." },
+  { id:"meteor-defense", title:"Meteor Defense", genre:"WORD SHOOTER", description:"Incoming meteors carry words. Type a meteor's word to destroy it before it reaches your base.", controls:"Type the target word and press Enter to fire." },
+  { id:"memory-grid", title:"Memory Grid", genre:"MEMORY + SEQUENCE", description:"Watch the grid light up, remember the sequence, then reproduce it under pressure as the pattern grows.", controls:"Memorise the numbered tiles, then type the sequence." },
+  { id:"word-maze", title:"Word Maze", genre:"PUZZLE + NAVIGATION", description:"Guide your explorer through a shifting maze by typing directional commands. Plan the route and avoid blocked cells.", controls:"Type UP, DOWN, LEFT or RIGHT, then press Enter." },
+  { id:"typing-duel", title:"Typing Duel", genre:"RACE + REFLEX", description:"Race an adaptive rival through three rounds of live typing. Accuracy keeps your engine running; mistakes slow you down.", controls:"Type the passage as quickly and accurately as you can." },
+  { id:"typing-lab", title:"Typing Lab", genre:"SKILL ARCADE", description:"A separate home for classic typing challenges, level campaigns and focused keyboard drills.", controls:"Choose a drill and follow its on-screen instructions." }
+];
+const wordSets = ["HELLO","GOODBYE","TYPING","NIMBLE","FOCUS","TURBO","RHYTHM","QUICK","STEADY","LASER","BOOST","DRIVER"];
+const lanes = ["LEFT","CENTER","RIGHT"] as const;
+type Lane = typeof lanes[number];
+const randomLane = (): Lane => lanes[Math.floor(Math.random()*3)];
+const passages = [
+  "Quick hands make steady progress.",
+  "A clear mind can find a faster route.",
+  "Accuracy keeps every good run alive.",
+  "Practice turns small steps into skill.",
+  "Stay calm and keep moving forward."
+];
+
+function WordRacer() {
+  const [playing,setPlaying]=useState(false), [lane,setLane]=useState<Lane>("CENTER"), [obstacle,setObstacle]=useState<Lane>("LEFT");
+  const [command,setCommand]=useState(""), [score,setScore]=useState(0), [lives,setLives]=useState(3), [seconds,setSeconds]=useState(60), [message,setMessage]=useState("Start your engine. Your car begins in the centre lane.");
+  const [boost,setBoost]=useState(0);
+  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(t);},[playing]);
+  useEffect(()=>{if(playing&&seconds===0){setPlaying(false);setMessage("Time is up. Your race is complete.");}},[playing,seconds]);
+  function start(){setPlaying(true);setLane("CENTER");setObstacle(randomLane());setScore(0);setLives(3);setSeconds(60);setBoost(0);setCommand("");setMessage("Race started. Watch the obstacle lane.");}
+  function move(e:FormEvent){e.preventDefault();if(!playing)return;const v=command.trim().toUpperCase();const next:Lane=v==="LEFT"||v==="L"?"LEFT":v==="RIGHT"||v==="R"?"RIGHT":v==="STAY"||v==="CENTER"||v==="C"?"CENTER":"";if(!next){setMessage("Use LEFT, STAY or RIGHT.");return;}setLane(next);if(next===obstacle){setLives(x=>Math.max(0,x-1));setMessage("CRASH! You moved into the obstacle lane.");}else{setScore(x=>x+10+(boost?5:0));setBoost(x=>Math.min(3,x+1));setMessage("Clean dodge! +10 points.");}setObstacle(randomLane());setCommand("");if(lives<=1&&next===obstacle){setPlaying(false);setMessage("Race over — three collisions. Try a new route.");}}
+  return <section className="arcade-game-shell">
+    <div className="racer-hud"><span>DISTANCE <b>{score} m</b></span><span>TIME <b>{seconds}s</b></span><span>HEARTS <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>BOOST <b>{boost}/3</b></span></div>
+    <div className="racer-track"><div className="racer-lane-labels"><span>LEFT</span><span>CENTRE</span><span>RIGHT</span></div><div className="racer-road">
+      {lanes.map((item,i)=><div className="racer-road-lane" key={item}><div className="racer-dash"/>{obstacle===item&&playing?<span className="racer-obstacle" aria-label="Traffic obstacle">🚧</span>:null}{lane===item?<span className="racer-car" aria-label="Your car">🏎️</span>:null}</div>)}
+    </div><div className="racer-caption">Your car stays in its selected lane. Avoid the traffic marker.</div></div>
+    <p className="arcade-feedback" role="status">{message}</p>
+    {playing?<form className="arcade-input-row" onSubmit={move}><label className="field"><span>LANE COMMAND</span><input autoFocus value={command} onChange={e=>setCommand(e.target.value)} placeholder="LEFT / STAY / RIGHT" /></label><button className="button button-primary">Change lane ↗</button></form>:<button className="button button-primary" onClick={start}>{seconds===0||lives===0?"Race again":"Start race"}</button>}
+    <p className="arcade-tip">Tip: the obstacle changes after every move. Read the road first, then choose a safe lane.</p>
+  </section>;
+}
+
+function MeteorDefense(){
+  const [playing,setPlaying]=useState(false),[target,setTarget]=useState("COMET"),[entry,setEntry]=useState(""),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[message,setMessage]=useState("Protect your base. Destroy each meteor by typing its word.");
+  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(t);},[playing]);
+  useEffect(()=>{if(playing&&(seconds===0||lives===0)){setPlaying(false);setMessage("Defence round ended. Your base needs repairs.");}},[playing,seconds,lives]);
+  const nextWord=()=>wordSets[Math.floor(Math.random()*wordSets.length)];
+  function fire(e:FormEvent){e.preventDefault();if(!playing)return;if(entry.trim().toUpperCase()===target){setScore(v=>v+10);setTarget(nextWord());setMessage("Direct hit! Meteor destroyed.");}else{setLives(v=>Math.max(0,v-1));setTarget(nextWord());setMessage("Missed shot. The meteor got closer.");}setEntry("");}
+  function start(){setPlaying(true);setScore(0);setLives(3);setSeconds(45);setTarget(nextWord());setEntry("");setMessage("Weapons online. Type the meteor word.");}
+  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span> SCORE <b>{score}</b></span><span>BASE <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>TIME <b>{seconds}s</b></span></div><div className="meteor-sky"><span className="meteor-stars">✦　·　✧　·　✦</span><div className="meteor-rock">☄️</div><strong>{playing?target:"READY"}</strong><div className="meteor-base">⌂ YOUR BASE ⌂</div></div><p className="arcade-feedback" role="status">{message}</p>{playing?<form className="arcade-input-row" onSubmit={fire}><label className="field"><span>METEOR CODE</span><input autoFocus value={entry} onChange={e=>setEntry(e.target.value)} placeholder="Type the displayed word" /></label><button className="button button-primary">FIRE</button></form>:<button className="button button-primary" onClick={start}>Launch defence</button>}<p className="arcade-tip">Each correct word destroys a meteor. Incorrect codes cost one base shield.</p></section>;
+}
+
+function MemoryGrid(){
+  const [sequence,setSequence]=useState<number[]>([]),[entry,setEntry]=useState(""),[phase,setPhase]=useState<"ready"|"watch"|"recall"|"result">("ready"),[level,setLevel]=useState(1),[score,setScore]=useState(0),[message,setMessage]=useState("Remember the tile order. The sequence gets longer each level.");
+  const [lit,setLit]=useState(-1);
+  useEffect(()=>{if(phase!=="watch")return;let i=0;const timer=window.setInterval(()=>{if(i>=sequence.length){setLit(-1);setPhase("recall");window.clearInterval(timer);return;}setLit(sequence[i]);i++;},650);return()=>window.clearInterval(timer);},[phase,sequence]);
+  function start(){const seq=Array.from({length:Math.min(3+level,9)},()=>Math.floor(Math.random()*9));setSequence(seq);setEntry("");setLit(-1);setPhase("watch");setMessage("Watch the highlighted tiles in order.");}
+  function check(e:FormEvent){e.preventDefault();const answer=entry.replace(/[^1-9]/g,"").split("").map(Number).map(n=>n-1);if(answer.length===sequence.length&&answer.every((n,i)=>n===sequence[i])){setScore(v=>v+level*10);setLevel(v=>v+1);setPhase("result");setMessage("Perfect recall! Sequence cleared.");}else{setPhase("result");setMessage("Not quite. The sequence was "+sequence.map(n=>n+1).join(" → ")+". Try again.");}}
+  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span>LEVEL <b>{level}</b></span><span>SCORE <b>{score}</b></span><span>SEQUENCE <b>{sequence.length||"—"}</b></span></div><div className="memory-grid">{Array.from({length:9},(_,i)=><div key={i} className={"memory-tile"+(lit===i?" is-lit":"")}>{lit===i?i+1:""}</div>)}</div><p className="arcade-feedback" role="status">{message}</p>{phase==="recall"?<form className="arcade-input-row" onSubmit={check}><label className="field"><span>ENTER THE TILE NUMBERS IN ORDER</span><input autoFocus inputMode="numeric" value={entry} onChange={e=>setEntry(e.target.value.replace(/[^1-9]/g,""))} placeholder="Example: 2514" /></label><button className="button button-primary">Check sequence</button></form>:<button className="button button-primary" disabled={phase==="watch"} onClick={start}>{phase==="ready"?"Start memory round":phase==="watch"?"Watch carefully":"Next sequence"}</button>}<p className="arcade-tip">Tiles are numbered 1–9 from left to right, top to bottom. Enter the full sequence without spaces.</p></section>;
+}
+
+function WordMaze(){
+  const [position,setPosition]=useState({x:0,y:0}),[step,setStep]=useState(0),[moves,setMoves]=useState(""),[message,setMessage]=useState("Find the exit. The maze is a 5 × 5 grid with blocked cells."),[playing,setPlaying]=useState(false),[level,setLevel]=useState(1);
+  const walls=useMemo(()=>new Set(["1,0","1,1","3,1","3,2","0,3","2,3","4,3"]),[]);
+  const goal={x:4,y:4};
+  function start(){setPosition({x:0,y:0});setStep(0);setMoves("");setPlaying(true);setMessage("Route active. Type a direction to move one tile.");}
+  function move(e:FormEvent){e.preventDefault();if(!playing)return;const d=moves.trim().toUpperCase();const delta=d==="UP"?[0,-1]:d==="DOWN"?[0,1]:d==="LEFT"?[-1,0]:d==="RIGHT"?[1,0]:null;if(!delta){setMessage("Enter UP, DOWN, LEFT or RIGHT.");return;}const nx=position.x+delta[0],ny=position.y+delta[1];if(nx<0||ny<0||nx>4||ny>4||walls.has(nx+","+ny)){setMessage("Blocked! Choose another route.");}else{setPosition({x:nx,y:ny});setStep(v=>v+1);if(nx===goal.x&&ny===goal.y){setPlaying(false);setLevel(v=>v+1);setMessage("Maze solved in "+(step+1)+" moves! New level unlocked.");}else setMessage("Moved "+d+". Keep finding the route.");}setMoves("");}
+  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span>LEVEL <b>{level}</b></span><span>MOVES <b>{step}</b></span><span>GOAL <b>4, 4</b></span></div><div className="maze-board">{Array.from({length:25},(_,i)=>{const x=i%5,y=Math.floor(i/5),wall=walls.has(x+","+y);return <div key={i} className={"maze-cell"+(wall?" is-wall":"")+(position.x===x&&position.y===y?" is-player":"")+(x===4&&y===4?" is-goal":"")}>{position.x===x&&position.y===y?"🧭":x===4&&y===4?"🏁":wall?"":""}</div>;})}</div><p className="arcade-feedback" role="status">{message}</p>{playing?<form className="arcade-input-row" onSubmit={move}><label className="field"><span>DIRECTION</span><input autoFocus value={moves} onChange={e=>setMoves(e.target.value)} placeholder="UP / DOWN / LEFT / RIGHT" /></label><button className="button button-primary">Move explorer</button></form>:<button className="button button-primary" onClick={start}>{level===1&&step===0?"Enter the maze":"Play next maze"}</button>}<p className="arcade-tip">Dark tiles are blocked. Reach the chequered flag at the bottom-right corner.</p></section>;
+}
+
+function TypingDuel(){
+  const [round,setRound]=useState(1),[passage,setPassage]=useState(passages[0]),[entry,setEntry]=useState(""),[playing,setPlaying]=useState(false),[progress,setProgress]=useState(0),[rival,setRival]=useState(0),[wins,setWins]=useState(0),[message,setMessage]=useState("Challenge the rival across three short typing rounds.");
+  const accuracy=entry.length?Math.round([...entry].filter((c,i)=>c===passage[i]).length/entry.length*100):100;
+  function start(){setPassage(passages[(round-1)%passages.length]);setEntry("");setProgress(0);setRival(0);setPlaying(true);setMessage("Go! Finish the passage before your rival.");}
+  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setRival(v=>Math.min(100,v+4+round*2)),700);return()=>window.clearInterval(timer);},[playing,round]);
+  useEffect(()=>{if(playing&&rival>=100){setPlaying(false);setMessage("Your rival finished first. Reset and try a cleaner run.");}},[playing,rival]);
+  function change(value:string){setEntry(value);const next=Math.min(100,Math.round(value.length/passage.length*100));setProgress(next);if(next>=100){setPlaying(false);if(rival<100){setWins(v=>v+1);setMessage("You won the round!");}else setMessage("Finish recorded.");}}
+  function next(){setRound(v=>v===3?1:v+1);setPlaying(false);setEntry("");setProgress(0);setRival(0);setMessage("Ready for the next round.");}
+  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span>ROUND <b>{round}/3</b></span><span>WINS <b>{wins}</b></span><span>ACCURACY <b>{accuracy}%</b></span></div><div className="duel-track"><label>You <b>{progress}%</b></label><div><span style={{width:progress+"%"}}/></div><label>Rival <b>{rival}%</b></label><div className="duel-rival"><span style={{width:rival+"%"}}/></div></div><div className="duel-passage">{passage}</div><label className="field"><span>TYPE THE PASSAGE</span><textarea rows={3} disabled={!playing} value={entry} onChange={e=>change(e.target.value)} placeholder="Start the round to begin typing…" /></label><p className="arcade-feedback" role="status">{message}</p><div className="arcade-button-row">{!playing?<button className="button button-primary" onClick={start}>Start duel</button>:<button className="button button-secondary" onClick={()=>setPlaying(false)}>Forfeit round</button>}<button className="button button-secondary" onClick={next}>Next round ↗</button></div><p className="arcade-tip">The rival speeds up in later rounds. Clean typing is more valuable than random key presses.</p></section>;
+}
+
+export default function GameDetailPage(){
+  const {gameId=""}=useParams();
+  const game=games.find(item=>item.id===gameId);
+  useEffect(()=>{if(game){document.title=game.title+" | Typnivo Arcade";const meta=document.querySelector('meta[name="description"]');meta?.setAttribute("content",game.description);}},[game]);
+  if(!game)return <main className="page-shell"><PageIntro eyebrow="ARCADE" title="Game not found" description="Choose a game from the arcade."/><Link className="button button-primary" to="/games">Back to Game Zone</Link></main>;
+  return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:<div className="arcade-game-shell"><p>Classic typing drills, campaign levels and keyboard challenges.</p><Link className="button button-primary" to="/games">Explore arcade games</Link></div>}</main>;
+}
