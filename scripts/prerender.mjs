@@ -24,7 +24,7 @@ function buildStructuredData(route, url) {
     description: route.description,
     url,
     isPartOf: { "@id": base + "/#website" },
-    breadcrumb: { "@id": url + "#breadcrumb" }
+    ...(route.path === "/" ? {} : { breadcrumb: { "@id": url + "#breadcrumb" } })
   };
   const breadcrumb = {
     "@type": "BreadcrumbList",
