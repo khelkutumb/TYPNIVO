@@ -190,6 +190,27 @@ const punctuation = [
   "Numbers (123), commas, and symbols should feel familiar."
 ];
 
+const culturePassages: Record<Difficulty, string[]> = {
+  beginner: [
+    "POV: the side quest became the whole story. No thoughts, just snacks and good Wi-Fi.",
+    "The group chat said five minutes. It has been three hours. This is now a historical event.",
+    "Punch the monkey became a 2026 internet favourite. The plushie arc was unexpectedly wholesome.",
+    "The final boss was not the game. It was remembering which password I used."
+  ],
+  intermediate: [
+    "GTA VI launched worldwide on November 19, 2026. Vice City is back, and the group chat has gone quiet for approximately zero seconds.",
+    "One Piece Film God Valley is scheduled for summer 2027 in Japan. Fans have already started analysing every tiny teaser detail.",
+    "The Great Meme Reset brought 2016-era internet nostalgia back into the conversation. Apparently, even memes have a throwback season.",
+    "A normal afternoon became an accidental side quest: one search, twelve tabs, three memes, and absolutely no idea how we got here."
+  ],
+  advanced: [
+    "Supercalifragilisticexpialidocious is today's warm-up; tomorrow we negotiate with pneumonoultramicroscopicsilicovolcanoconiosis.",
+    "Extraordinary circumstances require extraordinarily accurate keystrokes; punctuation, apostrophes, parentheses, and em-dashes included.",
+    "The algorithm delivered an intercontinental plot twist, a hyper-specific meme, and an inexplicably wholesome monkey documentary.",
+    "A typographical labyrinth is merely a sequence of characters awaiting a sufficiently determined keyboard warrior."
+  ]
+};
+
 const triviaPassages = [
   "Quick question: What is the name of the famous cat who has served as Chief Mouser at 10 Downing Street? If you said Larry, good job — you got it.",
   "Quick question: Which planet has the most prominent ring system? Take a guess, then check your science notes after the test.",
@@ -212,7 +233,7 @@ export function getPracticeText(
   if (language === "en" && kind === "trivia") return triviaPassages[index % triviaPassages.length];
   if (language === "en" && kind === "internet") return internetCulturePassages[index % internetCulturePassages.length];
   if (language === "en" && kind === "random") {
-    const mix = [...triviaPassages, ...internetCulturePassages, ...englishParagraphs.beginner, ...englishParagraphs.intermediate, ...englishSentences];
+    const mix = [...triviaPassages, ...internetCulturePassages, ...culturePassages[difficulty], ...englishParagraphs[difficulty], ...englishSentences];
     return mix[index % mix.length];
   }
   if (language !== "en" && language !== "hi") {
@@ -235,7 +256,7 @@ export function getPracticeText(
     const list = language === "hi" ? hindiSentences : englishSentences;
     return list[index % list.length] + " " + list[(index + 1) % list.length];
   }
-  const paragraphs = language === "hi" ? hindiParagraphs[difficulty] : englishParagraphs[difficulty];
+  const paragraphs = language === "hi" ? hindiParagraphs[difficulty] : [...englishParagraphs[difficulty], ...culturePassages[difficulty]];
   return paragraphs[index % paragraphs.length];
 }
 
