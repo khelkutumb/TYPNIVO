@@ -1,32 +1,18 @@
 import { Link } from "react-router-dom";
 import { PageIntro } from "../app/shared";
-import TypingGameZone from "../components/TypingGameZone";
-import MouseGameZone from "../components/MouseGameZone";
 
-const bonusGames = [
-  { id:"word-racer", title:"Word Racer", genre:"LIVE RACING", description:"Drive a three-lane highway, move your car and dodge approaching traffic.", icon:"🏎️" },
-  { id:"meteor-defense", title:"Meteor Defense", genre:"ACTION", description:"Type meteor codes to fire before they hit your base.", icon:"☄️" },
-  { id:"memory-grid", title:"Memory Grid", genre:"MEMORY", description:"Watch the tile sequence and reproduce it from memory.", icon:"▦" },
-  { id:"word-maze", title:"Word Maze", genre:"PUZZLE", description:"Navigate a blocked maze and find the exit.", icon:"🧭" },
-  { id:"typing-duel", title:"Typing Duel", genre:"RACE", description:"Race an adaptive rival through three typing rounds.", icon:"⚡" },
-  { id:"typing-lab", title:"Typing Lab", genre:"DRILLS", description:"Explore classic keyboard campaigns and focused drills.", icon:"⌨️" }
-];
+const games = [{"id":"word-racer","title":"Word Racer","genre":"RACING","icon":"🏎️","description":"Dodge traffic and collect boosts."},{"id":"meteor-defense","title":"Meteor Defense","genre":"SHOOTER","icon":"☄️","description":"Destroy incoming meteors with code words."},{"id":"memory-grid","title":"Memory Grid","genre":"MEMORY","icon":"🧠","description":"Replay flashing sequences from memory."},{"id":"word-maze","title":"Word Maze","genre":"EXPLORATION","icon":"🧭","description":"Escape a maze by planning your route."},{"id":"typing-duel","title":"Typing Duel","genre":"RACE","icon":"⚡","description":"Beat an adaptive typing rival."},{"id":"typing-lab","title":"Typing Lab","genre":"SKILL","icon":"⌨️","description":"Complete focused keyboard missions."},{"id":"spell-forge","title":"Spell Forge","genre":"WORD CRAFT","icon":"🪄","description":"Rebuild scrambled spells."},{"id":"letter-blitz","title":"Letter Blitz","genre":"REACTION","icon":"💥","description":"Find the called letter among decoys."},{"id":"code-breaker","title":"Code Breaker","genre":"LOGIC","icon":"🔐","description":"Crack a hidden code from clues."},{"id":"word-sniper","title":"Word Sniper","genre":"TARGETING","icon":"🎯","description":"Hit the exact word, ignore decoys."},{"id":"rhythm-keys","title":"Rhythm Keys","genre":"MUSIC","icon":"🎹","description":"Strike keys in an accelerating rhythm."},{"id":"comet-catcher","title":"Comet Catcher","genre":"CATCH + DODGE","icon":"☄️","description":"Catch bonuses and dodge hazards."},{"id":"word-chef","title":"Word Chef","genre":"WORD PUZZLE","icon":"👨‍🍳","description":"Combine letter ingredients into words."},{"id":"quick-draw","title":"Quick Draw","genre":"REACTION DUEL","icon":"🤠","description":"Wait for the signal and beat your rival."},{"id":"keyboard-quest","title":"Keyboard Quest","genre":"ADVENTURE","icon":"🗺️","description":"Complete missions and unlock regions."},{"id":"syntax-surge","title":"Syntax Surge","genre":"CODE RUNNER","icon":"💻","description":"Fill missing syntax while racing."},{"id":"anagram-arena","title":"Anagram Arena","genre":"WORD BATTLE","icon":"🔤","description":"Unscramble words before time runs out."},{"id":"laser-lanes","title":"Laser Lanes","genre":"DODGE RUNNER","icon":"🚦","description":"Choose safe lanes through laser gates."},{"id":"treasure-type","title":"Treasure Type","genre":"TREASURE HUNT","icon":"💎","description":"Decode clues to unlock treasure."},{"id":"pattern-pilot","title":"Pattern Pilot","genre":"PATTERN LOGIC","icon":"🧩","description":"Predict the next evolving pattern."},{"id":"word-volcano","title":"Word Volcano","genre":"SURVIVAL","icon":"🌋","description":"Defuse rising lava with rescue words."},{"id":"pixel-painter","title":"Pixel Painter","genre":"CREATIVE","icon":"🎨","description":"Recreate pixel patterns tile by tile."},{"id":"signal-hacker","title":"Signal Hacker","genre":"CODE + MEMORY","icon":"📡","description":"Decode changing signals before timeout."},{"id":"shadow-match","title":"Shadow Match","genre":"VISUAL PUZZLE","icon":"🌒","description":"Match silhouettes to hidden objects."},{"id":"dragon-tamer","title":"Dragon Tamer","genre":"FANTASY","icon":"🐉","description":"Master command combos to tame a dragon."},{"id":"portal-panic","title":"Portal Panic","genre":"SPATIAL PUZZLE","icon":"🌀","description":"Pick safe portals and avoid traps."},{"id":"word-fishing","title":"Word Fishing","genre":"CASUAL","icon":"🎣","description":"Catch words from the right category."},{"id":"neon-survivor","title":"Neon Survivor","genre":"ENDLESS","icon":"🌌","description":"Survive increasingly fast patterns."},{"id":"treasure-grid","title":"Treasure Grid","genre":"MOUSE + LOGIC","icon":"🪙","description":"Reveal treasure while avoiding traps."},{"id":"boss-battle","title":"Boss Battle","genre":"SHOWDOWN","icon":"👾","description":"Break a boss shield with mixed challenges."}];
 
 export default function GamesPage(){
-  return <main className="page-shell arcade-hub-page">
-    <PageIntro eyebrow="Game zone" title="Games for typing and mouse skills" description="Choose from 20 typing games and 10 mouse games. Each has 50 levels, with six additional arcade games to explore."/>
-    <section className="arcade-overview">
-      <div className="arcade-overview-copy"><span className="eyebrow">GAME LIBRARY</span><h2>Choose a game.</h2><p>Select an unlocked level and start playing. Your progress is saved on this device for each game.</p><nav className="arcade-jump-links" aria-label="Game categories"><a href="#typing-games">20 typing games <span>↓</span></a><a href="#mouse-games">10 mouse games <span>↓</span></a><a href="#bonus-games">Bonus games <span>↓</span></a></nav></div>
-      <div className="arcade-overview-stats"><div><strong>20</strong><span>KEYBOARD GAMES</span></div><div><strong>10</strong><span>MOUSE GAMES</span></div><div><strong>50</strong><span>LEVELS EACH</span></div></div>
-    </section>
-    <div id="typing-games" className="arcade-category-heading"><div><span className="eyebrow">TYPING</span><h2>20 typing games</h2><p>Precision, memory, speed, symbols, code, patterns and more.</p></div><strong>1,000 <small>LEVELS</small></strong></div>
-    <TypingGameZone/>
-    <div id="mouse-games" className="arcade-category-heading arcade-mouse-category"><div><span className="eyebrow">MOUSE</span><h2>10 mouse games</h2><p>Click accuracy, reaction, tracking, drag control, sequence memory and precision.</p></div><strong>500 <small>LEVELS</small></strong></div>
-    <MouseGameZone/>
-    <div id="bonus-games" className="arcade-category-heading arcade-bonus-category"><div><span className="eyebrow">MORE GAMES</span><h2>Six bonus games</h2><p>Standalone game experiences beyond the 30 level-based campaigns.</p></div></div>
-    <div className="arcade-game-catalog">{bonusGames.map((game,index)=><Link key={game.id} to={"/games/"+game.id} className="arcade-game-card">
-      <div className="arcade-card-top"><span>{String(index+1).padStart(2,"0")} / {game.genre}</span><span className="arcade-game-icon" aria-hidden="true">{game.icon}</span></div>
-      <h3>{game.title}</h3><p>{game.description}</p><div className="arcade-card-bottom"><strong>Open game <span aria-hidden="true">↗</span></strong></div>
-    </Link>)}</div>
-  </main>;
+ return <main className="page-shell arcade-hub-page">
+  <PageIntro eyebrow="TYPNIVO ARCADE" title="30 games. 30 different challenges." description="Race, explore, decode, dodge, build, remember and react. Pick a world and jump into the action."/>
+  <section className="arcade-overview">
+   <div className="arcade-overview-copy"><span className="eyebrow">THE ARCADE</span><h2>Choose your next adventure.</h2><p>Thirty distinct game concepts across action, puzzles, adventure and skill. Each has its own objective and challenge.</p></div>
+   <div className="arcade-overview-stats"><div><strong>30</strong><span>GAMES</span></div><div><strong>4</strong><span>GENRES</span></div><div><strong>∞</strong><span>REPLAYS</span></div></div>
+  </section>
+  <div className="arcade-game-catalog arcade-game-catalog-30">{games.map((game,index)=><Link key={game.id} to={"/games/"+game.id} className="arcade-game-card">
+   <div className="arcade-card-top"><span>{String(index+1).padStart(2,"0")} / {game.genre}</span><span className="arcade-game-icon" aria-hidden="true">{game.icon}</span></div>
+   <h3>{game.title}</h3><p>{game.description}</p><div className="arcade-card-bottom"><strong>PLAY GAME <span aria-hidden="true">↗</span></strong></div>
+  </Link>)}</div>
+ </main>;
 }
