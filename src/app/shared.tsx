@@ -89,7 +89,7 @@ export function Footer() {
       <div className="footer-grid typnivo-footer-grid">
         <div className="footer-brand">
           <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
-          <p>Free tools to build typing speed, accuracy and confidence. Practise at your own pace, with no account required.</p>
+          <p>Typing tests, lessons and games to help you practise and track your progress.</p>
         </div>
         {groups.map((group) => (
           <div className="footer-link-group" key={group.title}>
@@ -100,7 +100,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom typnivo-footer-bottom">
         <span>© {new Date().getFullYear()} Typnivo</span>
-        <span>Independent practice tools · Your results stay on this device</span>
+        <span>Free typing practice · Progress saved on this device</span>
         <Link className="footer-action" to="/typing-test">Start practising <span aria-hidden="true">↗</span></Link>
       </div>
     </footer>
@@ -262,13 +262,13 @@ export function RecentSessions() {
   return (
     <section className="recent-sessions section-block" aria-labelledby="recent-sessions-title">
       <div className="section-heading">
-        <div><p className="eyebrow">Your private progress dashboard</p><h2 id="recent-sessions-title">Your records, at a glance.</h2><p className="section-copy">Results stay on this device. Personal bests are kept separately from your recent-session list.</p></div>
+        <div><p className="eyebrow">Your results</p><h2 id="recent-sessions-title">Typing progress</h2><p className="section-copy">Your personal bests and recent sessions, saved on this device.</p></div>
         {sessions.length > 0 ? <button className="button button-secondary" type="button" onClick={clearSessions}>Clear recent list</button> : null}
       </div>
       <div className="record-grid">
         <div className="record-card"><span>HIGHEST SPEED</span><strong>{formatMetric(records.highestWpm)} <small>WPM</small></strong><p>Personal best</p></div>
         <div className="record-card"><span>BEST ACCURACY</span><strong>{formatMetric(records.bestAccuracy)}<small>%</small></strong><p>Personal best</p></div>
-        <div className="record-card"><span>BEST CHARACTER RATE</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
+        <div className="record-card"><span>BEST CPM</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
         <div className="record-card"><span>TESTS COMPLETED</span><strong>{records.totalTests}</strong><p>Saved on this device</p></div>
       </div>
       {sessions.length > 0 ? (
