@@ -8,7 +8,7 @@ export default function ExamScratchpad() {
   const [tool, setTool] = useState<"pen" | "eraser">("pen");
   const [expression, setExpression] = useState("");
   const [result, setResult] = useState<string | null>(null);
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(() => { try { return localStorage.getItem("typnivo-exam-notes-v1") || ""; } catch { return ""; } });
 
   function point(event: PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
@@ -63,11 +63,11 @@ export default function ExamScratchpad() {
           <button type="button" onClick={clearBoard}>Clear paper</button>
         </div>
       </div>
-      <canvas ref={canvasRef} className="scratchpad-canvas" width={1200} height={520}
+      <canvas ref={canvasRef} className="scratchpad-canvas" width={1400} height={760}
         aria-label="Blank scratch paper. Draw with your mouse, stylus or finger."
         onPointerDown={startDrawing} onPointerMove={draw} onPointerUp={stopDrawing}
         onPointerCancel={stopDrawing} onLostPointerCapture={stopDrawing} />
-      <label className="scratchpad-note"><span>Written notes (optional)</span><textarea rows={3} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Type formulas, steps or reminders…" /></label>
+      <label className="scratchpad-note"><span>Written notes · formulas · steps</span><textarea rows={10} value={note} onChange={(event) => { setNote(event.target.value); try { localStorage.setItem("typnivo-exam-notes-v1", event.target.value); } catch { /* Notes remain available while this page is open. */ } }} placeholder="Write formulas, definitions, diagrams in words, worked steps and reminders here…"/></label>
       <div className="scratchpad-calculator">
         <div className="scratchpad-calculator-copy"><span className="eyebrow">QUICK CALCULATOR</span><strong>Need a quick calculation?</strong></div>
         <div className="scratchpad-calculator-controls">
@@ -77,7 +77,7 @@ export default function ExamScratchpad() {
         </div>
         {result !== null ? <p className="scratchpad-result" role="status">Result: <strong>{result}</strong></p> : null}
       </div>
-      <p className="scratchpad-footnote">Your scratch work is temporary and is cleared when you leave or reload this page. It does not affect your answer or score.</p>
+      <p className="scratchpad-footnote">Written notes are saved on this device. Clear the board whenever you want to start a fresh working page. Notes never affect your score.</p>
     </section>
   );
 }
