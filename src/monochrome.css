@@ -86,3 +86,174 @@
 
 /* Media remains legible while removing any non-monochrome artwork. */
 img, video, canvas { filter: grayscale(1); }
+
+/* Typnivo visual refinement — role-based typography and a monochrome practice deck. */
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-editorial: "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+html, body, button, input, select, textarea { font-family: var(--font-body); }
+h1, .home-practice-copy h1, .page-intro h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.075em; }
+h2, h3, h4, h5, h6, .feature-card h3, .practice-hub-card h2, .practice-hub-card h3 { font-family: var(--font-heading); }
+.content-rich, .lesson-content, .help-content, .policy-content, .article-content, .about-content, blockquote { font-family: var(--font-editorial); }
+.eyebrow, .stat-label, .field, .small-note, .portal-meta, .panel-topline, .passage-heading, .typing-input-label, .card-index, .practice-deck-caption, .deck-card-kicker, .home-exam-table th, .test-topline { font-family: var(--font-mono); }
+.typing-input, .target-text, .typing-passage, .passage-text, .code-text, .test-passage, .practice-passage { font-family: var(--font-mono); }
+
+/* Rebuild the deck as a bold editorial card stack, retaining real route links. */
+.practice-deck-wrap { width: min(100%, 510px); justify-self: end; }
+.practice-deck { aspect-ratio: 1.02; perspective: 1200px; }
+.practice-deck-card {
+  border: 1px solid var(--ink);
+  border-radius: 26px;
+  padding: clamp(23px, 3.7vw, 38px);
+  background: var(--ink) !important;
+  color: var(--page) !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.18), 0 4px 12px rgba(0,0,0,.10);
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform .62s cubic-bezier(.2,.8,.2,1), opacity .38s ease, box-shadow .35s ease;
+}
+.practice-deck-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--page) 20%, transparent);
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: -1;
+}
+.practice-deck-card::after {
+  content: "";
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  right: -24%;
+  top: 12%;
+  bottom: auto;
+  border: 1px solid color-mix(in srgb, var(--page) 22%, transparent);
+  border-radius: 50%;
+  opacity: .8;
+  pointer-events: none;
+  z-index: -1;
+}
+.deck-card-kicker {
+  align-items: center;
+  color: color-mix(in srgb, var(--page) 68%, transparent);
+  font-size: 10px;
+  letter-spacing: .13em;
+}
+.deck-card-kicker span:first-child { color: var(--page); font-variant-numeric: tabular-nums; }
+.deck-card-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  width: clamp(104px, 16vw, 164px);
+  aspect-ratio: 1;
+  margin: -2px 2px -6px 0;
+  color: var(--page);
+}
+.deck-card-orbit {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid color-mix(in srgb, var(--page) 56%, transparent);
+  border-radius: 50%;
+}
+.deck-card-orbit::before, .deck-card-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 1px solid color-mix(in srgb, var(--page) 28%, transparent);
+  border-radius: 50%;
+}
+.deck-card-orbit::after { inset: 31%; border-style: dashed; }
+.deck-card-mark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 3.4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+.deck-card-style-0 .deck-card-mark { font-family: var(--font-mono); font-size: clamp(19px, 2.8vw, 28px); letter-spacing: -.1em; }
+.deck-card-style-1 .deck-card-mark { font-family: var(--font-editorial); font-style: italic; font-size: clamp(48px, 6vw, 72px); }
+.deck-card-style-2 .deck-card-mark { font-family: var(--font-display); font-size: clamp(54px, 7vw, 82px); }
+.deck-card-style-3 .deck-card-mark { font-family: var(--font-heading); font-size: clamp(24px, 3.3vw, 34px); letter-spacing: .02em; }
+.deck-card-style-4 .deck-card-mark { font-family: var(--font-editorial); font-size: clamp(62px, 8vw, 90px); font-weight: 400; }
+.deck-card-style-5 .deck-card-mark { font-family: var(--font-mono); font-size: clamp(38px, 5vw, 56px); letter-spacing: -.12em; }
+.deck-card-copy { position: relative; z-index: 1; gap: 12px; max-width: 390px; }
+.deck-card-copy strong {
+  color: var(--page);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.7vw, 58px);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.075em;
+}
+.deck-card-style-1 .deck-card-copy strong, .deck-card-style-4 .deck-card-copy strong { font-family: var(--font-editorial); font-weight: 600; letter-spacing: -.065em; }
+.deck-card-style-2 .deck-card-copy strong, .deck-card-style-5 .deck-card-copy strong { font-family: var(--font-heading); }
+.deck-card-copy > span { max-width: 36ch; color: color-mix(in srgb, var(--page) 76%, transparent); font-family: var(--font-body); font-size: clamp(14px, 1.35vw, 16px); line-height: 1.65; }
+.deck-card-open {
+  position: relative;
+  z-index: 1;
+  padding-top: 17px;
+  border-top: 1px solid color-mix(in srgb, var(--page) 34%, transparent);
+  color: var(--page);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+.deck-card-open > span { color: var(--page); font-size: 23px; transition: transform .25s ease; }
+.practice-deck-card:hover .deck-card-open > span { transform: translate(4px,-4px); }
+.practice-deck-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.practice-deck-card.is-dragging { cursor: grabbing; }
+.practice-deck-caption { margin-top: 20px; color: var(--ink); font-size: 11px; }
+.deck-current-count { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
+.deck-current-count span { color: var(--muted); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+.practice-deck-controls { display: flex; align-items: center; gap: 13px; }
+.deck-nav-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.deck-nav-button:hover { background: var(--ink); color: var(--page); border-color: var(--ink); transform: translateY(-2px); }
+.deck-nav-button:focus-visible, .practice-deck-dots button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.practice-deck-dots { gap: 7px; }
+.practice-deck-dots button { width: 7px; height: 7px; border: 1px solid var(--muted); background: transparent; }
+.practice-deck-dots button.is-active { width: 22px; border-radius: 99px; border-color: var(--ink); background: var(--ink); }
+.practice-deck-hint { margin: 8px 0 0; color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .11em; text-align: right; }
+@media (max-width: 680px) {
+  .practice-deck-wrap { width: min(100%, 430px); justify-self: center; }
+  .practice-deck { aspect-ratio: .91; }
+  .practice-deck-card { padding: 24px; border-radius: 23px; }
+  .deck-card-art { width: 112px; margin-block: -5px; }
+  .deck-card-copy strong { font-size: clamp(36px, 9vw, 46px); }
+  .deck-card-copy > span { font-size: 14px; }
+  .deck-card-kicker { font-size: 9px; }
+  .practice-deck-caption { gap: 8px; }
+  .practice-deck-controls { gap: 9px; }
+  .deck-nav-button { width: 32px; height: 32px; }
+  .practice-deck-hint { font-size: 8px; text-align: center; }
+}
+@media (max-width: 380px) {
+  .practice-deck { aspect-ratio: .84; }
+  .practice-deck-card { padding: 21px; }
+  .deck-card-art { width: 94px; }
+  .deck-card-copy strong { font-size: 35px; }
+  .deck-card-copy > span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-deck-card, .deck-card-open > span, .deck-nav-button { transition: none; }
+  .practice-deck-card:hover .deck-card-open > span, .deck-nav-button:hover { transform: none; }
+}
