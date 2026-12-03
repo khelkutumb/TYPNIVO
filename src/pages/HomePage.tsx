@@ -31,7 +31,9 @@ export default function HomePage() {
         </div>
         <PracticeDeck />
       </section>
-      <FunRunBar />
+      <section className="home-weekly-standings" aria-label="Weekly typing leaderboard">
+        <FunRunBar />
+      </section>
     </div>
   );
 }
