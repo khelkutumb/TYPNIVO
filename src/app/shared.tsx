@@ -70,7 +70,7 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
 export function Footer() {
   const groups = [
     { title: "Explore", links: [
-      ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
+      ["Game Zone", "/games"], ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
       ["Typing speed guide", "/typing-speed-guide"], ["How it works", "/how-it-works"]
     ] },
     { title: "About & support", links: [
@@ -94,7 +94,7 @@ export function Footer() {
         {groups.map((group) => (
           <div className="footer-link-group" key={group.title}>
             <h3>{group.title}</h3>
-            {group.links.map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
+            {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}<span aria-hidden="true">↗</span></Link>)}
           </div>
         ))}
       </div>
