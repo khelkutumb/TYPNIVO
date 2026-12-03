@@ -91,6 +91,7 @@ export function ExamPracticePage() {
   useEffect(() => {
     if (!finished || attemptSavedRef.current || questions.length === 0) return;
     attemptSavedRef.current = true;
+    completeFunTask();
     const attempt: ExamAttempt = {
       date: new Date().toISOString(), className: gradeBandLabel, subject, difficulty, score: Number(rawMarks.toFixed(2)),
       total: maximumMarks, accuracy: scorePercent, seconds: elapsedSeconds
@@ -143,7 +144,6 @@ export function ExamPracticePage() {
     if (finished || !questions.length) return;
     setConfirmSubmit(false);
     setAutoAdvancePaused(false);
-    completeFunTask();
     setFinished(true);
   }
 
