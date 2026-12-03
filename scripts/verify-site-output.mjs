@@ -68,9 +68,15 @@ for (const route of routes) {
   ];
   assert(html.includes("<h1>" + escapeAttribute(route.heading) + "</h1>"), route.path + " is missing its prerendered H1");
   assert(html.includes(escapeAttribute(route.description)), route.path + " is missing its prerendered description text");
+  for (const section of route.seoSections || []) {
+    assert(html.includes("<h2>" + escapeAttribute(section.heading) + "</h2>"), route.path + " is missing SEO section heading: " + section.heading);
+    for (const paragraph of section.paragraphs || []) {
+      assert(html.includes("<p>" + escapeAttribute(paragraph) + "</p>"), route.path + " is missing prerendered SEO content.");
+    }
+  }
   for (const tag of expectedTags) {
     assert(html.includes(tag), route.path + " is missing expected metadata: " + tag);
   }
 }
 
-log("Verified " + routes.length + " prerendered pages, trailing-slash canonical metadata, robots.txt and XML sitemap.");
+log("Verified " + routes.length + " prerendered pages, route-specific SEO content, trailing-slash canonical metadata, robots.txt and XML sitemap.");
