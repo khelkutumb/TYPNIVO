@@ -1,4 +1,4 @@
-export type ExamSubject = "Mathematics" | "Science" | "English" | "Social Studies" | "Computer";
+export type ExamSubject = "Mathematics" | "Science" | "English" | "Social Studies" | "Computer" | "EVS" | "Hindi" | "Physics" | "Chemistry" | "Biology" | "Accountancy" | "Business Studies" | "Economics" | "Political Science" | "History" | "Geography";
 export type ExamSelection = ExamSubject | "Mixed mock";
 export type GradeBand = "6-8" | "9-10" | "11-12";
 export type ExamDifficulty = "easy" | "medium" | "hard";
@@ -15,7 +15,7 @@ export type ExamQuestion = {
   improve: string;
 };
 
-export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer"];
+export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer", "EVS", "Hindi", "Physics", "Chemistry", "Biology", "Accountancy", "Business Studies", "Economics", "Political Science", "History", "Geography"];
 export const gradeBands: { value: GradeBand; label: string }[] = [
   { value: "6-8", label: "Classes 6–8" },
   { value: "9-10", label: "Classes 9–10" },
@@ -287,3 +287,123 @@ export function getQuestionsForExam(
   return seededShuffle(selected, seed + 101);
 }
 
+
+
+const primaryQuestionSets: Record<string, { question: string; options: string[]; answer: number; explanation: string }[]> = {
+  "Mathematics|Numbers and Counting": [
+    { question: "How many tens are there in 34?", options: ["3", "4", "30", "34"], answer: 0, explanation: "34 has 3 tens and 4 ones." },
+    { question: "Which number comes just after 49?", options: ["48", "50", "59", "40"], answer: 1, explanation: "Counting forward from 49 gives 50." },
+    { question: "Which is the greatest number?", options: ["28", "82", "38", "18"], answer: 1, explanation: "82 is greater than 38, 28 and 18." }
+  ],
+  "Mathematics|Addition and Subtraction": [
+    { question: "What is 18 + 7?", options: ["24", "25", "26", "27"], answer: 1, explanation: "18 + 7 = 25." },
+    { question: "What is 32 − 9?", options: ["21", "22", "23", "24"], answer: 2, explanation: "32 − 9 = 23." },
+    { question: "A box has 12 pencils. You add 8 more. How many pencils are there?", options: ["18", "19", "20", "21"], answer: 2, explanation: "12 + 8 = 20 pencils." }
+  ],
+  "Mathematics|Shapes Around Us": [
+    { question: "How many sides does a triangle have?", options: ["2", "3", "4", "5"], answer: 1, explanation: "A triangle has three straight sides." },
+    { question: "Which shape has four equal sides and four right angles?", options: ["Circle", "Triangle", "Square", "Oval"], answer: 2, explanation: "A square has four equal sides and four right angles." },
+    { question: "Which object is shaped most like a sphere?", options: ["Book", "Ball", "Ruler", "Plate"], answer: 1, explanation: "A ball is a familiar example of a sphere." }
+  ],
+  "Mathematics|Patterns": [
+    { question: "What comes next: 2, 4, 6, 8, __?", options: ["9", "10", "11", "12"], answer: 1, explanation: "The pattern adds 2 each time, so the next number is 10." },
+    { question: "Which shape completes this repeating pattern: circle, square, circle, square, __?", options: ["Circle", "Triangle", "Square", "Star"], answer: 0, explanation: "The pattern alternates circle and square." },
+    { question: "What comes next: 5, 10, 15, __?", options: ["16", "18", "20", "25"], answer: 2, explanation: "The pattern adds 5 each time." }
+  ],
+  "Mathematics|Measurement and Time": [
+    { question: "How many minutes are there in one hour?", options: ["30", "45", "60", "100"], answer: 2, explanation: "One hour contains 60 minutes." },
+    { question: "Which unit is best for measuring the length of a pencil?", options: ["Kilometres", "Centimetres", "Litres", "Kilograms"], answer: 1, explanation: "A pencil is a small length, so centimetres are suitable." },
+    { question: "Which is heavier?", options: ["1 kg cotton", "1 kg rice", "Both weigh the same", "Cannot compare"], answer: 2, explanation: "Both have a mass of one kilogram." }
+  ],
+  "English|Naming Words": [
+    { question: "Which word is a naming word (noun)?", options: ["Jump", "Beautiful", "Garden", "Quickly"], answer: 2, explanation: "Garden names a place, so it is a noun." },
+    { question: "Choose the naming word in: The bird sings.", options: ["The", "bird", "sings", "None"], answer: 1, explanation: "Bird names an animal." },
+    { question: "Which is a proper name?", options: ["city", "river", "Aarav", "school"], answer: 2, explanation: "Aarav is a specific person's name." }
+  ],
+  "English|Action Words": [
+    { question: "Which word shows an action?", options: ["Blue", "Run", "Table", "Soft"], answer: 1, explanation: "Run is an action word (verb)." },
+    { question: "Choose the correct verb: The baby ___.", options: ["sleep", "sleeps", "sleeping", "slepted"], answer: 1, explanation: "The singular subject 'baby' takes 'sleeps' in the simple present." },
+    { question: "What is the past tense of 'play'?", options: ["Plays", "Playing", "Played", "Player"], answer: 2, explanation: "The regular past tense is formed by adding -ed: played." }
+  ],
+  "EVS|Plants Around Us": [
+    { question: "Which part of a plant usually absorbs water from soil?", options: ["Flower", "Root", "Fruit", "Leaf"], answer: 1, explanation: "Roots absorb water and minerals from the soil." },
+    { question: "Which part of a plant makes most of its food?", options: ["Leaf", "Root", "Seed", "Flower"], answer: 0, explanation: "Leaves use sunlight, water and carbon dioxide to make food." },
+    { question: "Which of these is a tree?", options: ["Rose", "Mango", "Grass", "Mint"], answer: 1, explanation: "A mango plant grows into a tree." }
+  ],
+  "EVS|Animals Around Us": [
+    { question: "Which animal is a herbivore?", options: ["Tiger", "Cow", "Eagle", "Wolf"], answer: 1, explanation: "A cow mainly eats plants." },
+    { question: "Which animal lives both on land and in water?", options: ["Frog", "Camel", "Horse", "Lion"], answer: 0, explanation: "A frog is an amphibian." },
+    { question: "What do bees collect from flowers?", options: ["Sand", "Nectar", "Stones", "Leaves"], answer: 1, explanation: "Bees collect nectar and pollen from flowers." }
+  ],
+  "EVS|Food and Health": [
+    { question: "Which food group helps build and repair the body?", options: ["Proteins", "Only sweets", "Soft drinks", "Salt"], answer: 0, explanation: "Proteins help the body grow and repair tissues." },
+    { question: "Why should we wash our hands before eating?", options: ["To remove germs", "To make food colder", "To change its colour", "No reason"], answer: 0, explanation: "Handwashing helps remove germs that can cause illness." },
+    { question: "Which is a healthy drinking choice?", options: ["Clean water", "Paint", "Petrol", "Soapy water"], answer: 0, explanation: "Clean, safe water helps keep the body hydrated." }
+  ],
+  "Computer|Parts of a Computer": [
+    { question: "Which device displays pictures and text from a computer?", options: ["Monitor", "Keyboard", "Mouse", "Microphone"], answer: 0, explanation: "A monitor is an output device that displays information." },
+    { question: "Which device is used to type letters?", options: ["Speaker", "Keyboard", "Printer", "Webcam"], answer: 1, explanation: "A keyboard is used to enter text." },
+    { question: "Which device helps move the pointer on screen?", options: ["Mouse", "Monitor", "Printer", "Speaker"], answer: 0, explanation: "A mouse controls the on-screen pointer." }
+  ]
+};
+
+function primaryQuestions(classNumber: number, subject: ExamSubject, chapter: string, seed: number): ExamQuestion[] {
+  const selectedChapter = chapter === "All chapters" ? (Object.keys(primaryQuestionSets).find((key) => key.startsWith(subject + "|"))?.split("|")[1] ?? "Core Concepts") : chapter;
+  const templates = primaryQuestionSets[subject + "|" + selectedChapter] ?? [
+    { question: "Which choice is the safest and most helpful way to learn this topic?", options: ["Ask questions and practise", "Skip every example", "Guess without reading", "Avoid checking work"], answer: 0, explanation: "Careful reading, practice and checking your work help learning." },
+    { question: "What should you do when you are unsure about a new idea?", options: ["Review an example and ask for help", "Stop trying", "Copy without understanding", "Ignore the question"], answer: 0, explanation: "Reviewing worked examples and asking questions builds understanding." },
+    { question: "Which habit helps you improve?", options: ["Regular short practice", "Never revising", "Rushing every answer", "Leaving every question blank"], answer: 0, explanation: "Regular practice and reflection help you improve." }
+  ];
+  const rotation = Math.abs(seed) % templates.length;
+  return [...templates.slice(rotation), ...templates.slice(0, rotation)].map((item, index) => ({
+    id: "primary-" + classNumber + "-" + subject.toLowerCase().replaceAll(" ", "-") + "-" + index + "-" + seed,
+    band: "6-8" as GradeBand, subject, difficulty: "easy" as ExamDifficulty,
+    question: item.question, options: item.options, answer: item.answer, explanation: item.explanation,
+    improve: "Review the selected chapter, then try a fresh set of questions.", chapter: selectedChapter, classNumber
+  }));
+}
+
+const seniorConcepts: Partial<Record<ExamSubject, { question: string; options: string[]; answer: number; explanation: string }[]>> = {
+  Physics: [
+    { question: "What is the SI unit of force?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 1, explanation: "Force is measured in newtons (N)." },
+    { question: "Which law relates force, mass and acceleration?", options: ["Newton's first law", "Newton's second law", "Ohm's law", "Hooke's law"], answer: 1, explanation: "Newton's second law is commonly expressed as F = ma." },
+    { question: "What is the SI unit of electric current?", options: ["Volt", "Ohm", "Ampere", "Coulomb"], answer: 2, explanation: "Electric current is measured in amperes (A)." }
+  ],
+  Chemistry: [
+    { question: "The atomic number of an element equals its number of:", options: ["Neutrons", "Protons", "Shells", "Isotopes"], answer: 1, explanation: "Atomic number is the number of protons in the nucleus." },
+    { question: "A solution with pH 7 at 25°C is:", options: ["Acidic", "Neutral", "Basic", "Always concentrated"], answer: 1, explanation: "At 25°C, pH 7 is neutral for an aqueous solution." },
+    { question: "Which bond involves sharing electron pairs?", options: ["Ionic", "Covalent", "Metallic only", "Hydrogen only"], answer: 1, explanation: "Covalent bonds involve shared electron pairs." }
+  ],
+  Biology: [
+    { question: "Which organelle is the main site of aerobic respiration?", options: ["Ribosome", "Mitochondrion", "Golgi apparatus", "Vacuole"], answer: 1, explanation: "Mitochondria are the main site of aerobic respiration in eukaryotic cells." },
+    { question: "Which molecule carries hereditary information in most organisms?", options: ["DNA", "Starch", "Cellulose", "Glucose"], answer: 0, explanation: "DNA stores hereditary information in most living organisms." },
+    { question: "Which pigment absorbs light for photosynthesis?", options: ["Haemoglobin", "Chlorophyll", "Melanin", "Keratin"], answer: 1, explanation: "Chlorophyll absorbs light energy used in photosynthesis." }
+  ],
+  Accountancy: [
+    { question: "The basic accounting equation is:", options: ["Assets = Liabilities + Capital", "Assets = Revenue − Expense", "Capital = Assets + Liabilities", "Profit = Assets + Drawings"], answer: 0, explanation: "The accounting equation is Assets = Capital + Liabilities." },
+    { question: "A debit entry is recorded on which side of an account?", options: ["Left", "Right", "Top", "Bottom"], answer: 0, explanation: "Debit entries are recorded on the left side." },
+    { question: "Which book records transactions first in chronological order?", options: ["Ledger", "Journal", "Balance sheet", "Trial balance"], answer: 1, explanation: "The journal is the book of original entry." }
+  ],
+  Economics: [
+    { question: "Opportunity cost means:", options: ["The next best alternative forgone", "Total money in a bank", "Only the market price", "A fixed tax"], answer: 0, explanation: "Opportunity cost is the value of the next best alternative given up." },
+    { question: "What does GDP measure?", options: ["Total final goods and services produced within a country", "Only exports", "Only government spending", "Population growth"], answer: 0, explanation: "GDP measures the market value of final goods and services produced within a country during a period." },
+    { question: "A demand curve usually slopes:", options: ["Upward", "Downward", "Vertically always", "Horizontally always"], answer: 1, explanation: "Other things equal, quantity demanded generally falls as price rises." }
+  ],
+  "Business Studies": [
+    { question: "Planning is primarily concerned with:", options: ["Deciding in advance what to do", "Recording only past events", "Hiring only", "Auditing accounts"], answer: 0, explanation: "Planning sets objectives and decides courses of action in advance." },
+    { question: "Which is a function of management?", options: ["Organising", "Photosynthesis", "Respiration", "Evaporation"], answer: 0, explanation: "Organising is one of the core functions of management." },
+    { question: "Marketing focuses on:", options: ["Creating and delivering customer value", "Only storing goods", "Only preparing tax returns", "Only recruiting staff"], answer: 0, explanation: "Marketing identifies and satisfies customer needs by creating and delivering value." }
+  ]
+};
+
+export function getClassQuestions(classNumber: number, subject: ExamSelection, seed = 0, difficulty: ExamDifficultySelection = "All levels", chapter = "All chapters"): ExamQuestion[] {
+  if (subject === "Mixed mock") return getQuestionsForExam(classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12", subject, seed, difficulty);
+  if (classNumber <= 5) return primaryQuestions(classNumber, subject, chapter, seed);
+  if (classNumber >= 11 && seniorConcepts[subject]) {
+    const rows = seniorConcepts[subject]!;
+    return rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: "11-12", subject, difficulty: "medium", question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
+  }
+  const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
+  const pool = getQuestionsForExam(band, subject, seed, difficulty);
+  return pool.map((question) => ({ ...question, chapter: question.chapter ?? chapter, classNumber }));
+}
