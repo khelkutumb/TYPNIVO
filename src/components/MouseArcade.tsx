@@ -105,7 +105,7 @@ export default function MouseArcade() {
   return (
     <section className="mouse-arcade mouse-game-card">
       <div className="mouse-arcade-head">
-        <div><span className="eyebrow">POINTER ARCADE · LEVELS 01–10</span>
+        <div><span className="eyebrow">POINTER ARCADE · LEVELS 01 TO 10</span>
           <h2>Mouse control: arcade mode</h2>
           <p>Train speed, precision and decision-making. Works with a mouse, trackpad or touchscreen.</p>
         </div>
