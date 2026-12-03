@@ -5,7 +5,7 @@ export function InfoPage({ route }: { route: RouteInfo }) {
     <>
       <PageIntro eyebrow="Our purpose" title={route.heading} description={route.subheading} />
       <section className="content-section content-rich">
-        <h2>Typing practice should be useful, not complicated</h2>
+        <h2>Typing practice, all in one place</h2>
         <p>Typnivo is a free practice workspace for people who want to become more comfortable and capable with computers. It brings typing tests, untimed exercises, lessons, language input routes, typing games, mouse-control practice and class-wise question practice into one place. You can begin with a single exercise and use the rest of the site when your learning goal changes.</p>
         <h2>Made for learners with different goals</h2>
         <p>Some visitors want to measure their English typing speed. Others need Unicode Hindi or another language input workflow, want to improve accuracy, are learning basic computer skills, or are preparing for a recruitment typing assessment. Students can use the exam-practice area to answer questions, review explanations and identify topics that need revision.</p>
@@ -13,16 +13,16 @@ export function InfoPage({ route }: { route: RouteInfo }) {
         <p>The core tools do not require an account. During ordinary typing practice, the text and live calculations are handled in your browser. Session summaries, exam attempts and preferences are saved locally on your device so you can review them later. This release does not include a cloud account or synchronised profile, so export your progress before clearing browser data or moving to another device.</p>
         <h2>Clear measurements and honest boundaries</h2>
         <p>Typnivo displays speed, characters per minute and accuracy as practice measurements. Those numbers are useful for comparing your own sessions, but they are not certified examination scores. CPCT-oriented, SSC-oriented and other exam-preparation pages are independent learning tools; they are not official examination software and do not guarantee a result.</p>
-        <h2>Designed to stay approachable</h2>
+        <h2>Built for everyday use</h2>
         <p>We aim for readable pages, responsive layouts, visible keyboard focus, reduced-motion support and clear explanations. We would rather explain what a tool measures than imply that it can replace an official notification, a teacher or a recognised assessment.</p>
-        <h2>Help shape what comes next</h2>
+        <h2>Get in touch</h2>
         <p>Use the feedback and problem-report pages to describe an improvement or explain what went wrong. Helpful reports include the page address, the steps you took, what you expected and what happened instead. Please do not include passwords or sensitive personal information.</p>
       </section>
     </>
   );
   if (route.kind === "how-it-works") return (
     <>
-      <PageIntro eyebrow="A repeatable learning loop" title={route.heading} description={route.subheading} />
+      <PageIntro eyebrow="Using Typnivo" title={route.heading} description={route.subheading} />
       <section className="content-section content-rich">
         <h2>1. Start with a clear goal</h2>
         <p>Decide what you want from the session before opening a tool. A typing test gives you a baseline. Untimed practice helps when you are learning a new letter pattern or keyboard layout. Lessons provide a sequence of small exercises. Games make short repetitions more engaging, while exam practice helps you check subject knowledge.</p>
@@ -122,7 +122,7 @@ export function InfoPage({ route }: { route: RouteInfo }) {
   );
   if (route.kind === "contact") return (
     <>
-      <PageIntro eyebrow="We welcome useful feedback" title={route.heading} description={route.subheading} />
+      <PageIntro eyebrow="Contact" title={route.heading} description={route.subheading} />
       <section className="contact-card"><div><h2>Talk to the Typnivo team</h2><p>For support, questions, corrections or suggestions, send us an email. Include the page address and a short description so we can understand what you need.</p><a className="button button-primary" href="mailto:khelkutumb@gmail.com?subject=Typnivo%20support">Email khelkutumb@gmail.com ↗</a><p><a className="text-link" href="https://github.com/khelkutumb/TYPNIVO/issues/new" target="_blank" rel="noreferrer">Report a technical issue on GitHub →</a></p></div><div className="contact-note"><span className="eyebrow">Helpful details</span><p>If something is not working, tell us which page you were using, what you expected, and what happened instead. Please do not email passwords or sensitive information.</p></div></section>
     </>
   );
