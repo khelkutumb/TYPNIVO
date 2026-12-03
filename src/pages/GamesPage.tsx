@@ -2,6 +2,7 @@ import { useEffect, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { HISTORY_KEY, PageIntro, type SavedMistake } from "../app/shared";
 import TypingGameModes from "../components/TypingGameModes";
+import TypingGameZone from "../components/TypingGameZone";
 import { completeFunTask, getFunFontClass, getFunWord, useFunRun } from "../lib/fun-run";
 
 type MistakeItem=SavedMistake & { route:string; count:number };
@@ -72,5 +73,5 @@ function ErrorDrillGame() {
 }
 
 export default function GamesPage(){
-  return <><PageIntro eyebrow="Play with a purpose" title="Typing games" description="Short challenges that improve real typing skills. No leaderboard, accounts or artificial scores."/><div className="games-layout"><FallingWordsGame/><ErrorDrillGame/></div><TypingGameModes/></>;
+  return <><PageIntro eyebrow="Play with a purpose" title="Typing games" description="Short challenges that improve real typing skills. No leaderboard, accounts or artificial scores."/><div className="games-layout"><FallingWordsGame/><ErrorDrillGame/></div><TypingGameModes/><TypingGameZone/></>;
 }
