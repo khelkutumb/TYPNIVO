@@ -61,14 +61,21 @@ const sentencesByLevel = {
     "No thoughts, just snacks and good Wi-Fi.",
     "The group chat said five minutes. It has been three hours.",
     "That was not a bug; it was a surprise feature.",
-    "Punch the monkey has a better social life than me."
+    "Punch the monkey has a better social life than me.",
+    "John Travolta wore a beret and the internet made it a whole fashion season.",
+    "The Great Meme Reset made 2016 nostalgia the main character again.",
+    "Butter squishies: somehow the internet found a way to make butter collectible.",
+    "Kinda chic: when the most ordinary thing suddenly becomes an aesthetic."
   ],
   intermediate: [
     "GTA VI launched in 2026, and Vice City instantly became everyone's new virtual neighbourhood.",
     "One Piece Film God Valley is scheduled for summer 2027 in Japan; the fandom is already analysing every frame.",
     "The plan was simple: one quick scroll, one tiny task, and absolutely no accidental side quests.",
     "This is my canon event; please do not interrupt the character development.",
-    "The final boss was not the game. It was the password reset screen."
+    "The final boss was not the game. It was the password reset screen.",
+    "The 2026 World Cup summer made even ranch dressing a travel souvenir.",
+    "The cat dad era arrived, and the cats clearly approved.",
+    "John Travolta brought the beret energy; the timeline did the rest."
   ],
   advanced: [
     "Supercalifragilisticexpialidocious is today's warm-up; tomorrow we negotiate with pneumonoultramicroscopicsilicovolcanoconiosis.",
