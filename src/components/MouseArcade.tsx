@@ -34,6 +34,17 @@ export default function MouseArcade() {
   const cleared = completed && score >= targetCount;
 
   useEffect(() => {
+    if (!cleared) return;
+    completeFunTask();
+    const next = window.setTimeout(() => {
+      const nextLevel = level < 10 ? level + 1 : 1;
+      setLevel(nextLevel);
+      start(nextLevel);
+    }, 900);
+    return () => window.clearTimeout(next);
+  }, [cleared, level]);
+
+  useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => setSeconds((value) => Math.max(0, value - 1)), 1000);
     return () => window.clearInterval(timer);
