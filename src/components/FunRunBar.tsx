@@ -66,25 +66,17 @@ export default function FunRunBar() {
     <>
       <aside className="fun-run-bar weekly-typist-bar" aria-label="Best typist of the week leaderboard">
         <div className="weekly-typist-header">
-          <div className="weekly-typist-copy">
-            <span className="fun-run-kicker">THIS WEEK ON TYPNIVO</span>
-            <strong>Best Typist of the Week</strong>
-            <small>Weekly rankings · Minimum 95% accuracy on a 30-second test</small>
-          </div>
-          <span className="weekly-typist-reset">RESETS EVERY MONDAY</span>
+          <strong>Best Typist of the Week</strong>
+          <span className="weekly-typist-week">WEEKLY LEADERBOARD</span>
         </div>
         <div className="weekly-typist-board" aria-live="polite">
           {board.entries.length ? board.entries.slice(0, 5).map((entry, index) => (
             <div className={index === 0 ? "weekly-typist-row is-leader" : "weekly-typist-row"} key={entry.date + entry.name}>
               <span className="weekly-typist-rank">#{index + 1}</span>
-              <span className="weekly-typist-person">
-                <strong>{entry.name}</strong>
-                <small>{entry.tagline || (index === 0 ? "Weekly pace-setter" : "Weekly competitor")}</small>
-              </span>
+              <span className="weekly-typist-person"><strong>{entry.name}</strong></span>
               <span className="weekly-typist-score"><strong>{entry.wpm.toFixed(1)}</strong><small>WPM</small></span>
-              <span className="weekly-typist-accuracy">{entry.accuracy.toFixed(1)}% accuracy</span>
             </div>
-          )) : <div className="weekly-typist-empty">No scores yet. Complete a 30-second typing test with at least 95% accuracy to claim the top spot.</div>}
+          )) : <div className="weekly-typist-empty">No scores yet. Set a 30-second personal best with at least 95% accuracy to take the top spot.</div>}
         </div>
       </aside>
       {savedMessage ? <p className="weekly-typist-saved" role="status">{savedMessage}</p> : null}
