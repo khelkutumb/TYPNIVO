@@ -8,36 +8,69 @@ const base = siteConfig.origin;
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
-function escapeAttribute(value) {
-  return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+function escapeHtml(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
 function setTag(html, expression, replacement) {
   return expression.test(html) ? html.replace(expression, replacement) : html.replace("</head>", replacement + "\n  </head>");
 }
 
+function buildStructuredData(route, url) {
+  const page = {
+    "@type": "WebPage",
+    "@id": url + "#webpage",
+    name: route.title,
+    description: route.description,
+    url,
+    isPartOf: { "@id": base + "/#website" },
+    breadcrumb: { "@id": url + "#breadcrumb" }
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": url + "#breadcrumb",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: base + "/" },
+      ...(route.path === "/" ? [] : [{ "@type": "ListItem", position: 2, name: route.heading, item: url }])
+    ]
+  };
+  if (route.path === "/") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Organization", "@id": base + "/#organization", name: "Typnivo", url: base + "/" },
+        { "@type": "WebSite", "@id": base + "/#website", name: "Typnivo", url: base + "/", publisher: { "@id": base + "/#organization" }, inLanguage: "en-IN" },
+        { ...page, isPartOf: { "@id": base + "/#website" } }
+      ]
+    };
+  }
+  return { "@context": "https://schema.org", "@graph": [page, breadcrumb] };
+}
+
+function buildFallback(route) {
+  const links = routeData
+    .filter((item) => item.path !== route.path && item.indexable !== false && ["/", "/typing-test", "/typing-test/english", "/typing-test/hindi", "/typing-practice", "/lessons", "/games", "/exam-practice", "/tools/speed-calculator", "/keyboard-guide", "/typing-speed-guide", "/about", "/help"].includes(item.path))
+    .slice(0, 9);
+  return '<main class="page-shell seo-prerender-fallback"><header class="page-intro"><h1>' + escapeHtml(route.heading) + '</h1><p class="page-lede">' + escapeHtml(route.subheading) + '</p></header><section class="content-section"><p>' + escapeHtml(route.description) + '</p><nav aria-label="Explore Typnivo"><h2>Explore Typnivo</h2><ul>' + links.map((item) => '<li><a href="' + escapeHtml(item.path) + '">' + escapeHtml(item.heading) + '</a></li>').join("") + '</ul></nav></section></main>';
+}
+
 for (const route of routeData) {
   const url = base + route.path;
   let html = source;
-  html = setTag(html, /<title>[\s\S]*?<\/title>/u, "<title>" + escapeAttribute(route.title) + "</title>");
-  html = setTag(html, /<meta name="description" content="[^"]*" \/>/u, '<meta name="description" content="' + escapeAttribute(route.description) + '" />');
-  html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/u, '<link rel="canonical" href="' + escapeAttribute(url) + '" />');
-  html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/u, '<meta property="og:title" content="' + escapeAttribute(route.title) + '" />');
-  html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/u, '<meta property="og:description" content="' + escapeAttribute(route.description) + '" />');
-  html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/u, '<meta name="twitter:title" content="' + escapeAttribute(route.title) + '" />');
-  html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/u, '<meta name="twitter:description" content="' + escapeAttribute(route.description) + '" />');
-  html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/u, '<meta property="og:url" content="' + escapeAttribute(url) + '" />');
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": route.path === "/" ? "WebSite" : "WebPage",
-    "name": route.heading,
-    "description": route.description,
-    "url": url,
-    "isPartOf": { "@type": "WebSite", "name": "Typnivo", "url": base + "/" }
-  };
-  html = html.replace("</head>", '<script type="application/ld+json">' + JSON.stringify(schema) + "</script>\n  </head>");
+  html = setTag(html, /<title>[\s\S]*?<\/title>/u, "<title>" + escapeHtml(route.title) + "</title>");
+  html = setTag(html, /<meta name="description" content="[^"]*" \/>/u, '<meta name="description" content="' + escapeHtml(route.description) + '" />');
+  html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/u, '<link rel="canonical" href="' + escapeHtml(url) + '" />');
+  html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/u, '<meta property="og:title" content="' + escapeHtml(route.title) + '" />');
+  html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/u, '<meta property="og:description" content="' + escapeHtml(route.description) + '" />');
+  html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/u, '<meta name="twitter:title" content="' + escapeHtml(route.title) + '" />');
+  html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/u, '<meta name="twitter:description" content="' + escapeHtml(route.description) + '" />');
+  html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/u, '<meta property="og:url" content="' + escapeHtml(url) + '" />');
+  html = setTag(html, /<meta name="robots" content="[^"]*" \/>/u, '<meta name="robots" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
+  html = setTag(html, /<meta name="googlebot" content="[^"]*" \/>/u, '<meta name="googlebot" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
+  html = html.replace('id="root"></div>', 'id="root">' + buildFallback(route) + '</div>');
+  html = html.replace("</head>", '<script type="application/ld+json">' + JSON.stringify(buildStructuredData(route, url)) + "</script>\n  </head>");
   const output = route.path === "/" ? "dist/index.html" : join("dist", route.path.slice(1), "index.html");
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html, "utf8");
 }
-log("Prerendered " + routeData.length + " route-specific HTML documents.");
+log("Prerendered " + routeData.length + " route-specific HTML documents with crawlable page content and structured data.");
