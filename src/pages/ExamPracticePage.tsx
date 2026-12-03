@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { examSubjects, getClassQuestions, type ExamDifficultySelection, type ExamQuestion, type ExamSelection, type GradeBand, type ExamSubject } from "../lib/exam";
-import { getChaptersForClass, getExamBand, getSubjectsForClass, type SchoolSubject } from "../lib/exam-curriculum";
+import { getClassQuestions, type ExamDifficultySelection, type ExamQuestion, type ExamSelection, type GradeBand, type ExamSubject } from "../lib/exam";
+import { getChaptersForClass, getExamBand, getSubjectsForClass } from "../lib/exam-curriculum";
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
-import ExamQuestionSolver from "../components/ExamQuestionSolver";
 import { calculateExamScore } from "../lib/exam-scoring";
 import { completeFunTask } from "../lib/fun-run";
 import ExamScratchpad from "../components/ExamScratchpad";
@@ -39,7 +38,6 @@ export function ExamPracticePage() {
   const [tabWarnings, setTabWarnings] = useState(0);
   const [history, setHistory] = useState<ExamAttempt[]>([]);
   const [best, setBest] = useState(0);
-  const [showInstructions, setShowInstructions] = useState(true);
   const attemptSavedRef = useRef(false);
   const band: GradeBand = getExamBand(classNumber);
   const gradeBandLabel = "Class " + classNumber;
@@ -76,7 +74,7 @@ export function ExamPracticePage() {
 
   useEffect(() => {
     if (requestedCount <= available.length) return;
-    const closestSupportedSize = QUESTION_OPTIONS.filter((count) => count <= available.length).at(-1) ?? available.length;
+    const closestSupportedSize = QUESTION_OPTIONS.filter((count) => count <= available.length).at(-1) ?? QUESTION_OPTIONS[0];
     setRequestedCount(closestSupportedSize);
   }, [available.length, requestedCount]);
 
@@ -198,25 +196,8 @@ export function ExamPracticePage() {
             <span className="eyebrow">TYP NIVO · EXAM SIMULATOR</span>
             <h2>Prepare like it’s the real paper.</h2>
             <p>Choose your class, subject and chapter, then build a focused paper or add your own questions. Your working space stays beside the exam so formulas and steps are easy to see.</p>
-            <div className="exam-facts">
-              <span>✓ Countdown timer with automatic submission</span>
-              <span>✓ Question palette and mark-for-review</span>
-              <span>✓ Optional negative marking</span>
-              <span>✓ Results and attempt history saved on this device</span>
-            </div>
-            <div className="exam-source-note"><strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
-            <div className="exam-resource-library" aria-label="Official textbook and examination resources">
-              <a className="exam-resource-card" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer"><strong>NCERT textbooks ↗</strong><span>Open the official textbook catalogue and choose your class and subject.</span></a>
-              <a className="exam-resource-card" href="https://www.ncert.nic.in/exemplar-problems.php" target="_blank" rel="noreferrer"><strong>NCERT Exemplar ↗</strong><span>Find chapter-wise practice problems and model questions.</span></a>
-              <a className="exam-resource-card" href="https://epathshala.nic.in/" target="_blank" rel="noreferrer"><strong>ePathshala ↗</strong><span>Read official school textbooks and learning resources.</span></a>
-              {band === "9-10" ? <>
-                <a className="exam-resource-card" href="https://cbseacademic.nic.in/sqp_classx_2026-27.html" target="_blank" rel="noreferrer"><strong>CBSE Class X sample papers ↗</strong><span>2026–27 official sample question papers and marking schemes.</span></a>
-                <a className="exam-resource-card" href="https://cbseacademic.nic.in/revision10.html" target="_blank" rel="noreferrer"><strong>CBSE Class X question bank ↗</strong><span>Teacher-curated practice questions and solutions.</span></a>
-              </> : null}
-              {band === "11-12" ? <a className="exam-resource-card" href="https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html" target="_blank" rel="noreferrer"><strong>CBSE Class XII sample papers ↗</strong><span>2026–27 official sample question papers and marking schemes.</span></a> : null}
-            </div>
-          </div>
-          <div className="exam-setup-form">
+<strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
+
             <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
             
             <label className="field"><span>Class</span><select value={classNumber} onChange={(event) => { const next = Number(event.target.value); setClassNumber(next); setSubject(getSubjectsForClass(next)[0] as ExamSelection); setChapter("All chapters"); }}><option value={1}>Class 1</option>{Array.from({length:11},(_,index)=><option key={index+2} value={index+2}>Class {index+2}</option>)}</select></label>
@@ -237,8 +218,6 @@ export function ExamPracticePage() {
               <button className="button button-secondary" type="button" onClick={addCustomQuestion} disabled={!customQuestionText.trim()||customOptions.some(value=>!value.trim())}>Save custom question</button>
               <small>{customQuestions.filter(item=>item.classNumber===classNumber&&item.subject===subject).length} custom questions saved for this class and subject.</small>
             </section>
-            <button className="button button-primary exam-start-button" type="button" onClick={() => setShowInstructions((value) => !value)}>{showInstructions ? "Hide instructions" : "Read instructions"}</button>
-            {showInstructions ? <div className="exam-instructions"><strong>Before you begin</strong><ol><li>The timer starts when you press Start exam.</li><li>Your selected answer is saved automatically as you move between questions.</li><li>Use Mark for review to flag a question and return to it later.</li><li>Submitting early is allowed. The paper auto-submits when time reaches zero.</li><li>Leaving this tab is counted as a focus warning; it does not automatically fail your attempt.</li></ol></div> : null}
             <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
           </div>
         </section>
@@ -294,9 +273,7 @@ export function ExamPracticePage() {
         </section>
       ) : null}
 
-      <ExamQuestionSolver />
-      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Recent attempts are stored privately in this browser. No account is required.</p></div>{history.length ? <div className="exam-history-list">{history.slice(0, 5).map((item, index) => <div key={item.date + index}><strong>{item.className.startsWith("Classes ") ? item.className : "Class " + item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {item.difficulty ?? "All levels"} · {formatClock(item.seconds)}</span></div>)}</div> : <p className="small-note">Your completed papers will appear here.</p>}</section>
-      <div className="notice-box"><strong>About the question bank</strong><p>These are original practice questions written around school-level learning outcomes; they are not copied from an official board paper and are not endorsed by NCERT or CBSE. Use the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook portal</a> and <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a> to check your current chapter content. The question bank contains 12 original questions per subject and class band. All-level mixed papers can use 40 questions; difficulty presets build shorter, targeted sets; available paper size is shown before you start.</p></div>
+      <section className="exam-history-panel"><div><span className="eyebrow">YOUR SAVED PROGRESS</span><h3>Best score: {best}%</h3><p>Recent attempts are stored privately in this browser. No account is required.</p></div>{history.length ? <div className="exam-history-list">{history.slice(0, 5).map((item, index) => <div key={item.date + index}><strong>{item.className.startsWith("Class ") || item.className.startsWith("Classes ") ? item.className : "Class " + item.className} · {item.subject}</strong><span>{item.score}/{item.total} marks · {item.accuracy}% · {item.difficulty ?? "All levels"} · {formatClock(item.seconds)}</span></div>)}</div> : <p className="small-note">Your completed papers will appear here.</p>}</section>
     </div>
   );
 }
