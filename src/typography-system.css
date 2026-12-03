@@ -1,10 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 /* Site-wide typography system: expressive headings, highly readable UI/body copy. */
 :root {
   --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
-  --font-ui: "DM Sans", "Segoe UI", sans-serif;
-  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-ui: "Manrope", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --type-body: clamp(15.5px, .28vw + 14.5px, 17px);
   --type-small: 13px;
@@ -208,7 +208,7 @@ input, select, textarea { font-size: 15px; }
 :root {
   --font-display: "Space Grotesk", sans-serif;
   --font-heading: "Outfit", "Space Grotesk", sans-serif;
-  --font-body: "DM Sans", sans-serif;
+  --font-body: "Manrope", sans-serif;
   --font-editorial: "Lora", Georgia, serif;
   --font-mono: "IBM Plex Mono", monospace;
   --font-typing: "IBM Plex Mono", monospace;
