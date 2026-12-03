@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { examSubjects, gradeBands, getQuestionsForExam, type ExamDifficultySelection, type ExamQuestion, type ExamSelection, type GradeBand } from "../lib/exam";
+import { examSubjects, getClassQuestions, type ExamDifficultySelection, type ExamQuestion, type ExamSelection, type GradeBand, type ExamSubject } from "../lib/exam";
+import { getChaptersForClass, getExamBand, getSubjectsForClass, type SchoolSubject } from "../lib/exam-curriculum";
 import { formatClock } from "../lib/typing";
 import { EXAM_HISTORY_KEY } from "../app/shared";
 import ExamQuestionSolver from "../components/ExamQuestionSolver";
@@ -14,8 +15,13 @@ const DURATION_OPTIONS = [15, 20, 30, 45, 60, 90, 120, 180];
 const QUESTION_OPTIONS = [4, 6, 8, 10, 20, 30, 40];
 
 export function ExamPracticePage() {
-  const [band, setBand] = useState<GradeBand>("6-8");
-  const [subject, setSubject] = useState<ExamSelection>("Mixed mock");
+  const [classNumber, setClassNumber] = useState(6);
+  const [subject, setSubject] = useState<ExamSelection>("Mathematics");
+  const [chapter, setChapter] = useState("All chapters");
+  const [customQuestions, setCustomQuestions] = useState<ExamQuestion[]>([]);
+  const [customQuestionText, setCustomQuestionText] = useState("");
+  const [customOptions, setCustomOptions] = useState(["","","",""]);
+  const [customAnswer, setCustomAnswer] = useState(0);
   const [difficulty, setDifficulty] = useState<ExamDifficultySelection>("All levels");
   const [durationMinutes, setDurationMinutes] = useState(30);
   const [requestedCount, setRequestedCount] = useState(20);
@@ -35,8 +41,15 @@ export function ExamPracticePage() {
   const [best, setBest] = useState(0);
   const [showInstructions, setShowInstructions] = useState(true);
   const attemptSavedRef = useRef(false);
-  const gradeBandLabel = gradeBands.find((item) => item.value === band)?.label ?? "Classes 6–8";
-  const available = useMemo(() => getQuestionsForExam(band, subject, seed, difficulty), [band, subject, seed, difficulty]);
+  const band: GradeBand = getExamBand(classNumber);
+  const gradeBandLabel = "Class " + classNumber;
+  const subjectOptions = getSubjectsForClass(classNumber);
+  const chapterOptions = getChaptersForClass(classNumber, subject);
+  const available = useMemo(() => {
+    const bank = getClassQuestions(classNumber, subject, seed, difficulty, chapter);
+    const extras = customQuestions.filter((item) => item.classNumber === classNumber && item.subject === subject && (chapter === "All chapters" || item.chapter === chapter));
+    return [...bank, ...extras];
+  }, [classNumber, subject, seed, difficulty, chapter, customQuestions]);
   const paperCount = Math.min(requestedCount, available.length);
   const {
     correctCount,
@@ -54,6 +67,8 @@ export function ExamPracticePage() {
   useEffect(() => {
     try {
       const parsed: ExamAttempt[] = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]");
+      const savedCustom: ExamQuestion[] = JSON.parse(localStorage.getItem("typnivo-custom-exam-questions-v1") || "[]");
+      setCustomQuestions(Array.isArray(savedCustom) ? savedCustom : []);
       setHistory(parsed.slice(0, 5));
       setBest(parsed.reduce((highest, attempt) => Math.max(highest, attempt.accuracy), 0));
     } catch { setHistory([]); }
@@ -113,7 +128,9 @@ export function ExamPracticePage() {
   }, [finished, autoAdvancePaused, seed, questions.length]);
 
   function startExam(nextSeed = seed) {
-    const pool = getQuestionsForExam(band, subject, nextSeed, difficulty);
+    const bank = getClassQuestions(classNumber, subject, nextSeed, difficulty, chapter);
+    const extras = customQuestions.filter((item) => item.classNumber === classNumber && item.subject === subject && (chapter === "All chapters" || item.chapter === chapter));
+    const pool = [...bank, ...extras];
     const selected = pool.slice(0, Math.min(requestedCount, pool.length));
     if (!selected.length) return;
     attemptSavedRef.current = false;
@@ -128,6 +145,19 @@ export function ExamPracticePage() {
     setFinished(false);
     setConfirmSubmit(false);
     setTabWarnings(0);
+  }
+
+  function addCustomQuestion() {
+    const clean = customQuestionText.trim();
+    const options = customOptions.map((value) => value.trim());
+    if (!clean || options.some((value) => !value)) return;
+    const item: ExamQuestion = { id: "custom-" + Date.now(), band, classNumber, subject: subject as ExamSubject, chapter, difficulty: "hard", question: clean, options, answer: customAnswer, explanation: "This is your own custom question. Review your working and compare it with your selected answer.", improve: "Check the textbook section for " + chapter + " and explain why the correct option is right." };
+    const next = [item, ...customQuestions].slice(0, 200);
+    setCustomQuestions(next);
+    try { localStorage.setItem("typnivo-custom-exam-questions-v1", JSON.stringify(next)); } catch { /* Keep this question in the current session. */ }
+    setCustomQuestionText("");
+    setCustomOptions(["","","",""]);
+    setCustomAnswer(0);
   }
 
   function goTo(index: number) {
@@ -167,7 +197,7 @@ export function ExamPracticePage() {
           <div className="exam-setup-copy">
             <span className="eyebrow">TYP NIVO · EXAM SIMULATOR</span>
             <h2>Prepare like it’s the real paper.</h2>
-            <p>Set up a timed paper, answer at your own pace, review flagged questions and submit when you’re ready. Your result includes marks, timing and a question-by-question review.</p>
+            <p>Choose your class, subject and chapter, then build a focused paper or add your own questions. Your working space stays beside the exam so formulas and steps are easy to see.</p>
             <div className="exam-facts">
               <span>✓ Countdown timer with automatic submission</span>
               <span>✓ Question palette and mark-for-review</span>
@@ -189,15 +219,24 @@ export function ExamPracticePage() {
           <div className="exam-setup-form">
             <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
             
-            <label className="field"><span>Grade band</span><select value={band} onChange={(event) => setBand(event.target.value as GradeBand)}>{gradeBands.map((item) => <option value={item.value} key={item.value}>{item.label}</option>)}</select></label>
-            <label className="field"><span>Subject / paper</span><select value={subject} onChange={(event) => setSubject(event.target.value as ExamSelection)}>{examSubjects.map((item) => <option key={item} value={item}>{item === "Mixed mock" ? "Full mixed mock paper" : item}</option>)}</select></label>
+            <label className="field"><span>Class</span><select value={classNumber} onChange={(event) => { const next = Number(event.target.value); setClassNumber(next); setSubject(getSubjectsForClass(next)[0] as ExamSelection); setChapter("All chapters"); }}><option value={1}>Class 1</option>{Array.from({length:11},(_,index)=><option key={index+2} value={index+2}>Class {index+2}</option>)}</select></label>
+            <label className="field"><span>Subject</span><select value={subject} onChange={(event) => { setSubject(event.target.value as ExamSelection); setChapter("All chapters"); }}>{subjectOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+            <label className="field"><span>Chapter</span><select value={chapter} onChange={(event) => setChapter(event.target.value)}><option value="All chapters">All chapters / full subject</option>{chapterOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
             <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as ExamDifficultySelection)}><option>All levels</option><option>Foundation</option><option>Balanced</option><option>Challenge</option></select></label>
             <div className="exam-config-grid">
               <label className="field"><span>Time allowed</span><select value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))}>{DURATION_OPTIONS.map((minutes) => <option value={minutes} key={minutes}>{minutes < 60 ? minutes + " minutes" : minutes % 60 === 0 ? (minutes / 60) + (minutes === 60 ? " hour" : " hours") : Math.floor(minutes / 60) + " hour " + (minutes % 60) + " minutes"}</option>)}</select></label>
               <label className="field"><span>Question target</span><select value={requestedCount} onChange={(event) => setRequestedCount(Number(event.target.value))}>{QUESTION_OPTIONS.map((count) => <option value={count} key={count}>{count} questions</option>)}</select></label>
             </div>
             <label className="exam-toggle-row"><span><strong>Negative marking</strong><small>Deduct 0.25 marks for each incorrect answer</small></span><input type="checkbox" checked={negativeMarking} onChange={(event) => setNegativeMarking(event.target.checked)} /></label>
-            <div className="exam-paper-info"><span>QUESTION LEVEL</span><strong>{gradeBands.find((item) => item.value === band)?.label} · {difficulty}</strong><small>{available.length} questions are available for this setting. This paper will contain {paperCount}.</small></div>
+            <div className="exam-paper-info"><span>YOUR PAPER</span><strong>Class {classNumber} · {subject} · {difficulty}</strong><small>{chapter} · {available.length} questions available. This paper will contain {paperCount}.</small></div>
+            <section className="exam-custom-builder">
+              <div><span className="eyebrow">MAKE YOUR OWN</span><strong>Add a custom question</strong><p>Write a question from your notes or textbook. It will be saved on this device under the selected class, subject and chapter.</p></div>
+              <label className="field"><span>Question</span><textarea rows={3} value={customQuestionText} onChange={(event) => setCustomQuestionText(event.target.value)} placeholder="Write your question…"/></label>
+              <div className="exam-custom-options">{customOptions.map((option,index)=><label className="field" key={index}><span>Option {String.fromCharCode(65+index)}</span><input value={option} onChange={(event)=>setCustomOptions(current=>current.map((value,i)=>i===index?event.target.value:value))} placeholder={"Enter option "+String.fromCharCode(65+index)}/></label>)}</div>
+              <label className="field"><span>Correct answer</span><select value={customAnswer} onChange={(event)=>setCustomAnswer(Number(event.target.value))}>{customOptions.map((_,index)=><option value={index} key={index}>Option {String.fromCharCode(65+index)}</option>)}</select></label>
+              <button className="button button-secondary" type="button" onClick={addCustomQuestion} disabled={!customQuestionText.trim()||customOptions.some(value=>!value.trim())}>Save custom question</button>
+              <small>{customQuestions.filter(item=>item.classNumber===classNumber&&item.subject===subject).length} custom questions saved for this class and subject.</small>
+            </section>
             <button className="button button-primary exam-start-button" type="button" onClick={() => setShowInstructions((value) => !value)}>{showInstructions ? "Hide instructions" : "Read instructions"}</button>
             {showInstructions ? <div className="exam-instructions"><strong>Before you begin</strong><ol><li>The timer starts when you press Start exam.</li><li>Your selected answer is saved automatically as you move between questions.</li><li>Use Mark for review to flag a question and return to it later.</li><li>Submitting early is allowed. The paper auto-submits when time reaches zero.</li><li>Leaving this tab is counted as a focus warning; it does not automatically fail your attempt.</li></ol></div> : null}
             <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
@@ -246,7 +285,7 @@ export function ExamPracticePage() {
 
       {finished ? (
         <section className="exam-results" aria-live="polite">
-          <div className="exam-result-heading"><div><span className="eyebrow">PAPER SUBMITTED</span><h2>Examination report</h2><p>{gradeBandLabel} · {subject} · {difficulty} · {new Date().toLocaleDateString()}</p></div><div className="exam-score-circle"><strong>{rawMarks.toFixed(2)}</strong><span>out of {maximumMarks}</span></div></div>
+          <div className="exam-result-heading"><div><span className="eyebrow">PAPER SUBMITTED</span><h2>Examination report</h2><p>{gradeBandLabel} · {subject} · {chapter} · {difficulty} · {new Date().toLocaleDateString()}</p></div><div className="exam-score-circle"><strong>{rawMarks.toFixed(2)}</strong><span>out of {maximumMarks}</span></div></div>
           <div className="exam-result-stats"><div><span>FINAL SCORE</span><strong>{scorePercent}%</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>INCORRECT</span><strong>{wrongCount}</strong></div><div><span>UNANSWERED</span><strong>{unansweredCount}</strong></div><div><span>TIME USED</span><strong>{formatClock(elapsedSeconds)}</strong></div><div><span>FOCUS WARNINGS</span><strong>{tabWarnings}</strong></div></div>
           <div className="exam-feedback"><strong>{scorePercent >= 90 ? "Excellent performance." : scorePercent >= 70 ? "A strong attempt. Keep refining." : scorePercent >= 45 ? "A useful baseline. Review the weak areas." : "Keep learning and try another paper."}</strong><p>Marked questions: {marked.length} · Marking scheme: +1 correct{negativeMarking ? ", −0.25 incorrect" : ", 0 incorrect"} · Best score on this device: {Math.max(best, scorePercent)}%</p></div>
           <div className="exam-review"><h3>Detailed answer review</h3>{questions.map((question, index) => { const chosen = answers[question.id]; const correct = chosen === question.answer; return <article className={"exam-review-item " + (correct ? "is-correct" : "is-wrong")} key={question.id}><div className="review-title"><span>Q{index + 1}</span><strong>{question.question}</strong><b>{chosen === undefined ? "Not answered" : correct ? "Correct" : "Incorrect"}{marked.includes(question.id) ? " · Review" : ""}</b></div><p><strong>Your answer:</strong> {chosen === undefined ? "No answer" : question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p><p className="exam-review-reference">Study reference: <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue</a> · <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a>. Check the matching class and subject chapter.</p>{!correct ? <div className="improve-tip"><strong>Revision focus:</strong> {question.improve}</div> : null}</article>; })}</div>
