@@ -956,29 +956,30 @@
     "path": "/typing-practice",
     "kind": "practice",
     "language": "en",
-    "title": "Free Untimed Typing Practice | Typnivo",
-    "description": "Practise typing at your own pace with language choices, difficulty levels, categories and custom text. No countdown or account required.",
+    "title": "Free Typing Practice Online | Paragraphs & Words | Typnivo",
+    "description": "Practise typing paragraphs, sentences, common words, numbers or custom text at your own pace. Choose a language and difficulty with Typnivo.",
     "heading": "Typing practice",
     "subheading": "Practise with your choice of language, difficulty and text.",
     "seoSections": [
       {
-        "heading": "Practise typing without a countdown",
+        "heading": "Free paragraph typing practice",
         "paragraphs": [
-          "Untimed typing practice lets you work through text at your own pace without a running clock. Choose a language, difficulty and category, or use custom text when you want to practise material that is relevant to your work or study.",
-          "This is useful when learning a new keyboard layout, building familiarity with punctuation or correcting repeated mistakes. Take time to compare your text with the passage and focus on accurate entry before trying to type faster."
+          "Choose the paragraph text type to practise longer passages at your own pace. Select a language and difficulty, read the passage carefully and type it into the practice area. The page highlights correct and incorrect characters and shows your character accuracy as you work.",
+          "Paragraph practice helps you get used to real sentences, spaces and punctuation instead of repeating isolated words. Start with a beginner passage and move to longer or more difficult text when your accuracy is steady."
         ]
       },
       {
-        "heading": "Choose focused text and difficulty",
+        "heading": "Practise sentences, words, numbers and punctuation",
         "paragraphs": [
-          "Use easier words and short sentences when learning, then move to longer passages, numbers or punctuation as your control improves. Custom text can help you practise names, terminology or other material you type regularly.",
-          "For Indian-language typing, configure the matching keyboard or input method on your device and check that Unicode characters appear correctly."
+          "The practice tool also includes sentence, common-word, number and punctuation exercises, plus a custom-text option for material you want to practise yourself. Use a focused text type when you want to work on a particular weakness, such as numbers or punctuation.",
+          "You can change the language and difficulty without a countdown. This makes untimed practice useful when learning a new keyboard or language input method."
         ]
       },
       {
-        "heading": "Move to a timed test when ready",
+        "heading": "Use untimed practice before a speed test",
         "paragraphs": [
-          "After a focused untimed session, take a timed test with a similar language and difficulty. Compare speed and accuracy to see whether the practice is helping."
+          "Untimed practice is designed for careful repetition and accuracy, not for measuring a timed WPM score. When you are ready to check typing speed, open the online typing test and compare WPM, CPM and accuracy under similar conditions.",
+          "If you are practising Hindi or another Unicode language, confirm that your device's input method produces the expected characters before starting a long passage."
         ]
       }
     ]
