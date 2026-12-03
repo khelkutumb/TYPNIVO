@@ -25,6 +25,7 @@ function RoutePage({ route }: { route: RouteInfo }) {
   const location=useLocation();
   useEffect(()=>{updateSeo(route,location.pathname.replace(/\/+$/u,"")||"/");window.scrollTo({top:0,behavior:"instant"});},[route,location.pathname]);
   if(route.kind==="home")return <main><HomePage/></main>;
+  if(route.kind==="game-detail")return <GameDetailPage/>;
   if(route.kind==="typing")return <main className="page-shell"><TypingPage route={route}/></main>;
   if(route.kind==="practice")return <main className="page-shell"><PracticePage/></main>;
 
