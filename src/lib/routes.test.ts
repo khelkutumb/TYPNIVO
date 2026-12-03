@@ -18,9 +18,13 @@ const originalPaths = [
 describe("site route registry", () => {
   it("preserves all original routes and adds complete site pages", () => {
     const paths = new Set(routes.map((route) => route.path));
-    expect(paths.size).toBe(46);
+    expect(paths.size).toBe(52);
     expect(paths.has("/sitemap")).toBe(false);
     expect(paths.has("/typing-practice-plan")).toBe(true);
+    for (const game of ["word-racer", "meteor-defense", "memory-grid", "word-maze", "typing-duel", "typing-lab"]) {
+      expect(paths.has("/games/" + game)).toBe(true);
+    }
+    expect(routes.find((route) => route.path === "/my-progress")?.indexable).toBe(false);
     for (const path of originalPaths) expect(paths.has(path), path).toBe(true);
   });
 
