@@ -22,10 +22,10 @@ export function SpeedCalculator() {
       </div>
       <div className="calculator-results">
         <p className="eyebrow">Your calculated speed</p>
-        <div className="calculator-main"><strong>{time > 0 ? formatMetric(wpm) : "—"}</strong><span>WPM</span></div>
+        <div className="calculator-main"><strong>{time > 0 ? formatMetric(wpm) : "Not set"}</strong><span>WPM</span></div>
         <div className="result-detail-grid">
-          <div><span>Characters per minute</span><strong>{time > 0 ? Math.round(cpm) : "—"}</strong></div>
-          <div><span>Accuracy</span><strong>{characterCount > 0 ? formatMetric(accuracy) + "%" : "—"}</strong></div>
+          <div><span>Characters per minute</span><strong>{time > 0 ? Math.round(cpm) : "Not set"}</strong></div>
+          <div><span>Accuracy</span><strong>{characterCount > 0 ? formatMetric(accuracy) + "%" : "Not set"}</strong></div>
           <div><span>Correct characters</span><strong>{correct}</strong></div>
           <div><span>Estimated errors</span><strong>{errorCount}</strong></div>
         </div>
