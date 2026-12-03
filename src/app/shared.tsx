@@ -39,10 +39,14 @@ export function setMeta(selector: string, attribute: string, value: string, crea
 
 export function updateSeo(route: RouteInfo, pathname: string): void {
   document.title = route.title;
+  document.documentElement.lang = route.language ?? "en";
   setMeta('meta[name="description"]', "name", route.description);
   setMeta('meta[property="og:title"]', "property", route.title);
   setMeta('meta[property="og:description"]', "property", route.description);
   setMeta('meta[property="og:url"]', "property", SITE_ORIGIN + (pathname === "/" ? "/" : pathname));
+  const locale = ({ en: "en_IN", hi: "hi_IN", kn: "kn_IN", ta: "ta_IN", te: "te_IN", ml: "ml_IN", bn: "bn_IN", mr: "mr_IN", gu: "gu_IN", pa: "pa_IN", or: "or_IN", ja: "ja_JP", ko: "ko_KR", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR" } as Record<string, string>)[route.language ?? "en"] ?? "en_IN";
+  setMeta('meta[property="og:locale"]', "property", locale);
+
   setMeta('meta[name="twitter:title"]', "name", route.title);
   setMeta('meta[name="twitter:description"]', "name", route.description);
   const robots = route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large";
@@ -63,6 +67,7 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
     "@id": url + "#webpage",
     name: route.title,
     description: route.description,
+    inLanguage: route.language ?? "en",
     url,
     isPartOf: { "@id": SITE_ORIGIN + "/#website" },
     ...(pathname === "/" ? {} : { breadcrumb: { "@id": url + "#breadcrumb" } })
