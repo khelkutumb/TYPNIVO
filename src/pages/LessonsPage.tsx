@@ -15,9 +15,9 @@ export function LessonsPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Guided practice" title="Typing practice lessons" description="Build good habits in small steps. Choose a level, practise a focused skill and use a timed test to review your progress." />
+      <PageIntro eyebrow="Guided learning" title="Typing lessons" description="Start with the basics, then work through focused lessons at your own pace." />
       <section className="lessons-progress-card" aria-label="Your lesson progress">
-        <div className="lessons-progress-copy"><span className="eyebrow">YOUR LEARNING PATH</span><h2>{lessonProgress.completed} of {lessonProgress.total} lessons completed</h2><p>Finish the full passage with at least 85% accuracy to record a lesson as complete.</p></div>
+        <div className="lessons-progress-copy"><span className="eyebrow">LESSON PROGRESS</span><h2>{lessonProgress.completed} of {lessonProgress.total} lessons completed</h2><p>Complete each passage with at least 85% accuracy to mark the lesson complete.</p></div>
         <div className="lessons-progress-meter"><strong>{lessonProgress.percent}%</strong><div className="progress-track" role="progressbar" aria-label="Lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={lessonProgress.percent}><span style={{ width: lessonProgress.percent + "%" }} /></div><span>{lessonProgress.remaining} remaining</span></div>
       </section>
       <div className="lesson-groups">
@@ -34,7 +34,7 @@ export function LessonsPage() {
       </div>
       <section className="finger-placement-lesson" aria-labelledby="finger-placement-title">
         <div>
-          <p className="eyebrow">FOUNDATION LESSON</p>
+          <p className="eyebrow">KEYBOARD BASICS</p>
           <h2 id="finger-placement-title">Finger placement and the home row</h2>
           <p>Rest your left fingers on A, S, D, F and your right fingers on J, K, L and ;. Keep both thumbs relaxed near the space bar. Reach for nearby keys with the assigned finger, then return to the home row.</p>
         </div>
@@ -48,7 +48,7 @@ export function LessonsPage() {
         <div className="finger-home-row"><strong>Home-row reminder</strong><span>Left: A · S · D · F</span><span>Right: J · K · L · ;</span><span>Return to these keys after each reach.</span></div>
         <Link className="button button-primary" to="/typing-practice?kind=words">Practise home-row rhythm →</Link>
       </section>
-      <div className="notice-box"><strong>Tip</strong><p>Practise slowly enough to stay accurate. Increase speed after your accuracy becomes consistent across different passages.</p></div>
+      <div className="notice-box"><strong>Practice tip</strong><p>Focus on accuracy first. Increase your speed as your typing becomes more consistent.</p></div>
     </>
   );
 }
