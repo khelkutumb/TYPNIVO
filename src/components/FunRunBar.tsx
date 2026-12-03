@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-type WeeklyEntry = { name: string; wpm: number; accuracy: number; date: string };
+type WeeklyEntry = { name: string; tagline?: string; wpm: number; accuracy: number; date: string };
 type WeeklyBoard = { week: string; entries: WeeklyEntry[] };
 const BOARD_KEY = "typnivo-weekly-typist-v1";
 const EVENT_NAME = "typnivo:weekly-record";
@@ -54,7 +54,7 @@ export default function FunRunBar() {
     event.preventDefault();
     if (!pending || !name.trim()) return;
     const current = readBoard();
-    const entry: WeeklyEntry = { name: name.trim().slice(0, 24), wpm: pending.wpm, accuracy: pending.accuracy, date: new Date().toISOString() };
+    const entry: WeeklyEntry = { name: name.trim().slice(0, 24), tagline: tagline.trim().slice(0, 32), wpm: pending.wpm, accuracy: pending.accuracy, date: new Date().toISOString() };
     const next = { week: current.week, entries: [...current.entries, entry].sort((a, b) => b.wpm - a.wpm || b.accuracy - a.accuracy).slice(0, 5) };
     try { localStorage.setItem(BOARD_KEY, JSON.stringify(next)); } catch { /* Keep the board visible for this session. */ }
     setBoard(next);
@@ -73,7 +73,7 @@ export default function FunRunBar() {
         </div>
         <div className="weekly-typist-board" aria-live="polite">
           {board.entries.length ? board.entries.slice(0, 3).map((entry, index) => (
-            <span key={entry.date + entry.name}><b>#{index + 1}</b> {entry.name} <strong>{entry.wpm.toFixed(1)}</strong></span>
+            <span key={entry.date + entry.name}><b>#{index + 1}</b> {entry.name}{entry.tagline ? <small> · {entry.tagline}</small> : null} <strong>{entry.wpm.toFixed(1)}</strong></span>
           )) : <span className="weekly-typist-empty">No scores yet · 95% accuracy required</span>}
         </div>
         <span className="weekly-typist-reset">WEEKLY · RESETS MONDAY</span>
