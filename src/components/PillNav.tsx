@@ -108,7 +108,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
     <header className="site-header pill-site-header">
       <div className="nav-shell pill-nav-shell">
         <Link to="/" className="brand pill-brand" aria-label="Typnivo home" onClick={closeMenu}>
-          <span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
+          <img className="brand-mark" src="/typnivo-logo.png" alt="" width="36" height="36" /><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
         </Link>
         <div className="pill-nav-actions">
           <button className="theme-toggle pill-theme-toggle" type="button" onClick={onThemeToggle}
