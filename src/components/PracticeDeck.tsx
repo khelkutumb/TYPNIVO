@@ -2,12 +2,12 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent, type Transitio
 import { Link } from "react-router-dom";
 
 const cards = [
-  { number: "01", mark: "WPM", type: "TIMED PRACTICE", title: "Typing test", detail: "Measure your speed, accuracy and rhythm. Set a goal, start the clock and see your progress.", href: "/typing-test", action: "Start a test" },
-  { number: "02", mark: "Aa", type: "NO TIMER", title: "Typing practice", detail: "Build consistency with focused passages and exercises, at a pace that feels right.", href: "/typing-practice", action: "Open practice" },
-  { number: "03", mark: "⌨", type: "LEARN THE KEYS", title: "Lessons", detail: "Learn finger placement, master the keyboard and develop confident muscle memory.", href: "/lessons", action: "Explore lessons" },
-  { number: "04", mark: "PLAY", type: "PLAY TO IMPROVE", title: "Typing games", detail: "Turn focused practice into a challenge with games, levels and changing difficulty.", href: "/games", action: "Play games" },
-  { number: "05", mark: "◎", type: "POINTER CONTROL", title: "Mouse practice", detail: "Improve click accuracy, tracing and pointer control through hands-on drills.", href: "/mouse-practice", action: "Try mouse drills" },
-  { number: "06", mark: "EX", type: "SCHOOL PRACTICE", title: "Exam preparation", detail: "Prepare with timed mock tests or solve questions one at a time with explanations.", href: "/exam-practice", action: "Open exam prep" }
+  { number: "01", mark: "WPM", type: "TIMED", title: "Typing test", detail: "Check your speed and accuracy with a timed passage.", href: "/typing-test", action: "Take a test" },
+  { number: "02", mark: "Aa", type: "UNTIMED", title: "Typing practice", detail: "Work on words, sentences or your own text without a countdown.", href: "/typing-practice", action: "Start practising" },
+  { number: "03", mark: "⌨", type: "STEP BY STEP", title: "Lessons", detail: "Learn key positions and build touch-typing skills one lesson at a time.", href: "/lessons", action: "View lessons" },
+  { number: "04", mark: "PLAY", type: "GAMES", title: "Typing games", detail: "Practise timing, accuracy and recall through short challenges.", href: "/games", action: "Browse games" },
+  { number: "05", mark: "◎", type: "MOUSE SKILLS", title: "Mouse practice", detail: "Improve pointer control with clicking and tracing exercises.", href: "/mouse-practice", action: "Try exercises" },
+  { number: "06", mark: "EX", type: "SCHOOL", title: "Exam practice", detail: "Choose a class and subject, then practise with questions and explanations.", href: "/exam-practice", action: "Start exam practice" }
 ];
 
 type DragStart = { x: number; pointerId: number } | null;
@@ -161,7 +161,7 @@ export default function PracticeDeck() {
           <button type="button" className="deck-nav-button" aria-label="Next practice card" onClick={() => selectCard((active + 1) % cards.length)}>→</button>
         </div>
       </div>
-      <p className="practice-deck-hint">DRAG A CARD TO EXPLORE · OR USE THE ARROWS</p>
+      <p className="practice-deck-hint">Swipe to browse, or use the arrows</p>
     </div>
   );
 }
