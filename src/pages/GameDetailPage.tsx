@@ -9,7 +9,7 @@ const games: GameInfo[] = [
   { id:"word-racer", title:"Word Racer", genre:"ARCADE RACING", description:"Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.", controls:"Type LEFT, STAY or RIGHT, then press Enter." },
   { id:"meteor-defense", title:"Meteor Defense", genre:"WORD SHOOTER", description:"Incoming meteors carry words. Type a meteor's word to destroy it before it reaches your base.", controls:"Type the target word and press Enter to fire." },
   { id:"memory-grid", title:"Memory Grid", genre:"MEMORY + SEQUENCE", description:"Watch the grid light up, remember the sequence, then reproduce it under pressure as the pattern grows.", controls:"Memorise the numbered tiles, then type the sequence." },
-  { id:"word-maze", title:"Word Maze", genre:"PUZZLE + NAVIGATION", description:"Guide your explorer through a shifting maze by typing directional commands. Plan the route and avoid blocked cells.", controls:"Type UP, DOWN, LEFT or RIGHT, then press Enter." },
+  { id:"word-maze", title:"Word Maze", genre:"PUZZLE + NAVIGATION", description:"Guide your explorer through a blocked grid by typing directional commands. Plan the route and avoid blocked cells.", controls:"Type UP, DOWN, LEFT or RIGHT, then press Enter." },
   { id:"typing-duel", title:"Typing Duel", genre:"RACE + REFLEX", description:"Race an adaptive rival through three rounds of live typing. Accuracy keeps your engine running; mistakes slow you down.", controls:"Type the passage as quickly and accurately as you can." },
   { id:"typing-lab", title:"Typing Lab", genre:"SKILL ARCADE", description:"A separate home for classic typing challenges, level campaigns and focused keyboard drills.", controls:"Choose a drill and follow its on-screen instructions." }
 ];
@@ -67,7 +67,7 @@ function MemoryGrid(){
 
 function WordMaze(){
   const [position,setPosition]=useState({x:0,y:0}),[step,setStep]=useState(0),[moves,setMoves]=useState(""),[message,setMessage]=useState("Find the exit. The maze is a 5 × 5 grid with blocked cells."),[playing,setPlaying]=useState(false),[level,setLevel]=useState(1);
-  const walls=useMemo(()=>new Set(["1,0","1,1","3,1","3,2","0,3","2,3","4,3"]),[]);
+  const walls=useMemo(()=>new Set(["1,0","1,1","3,1","3,2","0,3","2,3"]),[]);
   const goal={x:4,y:4};
   function start(){setPosition({x:0,y:0});setStep(0);setMoves("");setPlaying(true);setMessage("Route active. Type a direction to move one tile.");}
   function move(e:FormEvent){e.preventDefault();if(!playing)return;const d=moves.trim().toUpperCase();const delta=d==="UP"?[0,-1]:d==="DOWN"?[0,1]:d==="LEFT"?[-1,0]:d==="RIGHT"?[1,0]:null;if(!delta){setMessage("Enter UP, DOWN, LEFT or RIGHT.");return;}const nx=position.x+delta[0],ny=position.y+delta[1];if(nx<0||ny<0||nx>4||ny>4||walls.has(nx+","+ny)){setMessage("Blocked! Choose another route.");}else{setPosition({x:nx,y:ny});setStep(v=>v+1);if(nx===goal.x&&ny===goal.y){setPlaying(false);setLevel(v=>v+1);setMessage("Maze solved in "+(step+1)+" moves! New level unlocked.");}else setMessage("Moved "+d+". Keep finding the route.");}setMoves("");}
