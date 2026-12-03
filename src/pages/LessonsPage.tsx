@@ -36,7 +36,7 @@ export function LessonsPage() {
         <div>
           <p className="eyebrow">FOUNDATION LESSON</p>
           <h2 id="finger-placement-title">Finger placement and the home row</h2>
-          <p>Rest your left fingers on A–S–D–F and your right fingers on J–K–L–;. Keep both thumbs relaxed near the space bar. Reach for nearby keys with the assigned finger, then return to the home row.</p>
+          <p>Rest your left fingers on A, S, D, F and your right fingers on J, K, L and ;. Keep both thumbs relaxed near the space bar. Reach for nearby keys with the assigned finger, then return to the home row.</p>
         </div>
         <div className="keyboard-guide" role="img" aria-label="Touch-typing finger map: left pinky Q A Z, left ring W S X, left middle E D C, left index R F V and T G B; right index Y H N and U J M, right middle I K comma, right ring O L period, right pinky P semicolon slash.">
           <div className="keyboard-row">{["Q","W","E","R","T","Y","U","I","O","P"].map((key,index)=><kbd className={"key-finger finger-"+["left-pinky","left-ring","left-middle","left-index","left-index","right-index","right-index","right-middle","right-ring","right-pinky"][index]} key={key}>{key}</kbd>)}</div>
