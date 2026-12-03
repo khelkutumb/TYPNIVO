@@ -397,5 +397,53 @@
     "description": "Follow a practical typing routine with a 15-minute session plan, beginner-to-advanced guidance and advice for reviewing WPM and accuracy.",
     "heading": "A practical typing practice plan",
     "subheading": "A simple routine to build accuracy first, then speed."
+  },
+  {
+    "path": "/games/word-racer",
+    "kind": "game-detail",
+    "title": "Word Racer | Typing Game | Typnivo",
+    "description": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.",
+    "heading": "Word Racer",
+    "subheading": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course."
+  },
+  {
+    "path": "/games/meteor-defense",
+    "kind": "game-detail",
+    "title": "Meteor Defense | Typing Game | Typnivo",
+    "description": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game.",
+    "heading": "Meteor Defense",
+    "subheading": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game."
+  },
+  {
+    "path": "/games/memory-grid",
+    "kind": "game-detail",
+    "title": "Memory Grid | Typing Game | Typnivo",
+    "description": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge.",
+    "heading": "Memory Grid",
+    "subheading": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge."
+  },
+  {
+    "path": "/games/word-maze",
+    "kind": "game-detail",
+    "title": "Word Maze | Typing Game | Typnivo",
+    "description": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle.",
+    "heading": "Word Maze",
+    "subheading": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle."
+  },
+  {
+    "path": "/games/typing-duel",
+    "kind": "game-detail",
+    "title": "Typing Duel | Typing Game | Typnivo",
+    "description": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate.",
+    "heading": "Typing Duel",
+    "subheading": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate."
+  },
+  {
+    "path": "/games/typing-lab",
+    "kind": "game-detail",
+    "title": "Typing Lab | Typing Game | Typnivo",
+    "description": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade.",
+    "heading": "Typing Lab",
+    "subheading": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade."
   }
 ]
