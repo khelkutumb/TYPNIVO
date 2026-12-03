@@ -101,7 +101,7 @@ export function Footer() {
       <div className="footer-bottom typnivo-footer-bottom">
         <span>© {new Date().getFullYear()} Typnivo</span>
         <span>Independent practice tools · Your results stay on this device</span>
-        <Link to="/typing-test">Start practising <span aria-hidden="true">↗</span></Link>
+        <Link className="footer-action" to="/typing-test">Start practising <span aria-hidden="true">↗</span></Link>
       </div>
     </footer>
   );
