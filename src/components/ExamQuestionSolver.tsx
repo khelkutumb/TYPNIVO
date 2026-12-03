@@ -75,7 +75,7 @@ export default function ExamQuestionSolver() {
           ))}
         </div>
         {checked ? <div className={"solver-explanation " + (choice === question.answer ? "is-correct" : "is-wrong")} role="status">
-          <strong>{choice === question.answer ? "Correct — nicely solved." : "Not quite. Learn from this one."}</strong>
+          <strong>{choice === question.answer ? "Correct. Nicely solved." : "Not quite. Learn from this one."}</strong>
           <p>{question.explanation}</p><p><b>Revision tip:</b> {question.improve}</p>
         </div> : null}
         <div className="exam-question-actions">
