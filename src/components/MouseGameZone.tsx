@@ -40,7 +40,6 @@ export default function MouseGameZone(){
  const mode=modes.find(item=>item.id===selected)??modes[0];
  const needed=8+Math.floor(level*.8);
  const targetSize=Math.max(9,42-level*.62);
- const timeLimit=Math.max(12,38-Math.floor(level*.48));
  const difficultyLabel=level<10?"Warm-up":level<20?"Focused":level<30?"Advanced":level<40?"Expert":"Nightmare";
  useEffect(()=>{const saved=read();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));},[selected]);
  useEffect(()=>{const refresh=()=>{const saved=read();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typnivo:fun-run-change",refresh);return()=>window.removeEventListener("typnivo:fun-run-change",refresh);},[selected]);
@@ -48,7 +47,7 @@ export default function MouseGameZone(){
  useEffect(()=>{if(!playing||mode.kind!=="reaction")return;setReactionReady(false);const timer=window.setTimeout(()=>setReactionReady(true),Math.max(180,1100-level*17));return()=>window.clearTimeout(timer);},[playing,score,mode.kind,level]);
  useEffect(()=>{if(!playing||mode.kind!=="tracking")return;const mover=window.setInterval(()=>setTargetPoint(randomPoint()),Math.max(320,1500-level*22));return()=>window.clearInterval(mover);},[playing,mode.kind,level]);
  useEffect(()=>{if(!playing||mode.kind!=="memory"&&mode.kind!=="sequence")return;setShowSequence(true);const timer=window.setTimeout(()=>setShowSequence(false),Math.max(550,1900-level*24));return()=>window.clearTimeout(timer);},[playing,score,mode.kind,level]);
- useEffect(()=>{if(!cleared)return;const timer=window.setTimeout(()=>{if(level>=50){setFeedback("All 50 levels conquered. Mouse mastery unlocked.");setCleared(false);return;}const nextLevel=level+1;const next={...progress,[selected]:nextLevel};setProgress(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setLevel(nextLevel);start(nextLevel);},1100);return()=>window.clearTimeout(timer);},[cleared]);
+ useEffect(()=>{if(!cleared)return;const timer=window.setTimeout(()=>{if(level>=50){setFeedback("All 50 levels conquered. Mouse mastery unlocked.");setCleared(false);return;}const nextLevel=level+1;const next={...progress,[selected]:nextLevel};setProgress(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{/* Browser storage may be unavailable. */}setLevel(nextLevel);start(nextLevel);},1100);return()=>window.clearTimeout(timer);},[cleared]);
  function makeSequence(nextLevel:number){const count=Math.min(12,2+Math.floor(nextLevel/5));const cells:number[]=[];while(cells.length<count){const next=randomCell();if(!cells.includes(next))cells.push(next);}return cells;}
  function start(nextLevel=level){setScore(0);setLives(nextLevel>=40?1:nextLevel>=20?2:3);setSeconds(Math.max(12,38-Math.floor(nextLevel*.48)));setTargetCell(randomCell());setTargetPoint(randomPoint());setDecoys(Array.from({length:Math.min(7,3+Math.floor(nextLevel/8))},()=>randomCell()));setSequence(makeSequence(nextLevel));setSequenceIndex(0);setShowSequence(true);setReactionReady(false);setDragging(false);setFeedback("");setCleared(false);setPlaying(true);}
  function miss(message="Miss. Try to be more precise."){if(!playing)return;const left=lives-1;setLives(left);setFeedback(message);if(left<=0){setPlaying(false);setFeedback("Run failed. Retry the same level.");}}
@@ -75,7 +74,7 @@ export default function MouseGameZone(){
     <div className="mouse-zone-board-foot"><span>{mode.kind==="sequence"||mode.kind==="memory"?"Sequence "+(sequenceIndex+1)+" of "+sequence.length:mode.kind==="reaction"?(reactionReady?"NOW!":"Wait for the signal"):"Stay accurate. Every miss matters."}</span><span>{seconds}s</span></div>
    </div>
    {mode.kind==="drag"?<p className="mouse-zone-hint">On a touchscreen, tap the token and then tap the drop zone.</p>:null}
-   <div className="mouse-zone-actions"><button className="button button-secondary" type="button" onClick={()=>{setPlaying(false);setLevel(1);const next={...progress,[selected]:1};setProgress(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setFeedback("This game's campaign reset to Level 1.");}}>Reset this game</button><button className="button button-primary" type="button" onClick={()=>start()}>{cleared?"Loading next level…":feedback.includes("failed")||feedback.includes("expired")?"Retry level "+level:"Start level "+level}</button></div>
+   <div className="mouse-zone-actions"><button className="button button-secondary" type="button" onClick={()=>{setPlaying(false);setLevel(1);const next={...progress,[selected]:1};setProgress(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{/* Browser storage may be unavailable. */}setFeedback("This game's campaign reset to Level 1.");}}>Reset this game</button><button className="button button-primary" type="button" onClick={()=>start()}>{cleared?"Loading next level…":feedback.includes("failed")||feedback.includes("expired")?"Retry level "+level:"Start level "+level}</button></div>
    <p className="mouse-zone-footnote">Level 40–50: one life, tiny targets, longer sequences and short timers. Progress is saved separately for each game.</p>
   </div>
  </section>;
