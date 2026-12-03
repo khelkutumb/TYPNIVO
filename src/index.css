@@ -1078,3 +1078,14 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 }
 .typnivo-footer .footer-link-group .footer-action span,
 .typnivo-footer-bottom .footer-action span { display: none; }
+
+
+/* Keep the footer logo compact and consistent in dark mode. */
+:root.dark .typnivo-footer .brand-mark {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  flex: 0 0 32px;
+  object-fit: contain;
+}
