@@ -164,37 +164,37 @@
 /* The writing area is a full-width workspace below the question/sidebar grid. */
 .exam-practice .exam-live-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); }
 .exam-practice .exam-live-main, .exam-practice .exam-question-sidebar { min-width: 0; }
-.exam-practice > .exam-scratchpad {
+.exam-live-panel > .exam-scratchpad {
   width: 100%;
   max-width: none;
   margin: 22px 0 0;
   padding: clamp(18px, 2.6vw, 30px);
 }
-.exam-practice > .exam-scratchpad .scratchpad-heading {
+.exam-live-panel > .exam-scratchpad .scratchpad-heading {
   flex-direction: row;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
 }
-.exam-practice > .exam-scratchpad .scratchpad-canvas { height: clamp(220px, 30vh, 340px); }
-.exam-practice > .exam-scratchpad .scratchpad-note textarea {
+.exam-live-panel > .exam-scratchpad .scratchpad-canvas { height: clamp(220px, 30vh, 340px); }
+.exam-live-panel > .exam-scratchpad .scratchpad-note textarea {
   min-height: clamp(300px, 38vh, 440px);
   font-size: 17px;
   line-height: 1.8;
 }
-.exam-practice > .exam-scratchpad .scratchpad-calculator-controls {
+.exam-live-panel > .exam-scratchpad .scratchpad-calculator-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
 }
-.exam-practice > .exam-scratchpad .scratchpad-calculator-controls input { width: 100%; }
+.exam-live-panel > .exam-scratchpad .scratchpad-calculator-controls input { width: 100%; }
 @media (max-width: 820px) {
   .exam-practice .exam-live-layout { grid-template-columns: minmax(0, 1fr); }
-  .exam-practice > .exam-scratchpad .scratchpad-heading { flex-direction: column; }
-  .exam-practice > .exam-scratchpad .scratchpad-calculator-controls { grid-template-columns: 1fr; }
+  .exam-live-panel > .exam-scratchpad .scratchpad-heading { flex-direction: column; }
+  .exam-live-panel > .exam-scratchpad .scratchpad-calculator-controls { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  .exam-practice > .exam-scratchpad { padding: 14px; }
-  .exam-practice > .exam-scratchpad .scratchpad-canvas { height: 210px; }
-  .exam-practice > .exam-scratchpad .scratchpad-note textarea { min-height: 320px; }
+  .exam-live-panel > .exam-scratchpad { padding: 14px; }
+  .exam-live-panel > .exam-scratchpad .scratchpad-canvas { height: 210px; }
+  .exam-live-panel > .exam-scratchpad .scratchpad-note textarea { min-height: 320px; }
 }
