@@ -1021,3 +1021,60 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 .home-weekly-standings{display:block;position:static;clear:both;width:100%;margin:0;padding:24px 0 8px}
 .home-weekly-standings .weekly-typist-bar{position:static;inset:auto;transform:none}
 .home-weekly-standings .weekly-typist-saved{position:static}
+
+
+/* Stable typing feedback: neutral yellow cursor, green matches, red mistakes. */
+.target-text .target-current,
+.target-text .target-current:focus {
+  color: #facc15 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+  text-decoration-color: #facc15;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  animation: none !important;
+}
+.target-text .target-correct {
+  color: #16a34a !important;
+  background: transparent !important;
+  animation: none !important;
+}
+.target-text .target-incorrect {
+  color: #dc2626 !important;
+  background: transparent !important;
+  text-decoration: underline;
+  text-decoration-color: #dc2626;
+  animation: none !important;
+}
+:root.dark .target-text .target-current { color: #facc15 !important; }
+:root.dark .target-text .target-correct { color: #4ade80 !important; }
+:root.dark .target-text .target-incorrect { color: #f87171 !important; }
+
+/* Footer navigation is plain, underlined text — no button chrome or arrow glyphs. */
+.typnivo-footer .footer-link-group .footer-action,
+.typnivo-footer-bottom .footer-action {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb,var(--muted) 65%,transparent);
+  text-underline-offset: 4px;
+  transition: color .15s ease,text-decoration-color .15s ease;
+}
+.typnivo-footer .footer-link-group .footer-action:hover,
+.typnivo-footer-bottom .footer-action:hover {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  transform: none;
+  text-decoration-color: currentColor;
+}
+.typnivo-footer .footer-link-group .footer-action span,
+.typnivo-footer-bottom .footer-action span { display: none; }
