@@ -45,6 +45,9 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   setMeta('meta[property="og:url"]', "property", SITE_ORIGIN + (pathname === "/" ? "/" : pathname));
   setMeta('meta[name="twitter:title"]', "name", route.title);
   setMeta('meta[name="twitter:description"]', "name", route.description);
+  const robots = route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large";
+  setMeta('meta[name="robots"]', "name", robots);
+  setMeta('meta[name="googlebot"]', "name", robots);
   setMeta('link[rel="canonical"]', "rel", SITE_ORIGIN + (pathname === "/" ? "/" : pathname), "link");
 
   let schema = document.getElementById("typnivo-structured-data") as HTMLScriptElement | null;
@@ -54,14 +57,30 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
     schema.type = "application/ld+json";
     document.head.appendChild(schema);
   }
-  schema.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": pathname === "/" ? "WebSite" : "WebPage",
-    name: route.heading,
+  const url = SITE_ORIGIN + (pathname === "/" ? "/" : pathname);
+  const page = {
+    "@type": "WebPage",
+    "@id": url + "#webpage",
+    name: route.title,
     description: route.description,
-    url: SITE_ORIGIN + (pathname === "/" ? "/" : pathname),
-    isPartOf: { "@type": "WebSite", name: "Typnivo", url: SITE_ORIGIN + "/" }
-  });
+    url,
+    isPartOf: { "@id": SITE_ORIGIN + "/#website" },
+    ...(pathname === "/" ? {} : { breadcrumb: { "@id": url + "#breadcrumb" } })
+  };
+  const graph = pathname === "/"
+    ? [
+        { "@type": "Organization", "@id": SITE_ORIGIN + "/#organization", name: "Typnivo", url: SITE_ORIGIN + "/" },
+        { "@type": "WebSite", "@id": SITE_ORIGIN + "/#website", name: "Typnivo", url: SITE_ORIGIN + "/", publisher: { "@id": SITE_ORIGIN + "/#organization" }, inLanguage: "en-IN" },
+        page
+      ]
+    : [
+        page,
+        { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN + "/" },
+          { "@type": "ListItem", position: 2, name: route.heading, item: url }
+        ] }
+      ];
+  schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 }
 export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onThemeToggle: () => void }) {
   return <PillNav theme={theme} onThemeToggle={onThemeToggle} />;
