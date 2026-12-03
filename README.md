@@ -47,3 +47,13 @@ npm run lint
 npm test
 npm run build
 ```
+
+
+## Expanded exam and challenge campaigns
+
+- Classwise practice offers class 1–12 selection, class-specific subject lists, guided chapter/topic choices and saved learner-authored multiple-choice questions.
+- During a live exam, a wider side workspace provides a drawing board and persistent written notes for formulas and working.
+- The typing game zone includes 20 distinct mechanics with 50 progressive levels each.
+- The mouse game zone includes 10 pointer-control mechanics with 50 progressive levels each.
+- Each campaign saves its own progress locally. The shared Reset run control clears campaign progress as well as the shared run level.
+- These are original practice activities. Chapter indexes are guided topic maps and should be checked against the learner's current school-board textbook edition.
