@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { completeFunTask, getFunFontClass, useFunRun } from "../lib/fun-run";
+import { completeFunTask } from "../lib/fun-run";
 
 type Mode={id:string;name:string;rule:string;kind:"click"|"decoy"|"sequence"|"hover"|"drag"|"reaction"|"corner"|"precision"|"memory"|"tracking"};
 const modes:Mode[]=[
@@ -20,7 +20,6 @@ const read=():Progress=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"{}")
 const randomCell=()=>Math.floor(Math.random()*20);
 const randomPoint=()=>({x:8+Math.random()*82,y:10+Math.random()*76});
 export default function MouseGameZone(){
- const run=useFunRun();
  const [selected,setSelected]=useState(modes[0].id);
  const [progress,setProgress]=useState<Progress>(read);
  const [level,setLevel]=useState(1);
@@ -49,7 +48,7 @@ export default function MouseGameZone(){
  useEffect(()=>{if(!playing||mode.kind!=="reaction")return;setReactionReady(false);const timer=window.setTimeout(()=>setReactionReady(true),Math.max(180,1100-level*17));return()=>window.clearTimeout(timer);},[playing,score,mode.kind,level]);
  useEffect(()=>{if(!playing||mode.kind!=="memory"&&mode.kind!=="sequence")return;setShowSequence(true);const timer=window.setTimeout(()=>setShowSequence(false),Math.max(550,1900-level*24));return()=>window.clearTimeout(timer);},[playing,score,mode.kind,level]);
  useEffect(()=>{if(!cleared)return;const timer=window.setTimeout(()=>{if(level>=50){setFeedback("All 50 levels conquered. Mouse mastery unlocked.");setCleared(false);return;}const nextLevel=level+1;const next={...progress,[selected]:nextLevel};setProgress(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setLevel(nextLevel);start(nextLevel);},1100);return()=>window.clearTimeout(timer);},[cleared]);
- function makeSequence(nextLevel:number){const count=Math.min(12,2+Math.floor(nextLevel/5));return Array.from({length:count},()=>randomCell());}
+ function makeSequence(nextLevel:number){const count=Math.min(12,2+Math.floor(nextLevel/5));const cells:number[]=[];while(cells.length<count){const next=randomCell();if(!cells.includes(next))cells.push(next);}return cells;}
  function start(nextLevel=level){setScore(0);setLives(nextLevel>=40?1:nextLevel>=20?2:3);setSeconds(Math.max(12,38-Math.floor(nextLevel*.48)));setTargetCell(randomCell());setTargetPoint(randomPoint());setDecoys(Array.from({length:Math.min(7,3+Math.floor(nextLevel/8))},()=>randomCell()));setSequence(makeSequence(nextLevel));setSequenceIndex(0);setShowSequence(true);setReactionReady(false);setDragging(false);setFeedback("");setCleared(false);setPlaying(true);}
  function miss(message="Miss. Try to be more precise."){if(!playing)return;const left=lives-1;setLives(left);setFeedback(message);if(left<=0){setPlaying(false);setFeedback("Run failed. Retry the same level.");}}
  function hit(){if(!playing)return;const next=score+1;if(next>=needed){setScore(next);setPlaying(false);setCleared(true);setFeedback("Level cleared. Loading the next challenge…");completeFunTask();return;}setScore(next);setTargetCell(randomCell());setTargetPoint(randomPoint());setDecoys(Array.from({length:Math.min(7,3+Math.floor(level/8))},()=>randomCell()));setSequence(makeSequence(level));setSequenceIndex(0);setFeedback("Good control. Keep going.");}
@@ -68,7 +67,7 @@ export default function MouseGameZone(){
    <div className={"mouse-zone-board kind-"+mode.kind} onClick={()=>{if(mode.kind==="reaction"&&playing&&!reactionReady)miss("Too early! Wait for the target.");else if(mode.kind==="click"||mode.kind==="precision"||mode.kind==="tracking")miss();}} role="group" aria-label={mode.name+" game board"}>
     {isSequence?<div className="mouse-zone-grid">{Array.from({length:20},(_,i)=>{const n=sequence.indexOf(i);const isTarget=sequenceCurrent===i;return <button type="button" key={i} className={"mouse-zone-cell"+(showSequence&&n>=0?" is-flashing":"")+(isTarget&&!showSequence?" is-next":"")} onClick={()=>chooseCell(i)} aria-label={"Grid cell "+(i+1)}>{showSequence&&n>=0?n+1:""}</button>;})}</div>:null}
     {mode.kind==="decoy"||mode.kind==="hover"||mode.kind==="corner"?<div className="mouse-zone-grid">{Array.from({length:20},(_,i)=>{const correct=mode.kind==="decoy"?i===targetCell:mode.kind==="corner"?i===[0,4,15,19][score%4]:i===targetCell;return <button type="button" key={i} className={"mouse-zone-cell"+(correct?" is-next":"")+(mode.kind==="decoy"&&decoys.includes(i)&&!correct?" is-decoy":"")} onMouseEnter={mode.kind==="hover"&&correct?()=>chooseCell(i):undefined} onClick={()=>chooseCell(i)} aria-label={correct?"Target cell":"Grid cell"}>{mode.kind==="decoy"&&correct?"●":""}</button>;})}</div>:null}
-    {mode.kind==="drag"?<><div className="mouse-zone-drop" onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();drop();}}>DROP ZONE</div><button type="button" draggable onDragStart={()=>setDragging(true)} onDragEnd={()=>setDragging(false)} onClick={()=>setDragging(v=>!v)} className={"mouse-zone-token"+(dragging?" is-dragging":"")}>DRAG</button></>:null}
+    {mode.kind==="drag"?<><div className="mouse-zone-drop" onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();drop();}} onClick={event=>{event.stopPropagation();drop();}}>DROP ZONE</div><button type="button" draggable onDragStart={()=>setDragging(true)} onDragEnd={()=>setDragging(false)} onClick={()=>setDragging(v=>!v)} className={"mouse-zone-token"+(dragging?" is-dragging":"")}>DRAG</button></>:null}
     {mode.kind==="reaction"?(reactionReady?<button type="button" className="mouse-zone-target" style={{left:targetPoint.x+"%",top:targetPoint.y+"%",width:targetSize+"px",height:targetSize+"px"}} onClick={event=>{event.stopPropagation();clickTarget();}} aria-label="Click now"/>:<div className="mouse-zone-wait">WAIT…</div>):null}
     {mode.kind==="click"||mode.kind==="precision"||mode.kind==="tracking"?<button type="button" className="mouse-zone-target" style={{left:targetPoint.x+"%",top:targetPoint.y+"%",width:targetSize+"px",height:targetSize+"px"}} onClick={event=>{event.stopPropagation();clickTarget();if(mode.kind==="tracking")setTargetPoint(randomPoint());}} aria-label="Click target"/>:null}
     {!playing?<div className="mouse-zone-overlay"><strong>{cleared?"LEVEL CLEARED":feedback.includes("All 50")?"CAMPAIGN COMPLETE":feedback.includes("failed")||feedback.includes("expired")?"TRY AGAIN":"READY?"}</strong><span>{feedback||"Start the level and beat the target score."}</span></div>:null}
