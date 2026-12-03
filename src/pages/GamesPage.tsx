@@ -12,7 +12,7 @@ const arcadeGames = [
 
 export default function GamesPage(){
   return <main className="page-shell arcade-hub-page">
-    <PageIntro eyebrow="TYPNIVO ARCADE · PLAY DIFFERENTLY" title="A game for every kind of skill." description="Race, dodge, remember, navigate and compete. Every game has its own page, controls, rules and scoring — choose your next challenge."/>
+    <PageIntro eyebrow="TYPNIVO ARCADE · PLAY DIFFERENTLY" title="A game for every kind of skill." description="Race, dodge, remember, navigate and compete. Every game has its own page, controls, rules and scoring. Choose your next challenge."/>
     <section className="arcade-hub-intro"><div><span className="eyebrow">THE ARCADE</span><h2>Pick a world. Learn its rules. Beat your best.</h2><p>These are not reskinned typing tests. Each challenge has a different objective and a dedicated game screen.</p></div><div className="arcade-hub-count"><strong>06</strong><span>GAME WORLDS</span></div></section>
     <div className="arcade-game-catalog">{arcadeGames.map(game=><Link key={game.id} to={"/games/"+game.id} className="arcade-game-card">
       <div className="arcade-card-top"><span>{game.number} / {game.category}</span><span className="arcade-game-icon" aria-hidden="true">{game.icon}</span></div>
