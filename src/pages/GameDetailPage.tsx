@@ -117,7 +117,6 @@ function TypingDuel(){
 export default function GameDetailPage(){
   const {gameId=""}=useParams();
   const game=games.find(item=>item.id===gameId);
-  useEffect(()=>{if(game){window.scrollTo({top:0,behavior:"instant"});document.title=game.title+" | Typnivo Arcade";const meta=document.querySelector('meta[name="description"]');meta?.setAttribute("content",game.description);}},[game]);
   if(!game)return <main className="page-shell"><PageIntro eyebrow="ARCADE" title="Game not found" description="Choose a game from the arcade."/><Link className="button button-primary" to="/games">Back to Game Zone</Link></main>;
   return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:gameId==="typing-lab"?<div className="typing-lab-page"><TypingGameModes/><TypingGameZone/></div>:<ArcadeChallenge gameId={gameId}/>}</main>;
 }
