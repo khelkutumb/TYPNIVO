@@ -286,7 +286,7 @@ function LineTracing() {
   const path = stroke.map((point, index) =>
     (index === 0 ? "M" : "L") + point.x + " " + point.y
   ).join(" ");
-  const passed = score !== null && score >= 70;
+  const passed = score !== null && score >= 70;\n  useEffect(() => {\n    if (!passed) return;\n    const next = window.setTimeout(() => {\n      if (levelId === "surprise") newSurpriseRoute();\n      else { const nextLevel = Number(levelId) + 1; chooseLevel(nextLevel > traceLevels.length ? "surprise" : String(nextLevel)); }\n    }, 900);\n    return () => window.clearTimeout(next);\n  }, [passed, levelId]);
   const status = drawing
     ? "Keep your pointer on the route…"
     : score === null
