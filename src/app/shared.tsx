@@ -89,17 +89,19 @@ export function Footer() {
       <div className="footer-grid typnivo-footer-grid">
         <div className="footer-brand">
           <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
+          <p>Typing tests, lessons and games to help you practise and track your progress.</p>
         </div>
         {groups.map((group) => (
           <div className="footer-link-group" key={group.title}>
             <h3>{group.title}</h3>
-            {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}</Link>)}
+            {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}<span aria-hidden="true">↗</span></Link>)}
           </div>
         ))}
       </div>
       <div className="footer-bottom typnivo-footer-bottom">
         <span>© {new Date().getFullYear()} Typnivo</span>
         <span>Free typing practice · Progress saved on this device</span>
+        <Link className="footer-action" to="/typing-test">Start practising <span aria-hidden="true">↗</span></Link>
       </div>
     </footer>
   );
