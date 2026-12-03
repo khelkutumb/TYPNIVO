@@ -23,7 +23,7 @@ const robots = await readDistFile("robots.txt");
 
 const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
 const expectedLocations = routes.map((route) => siteConfig.origin + route.path);
-assert(sitemapLocations.length === routes.length, "sitemap must contain exactly one URL per registered route");
+assert(sitemapLocations.length === indexableRoutes.length, "sitemap must contain exactly one URL per indexable route");
 assert(new Set(sitemapLocations).size === sitemapLocations.length, "sitemap URLs must be unique");
 assert(expectedLocations.every((url) => sitemapLocations.includes(url)), "sitemap is missing one or more registered routes");
 assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap"), "a registered human-readable sitemap must also appear in the XML sitemap");
@@ -42,6 +42,7 @@ for (const route of routes) {
   }
 
   const canonicalUrl = siteConfig.origin + route.path;
+  const robotsValue = route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large";
   const expectedTags = [
     "<title>" + escapeAttribute(route.title) + "</title>",
     '<meta name="description" content="' + escapeAttribute(route.description) + '" />',
@@ -51,8 +52,12 @@ for (const route of routes) {
     '<meta property="og:url" content="' + escapeAttribute(canonicalUrl) + '" />',
     '<meta name="twitter:title" content="' + escapeAttribute(route.title) + '" />',
     '<meta name="twitter:description" content="' + escapeAttribute(route.description) + '" />',
-    '<script type="application/ld+json">'
+    '<meta name="robots" content="' + robotsValue + '" />',
+    '<meta name="googlebot" content="' + robotsValue + '" />',
+    '<script id="typnivo-structured-data" type="application/ld+json">'
   ];
+  assert(html.includes("<h1>" + escapeAttribute(route.heading) + "</h1>"), route.path + " is missing its prerendered H1");
+  assert(html.includes(escapeAttribute(route.description)), route.path + " is missing its prerendered description text");
   for (const tag of expectedTags) {
     assert(html.includes(tag), route.path + " is missing expected metadata: " + tag);
   }
