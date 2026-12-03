@@ -133,6 +133,7 @@ export function ExamPracticePage() {
   function finishExam() {
     if (finished || !questions.length) return;
     setConfirmSubmit(false);
+    completeFunTask();
     setFinished(true);
   }
 
