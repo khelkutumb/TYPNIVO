@@ -112,7 +112,7 @@ export function Footer() {
     <footer className="site-footer typnivo-footer">
       <div className="footer-grid typnivo-footer-grid">
         <div className="footer-brand">
-          <Link to="/" className="brand"><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
+          <Link to="/" className="brand"><img className="brand-mark" src="/typnivo-logo.png" alt="" width="32" height="32" /><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
           <p>Typing tests, lessons and games to help you practise and track your progress.</p>
         </div>
         {groups.map((group) => (
