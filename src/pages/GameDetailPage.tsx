@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PageIntro } from "../app/shared";
+import TypingGameModes from "../components/TypingGameModes";
+import TypingGameZone from "../components/TypingGameZone";
 
 type GameInfo = { id: string; title: string; genre: string; description: string; controls: string; };
 const games: GameInfo[] = [
@@ -86,5 +88,5 @@ export default function GameDetailPage(){
   const game=games.find(item=>item.id===gameId);
   useEffect(()=>{if(game){document.title=game.title+" | Typnivo Arcade";const meta=document.querySelector('meta[name="description"]');meta?.setAttribute("content",game.description);}},[game]);
   if(!game)return <main className="page-shell"><PageIntro eyebrow="ARCADE" title="Game not found" description="Choose a game from the arcade."/><Link className="button button-primary" to="/games">Back to Game Zone</Link></main>;
-  return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:<div className="arcade-game-shell"><p>Classic typing drills, campaign levels and keyboard challenges.</p><Link className="button button-primary" to="/games">Explore arcade games</Link></div>}</main>;
+  return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:<div className="typing-lab-page"><TypingGameModes/><TypingGameZone/></div>}</main>;
 }
