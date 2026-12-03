@@ -127,3 +127,8 @@
 @media(max-width:900px){.arcade-game-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.arcade-game-catalog{grid-template-columns:1fr}.arcade-game-card{min-height:220px}.arcade-hub-intro{align-items:flex-start}.arcade-hub-count{min-width:62px}.arcade-input-row{flex-direction:column;align-items:stretch}.arcade-input-row .button{width:100%}.racer-road{min-height:190px}.game-instructions{align-items:flex-start;flex-direction:column;gap:6px}.game-back-row{align-items:flex-start;flex-direction:column}.game-back-row span{text-align:left}.arcade-stat-row,.racer-hud{gap:8px 14px}.arcade-game-shell{padding:14px}.arcade-button-row{flex-direction:column}.arcade-button-row .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.arcade-game-card,.memory-tile,.duel-track span{transition:none}}
+
+
+.racer-command-key{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.racer-command-key span{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--muted);font:700 10px/1.4 var(--font-mono)}
+.racer-command-key b{color:var(--ink)}
