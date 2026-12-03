@@ -33,8 +33,9 @@ export default function ExamScratchpad() {
     if (!ctx || !p) return;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = tool === "eraser" ? 24 : 3;
-    ctx.strokeStyle = tool === "eraser" ? "#101317" : "#F2EDE3";
+    ctx.lineWidth = tool === "eraser" ? 28 : 3.2;
+    ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
+    ctx.strokeStyle = window.getComputedStyle(canvasRef.current!).getPropertyValue("--ink").trim() || "#111111";
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
   }
