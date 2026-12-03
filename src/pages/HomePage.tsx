@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import PracticeDeck from "../components/PracticeDeck";
+import FunRunBar from "../components/FunRunBar";
 
 export default function HomePage() {
   return (
@@ -31,6 +32,7 @@ export default function HomePage() {
         </div>
         <PracticeDeck />
       </section>
+      <FunRunBar />
     </div>
   );
 }
