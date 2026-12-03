@@ -139,6 +139,12 @@ function TypingWorkspace({
         highestCpm: Math.max(best.highestCpm || 0, record.cpm),
         bestAccuracy: Math.max(best.bestAccuracy || 0, record.accuracy)
       }));
+      if (record.accuracy >= 95 && record.durationSeconds >= 30) {
+        const week = (() => { const d = new Date(); const day = d.getDay() || 7; d.setDate(d.getDate() + 4 - day); const start = new Date(d.getFullYear(), 0, 1); const number = Math.ceil((((d.getTime() - start.getTime()) / 86400000) + 1) / 7); return d.getFullYear() + "-W" + String(number).padStart(2, "0"); })();
+        let weeklyBest = 0;
+        try { const saved = JSON.parse(localStorage.getItem("typnivo-weekly-typist-v1") || "null") as { week?: string; entries?: { wpm?: number }[] } | null; if (saved?.week === week && Array.isArray(saved.entries)) weeklyBest = Number(saved.entries[0]?.wpm || 0); } catch { /* A new local weekly board can still be started. */ }
+        if (record.wpm > weeklyBest) window.dispatchEvent(new CustomEvent("typnivo:weekly-record", { detail: { wpm: record.wpm, accuracy: record.accuracy } }));
+      }
     } catch {
       setIsPersonalBest(false);
       // Private browsing or storage restrictions should never interrupt a test.
