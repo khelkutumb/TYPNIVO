@@ -44,6 +44,9 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   setMeta('meta[property="og:title"]', "property", route.title);
   setMeta('meta[property="og:description"]', "property", route.description);
   setMeta('meta[property="og:url"]', "property", SITE_ORIGIN + (pathname === "/" ? "/" : pathname));
+  setMeta('meta[property="og:image"]', "property", SITE_ORIGIN + "/typnivo-logo.png");
+  setMeta('meta[property="og:image:alt"]', "property", "Typnivo — typing tests, learning tools, school exam practice and games");
+  setMeta('meta[name="twitter:card"]', "name", "summary_large_image");
   const locale = ({ en: "en_IN", hi: "hi_IN", kn: "kn_IN", ta: "ta_IN", te: "te_IN", ml: "ml_IN", bn: "bn_IN", mr: "mr_IN", gu: "gu_IN", pa: "pa_IN", or: "or_IN", ja: "ja_JP", ko: "ko_KR", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR" } as Record<string, string>)[route.language ?? "en"] ?? "en_IN";
   setMeta('meta[property="og:locale"]', "property", locale);
 

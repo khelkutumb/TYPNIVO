@@ -5,6 +5,8 @@ import { dirname, join } from "node:path";
 
 const siteConfig = JSON.parse(await readFile(new URL("../site-config.json", import.meta.url), "utf8"));
 const base = siteConfig.origin;
+const shareImage = base + "/typnivo-logo.png";
+const shareImageAlt = "Typnivo — typing tests, learning tools, school exam practice and games";
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -69,6 +71,9 @@ for (const route of routeData) {
   const locale = ({ en: "en_IN", hi: "hi_IN", kn: "kn_IN", ta: "ta_IN", te: "te_IN", ml: "ml_IN", bn: "bn_IN", mr: "mr_IN", gu: "gu_IN", pa: "pa_IN", or: "or_IN", ja: "ja_JP", ko: "ko_KR", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR" })[route.language ?? "en"] ?? "en_IN";
   html = setTag(html, /<meta property="og:locale" content="[^"]*" \/>/u, '<meta property="og:locale" content="' + locale + '" />');
   html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/u, '<meta property="og:url" content="' + escapeHtml(url) + '" />');
+  html = setTag(html, new RegExp('<meta property="og:image" content="[^"]*" />', "u"), '<meta property="og:image" content="' + escapeHtml(shareImage) + '" />');
+  html = setTag(html, new RegExp('<meta property="og:image:alt" content="[^"]*" />', "u"), '<meta property="og:image:alt" content="' + escapeHtml(shareImageAlt) + '" />');
+  html = setTag(html, new RegExp('<meta name="twitter:card" content="[^"]*" />', "u"), '<meta name="twitter:card" content="summary_large_image" />');
   html = setTag(html, /<meta name="robots" content="[^"]*" \/>/u, '<meta name="robots" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
   html = setTag(html, /<meta name="googlebot" content="[^"]*" \/>/u, '<meta name="googlebot" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
   html = html.replace('id="root"></div>', 'id="root">' + buildFallback(route) + '</div>');
