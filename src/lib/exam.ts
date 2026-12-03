@@ -477,7 +477,7 @@ const seniorConcepts: Partial<Record<ExamSubject, { question: string; options: s
 const questionTopic = (question: ExamQuestion): string => {
   const text = question.question.toLowerCase();
   if (question.subject === "Mathematics") {
-    if (/fraction|\\d+\\/\\d+/.test(text)) return "Fractions";
+    if (/fraction/.test(text) || text.includes("/")) return "Fractions";
     if (/perimeter|area|square|rectangle|triangle|quadrant|angle|hypotenuse/.test(text)) return "Geometry and Measurement";
     if (/percent/.test(text)) return "Percentages";
     if (/prime|factor/.test(text)) return "Number Theory";
