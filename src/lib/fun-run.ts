@@ -30,7 +30,10 @@ export function completeFunTask(): FunRunState {
   const current = getFunRunState();
   return publish({ completed: current.completed + 1, level: current.level + 1 });
 }
-export function resetFunRun(): FunRunState { return publish(initialState); }
+export function resetFunRun(): FunRunState {
+  try { localStorage.removeItem("typnivo-typing-arcade-progress-v1"); localStorage.removeItem("typnivo-mouse-zone-progress-v1"); } catch { /* Reset the shared level even if storage is unavailable. */ }
+  return publish(initialState);
+}
 
 export function useFunRun(): FunRunState {
   const [state, setState] = useState<FunRunState>(getFunRunState);
