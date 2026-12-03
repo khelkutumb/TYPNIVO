@@ -524,6 +524,32 @@ const questionTopic = (question: ExamQuestion): string => {
     if (/programming|python|loop|instructions/.test(text)) return "Programming and Logic";
     return "Computer Fundamentals";
   }
+  if (question.subject === "Physics") {
+    if (/force|newton|acceleration|motion|gravity/.test(text)) return "Mechanics and Motion";
+    if (/current|electric|ohm|voltage/.test(text)) return "Electricity and Circuits";
+    if (/light|mirror|optics/.test(text)) return "Light and Optics";
+    if (/heat|thermodynamic|temperature/.test(text)) return "Thermodynamics";
+    return "Physics Foundations";
+  }
+  if (question.subject === "Chemistry") {
+    if (/atomic number|proton|nucleus/.test(text)) return "Atomic Structure";
+    if (/covalent|electron pair|bond/.test(text)) return "Chemical Bonding";
+    if (/ph|acid|base/.test(text)) return "Acids, Bases and Equilibrium";
+    return "Chemistry Foundations";
+  }
+  if (question.subject === "Biology") {
+    if (/mitochond|organelle|cell/.test(text)) return "Cell Biology";
+    if (/dna|hereditary|gene/.test(text)) return "Genetics and Evolution";
+    if (/chlorophyll|photosynthesis|plant/.test(text)) return "Plant Physiology";
+    return "Biology Foundations";
+  }
+  if (question.subject === "Accountancy") return /journal|debit|accounting equation/.test(text) ? "Accounting Principles and Entries" : "Financial Accounting";
+  if (question.subject === "Business Studies") return /marketing/.test(text) ? "Marketing Management" : "Principles of Management";
+  if (question.subject === "Economics") return /gdp|national income/.test(text) ? "National Income and Macroeconomics" : "Microeconomics";
+  if (question.subject === "History") return "Historical Sources and Chronology";
+  if (question.subject === "Geography") return "Earth and Physical Geography";
+  if (question.subject === "Political Science") return "Constitution and Democracy";
+  if (question.subject === "Hindi") return "Hindi Grammar and Vocabulary";
   return question.subject + " Core Concepts";
 };
 
@@ -565,6 +591,29 @@ function selectedChapterTopic(subject: ExamSubject, chapter: string): string | n
     if (/history|revolution|civilisation|civilization|empire|colonial/.test(value)) return "History and Civilisation";
     if (/economics|development|income|money|banking|sector|budget/.test(value)) return "Economics and Development";
   }
+  if (subject === "Physics") {
+    if (/motion|force|laws of motion|gravitation|work|energy|units and measurements/.test(value)) return "Mechanics and Motion";
+    if (/electric|current/.test(value)) return "Electricity and Circuits";
+    if (/light|optics/.test(value)) return "Light and Optics";
+    if (/thermodynamic|heat/.test(value)) return "Thermodynamics";
+  }
+  if (subject === "Chemistry") {
+    if (/atom|atomic/.test(value)) return "Atomic Structure";
+    if (/bond/.test(value)) return "Chemical Bonding";
+    if (/acid|base|equilibrium/.test(value)) return "Acids, Bases and Equilibrium";
+  }
+  if (subject === "Biology") {
+    if (/cell|biomolecule/.test(value)) return "Cell Biology";
+    if (/genetic|evolution|dna/.test(value)) return "Genetics and Evolution";
+    if (/plant|photosynthesis/.test(value)) return "Plant Physiology";
+  }
+  if (subject === "Accountancy") return "Accounting Principles and Entries";
+  if (subject === "Business Studies") return /marketing/.test(value) ? "Marketing Management" : "Principles of Management";
+  if (subject === "Economics") return /national income|macro/.test(value) ? "National Income and Macroeconomics" : "Microeconomics";
+  if (subject === "History") return "Historical Sources and Chronology";
+  if (subject === "Geography") return "Earth and Physical Geography";
+  if (subject === "Political Science") return "Constitution and Democracy";
+  if (subject === "Hindi") return "Hindi Grammar and Vocabulary";
   if (subject === "Computer") {
     if (/hardware|system|keyboard|mouse|cpu/.test(value)) return "Computer Hardware and Systems";
     if (/data|database|binary|number system|spreadsheet/.test(value)) return "Data and Computing";
@@ -577,7 +626,10 @@ function selectedChapterTopic(subject: ExamSubject, chapter: string): string | n
 
 export function getPracticeChapters(classNumber: number, subject: ExamSelection): string[] {
   if (subject === "Mixed mock" || classNumber <= 5) return [];
-  if (seniorConcepts[subject]) return [subject + " Core Concepts"];
+  if (seniorConcepts[subject]) {
+    const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
+    return [...new Set(seniorConcepts[subject]!.map((item, index) => questionTopic({ id: "topic-" + index, band, subject, difficulty: "medium", question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "" })))];
+  }
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
   const pool = getQuestionsForExam(band, subject, 0, "All levels");
   return [...new Set(pool.map(questionTopic))];
@@ -588,10 +640,16 @@ export function getClassQuestions(classNumber: number, subject: ExamSelection, s
   if (classNumber <= 5) return primaryQuestions(classNumber, subject, chapter, seed);
   if (seniorConcepts[subject]) {
     const rows = seniorConcepts[subject]!;
-    const mapped = rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: classNumber <= 8 ? "6-8" as GradeBand : classNumber <= 10 ? "9-10" as GradeBand : "11-12" as GradeBand, subject, difficulty: (index === 0 ? "easy" : index === 1 ? "medium" : "hard") as ExamDifficulty, question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
-    if (difficulty === "Foundation") return mapped.filter((question) => question.difficulty === "easy");
-    if (difficulty === "Challenge") return mapped.filter((question) => question.difficulty !== "easy");
-    return mapped;
+    const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
+    const mapped = rows.map((item, index) => {
+      const question = { id: "senior-" + classNumber + "-" + subject + "-" + index, band, subject, difficulty: (index === 0 ? "easy" : index === 1 ? "medium" : "hard") as ExamDifficulty, question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", classNumber };
+      return { ...question, chapter: questionTopic(question) };
+    });
+    const topic = selectedChapterTopic(subject, chapter);
+    const matching = chapter === "All chapters" ? mapped : mapped.filter((question) => question.chapter === chapter || (topic !== null && question.chapter === topic));
+    if (difficulty === "Foundation") return matching.filter((question) => question.difficulty === "easy");
+    if (difficulty === "Challenge") return matching.filter((question) => question.difficulty !== "easy");
+    return matching;
   }
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
   const pool = getQuestionsForExam(band, subject, seed, difficulty).map((question) => ({ ...question, chapter: questionTopic(question), classNumber }));
