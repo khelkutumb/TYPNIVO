@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { completeFunTask } from "../lib/fun-run";
 
 type Mode = "rush" | "precision" | "chaos";
 type Difficulty = "easy" | "normal" | "hard" | "insane";
@@ -128,7 +129,7 @@ export default function MouseArcade() {
         <div className="arcade-actions">
           <button className="button button-secondary" type="button" onClick={() => setLevel((value) => Math.max(1, value - 1))} disabled={level === 1}>Previous level</button>
           <button className="button button-primary" type="button" onClick={advance}>
-            {playing ? "Restart round" : cleared && level < 10 ? "Next level" : cleared ? "Restart campaign" : "Start game"}
+            {playing ? "Restart round" : cleared ? "Next level loading…" : completed ? "Try again" : "Start game"}
           </button>
         </div>
       </div>
