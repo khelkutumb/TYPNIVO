@@ -21,15 +21,16 @@ const routes = JSON.parse(await readProjectFile("site-routes.json"));
 const sitemap = await readDistFile("sitemap.xml");
 const robots = await readDistFile("robots.txt");
 const notFound = await readDistFile("404.html");
+const canonicalPath = (path) => path === "/" ? "/" : path.replace(/\/+$/u, "") + "/";
 
 const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
 const indexableRoutes = routes.filter((route) => route.indexable !== false);
-const expectedLocations = indexableRoutes.map((route) => siteConfig.origin + route.path);
+const expectedLocations = indexableRoutes.map((route) => siteConfig.origin + canonicalPath(route.path));
 assert(sitemapLocations.length === indexableRoutes.length, "sitemap must contain exactly one URL per indexable route");
 assert(new Set(sitemapLocations).size === sitemapLocations.length, "sitemap URLs must be unique");
-assert(expectedLocations.every((url) => sitemapLocations.includes(url)), "sitemap is missing one or more indexable routes");
-assert(!sitemapLocations.includes(siteConfig.origin + "/my-progress"), "private progress page must not appear in the sitemap");
-assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap"), "a registered human-readable sitemap must also appear in the XML sitemap");
+assert(expectedLocations.every((url) => sitemapLocations.includes(url)), "sitemap is missing one or more indexable canonical URLs");
+assert(!sitemapLocations.includes(siteConfig.origin + "/my-progress/"), "private progress page must not appear in the sitemap");
+assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap/"), "a registered human-readable sitemap must also appear in the XML sitemap");
 assert(robots.includes("User-agent: *") && robots.includes("Allow: /"), "robots.txt must allow public crawling");
 assert(robots.includes("Sitemap: " + siteConfig.origin + "/sitemap.xml"), "robots.txt must point to the XML sitemap");
 assert(notFound.includes("<title>Page not found | Typnivo</title>") && notFound.includes('name="robots" content="noindex, follow"'), "404 page must be useful and excluded from indexing");
@@ -37,7 +38,7 @@ assert(notFound.includes("<title>Page not found | Typnivo</title>") && notFound.
 for (const route of routes) {
   const outputPath = route.path === "/"
     ? resolve(distDirectory, "index.html")
-    : resolve(distDirectory, route.path.slice(1), "index.html");
+    : resolve(distDirectory, canonicalPath(route.path).slice(1), "index.html");
   let html;
   try {
     html = await readFile(outputPath, "utf8");
@@ -45,7 +46,7 @@ for (const route of routes) {
     throw new Error("Site output verification failed: missing prerendered page for " + route.path);
   }
 
-  const canonicalUrl = siteConfig.origin + route.path;
+  const canonicalUrl = siteConfig.origin + canonicalPath(route.path);
   const robotsValue = route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large";
   const language = route.language ?? "en";
   const expectedTags = [
@@ -72,4 +73,4 @@ for (const route of routes) {
   }
 }
 
-log("Verified " + routes.length + " prerendered pages, route metadata, robots.txt and XML sitemap.");
+log("Verified " + routes.length + " prerendered pages, trailing-slash canonical metadata, robots.txt and XML sitemap.");
