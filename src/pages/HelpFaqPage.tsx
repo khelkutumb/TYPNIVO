@@ -19,7 +19,7 @@ export default function HelpFaqPage({mode="help"}:{mode?:"help"|"faq"}) {
     ["Does the menu animation respect reduced motion?","Yes. The navigation checks the reduced-motion preference on your device and skips the staggered movement when reduced motion is enabled."],
     ["How do I report a problem?","Use the Report a problem form. It opens a prefilled issue on the public Typnivo GitHub tracker so you can review it before submitting. Please do not include passwords or sensitive personal information."]
   ];
-  return <><PageIntro eyebrow={mode==="faq"?"Answers to common questions":"Support"} title={mode==="faq"?"Frequently asked questions":"How can we help?"} description="Find guidance for tests, practice, languages, privacy and saved results."/>
+  return <><PageIntro eyebrow={mode==="faq"?"Answers to common questions":"Support"} title={mode==="faq"?"Frequently asked questions":"How can we help?"} description="Answers about typing tests, language input, saved results and using the site."/>
     <section className="help-layout"><div className="help-links"><Link to="/typing-test">Start a typing test →</Link><Link to="/typing-practice">Open untimed practice →</Link><Link to="/my-progress">Manage saved progress →</Link><Link to="/keyboard-guide">Keyboard setup guide →</Link><Link to="/typing-speed-guide">Understand WPM and CPM →</Link><Link to="/accessibility">Accessibility information →</Link><Link to="/report-a-problem">Report a problem →</Link><Link to="/feedback">Share feedback →</Link></div>
     <div className="faq-list">{faqs.map(([question,answer])=><details className="faq-item" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
   </>;
