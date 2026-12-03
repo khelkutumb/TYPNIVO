@@ -193,13 +193,13 @@ export function ExamPracticePage() {
       {!questions.length && !finished ? (
         <section className="exam-setup">
           <div className="exam-setup-copy">
-            <span className="eyebrow">TYP NIVO · EXAM SIMULATOR</span>
-            <h2>Prepare like it’s the real paper.</h2>
-            <p>Choose your class, subject and chapter, then build a focused paper or add your own questions. Your working space stays beside the exam so formulas and steps are easy to see.</p>
-<strong>Question integrity</strong><p>These are original Typnivo practice questions written around school-level curriculum topics. They are not presented as copied textbook exercises or official past-paper questions. Use the references below to study the underlying chapters.</p></div>
-
+            <span className="eyebrow">TYP NIVO · CLASSWISE PRACTICE</span>
+            <h2>Build a paper for your class.</h2>
+            <p>Select any class from 1 to 12, choose a subject and chapter, then practise with a timed paper. Add your own questions whenever you want to test a formula, definition or lesson from your notebook.</p>
+            <div className="exam-source-note"><strong>Curriculum note</strong><p>Chapter names are a guided NCERT-style index. Textbook editions and school boards can differ; check the current book with the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue ↗</a>.</p></div>
+          </div>
+          <div className="exam-setup-form">
             <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
-            
             <label className="field"><span>Class</span><select value={classNumber} onChange={(event) => { const next = Number(event.target.value); setClassNumber(next); setSubject(getSubjectsForClass(next)[0] as ExamSelection); setChapter("All chapters"); }}><option value={1}>Class 1</option>{Array.from({length:11},(_,index)=><option key={index+2} value={index+2}>Class {index+2}</option>)}</select></label>
             <label className="field"><span>Subject</span><select value={subject} onChange={(event) => { setSubject(event.target.value as ExamSelection); setChapter("All chapters"); }}>{subjectOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
             <label className="field"><span>Chapter</span><select value={chapter} onChange={(event) => setChapter(event.target.value)}><option value="All chapters">All chapters / full subject</option>{chapterOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
@@ -211,13 +211,16 @@ export function ExamPracticePage() {
             <label className="exam-toggle-row"><span><strong>Negative marking</strong><small>Deduct 0.25 marks for each incorrect answer</small></span><input type="checkbox" checked={negativeMarking} onChange={(event) => setNegativeMarking(event.target.checked)} /></label>
             <div className="exam-paper-info"><span>YOUR PAPER</span><strong>Class {classNumber} · {subject} · {difficulty}</strong><small>{chapter} · {available.length} questions available. This paper will contain {paperCount}.</small></div>
             <section className="exam-custom-builder">
-              <div><span className="eyebrow">MAKE YOUR OWN</span><strong>Add a custom question</strong><p>Write a question from your notes or textbook. It will be saved on this device under the selected class, subject and chapter.</p></div>
+              <div><span className="eyebrow">MAKE YOUR OWN</span><strong>Add a custom question</strong><p>Write a question from your notes or textbook. It is saved on this device under the selected class, subject and chapter.</p></div>
               <label className="field"><span>Question</span><textarea rows={3} value={customQuestionText} onChange={(event) => setCustomQuestionText(event.target.value)} placeholder="Write your question…"/></label>
               <div className="exam-custom-options">{customOptions.map((option,index)=><label className="field" key={index}><span>Option {String.fromCharCode(65+index)}</span><input value={option} onChange={(event)=>setCustomOptions(current=>current.map((value,i)=>i===index?event.target.value:value))} placeholder={"Enter option "+String.fromCharCode(65+index)}/></label>)}</div>
               <label className="field"><span>Correct answer</span><select value={customAnswer} onChange={(event)=>setCustomAnswer(Number(event.target.value))}>{customOptions.map((_,index)=><option value={index} key={index}>Option {String.fromCharCode(65+index)}</option>)}</select></label>
               <button className="button button-secondary" type="button" onClick={addCustomQuestion} disabled={!customQuestionText.trim()||customOptions.some(value=>!value.trim())}>Save custom question</button>
               <small>{customQuestions.filter(item=>item.classNumber===classNumber&&item.subject===subject).length} custom questions saved for this class and subject.</small>
             </section>
+            <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
+          </div>
+        </section>
             <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
           </div>
         </section>
