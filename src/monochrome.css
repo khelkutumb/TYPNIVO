@@ -414,3 +414,39 @@ input, select, textarea, .field input, .field select, .field textarea {
   .deck-card-copy strong { font-size: 36px; }
   .deck-card-copy > span { font-size: 14px; }
 }
+
+
+/* Fun challenge progression: expressive, readable type that grows with the level. */
+.fun-run-bar {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(90px, 220px) auto;
+  align-items: center;
+  gap: 14px;
+  width: min(100% - 40px, 1240px);
+  margin: 12px auto 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--line, #d8d8d8);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+}
+.fun-run-copy { display: grid; gap: 2px; min-width: 0; }
+.fun-run-kicker { font: 700 9px/1.3 var(--font-mono); letter-spacing: .13em; }
+.fun-run-copy strong { font: 700 14px/1.35 var(--font-heading); }
+.fun-run-copy strong span { opacity: .45; padding: 0 3px; }
+.fun-run-copy small { color: var(--muted, #777); font: 500 11px/1.3 var(--font-body); }
+.fun-run-meter { height: 7px; overflow: hidden; border-radius: 99px; background: var(--line, #dedede); }
+.fun-run-meter span { display: block; height: 100%; border-radius: inherit; background: var(--ink, #111); transition: width .35s ease; }
+.fun-run-reset { border: 1px solid var(--line, #ccc); border-radius: 999px; background: transparent; padding: 8px 13px; font: 700 12px/1 var(--font-ui); cursor: pointer; }
+.fun-run-reset:hover { background: var(--ink, #111); color: var(--surface, #fff); }
+.fun-level-1, .fun-level-2, .fun-level-3 { font-size: clamp(19px, 1.5vw, 22px) !important; letter-spacing: .01em; }
+.fun-level-4, .fun-level-5, .fun-level-6 { font-size: clamp(22px, 1.9vw, 27px) !important; letter-spacing: .025em; font-weight: 600; }
+.fun-level-7, .fun-level-8, .fun-level-9, .fun-level-10 { font-size: clamp(25px, 2.25vw, 32px) !important; letter-spacing: .035em; font-weight: 650; line-height: 1.65 !important; }
+.falling-word.fun-level-7, .falling-word.fun-level-8, .falling-word.fun-level-9, .falling-word.fun-level-10 { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .fun-run-bar { width: calc(100% - 24px); grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; margin: 10px auto 14px; }
+  .fun-run-meter { grid-column: 1 / -1; grid-row: 2; }
+  .fun-run-copy strong { font-size: 13px; }
+  .fun-level-1, .fun-level-2, .fun-level-3 { font-size: 18px !important; }
+  .fun-level-4, .fun-level-5, .fun-level-6 { font-size: 20px !important; }
+  .fun-level-7, .fun-level-8, .fun-level-9, .fun-level-10 { font-size: 22px !important; }
+}
