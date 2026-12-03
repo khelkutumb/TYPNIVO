@@ -8,6 +8,7 @@ export type RouteInfo = {
   description: string;
   heading: string;
   subheading: string;
+  indexable?: boolean;
   language?: Language;
   mode?: "practice" | "exam";
   layoutName?: string;
