@@ -68,7 +68,7 @@ for (const route of routeData) {
   html = setTag(html, /<meta name="robots" content="[^"]*" \/>/u, '<meta name="robots" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
   html = setTag(html, /<meta name="googlebot" content="[^"]*" \/>/u, '<meta name="googlebot" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
   html = html.replace('id="root"></div>', 'id="root">' + buildFallback(route) + '</div>');
-  html = html.replace("</head>", '<script type="application/ld+json">' + JSON.stringify(buildStructuredData(route, url)) + "</script>\n  </head>");
+  html = html.replace("</head>", '<script id="typnivo-structured-data" type="application/ld+json">' + JSON.stringify(buildStructuredData(route, url)) + "</script>\n  </head>");
   const output = route.path === "/" ? "dist/index.html" : join("dist", route.path.slice(1), "index.html");
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html, "utf8");
