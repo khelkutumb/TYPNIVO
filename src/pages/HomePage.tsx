@@ -8,7 +8,6 @@ export default function HomePage() {
       <section className="home-close" aria-labelledby="home-close-title">
         <div className="home-close-top">
           <div>
-            <p className="home-close-fineprint"><span>Free to use · 17 languages · No account required</span></p>
             <p className="eyebrow">WELCOME TO TYPNIVO</p>
             <h1 id="home-close-title">Build better typing habits.</h1>
             <p>Practise at your own pace. Your results are saved on this device.</p>
