@@ -304,7 +304,7 @@ function TypingWorkspace({
             <div className="workspace-toolbar">
               <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
               <label className="field"><span>Mode</span><select value={mode} onChange={(event) => setMode(event.target.value as "practice" | "exam")}><option value="practice">Practice</option><option value="exam">Exam simulation</option></select></label>
-              {durationChoice === "custom" ? <label className="field custom-duration"><span>Minutes (1–60)</span><input type="number" min="1" max="60" value={customMinutes} onChange={(event) => setCustomMinutes(Math.max(1, Math.min(60, Number(event.target.value) || 1)))} /></label> : null}
+              {durationChoice === "custom" ? <label className="field custom-duration"><span>Minutes (1 to 60)</span><input type="number" min="1" max="60" value={customMinutes} onChange={(event) => setCustomMinutes(Math.max(1, Math.min(60, Number(event.target.value) || 1)))} /></label> : null}
               {kind === "custom" ? <label className="field custom-passage"><span>Your practice passage</span><textarea rows={3} value={customText} onChange={(event) => setCustomText(event.target.value)} /></label> : null}
               {language !== "en" ? <div className="input-hint"><strong>{layoutName ? layoutName + " input" : "Unicode input"}</strong><span>Use the matching keyboard or IME configured on your device. Composed input is measured after it is committed.</span></div> : null}
             </div>
