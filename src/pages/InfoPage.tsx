@@ -46,10 +46,10 @@ export function InfoPage({ route }: { route: RouteInfo }) {
         <p>Take a two- or three-minute typing test using the language and keyboard setup you plan to practise. Record your speed, accuracy and any repeated mistakes. One result is only a starting point: repeat the test on another day before treating it as your normal pace.</p>
         <h2>A focused 15-minute session</h2>
         <ol>
-          <li><strong>Minutes 1–3 — Warm up.</strong> Type familiar words and short sentences at a comfortable pace. Relax your hands and settle into a consistent rhythm.</li>
-          <li><strong>Minutes 4–9 — Work on one weakness.</strong> Use untimed practice for difficult letter combinations, punctuation, capital letters, number rows or the language input method you are learning.</li>
-          <li><strong>Minutes 10–13 — Apply the skill.</strong> Move to a fresh sentence or paragraph so you practise reading and typing the pattern in context, not only repeating a memorised drill.</li>
-          <li><strong>Minutes 14–15 — Check your progress.</strong> Complete a short timed attempt and compare accuracy and speed with your baseline. Stop if your hands feel tired.</li>
+          <li><strong>Minutes 1 to 3. Warm up.</strong> Type familiar words and short sentences at a comfortable pace. Relax your hands and settle into a consistent rhythm.</li>
+          <li><strong>Minutes 4 to 9. Work on one weakness.</strong> Use untimed practice for difficult letter combinations, punctuation, capital letters, number rows or the language input method you are learning.</li>
+          <li><strong>Minutes 10 to 13. Apply the skill.</strong> Move to a fresh sentence or paragraph so you practise reading and typing the pattern in context, not only repeating a memorised drill.</li>
+          <li><strong>Minutes 14 to 15. Check your progress.</strong> Complete a short timed attempt and compare accuracy and speed with your baseline. Stop if your hands feel tired.</li>
         </ol>
         <h2>Choose the right focus for your level</h2>
         <h3>Beginner: build reliable movement</h3>
