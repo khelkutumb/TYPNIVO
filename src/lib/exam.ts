@@ -473,6 +473,67 @@ const seniorConcepts: Partial<Record<ExamSubject, { question: string; options: s
   ]
 };
 
+
+const questionTopic = (question: ExamQuestion): string => {
+  const text = question.question.toLowerCase();
+  if (question.subject === "Mathematics") {
+    if (/fraction|\\d+\\/\\d+/.test(text)) return "Fractions";
+    if (/perimeter|area|square|rectangle|triangle|quadrant|angle|hypotenuse/.test(text)) return "Geometry and Measurement";
+    if (/percent/.test(text)) return "Percentages";
+    if (/prime|factor/.test(text)) return "Number Theory";
+    if (/probability|statistics/.test(text)) return "Probability and Statistics";
+    if (/sequence|common difference/.test(text)) return "Sequences and Series";
+    if (/tan |sin |cos |trigonometric/.test(text)) return "Trigonometry";
+    if (/derivative|integral|limit/.test(text)) return "Calculus";
+    if (/determinant|matrix/.test(text)) return "Matrices";
+    if (/log/.test(text)) return "Logarithms";
+    if (/vector|dot product/.test(text)) return "Vectors";
+    if (/equation|zeroes|polynomial|solve/.test(text)) return "Algebra";
+    if (/speed|distance|travels/.test(text)) return "Ratio, Rate and Motion";
+    return "Core Mathematics";
+  }
+  if (question.subject === "Science") {
+    if (/plant|food chain|photosynthesis|respiration|blood|cell|tissue|hereditary|genes|dna|organelle/.test(text)) return "Living World and Life Processes";
+    if (/water|boil|evaporat|states of matter|matter|atom|molecule|bond/.test(text)) return "Matter, Materials and Water";
+    if (/force|gravity|motion|newton|work and energy/.test(text)) return "Motion, Force and Energy";
+    if (/electric|ohm|current|potential difference|conductor/.test(text)) return "Electricity and Magnetism";
+    if (/mirror|light|optics/.test(text)) return "Light and Optics";
+    if (/ph |acid|base|chemical/.test(text)) return "Chemical Substances and Reactions";
+    return "Core Science";
+  }
+  if (question.subject === "English") {
+    if (/noun|adjective|adverb|conjunction|tense|verb|subject–verb|subject-verb|clause|passive|reported speech|grammatically/.test(text)) return "Grammar and Sentence Structure";
+    if (/punctuation|spelled|spelling|capital letter/.test(text)) return "Punctuation and Spelling";
+    if (/meaning|antonym|synonym|reluctant|concise/.test(text)) return "Vocabulary";
+    if (/metaphor|comparison|consonant sounds|irony|parallel structure/.test(text)) return "Literary Devices and Style";
+    if (/essay|thesis|writing/.test(text)) return "Writing Skills";
+    return "Reading and Comprehension";
+  }
+  if (question.subject === "Social Studies") {
+    if (/constitution|fundamental rights|democracy|representatives|parliament|federalism|power sharing/.test(text)) return "Civics and Constitution";
+    if (/ocean|map|latitude|earth|soil|sector|renewable|resource|rotation/.test(text)) return "Geography and Resources";
+    if (/french revolution|harappan|historical|history/.test(text)) return "History and Civilisation";
+    if (/gdp|monetary policy|taxes|spending|economic|development/.test(text)) return "Economics and Development";
+    return "Social Studies Foundations";
+  }
+  if (question.subject === "Computer") {
+    if (/keyboard|monitor|mouse|printer|scanner|cpu|memory|operating system/.test(text)) return "Computer Hardware and Systems";
+    if (/binary|decimal|hexadecimal|data structure|fifo|sql|database/.test(text)) return "Data and Computing";
+    if (/html|url|browser|protocol|web page|internet/.test(text)) return "Internet and Web Technology";
+    if (/fraudulent|password|phishing|cyber/.test(text)) return "Cyber Safety";
+    if (/programming|python|loop|instructions/.test(text)) return "Programming and Logic";
+    return "Computer Fundamentals";
+  }
+  return question.subject + " Core Concepts";
+};
+
+export function getPracticeChapters(classNumber: number, subject: ExamSelection): string[] {
+  if (subject === "Mixed mock" || classNumber <= 5) return [];
+  const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
+  const pool = getQuestionsForExam(band, subject, 0, "All levels");
+  return [...new Set(pool.map(questionTopic))];
+}
+
 export function getClassQuestions(classNumber: number, subject: ExamSelection, seed = 0, difficulty: ExamDifficultySelection = "All levels", chapter = "All chapters"): ExamQuestion[] {
   if (subject === "Mixed mock") return getQuestionsForExam(classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12", subject, seed, difficulty);
   if (classNumber <= 5) return primaryQuestions(classNumber, subject, chapter, seed);
@@ -481,6 +542,6 @@ export function getClassQuestions(classNumber: number, subject: ExamSelection, s
     return rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12", subject, difficulty: "medium", question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
   }
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
-  const pool = getQuestionsForExam(band, subject, seed, difficulty);
-  return pool.map((question) => ({ ...question, chapter: question.chapter ?? chapter, classNumber }));
+  const pool = getQuestionsForExam(band, subject, seed, difficulty).map((question) => ({ ...question, chapter: questionTopic(question), classNumber }));
+  return chapter === "All chapters" ? pool : pool.filter((question) => question.chapter === chapter);
 }
