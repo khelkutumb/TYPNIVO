@@ -5,6 +5,7 @@ import { EXAM_HISTORY_KEY } from "../app/shared";
 import ExamQuestionSolver from "../components/ExamQuestionSolver";
 import { calculateExamScore } from "../lib/exam-scoring";
 import { completeFunTask } from "../lib/fun-run";
+import ExamScratchpad from "../components/ExamScratchpad";
 
 type ExamAttempt = { date: string; className: string; subject: ExamSelection; difficulty?: ExamDifficultySelection; score: number; total: number; accuracy: number; seconds: number };
 type QuestionState = "current" | "answered" | "marked" | "unanswered";
@@ -236,6 +237,7 @@ export function ExamPracticePage() {
               <div className="exam-sidebar-summary"><span>Marked for review <strong>{marked.length}</strong></span><span>Unanswered <strong>{unansweredCount}</strong></span></div>
               <button className="button button-secondary exam-submit-sidebar" type="button" onClick={() => setConfirmSubmit(true)}>Submit exam</button>
               <button className="exam-fullscreen" type="button" onClick={startFullscreen}>Enter fullscreen ↗</button>
+              <ExamScratchpad/>
             </aside>
           </div>
           {confirmSubmit ? <div className="exam-submit-confirm" role="alertdialog" aria-labelledby="submit-confirm-title"><div><strong id="submit-confirm-title">Submit this paper?</strong><p>{unansweredCount} unanswered · {marked.length} marked for review. You cannot change answers after submission.</p><div><button className="button button-secondary" type="button" onClick={() => setConfirmSubmit(false)}>Continue exam</button><button className="button button-primary" type="button" onClick={finishExam}>Confirm submission</button></div></div></div> : null}
