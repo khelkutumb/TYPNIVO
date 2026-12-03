@@ -16,8 +16,8 @@ export function TypingPage({ route }: { route: RouteInfo }) {
   const activeLesson = lessonGroups.flatMap((group) => group.lessons).find((lesson) => lesson.id === lessonId);
   return (
     <>
-      <PageIntro eyebrow={route.layoutName ? route.layoutName + " workspace" : route.mode === "exam" ? "Examination preparation" : "Typing workspace"} title={route.heading} description={route.subheading} />
-      {activeLesson ? <div className="lesson-session-banner"><span className="eyebrow">GUIDED LESSON</span><strong>{activeLesson.title}</strong><p>{activeLesson.detail} Complete the full passage with at least 85% accuracy to save this lesson to your learning path.</p></div> : null}
+      <PageIntro eyebrow={route.layoutName ? route.layoutName + " practice" : route.mode === "exam" ? "Exam practice" : "Typing test"} title={route.heading} description={route.subheading} />
+      {activeLesson ? <div className="lesson-session-banner"><span className="eyebrow">LESSON</span><strong>{activeLesson.title}</strong><p>{activeLesson.detail} Complete the passage with at least 85% accuracy to mark this lesson complete.</p></div> : null}
       <TypingWorkspace
         key={route.path}
         routeLabel={route.heading}
@@ -28,8 +28,8 @@ export function TypingPage({ route }: { route: RouteInfo }) {
         layoutName={route.layoutName}
         accuracyMode={route.path === "/tools/accuracy-test"}
       />
-      {route.mode === "exam" ? <div className="notice-box"><strong>Independent practice simulation</strong><p>This workspace is for preparation only. It is not official examination software and is not affiliated with CPCT, SSC or any government authority. Check the relevant authority's current instructions for actual test rules.</p></div> : null}
-      {route.language && route.language !== "en" ? <div className="notice-box"><strong>{languageOptions.find((option) => option.code === route.language)?.name} input note</strong><p>Use the matching Unicode keyboard or input method configured on your device. Typnivo does not install or change keyboard layouts. For Japanese and Korean, allow your IME to compose and commit text before moving on.</p></div> : null}
+      {route.mode === "exam" ? <div className="notice-box"><strong>Independent practice tool</strong><p>This is not official examination software. Check the relevant authority's current instructions for the actual test format and rules.</p></div> : null}
+      {route.language && route.language !== "en" ? <div className="notice-box"><strong>{languageOptions.find((option) => option.code === route.language)?.name} input</strong><p>Use the matching keyboard or input method on your device. For Japanese and Korean, finish composing each character before continuing.</p></div> : null}
       <RouteGuide path={route.path} />
     </>
   );
@@ -295,7 +295,7 @@ function TypingWorkspace({
       {status === "idle" ? (
         <>
           <div className="workspace-toolbar workspace-toolbar-primary">
-            <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select><small aria-live="polite">{matchingLanguages.length} matching languages</small></div>
+            <div className="field language-picker"><span>Language</span><input aria-label="Search languages" type="search" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} placeholder="Search languages…" /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>{filteredLanguages.map((option) => <option key={option.code} value={option.code}>{option.name} · {option.group}</option>)}</select><small aria-live="polite">{matchingLanguages.length} languages</small></div>
             <label className="field"><span>Duration</span><select value={durationChoice} onChange={(event) => setDurationChoice(event.target.value)}>{durationOptions.map(([valueOption, label]) => <option key={valueOption} value={valueOption}>{label}</option>)}<option value="custom">Custom</option></select></label>
             <label className="field"><span>Text type</span><select value={kind} onChange={(event) => setKind(event.target.value as TextKind)}><option value="paragraph">Paragraph</option><option value="sentence">Sentences</option><option value="words">Common words</option><option value="numbers">Numbers</option><option value="punctuation">Punctuation</option><option value="custom">Custom text</option>{language === "en" ? <><option value="trivia">Quick trivia</option><option value="internet">Internet culture</option><option value="random">Surprise me</option></> : null}</select></label>
           </div>
@@ -347,7 +347,7 @@ function TypingWorkspace({
         onPaste={(event) => event.preventDefault()}
         onDrop={(event) => event.preventDefault()}
         onKeyDown={preventPasteShortcut}
-        placeholder={status === "complete" ? "This test has finished. Start a new attempt to continue." : status === "paused" ? "Test paused. Resume when you are ready." : "Type the passage to complete your timed test…"}
+        placeholder={status === "complete" ? "Test complete. Start a new one to continue." : status === "paused" ? "Test paused. Resume when ready." : "Type the passage here…"}
         rows={5}
         spellCheck={false}
         autoCapitalize="off"
@@ -361,7 +361,7 @@ function TypingWorkspace({
 
       {status === "complete" ? (
         <section className="result-panel" aria-live="polite">
-          <div className="result-heading"><div><p className="eyebrow">Session complete</p><h2>Your result</h2></div><span className="result-badge">Saved on this device</span></div>
+          <div className="result-heading"><div><p className="eyebrow">Session complete</p><h2>Your result</h2></div><span className="result-badge">Saved locally</span></div>
           {isPersonalBest ? <p className="personal-best-announcement" role="status">A new personal best! <span className="confetti-burst" aria-hidden="true"><i/><i/><i/><i/><i/></span></p> : null}
           <div className="result-primary-grid result-primary-grid-compact">
             <div><span>WPM</span><strong>{formatMetric(metrics.wordsPerMinute)}</strong></div>
@@ -372,9 +372,9 @@ function TypingWorkspace({
             <div><span>Incorrect characters</span><strong>{metrics.incorrectCharacters}</strong></div>
             <div><span>Time used</span><strong>{formatClock(Math.round(elapsedMs / 1000))}</strong></div>
           </div>
-          <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
+          <p className="result-summary">{metrics.accuracy >= 95 ? "Good accuracy. Keep a steady pace as you build speed." : metrics.accuracy >= 85 ? "Review the words you missed, then try another passage." : "Slow down and focus on typing each character correctly."}</p>
           {lessonId ? <p className={"lesson-result-note" + (lessonOutcome === "completed" ? " is-complete" : "")} role="status">{lessonOutcome === "completed" ? "Lesson completed and saved to My Progress." : lessonOutcome === "storage-error" ? "Your result met the lesson target, but browser storage is unavailable. Keep this tab open and try again later." : "To complete this lesson, type the entire passage with at least 85% accuracy. Retake it to try again."}</p> : null}
-          <p className="result-auto-note" role="status">{autoAdvancePaused ? "Automatic progression paused. Your result will stay here until you continue." : "Your next challenge loads automatically in about 12 seconds."}</p>
+          <p className="result-auto-note" role="status">{autoAdvancePaused ? "Your result will stay here until you continue." : "The next challenge starts in about 12 seconds."}</p>
           <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Next challenge</button>{!autoAdvancePaused ? <button className="button button-secondary" type="button" onClick={() => setAutoAdvancePaused(true)}>Keep this result</button> : null}<button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : null}
