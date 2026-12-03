@@ -4,8 +4,8 @@
     "kind": "home",
     "title": "Typnivo — Free Online Typing Test and Practice",
     "description": "Take a free online typing test, practise English and Hindi, improve accuracy and prepare for Indian typing examinations. No account required.",
-    "heading": "Make every keystroke count.",
-    "subheading": "A calm, distraction-free place to build typing speed, accuracy and confidence."
+    "heading": "Typing practice that fits your pace",
+    "subheading": "Take a test, practise a skill or play a quick game. No account required."
   },
   {
     "path": "/typing-test",
@@ -14,7 +14,7 @@
     "title": "Free Online Typing Test — WPM, CPM and Accuracy | Typnivo",
     "description": "Measure typing speed, characters per minute and accuracy with a free timed online typing test. Choose your duration and difficulty.",
     "heading": "Online typing test",
-    "subheading": "Choose your time, practise at your pace and get a clear result."
+    "subheading": "Choose a duration and passage, then see your speed and accuracy."
   },
   {
     "path": "/typing-test/english",
@@ -23,7 +23,7 @@
     "title": "English Typing Test Online — Free WPM Test | Typnivo",
     "description": "Test your English typing speed and accuracy for 1 to 15 minutes. Practise sentences, paragraphs, numbers and punctuation for free.",
     "heading": "English typing test",
-    "subheading": "Build steady speed and accuracy with English passages and timed practice."
+    "subheading": "Build speed and accuracy with timed English passages."
   },
   {
     "path": "/typing-test/hindi",
@@ -32,7 +32,7 @@
     "title": "Hindi Typing Test Online — Free Devanagari Practice | Typnivo",
     "description": "Practise Hindi typing in Unicode Devanagari, measure speed and accuracy, and build confidence with free timed Hindi typing tests.",
     "heading": "Hindi typing test",
-    "subheading": "Practise Hindi Unicode text using the keyboard or IME configured on your device."
+    "subheading": "Practise Unicode Hindi with the input method set up on your device."
   },
   {
     "path": "/typing-test/hindi-mangal",
@@ -42,7 +42,7 @@
     "title": "Hindi Mangal Typing Test — Unicode Devanagari Practice | Typnivo",
     "description": "Practise Hindi Unicode typing for Mangal-font workflows. Use your configured Hindi keyboard or IME and measure speed and accuracy.",
     "heading": "Hindi Mangal typing practice",
-    "subheading": "Unicode Devanagari practice for Mangal-font workflows."
+    "subheading": "Practise Unicode Hindi with your Mangal font and keyboard setup."
   },
   {
     "path": "/typing-test/hindi-remington",
@@ -52,7 +52,7 @@
     "title": "Hindi Remington Typing Practice — Free Online Test | Typnivo",
     "description": "Practise Hindi passages for Remington-style keyboard workflows. Configure the matching system layout first, then measure your typing performance.",
     "heading": "Hindi Remington typing practice",
-    "subheading": "Use the Remington variant configured on your device and practise with Unicode Hindi passages."
+    "subheading": "Practise Hindi passages with your configured Remington layout."
   },
   {
     "path": "/practice/cpct",
@@ -62,7 +62,7 @@
     "title": "CPCT Typing Practice — Hindi and English Mock Tests | Typnivo",
     "description": "Prepare with CPCT-oriented Hindi and English typing practice, timed passages and transparent WPM and accuracy results. Independent practice simulation.",
     "heading": "CPCT typing practice",
-    "subheading": "Build exam-day consistency with timed Hindi and English practice simulations."
+    "subheading": "Practise Hindi and English typing with timed sessions."
   },
   {
     "path": "/practice/ssc",
@@ -72,7 +72,7 @@
     "title": "SSC Typing Practice — English Typing Test | Typnivo",
     "description": "Practise English typing with timed SSC-oriented passages, speed and accuracy tracking. An independent preparation tool, not official SSC software.",
     "heading": "SSC typing practice",
-    "subheading": "Practise sustained English typing with a calm, timed examination-style workspace."
+    "subheading": "Build accuracy and consistency with timed English passages."
   },
   {
     "path": "/practice/government-exams",
@@ -82,7 +82,7 @@
     "title": "Government Exam Typing Practice — Free Mock Tests | Typnivo",
     "description": "Prepare for government recruitment typing tests with English and Hindi passages, configurable durations and detailed performance results.",
     "heading": "Government exam typing practice",
-    "subheading": "Flexible typing practice for competitive examinations across India."
+    "subheading": "Prepare with flexible typing exercises for recruitment tests."
   },
   {
     "path": "/tools/speed-calculator",
@@ -90,7 +90,7 @@
     "title": "Typing Speed Calculator — WPM and CPM | Typnivo",
     "description": "Calculate typing speed in words per minute and characters per minute, with optional error adjustment and accuracy.",
     "heading": "Typing speed calculator",
-    "subheading": "Turn a measured character count and time into a clear typing-speed estimate."
+    "subheading": "Calculate WPM, CPM and accuracy from your typing session."
   },
   {
     "path": "/tools/accuracy-test",
@@ -99,7 +99,7 @@
     "title": "Typing Accuracy Test — Measure Your Accuracy | Typnivo",
     "description": "Take a free typing accuracy test and see correct characters, errors, accuracy percentage and typing speed.",
     "heading": "Typing accuracy test",
-    "subheading": "Slow down, type carefully and see where your accuracy stands."
+    "subheading": "Check how accurately you type and review your mistakes."
   },
   {
     "path": "/lessons",
@@ -107,7 +107,7 @@
     "title": "Typing Lessons — Beginner to Advanced Practice | Typnivo",
     "description": "Build typing fundamentals with beginner, intermediate and advanced lessons for words, sentences, punctuation and numbers.",
     "heading": "Typing practice lessons",
-    "subheading": "A simple path from accurate fundamentals to confident, fluent typing."
+    "subheading": "Learn the keyboard step by step, from the home row to longer passages."
   },
   {
     "path": "/about",
@@ -115,7 +115,7 @@
     "title": "About Typnivo — Free Typing Practice for Everyone",
     "description": "Learn about Typnivo's goal to make useful, accessible typing practice available without mandatory registration.",
     "heading": "About Typnivo",
-    "subheading": "Useful typing practice should be simple, accessible and open to everyone."
+    "subheading": "Free, practical typing tools designed for everyday learning."
   },
   {
     "path": "/contact",
@@ -123,7 +123,7 @@
     "title": "Contact Typnivo — Feedback and Support",
     "description": "Share feedback, report an issue or request an improvement for the Typnivo typing practice platform.",
     "heading": "Contact and feedback",
-    "subheading": "Help improve the practice experience by reporting a problem or sharing a suggestion."
+    "subheading": "Questions, feedback and bug reports are welcome."
   },
   {
     "path": "/privacy-policy",
@@ -131,7 +131,7 @@
     "title": "Privacy Policy | Typnivo",
     "description": "Read how Typnivo handles typing text, local preferences, anonymous session history and website hosting data.",
     "heading": "Privacy policy",
-    "subheading": "Your typing text stays in your browser during normal practice."
+    "subheading": "What stays in your browser and what the website processes."
   },
   {
     "path": "/terms-and-conditions",
@@ -139,7 +139,7 @@
     "title": "Terms and Conditions | Typnivo",
     "description": "Review the terms for using Typnivo's free typing tests, learning tools and examination practice simulations.",
     "heading": "Terms and conditions",
-    "subheading": "The rules that apply when you use Typnivo."
+    "subheading": "Please read these terms before using the practice tools."
   },
   {
     "path": "/disclaimer",
@@ -147,7 +147,7 @@
     "title": "Typing Practice and Exam Disclaimer | Typnivo",
     "description": "Important information about typing calculations, examination simulations, keyboard layouts and unofficial preparation material.",
     "heading": "Disclaimer",
-    "subheading": "Understand what Typnivo measures and what its practice simulations do not represent."
+    "subheading": "What our scores mean, and where official exam rules apply."
   },
   {
     "path": "/typing-test/kannada",
@@ -290,7 +290,7 @@
     "title": "Class-wise Exam Practice for Classes 6–12 | Typnivo",
     "description": "Choose a class and subject, answer practice questions, track marks and time, and review correct answers with explanations and revision tips.",
     "heading": "Class-wise exam practice",
-    "subheading": "Choose Classes 6–12 and a subject. Take a timed question set, get marks, review correct and incorrect answers, and see what to revise."
+    "subheading": "Choose a class, subject and chapter to practise with questions and explanations."
   },
   {
     "path": "/my-progress",
@@ -298,7 +298,7 @@
     "title": "My Typing Records and Exam Progress | Typnivo",
     "description": "Review your highest typing speed, best accuracy, characters per minute, saved typing sessions and class-wise exam practice attempts.",
     "heading": "My progress",
-    "subheading": "Your typing personal bests, completed tests and class-wise exam practice results in one private dashboard."
+    "subheading": "Review your typing records and saved exam attempts."
   },
   {
     "path": "/typing-practice",
@@ -307,7 +307,7 @@
     "title": "Free Untimed Typing Practice | Typnivo",
     "description": "Practise typing at your own pace with language choices, difficulty levels, categories and custom text. No countdown or account required.",
     "heading": "Typing practice",
-    "subheading": "Build fluency at your own pace with no timer."
+    "subheading": "Practise with your choice of language, difficulty and text."
   },
   {
     "path": "/mouse-practice",
@@ -315,23 +315,23 @@
     "title": "Mouse Practice — Click Accuracy and Tracing | Typnivo",
     "description": "Improve mouse control with target clicking, pointer accuracy and guided line-tracing exercises. Free interactive mouse practice.",
     "heading": "Mouse practice",
-    "subheading": "Build steadier pointer control with short click and tracing exercises."
+    "subheading": "Improve pointer accuracy with clicking, tracking and tracing exercises."
   },
   {
     "path": "/games",
     "kind": "games",
-    "title": "Typing Games | Accuracy and Error Drills | Typnivo",
-    "description": "Play typing games that build real accuracy skills, including a falling-words challenge and a personal error drill.",
-    "heading": "Typing games",
-    "subheading": "Short challenges that improve real typing skills."
+    "title": "Typing and Mouse Games | Typnivo",
+    "description": "Play 20 typing games and 10 mouse games, each with 50 levels, plus six additional arcade games.",
+    "heading": "Typing and mouse games",
+    "subheading": "Build typing and pointer skills through short, focused games."
   },
   {
     "path": "/help",
     "kind": "help",
     "title": "Typnivo Help Centre",
     "description": "Get help with typing tests, untimed practice, Hindi and other language input, privacy and local progress.",
-    "heading": "How can we help?",
-    "subheading": "Find guidance for tests, practice, languages and saved results."
+    "heading": "Help and answers",
+    "subheading": "Find answers about typing tests, languages, practice and saved results."
   },
   {
     "path": "/report-a-problem",
@@ -339,7 +339,7 @@
     "title": "Report a Problem | Typnivo",
     "description": "Report an issue with a Typnivo page or typing feature through the public project issue tracker.",
     "heading": "Report a problem",
-    "subheading": "Describe what went wrong so it can be reproduced and fixed."
+    "subheading": "Tell us what happened and how to reproduce it."
   },
   {
     "path": "/feedback",
@@ -347,7 +347,7 @@
     "title": "Share Feedback | Typnivo",
     "description": "Share feedback and suggestions to help improve Typnivo typing practice.",
     "heading": "Share feedback",
-    "subheading": "Tell us what works well and what could be better."
+    "subheading": "Share a suggestion or tell us what could work better."
   },
   {
     "path": "/cookie-policy",
@@ -355,15 +355,15 @@
     "title": "Cookie Policy | Typnivo",
     "description": "Learn how Typnivo uses browser storage and cookies, and how you can manage your local data.",
     "heading": "Cookie policy",
-    "subheading": "How browser storage and cookies are handled on Typnivo."
+    "subheading": "How browser storage and cookies are used on this site."
   },
   {
     "path": "/how-it-works",
     "kind": "how-it-works",
     "title": "How Typnivo Works — A Practical Typing Routine",
     "description": "Learn how to choose a typing exercise, review speed and accuracy, and turn your results into a focused practice routine.",
-    "heading": "A clearer way to practise",
-    "subheading": "Choose a goal, complete a focused session, review what happened and decide what to practise next."
+    "heading": "How Typnivo works",
+    "subheading": "Choose an exercise, practise, then use your results to plan the next session."
   },
   {
     "path": "/keyboard-guide",
@@ -371,7 +371,7 @@
     "title": "Keyboard Setup Guide — English, Hindi and Unicode Input | Typnivo",
     "description": "Understand keyboard layouts, Hindi input methods, Unicode text, Mangal font workflows and IME composition before practising.",
     "heading": "Set up your keyboard",
-    "subheading": "A practical guide to language input, keyboard layouts and the difference between fonts and input methods."
+    "subheading": "Set up language input and understand keyboard layouts, fonts and IMEs."
   },
   {
     "path": "/typing-speed-guide",
@@ -379,22 +379,22 @@
     "title": "Typing Speed Guide — WPM, CPM and Accuracy Explained | Typnivo",
     "description": "Understand words per minute, characters per minute, typing accuracy and a balanced routine for improving your results.",
     "heading": "Understand your typing speed",
-    "subheading": "Learn what the numbers mean and how to use them to guide steady, accurate improvement."
+    "subheading": "Understand WPM, CPM and accuracy, and how to improve them."
   },
   {
     "path": "/accessibility",
     "kind": "accessibility",
     "title": "Accessibility at Typnivo — Keyboard Access and Reduced Motion",
     "description": "Read about Typnivo's accessibility approach, keyboard focus, responsive layouts, reduced-motion support and ways to report barriers.",
-    "heading": "A more accessible practice space",
-    "subheading": "Typing practice should be usable across different devices, preferences and ways of interacting."
+    "heading": "Accessibility",
+    "subheading": "How to use Typnivo across devices and different ways of interacting."
   },
   {
     "path": "/typing-practice-plan",
     "kind": "practice-plan",
     "title": "Typing Practice Plan — Build Speed and Accuracy | Typnivo",
     "description": "Follow a practical typing routine with a 15-minute session plan, beginner-to-advanced guidance and advice for reviewing WPM and accuracy.",
-    "heading": "Build a typing practice routine",
-    "subheading": "A practical plan for building accuracy, confidence and typing speed through short, focused sessions."
+    "heading": "A practical typing practice plan",
+    "subheading": "A simple routine to build accuracy first, then speed."
   }
 ]
