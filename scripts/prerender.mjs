@@ -55,7 +55,11 @@ function buildFallback(route) {
   const links = routeData
     .filter((item) => item.path !== route.path && item.indexable !== false && ["/", "/typing-test", "/typing-test/english", "/typing-test/hindi", "/typing-practice", "/lessons", "/games", "/exam-practice", "/tools/speed-calculator", "/keyboard-guide", "/typing-speed-guide", "/about", "/help"].includes(item.path))
     .slice(0, 9);
-  return '<main class="page-shell seo-prerender-fallback"><header class="page-intro"><h1>' + escapeHtml(route.heading) + '</h1><p class="page-lede">' + escapeHtml(route.subheading) + '</p></header><section class="content-section"><p>' + escapeHtml(route.description) + '</p><nav aria-label="Explore Typnivo"><h2>Explore Typnivo</h2><ul>' + links.map((item) => '<li><a href="' + escapeHtml(canonicalPath(item.path)) + '">' + escapeHtml(item.heading) + '</a></li>').join("") + '</ul></nav></section></main>';
+  const seoSections = (route.seoSections || []).map((section) => {
+    const paragraphs = (section.paragraphs || []).map((paragraph) => "<p>" + escapeHtml(paragraph) + "</p>").join("");
+    return "<section class=\"seo-content-section\"><h2>" + escapeHtml(section.heading) + "</h2>" + paragraphs + "</section>";
+  }).join("");
+  return '<main class="page-shell seo-prerender-fallback"><header class="page-intro"><h1>' + escapeHtml(route.heading) + '</h1><p class="page-lede">' + escapeHtml(route.subheading) + '</p></header><section class="content-section"><p>' + escapeHtml(route.description) + '</p>' + seoSections + '<nav aria-label="Explore Typnivo"><h2>Explore Typnivo</h2><ul>' + links.map((item) => '<li><a href="' + escapeHtml(canonicalPath(item.path)) + '">' + escapeHtml(item.heading) + '</a></li>').join("") + '</ul></nav></section></main>';
 }
 
 for (const route of routeData) {
