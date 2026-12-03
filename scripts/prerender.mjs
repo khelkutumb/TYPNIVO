@@ -9,7 +9,7 @@ const routeData = JSON.parse(await readFile(new URL("../site-routes.json", impor
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
 function escapeHtml(value) {
-  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
 function setTag(html, expression, replacement) {
