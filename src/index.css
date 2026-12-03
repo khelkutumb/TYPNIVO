@@ -980,3 +980,11 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 .weekly-typist-modal > small { display:block; margin-top:9px; color:var(--muted); font-size:10px; text-align:center; }
 @media(max-width:760px){.weekly-typist-bar{margin:10px 14px 16px;grid-template-columns:1fr auto;gap:10px 14px}.weekly-typist-board{grid-column:1/-1;grid-row:2}.weekly-typist-reset{grid-column:2;grid-row:1}.weekly-typist-saved{margin:0 14px 12px}}
 @media(max-width:420px){.weekly-typist-bar{padding:12px}.weekly-typist-board{gap:6px 10px}.weekly-typist-result{flex-wrap:wrap}.weekly-typist-result b{margin-left:0;width:100%}}
+
+
+/* Footer destinations are real, individually discoverable page links. */
+.typnivo-footer .footer-link-group{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.typnivo-footer .footer-link-group .footer-action{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);font-size:11px;font-weight:650;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.typnivo-footer .footer-link-group .footer-action span{color:var(--muted);font-size:12px}
+.typnivo-footer .footer-link-group .footer-action:hover{transform:translateY(-1px);border-color:var(--ink);background:var(--surface-soft)}
+.typnivo-footer .footer-link-group .footer-action:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
