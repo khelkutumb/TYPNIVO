@@ -8,7 +8,7 @@ export default function HomePage() {
       <section className="home-close" aria-labelledby="home-close-title">
         <div className="home-close-top">
           <div>
-            <div className="home-close-brandline"><img src="/typnivo-logo.png" alt="" width="34" height="34" /><p className="eyebrow">WELCOME TO TYPNIVO</p></div>
+            <p className="eyebrow">WELCOME TO TYPNIVO</p>
             <h1 id="home-close-title">Build better typing habits.</h1>
             <p>Practise at your own pace. Your results are saved on this device.</p>
           </div>
