@@ -4,6 +4,7 @@ import { getPracticeText, languageOptions, lessonGroups, type Difficulty, type L
 import { calculateTypingMetrics, formatClock, formatMetric, splitGraphemes } from "../engine/typing";
 import { BEST_KEY, HISTORY_KEY, defaultCustomText, PageIntro, RouteGuide, type RouteInfo } from "../app/shared";
 import { isKnownLesson, LESSON_PROGRESS_KEY, markLessonComplete, parseLessonProgress } from "../lib/lesson-progress";
+import { completeFunTask, getFunFontClass, useFunRun } from "../lib/fun-run";
 
 export function TypingPage({ route }: { route: RouteInfo }) {
   const [searchParams] = useSearchParams();
@@ -51,6 +52,7 @@ function TypingWorkspace({
   layoutName?: string;
   accuracyMode?: boolean;
 }) {
+  const funRun = useFunRun();
   const [language, setLanguage] = useState<Language>(defaultLanguage);
   const [languageQuery, setLanguageQuery] = useState("");
   const matchingLanguages = languageOptions.filter((option) => `${option.name} ${option.group} ${option.code} ${"aliases" in option ? option.aliases : ""}`.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()));
@@ -156,6 +158,7 @@ function TypingWorkspace({
       }
     }
     savedRef.current = true;
+    completeFunTask();
   }, [status, routeLabel, language, elapsedMs, metrics, lessonId, typedUnits.length, targetUnits.length]);
 
   function resetTest(): void {
@@ -294,7 +297,7 @@ function TypingWorkspace({
 
       <div className="passage-panel">
         <div className="passage-heading"><span>PASSAGE</span><span>{targetUnits.length} characters</span>{status === "running" ? <div className="passage-actions"><button className="button button-secondary" type="button" onClick={pauseTest}>Pause</button><button className="button button-secondary passage-restart" type="button" onClick={resetTest}>Restart</button></div> : status === "paused" ? <div className="passage-actions"><button className="button button-primary" type="button" onClick={resumeTest}>Resume</button><button className="button button-secondary passage-restart" type="button" onClick={resetTest}>Restart</button></div> : null}</div>
-        <div className={language === "en" ? "target-text" : "target-text unicode-text"} aria-label="Text to type">
+        <div className={(language === "en" ? "target-text" : "target-text unicode-text") + " " + getFunFontClass(funRun.level)} aria-label="Text to type">
           {targetUnits.map((character, index) => {
             const isTyped = index < typedUnits.length;
             const isCorrect = isTyped && typedUnits[index] === character;
@@ -346,7 +349,7 @@ function TypingWorkspace({
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
           {lessonId ? <p className={"lesson-result-note" + (lessonOutcome === "completed" ? " is-complete" : "")} role="status">{lessonOutcome === "completed" ? "Lesson completed and saved to My Progress." : lessonOutcome === "storage-error" ? "Your result met the lesson target, but browser storage is unavailable. Keep this tab open and try again later." : "To complete this lesson, type the entire passage with at least 85% accuracy. Retake it to try again."}</p> : null}
-          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Retake test</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Next challenge</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : null}
     </div>
