@@ -342,6 +342,16 @@ const primaryQuestionSets: Record<string, { question: string; options: string[];
     { question: "Why should we wash our hands before eating?", options: ["To remove germs", "To make food colder", "To change its colour", "No reason"], answer: 0, explanation: "Handwashing helps remove germs that can cause illness." },
     { question: "Which is a healthy drinking choice?", options: ["Clean water", "Paint", "Petrol", "Soapy water"], answer: 0, explanation: "Clean, safe water helps keep the body hydrated." }
   ],
+  "Hindi|वर्ण और मात्राएँ": [
+    { question: "‘क’ किस प्रकार का वर्ण है?", options: ["स्वर", "व्यंजन", "मात्रा", "विराम चिह्न"], answer: 1, explanation: "‘क’ एक व्यंजन वर्ण है." },
+    { question: "‘आ’ की मात्रा कौन-सी है?", options: ["ि", "ा", "ु", "े"], answer: 1, explanation: "‘आ’ की मात्रा ‘ा’ होती है." },
+    { question: "‘कमल’ शब्द में कितने अक्षर हैं?", options: ["दो", "तीन", "चार", "पाँच"], answer: 1, explanation: "कमल में क, म और ल — तीन अक्षर हैं." }
+  ],
+  "Hindi|शब्द और वाक्य": [
+    { question: "‘दिन’ का विलोम शब्द क्या है?", options: ["सुबह", "रात", "दोपहर", "प्रकाश"], answer: 1, explanation: "दिन का विलोम रात है." },
+    { question: "‘लड़का’ का बहुवचन क्या है?", options: ["लड़की", "लड़के", "लड़कपन", "लड़कों ने"], answer: 1, explanation: "‘लड़का’ का सामान्य बहुवचन ‘लड़के’ है." },
+    { question: "कौन-सा शब्द किसी व्यक्ति का नाम बताता है?", options: ["सुंदर", "दौड़ना", "रीमा", "धीरे"], answer: 2, explanation: "रीमा किसी व्यक्ति का विशेष नाम है." }
+  ],
   "Computer|Parts of a Computer": [
     { question: "Which device displays pictures and text from a computer?", options: ["Monitor", "Keyboard", "Mouse", "Microphone"], answer: 0, explanation: "A monitor is an output device that displays information." },
     { question: "Which device is used to type letters?", options: ["Speaker", "Keyboard", "Printer", "Webcam"], answer: 1, explanation: "A keyboard is used to enter text." },
@@ -366,6 +376,26 @@ function primaryQuestions(classNumber: number, subject: ExamSubject, chapter: st
 }
 
 const seniorConcepts: Partial<Record<ExamSubject, { question: string; options: string[]; answer: number; explanation: string }[]>> = {
+  Hindi: [
+    { question: "‘दिन’ का विलोम शब्द क्या है?", options: ["सुबह", "रात", "दोपहर", "प्रकाश"], answer: 1, explanation: "दिन का विलोम रात है." },
+    { question: "‘सुंदर’ शब्द का समानार्थी कौन-सा है?", options: ["खूबसूरत", "कठिन", "तेज़", "धीमा"], answer: 0, explanation: "सुंदर और खूबसूरत समानार्थी शब्द हैं." },
+    { question: "वाक्य के अंत में सामान्यतः कौन-सा विराम चिह्न लगाया जाता है?", options: ["अल्पविराम", "पूर्ण विराम", "योजक", "उद्धरण"], answer: 1, explanation: "साधारण कथन के अंत में पूर्ण विराम लगाया जाता है." }
+  ],
+  History: [
+    { question: "A primary historical source is:", options: ["A diary written during the event", "A modern summary only", "A fictional novel", "An unsourced social post"], answer: 0, explanation: "A diary created during the period is a primary source." },
+    { question: "Archaeologists primarily study the past through:", options: ["Material remains", "Weather forecasts", "Stock prices", "Modern advertisements"], answer: 0, explanation: "Archaeologists examine material remains such as tools, buildings and pottery." },
+    { question: "A timeline is used to arrange events by:", options: ["Colour", "Chronological order", "Alphabetical order", "Population"], answer: 1, explanation: "Timelines place events in chronological order." }
+  ],
+  Geography: [
+    { question: "What is the imaginary line at 0° latitude called?", options: ["Prime Meridian", "Equator", "Tropic of Capricorn", "Arctic Circle"], answer: 1, explanation: "The Equator is the line of 0° latitude." },
+    { question: "Which instrument is used to measure atmospheric pressure?", options: ["Thermometer", "Barometer", "Anemometer", "Rain gauge"], answer: 1, explanation: "A barometer measures atmospheric pressure." },
+    { question: "Which is the largest ocean on Earth?", options: ["Atlantic", "Indian", "Pacific", "Arctic"], answer: 2, explanation: "The Pacific is Earth's largest ocean." }
+  ],
+  "Political Science": [
+    { question: "Democracy is a system in which:", options: ["People choose their representatives", "One person inherits all public offices", "No laws exist", "Only the military votes"], answer: 0, explanation: "In a democracy, people participate in choosing those who govern them." },
+    { question: "A constitution primarily sets out:", options: ["Rules and principles for governing a state", "Daily weather", "Private shopping lists", "Sports results"], answer: 0, explanation: "A constitution establishes the framework, powers and limits of government." },
+    { question: "The rule of law means:", options: ["Everyone is subject to the law", "Only citizens follow laws", "Leaders are above the law", "Courts make no decisions"], answer: 0, explanation: "The rule of law requires the law to apply to everyone." }
+  ],
   Physics: [
     { question: "What is the SI unit of force?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 1, explanation: "Force is measured in newtons (N)." },
     { question: "Which law relates force, mass and acceleration?", options: ["Newton's first law", "Newton's second law", "Ohm's law", "Hooke's law"], answer: 1, explanation: "Newton's second law is commonly expressed as F = ma." },
@@ -401,9 +431,9 @@ const seniorConcepts: Partial<Record<ExamSubject, { question: string; options: s
 export function getClassQuestions(classNumber: number, subject: ExamSelection, seed = 0, difficulty: ExamDifficultySelection = "All levels", chapter = "All chapters"): ExamQuestion[] {
   if (subject === "Mixed mock") return getQuestionsForExam(classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12", subject, seed, difficulty);
   if (classNumber <= 5) return primaryQuestions(classNumber, subject, chapter, seed);
-  if (classNumber >= 11 && seniorConcepts[subject]) {
+  if (seniorConcepts[subject]) {
     const rows = seniorConcepts[subject]!;
-    return rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: "11-12", subject, difficulty: "medium", question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
+    return rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12", subject, difficulty: "medium", question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
   }
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
   const pool = getQuestionsForExam(band, subject, seed, difficulty);
