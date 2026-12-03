@@ -26,24 +26,27 @@ const passages = [
 ];
 
 function WordRacer() {
-  const [playing,setPlaying]=useState(false), [lane,setLane]=useState<Lane>("CENTER"), [obstacle,setObstacle]=useState<Lane>("LEFT");
-  const [command,setCommand]=useState(""), [score,setScore]=useState(0), [lives,setLives]=useState(3), [seconds,setSeconds]=useState(60), [message,setMessage]=useState("Start your engine. Your car begins in the centre lane.");
-  const [boost,setBoost]=useState(0);
+  const [playing,setPlaying]=useState(false),[lane,setLane]=useState<Lane>("CENTER"),[obstacle,setObstacle]=useState<Lane>("LEFT");
+  const [command,setCommand]=useState(""),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(60),[message,setMessage]=useState("Start the engine. Traffic will move towards your car.");
+  const [boost,setBoost]=useState(0),[obstacleProgress,setObstacleProgress]=useState(0);
+  const laneRef=useMemo(()=>({current:lane}),[]),obstacleRef=useMemo(()=>({current:obstacle}),[]);
+  laneRef.current=lane;obstacleRef.current=obstacle;
   useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(t);},[playing]);
-  useEffect(()=>{if(playing&&seconds===0){setPlaying(false);setMessage("Time is up. Your race is complete.");}},[playing,seconds]);
-  function start(){setPlaying(true);setLane("CENTER");setObstacle(randomLane("CENTER"));setScore(0);setLives(3);setSeconds(60);setBoost(0);setCommand("");setMessage("Race started. Watch the obstacle lane.");}
-  function move(e:FormEvent){e.preventDefault();if(!playing)return;const v=command.trim().toUpperCase();const next:Lane|null=v==="HELLO"||v==="LEFT"||v==="L"?"LEFT":v==="GOODBYE"||v==="RIGHT"||v==="R"?"RIGHT":v==="WAIT"||v==="STAY"||v==="CENTER"||v==="C"?"CENTER":null;if(!next){setMessage("Type HELLO, WAIT or GOODBYE.");return;}setLane(next);if(next===obstacle){setLives(x=>Math.max(0,x-1));setMessage("CRASH! You moved into the obstacle lane.");}else{setScore(x=>x+10+(boost?5:0));setBoost(x=>Math.min(3,x+1));setMessage("Clean dodge! +10 points.");}setObstacle(randomLane(next));setCommand("");if(lives<=1&&next===obstacle){setPlaying(false);setMessage("Race over. Three collisions. Try a new route.");}}
+  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setObstacleProgress(v=>{const next=v+1.35;if(next<100)return next;const crashed=laneRef.current===obstacleRef.current;if(crashed){setLives(x=>Math.max(0,x-1));setMessage("CRASH! Traffic reached your lane. Change lanes before the next car arrives.");}else{setScore(x=>x+25);setMessage("Traffic cleared! +25 distance points.");}setObstacle(randomLane());return 0;}),50);return()=>window.clearInterval(t);},[playing]);
+  useEffect(()=>{if(playing&&(seconds===0||lives===0)){setPlaying(false);setMessage(seconds===0?"Time is up. Race complete.":"Race over. Your car took three hits.");}},[playing,seconds,lives]);
+  function start(){setPlaying(true);setLane("CENTER");setObstacle("LEFT");setObstacleProgress(0);setScore(0);setLives(3);setSeconds(60);setBoost(0);setCommand("");setMessage("GO! Traffic is approaching. Switch lanes to avoid collisions.");}
+  function move(e:FormEvent){e.preventDefault();if(!playing)return;const v=command.trim().toUpperCase();const next:Lane|null=v==="HELLO"||v==="LEFT"||v==="L"?"LEFT":v==="GOODBYE"||v==="RIGHT"||v==="R"?"RIGHT":v==="WAIT"||v==="STAY"||v==="CENTER"||v==="C"?"CENTER":null;if(!next){setMessage("Type HELLO / LEFT, WAIT / CENTER or GOODBYE / RIGHT.");return;}setLane(next);setBoost(x=>Math.min(3,x+1));setMessage("Steering "+next+". Watch the approaching traffic!");setCommand("");}
   return <section className="arcade-game-shell">
-    <div className="racer-hud"><span>DISTANCE <b>{score} m</b></span><span>TIME <b>{seconds}s</b></span><span>HEARTS <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>BOOST <b>{boost}/3</b></span></div>
+    <div className="racer-hud"><span>DISTANCE <b>{score} m</b></span><span>TIME <b>{seconds}s</b></span><span>HEARTS <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>STREAK <b>{boost}/3</b></span></div>
     <div className="racer-track"><div className="racer-lane-labels"><span>LEFT</span><span>CENTRE</span><span>RIGHT</span></div><div className="racer-road">
-      {lanes.map((item)=><div className="racer-road-lane" key={item}><div className="racer-dash"/>{obstacle===item&&playing?<span className="racer-obstacle" aria-label="Traffic obstacle">🚧</span>:null}{lane===item?<span className="racer-car" aria-label="Your car">🏎️</span>:null}</div>)}
-    </div><div className="racer-caption">Your car stays in its selected lane. Avoid the traffic marker.</div></div>
+      {lanes.map(item=><div className={"racer-road-lane"+(lane===item?" is-player-lane":"")} key={item}><div className="racer-dash"/>{obstacle===item&&playing?<span className="racer-obstacle" style={{top:obstacleProgress+"%"}} aria-label="Approaching traffic">🚧</span>:null}{lane===item?<span className="racer-car" aria-label="Your moving car">🏎️</span>:null}</div>)}
+    </div><div className="racer-caption">Traffic moves down the road automatically. Your car changes lanes when you steer.</div></div>
+    <div className="racer-command-key"><span><b>HELLO</b> / LEFT ←</span><span><b>WAIT</b> / CENTER ↑</span><span><b>GOODBYE</b> / RIGHT →</span></div>
     <p className="arcade-feedback" role="status">{message}</p>
-    {playing?<form className="arcade-input-row" onSubmit={move}><label className="field"><span>LANE COMMAND</span><input autoFocus value={command} onChange={e=>setCommand(e.target.value)} placeholder="HELLO / WAIT / GOODBYE" /></label><button className="button button-primary">Change lane ↗</button></form>:<button className="button button-primary" onClick={start}>{seconds===0||lives===0?"Race again":"Start race"}</button>}
-    <p className="arcade-tip">Tip: the obstacle changes after every move. Read the road first, then choose a safe lane.</p>
+    {playing?<form className="arcade-input-row" onSubmit={move}><label className="field"><span>STEERING COMMAND</span><input autoFocus value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==="ArrowLeft"){e.preventDefault();setLane("LEFT");setMessage("Steered left.");}else if(e.key==="ArrowRight"){e.preventDefault();setLane("RIGHT");setMessage("Steered right.");}else if(e.key==="ArrowUp"){e.preventDefault();setLane("CENTER");setMessage("Steered to centre.");}}} placeholder="HELLO / WAIT / GOODBYE"/></label><button className="button button-primary">Steer car ↗</button></form>:<button className="button button-primary" onClick={start}>{seconds===0||lives===0?"Race again":"Start race"}</button>}
+    <p className="arcade-tip">The traffic keeps approaching even while you type. Change lanes with the command field or ← ↑ → arrow keys. A collision costs one life; safely passing traffic earns distance.</p>
   </section>;
 }
-
 function MeteorDefense(){
   const [playing,setPlaying]=useState(false),[target,setTarget]=useState("COMET"),[entry,setEntry]=useState(""),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[fall,setFall]=useState(0),[message,setMessage]=useState("Protect your base. Destroy each meteor by typing its word.");
   useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(t);},[playing]);
