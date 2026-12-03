@@ -195,19 +195,7 @@ export function ExamPracticePage() {
           <div className="exam-setup-copy">
             <span className="eyebrow">TYP NIVO · CLASSWISE PRACTICE</span>
             <h2>Build a paper for your class.</h2>
-            <p>Select any class from 1 to 12, choose a subject and chapter, then practise with a timed paper. Add your own questions whenever you want to test a formula, definition or lesson from your notebook.</p>
-            <div className="exam-source-note"><strong>Curriculum note</strong><p>Chapter names are a guided NCERT-style index. Textbook editions and school boards can differ; check the current book with the official <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue ↗</a>.</p></div>
-          </div>
-          <div className="exam-setup-form">
-            <div className="exam-form-heading"><span className="eyebrow">PAPER CONFIGURATION</span><strong>Build your test</strong></div>
-            <label className="field"><span>Class</span><select value={classNumber} onChange={(event) => { const next = Number(event.target.value); setClassNumber(next); setSubject(getSubjectsForClass(next)[0] as ExamSelection); setChapter("All chapters"); }}><option value={1}>Class 1</option>{Array.from({length:11},(_,index)=><option key={index+2} value={index+2}>Class {index+2}</option>)}</select></label>
-            <label className="field"><span>Subject</span><select value={subject} onChange={(event) => { setSubject(event.target.value as ExamSelection); setChapter("All chapters"); }}>{subjectOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <label className="field"><span>Chapter / topic focus</span><select value={chapter} onChange={(event) => setChapter(event.target.value)}><option value="All chapters">All chapters / full subject</option>{chapterOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <label className="field"><span>Difficulty</span><select value={difficulty} onChange={(event) => setDifficulty(event.target.value as ExamDifficultySelection)}><option>All levels</option><option>Foundation</option><option>Balanced</option><option>Challenge</option></select></label>
-            <div className="exam-config-grid">
-              <label className="field"><span>Time allowed</span><select value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))}>{DURATION_OPTIONS.map((minutes) => <option value={minutes} key={minutes}>{minutes < 60 ? minutes + " minutes" : minutes % 60 === 0 ? (minutes / 60) + (minutes === 60 ? " hour" : " hours") : Math.floor(minutes / 60) + " hour " + (minutes % 60) + " minutes"}</option>)}</select></label>
-              <label className="field"><span>Question target</span><select value={requestedCount} onChange={(event) => setRequestedCount(Number(event.target.value))}>{QUESTION_OPTIONS.map((count) => <option value={count} key={count}>{count} questions</option>)}</select></label>
-            </div>
+            <p>Choose your class, subject and chapter. Build a focused paper, or add your own questions from your notebook.</p>
             <label className="exam-toggle-row"><span><strong>Negative marking</strong><small>Deduct 0.25 marks for each incorrect answer</small></span><input type="checkbox" checked={negativeMarking} onChange={(event) => setNegativeMarking(event.target.checked)} /></label>
             <div className="exam-paper-info"><span>YOUR PAPER</span><strong>Class {classNumber} · {subject} · {difficulty}</strong><small>{chapter} · {available.length} matching questions. Add your own if this chapter has no ready-made questions yet.</small></div>
             <section className="exam-custom-builder">
@@ -255,9 +243,9 @@ export function ExamPracticePage() {
               <div className="exam-sidebar-summary"><span>Marked for review <strong>{marked.length}</strong></span><span>Unanswered <strong>{unansweredCount}</strong></span></div>
               <button className="button button-secondary exam-submit-sidebar" type="button" onClick={() => setConfirmSubmit(true)}>Submit exam</button>
               <button className="exam-fullscreen" type="button" onClick={startFullscreen}>Enter fullscreen ↗</button>
-              <ExamScratchpad/>
             </aside>
           </div>
+          <ExamScratchpad/>
           {confirmSubmit ? <div className="exam-submit-confirm" role="alertdialog" aria-labelledby="submit-confirm-title"><div><strong id="submit-confirm-title">Submit this paper?</strong><p>{unansweredCount} unanswered · {marked.length} marked for review. You cannot change answers after submission.</p><div><button className="button button-secondary" type="button" onClick={() => setConfirmSubmit(false)}>Continue exam</button><button className="button button-primary" type="button" onClick={finishExam}>Confirm submission</button></div></div></div> : null}
         </section>
       ) : null}
