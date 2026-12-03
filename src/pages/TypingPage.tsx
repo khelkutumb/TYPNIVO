@@ -75,6 +75,7 @@ function TypingWorkspace({
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [autoAdvancePaused, setAutoAdvancePaused] = useState(false);
   const [isPersonalBest, setIsPersonalBest] = useState(false);
   const [lessonOutcome, setLessonOutcome] = useState<"completed" | "needs-work" | "storage-error" | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -161,6 +162,23 @@ function TypingWorkspace({
     completeFunTask();
   }, [status, routeLabel, language, elapsedMs, metrics, lessonId, typedUnits.length, targetUnits.length]);
 
+  useEffect(() => {
+    if (status !== "complete" || autoAdvancePaused) return;
+    const timer = window.setTimeout(() => {
+      setValue("");
+      setStatus("idle");
+      setStartedAt(null);
+      setElapsedMs(0);
+      setCopied(false);
+      setIsPersonalBest(false);
+      setLessonOutcome(null);
+      setSeed((current) => current + 1);
+      savedRef.current = false;
+      setAutoAdvancePaused(false);
+    }, 12000);
+    return () => window.clearTimeout(timer);
+  }, [status, autoAdvancePaused]);
+
   function resetTest(): void {
     setValue("");
     setStatus("idle");
@@ -169,6 +187,7 @@ function TypingWorkspace({
     setCopied(false);
     setIsPersonalBest(false);
     setLessonOutcome(null);
+    setAutoAdvancePaused(false);
     setSeed((current) => current + 1);
     savedRef.current = false;
   }
@@ -349,7 +368,8 @@ function TypingWorkspace({
           </div>
           <p className="result-summary">{metrics.accuracy >= 95 ? "Strong accuracy. Keep your rhythm steady and build speed gradually." : metrics.accuracy >= 85 ? "A useful session. Review the words that caused errors before increasing speed." : "Slow the pace and focus on accuracy. Repeating shorter passages can help build control."}</p>
           {lessonId ? <p className={"lesson-result-note" + (lessonOutcome === "completed" ? " is-complete" : "")} role="status">{lessonOutcome === "completed" ? "Lesson completed and saved to My Progress." : lessonOutcome === "storage-error" ? "Your result met the lesson target, but browser storage is unavailable. Keep this tab open and try again later." : "To complete this lesson, type the entire passage with at least 85% accuracy. Retake it to try again."}</p> : null}
-          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Next challenge</button><button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
+          <p className="result-auto-note" role="status">{autoAdvancePaused ? "Automatic progression paused. Your result will stay here until you continue." : "Your next challenge loads automatically in about 12 seconds."}</p>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={resetTest}>Next challenge</button>{!autoAdvancePaused ? <button className="button button-secondary" type="button" onClick={() => setAutoAdvancePaused(true)}>Keep this result</button> : null}<button className="button button-secondary" type="button" onClick={copyResult}>{copied ? "Copied" : "Copy result"}</button><button className="button button-secondary" type="button" onClick={downloadResult}>Download result</button></div>
         </section>
       ) : null}
     </div>
