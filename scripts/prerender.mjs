@@ -22,6 +22,7 @@ function buildStructuredData(route, url) {
     "@id": url + "#webpage",
     name: route.title,
     description: route.description,
+    inLanguage: route.language ?? "en",
     url,
     isPartOf: { "@id": base + "/#website" },
     ...(route.path === "/" ? {} : { breadcrumb: { "@id": url + "#breadcrumb" } })
@@ -57,6 +58,7 @@ function buildFallback(route) {
 for (const route of routeData) {
   const url = base + route.path;
   let html = source;
+  html = html.replace(/<html lang="[^"]*"/u, '<html lang="' + escapeHtml(route.language ?? "en") + '"');
   html = setTag(html, /<title>[\s\S]*?<\/title>/u, "<title>" + escapeHtml(route.title) + "</title>");
   html = setTag(html, /<meta name="description" content="[^"]*" \/>/u, '<meta name="description" content="' + escapeHtml(route.description) + '" />');
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/u, '<link rel="canonical" href="' + escapeHtml(url) + '" />');
@@ -64,6 +66,8 @@ for (const route of routeData) {
   html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/u, '<meta property="og:description" content="' + escapeHtml(route.description) + '" />');
   html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/u, '<meta name="twitter:title" content="' + escapeHtml(route.title) + '" />');
   html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/u, '<meta name="twitter:description" content="' + escapeHtml(route.description) + '" />');
+  const locale = ({ en: "en_IN", hi: "hi_IN", kn: "kn_IN", ta: "ta_IN", te: "te_IN", ml: "ml_IN", bn: "bn_IN", mr: "mr_IN", gu: "gu_IN", pa: "pa_IN", or: "or_IN", ja: "ja_JP", ko: "ko_KR", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR" })[route.language ?? "en"] ?? "en_IN";
+  html = setTag(html, /<meta property="og:locale" content="[^"]*" \/>/u, '<meta property="og:locale" content="' + locale + '" />');
   html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/u, '<meta property="og:url" content="' + escapeHtml(url) + '" />');
   html = setTag(html, /<meta name="robots" content="[^"]*" \/>/u, '<meta name="robots" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
   html = setTag(html, /<meta name="googlebot" content="[^"]*" \/>/u, '<meta name="googlebot" content="' + (route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large") + '" />');
