@@ -11,6 +11,7 @@ import "./typnivo-quality-pass.css";
 import "./typography-system.css";
 import "./expressive-typography.css";
 import "./monochrome.css";
+import "./feature-layout-upgrades.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
