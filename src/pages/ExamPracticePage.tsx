@@ -221,9 +221,6 @@ export function ExamPracticePage() {
             <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
           </div>
         </section>
-            <button className="button button-primary exam-start-button" type="button" disabled={paperCount === 0} onClick={() => startExam()}><span>Start exam</span><span aria-hidden="true">→</span></button>
-          </div>
-        </section>
       ) : null}
 
       {questions.length > 0 && !finished ? (
