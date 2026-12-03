@@ -2,12 +2,12 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent, type Transitio
 import { Link } from "react-router-dom";
 
 const cards = [
-  { number: "01", type: "TIMED PRACTICE", title: "Typing test", detail: "Measure speed, accuracy and rhythm with a test you can shape around your goals.", href: "/typing-test", action: "Start a test" },
-  { number: "02", type: "NO TIMER", title: "Typing practice", detail: "Build consistency with focused passages and exercises at your own pace.", href: "/typing-practice", action: "Open practice" },
-  { number: "03", type: "LEARN THE KEYS", title: "Lessons", detail: "Work through keyboard skills, finger placement and deliberate practice.", href: "/lessons", action: "Explore lessons" },
-  { number: "04", type: "PLAY TO IMPROVE", title: "Typing games", detail: "Switch between typing challenges, difficulty settings and levels.", href: "/games", action: "Play games" },
-  { number: "05", type: "POINTER CONTROL", title: "Mouse practice", detail: "Train click accuracy, tracing and mouse control with hands-on exercises.", href: "/mouse-practice", action: "Try mouse drills" },
-  { number: "06", type: "SCHOOL PRACTICE", title: "Exam preparation", detail: "Work through timed mock tests or solve questions one at a time with explanations.", href: "/exam-practice", action: "Open exam prep" }
+  { number: "01", mark: "WPM", type: "TIMED PRACTICE", title: "Typing test", detail: "Measure your speed, accuracy and rhythm. Set a goal, start the clock and see your progress.", href: "/typing-test", action: "Start a test" },
+  { number: "02", mark: "Aa", type: "NO TIMER", title: "Typing practice", detail: "Build consistency with focused passages and exercises, at a pace that feels right.", href: "/typing-practice", action: "Open practice" },
+  { number: "03", mark: "⌨", type: "LEARN THE KEYS", title: "Lessons", detail: "Learn finger placement, master the keyboard and develop confident muscle memory.", href: "/lessons", action: "Explore lessons" },
+  { number: "04", mark: "PLAY", type: "PLAY TO IMPROVE", title: "Typing games", detail: "Turn focused practice into a challenge with games, levels and changing difficulty.", href: "/games", action: "Play games" },
+  { number: "05", mark: "◎", type: "POINTER CONTROL", title: "Mouse practice", detail: "Improve click accuracy, tracing and pointer control through hands-on drills.", href: "/mouse-practice", action: "Try mouse drills" },
+  { number: "06", mark: "EX", type: "SCHOOL PRACTICE", title: "Exam preparation", detail: "Prepare with timed mock tests or solve questions one at a time with explanations.", href: "/exam-practice", action: "Open exam prep" }
 ];
 
 type DragStart = { x: number; pointerId: number } | null;
@@ -41,8 +41,7 @@ export default function PracticeDeck() {
 
   function moveDrag(event: PointerEvent<HTMLAnchorElement>, position: number) {
     if (position !== 0 || !dragStart.current || dragStart.current.pointerId !== event.pointerId || throwing) return;
-    const distance = event.clientX - dragStart.current.x;
-    setOffset(distance);
+    setOffset(event.clientX - dragStart.current.x);
   }
 
   function finishDrag(event: PointerEvent<HTMLAnchorElement>, position: number) {
@@ -51,11 +50,8 @@ export default function PracticeDeck() {
     dragStart.current = null;
     setDragging(false);
     const width = deckRef.current?.getBoundingClientRect().width ?? 420;
-    if (Math.abs(distance) > width * 0.1) {
-      throwCard(distance < 0 ? -1 : 1);
-    } else {
-      setOffset(0);
-    }
+    if (Math.abs(distance) > width * 0.1) throwCard(distance < 0 ? -1 : 1);
+    else setOffset(0);
   }
 
   function cancelDrag() {
@@ -67,7 +63,7 @@ export default function PracticeDeck() {
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    throwCard(event.key === "ArrowLeft" ? -1 : 1, false);
+    throwCard(event.key === "ArrowLeft" ? 1 : -1, false);
   }
 
   function handleTransitionEnd(event: TransitionEvent<HTMLAnchorElement>, position: number) {
@@ -78,6 +74,15 @@ export default function PracticeDeck() {
     setThrowing(false);
     setDirection(1);
     suppressClick.current = false;
+    dragStart.current = null;
+  }
+
+  function selectCard(index: number) {
+    suppressClick.current = false;
+    setActive(index);
+    setOffset(0);
+    setDragging(false);
+    setThrowing(false);
     dragStart.current = null;
   }
 
@@ -95,13 +100,13 @@ export default function PracticeDeck() {
           const position = (index - active + cards.length) % cards.length;
           const isTop = position === 0;
           const isVisible = position < 4;
-          const baseTransform = "translate3d(" + (position * 8) + "px," + (position * 8) + "px,0) rotate(" + ((position - 1) * 2.2) + "deg) scale(" + (1 - position * 0.035) + ")";
+          const baseTransform = "translate3d(" + (position * 9) + "px," + (position * 9) + "px,0) rotate(" + ((position - 1) * 1.7) + "deg) scale(" + (1 - position * 0.032) + ")";
           const topTransform = "translate3d(" + offset + "px," + (dragging ? Math.min(14, Math.abs(offset) * 0.045) : throwing ? -34 : 0) + "px,0) rotate(" + (dragging ? offset / 22 : throwing ? direction * 17 : 0) + "deg) scale(" + (dragging ? 1.025 : throwing ? 0.96 : 1) + ")";
           return (
             <Link
               key={card.href}
               to={card.href}
-              className={"practice-deck-card" + (isTop ? " is-top" : "") + (isTop && dragging ? " is-dragging" : "") + (isTop && throwing ? " is-throwing" : "")}
+              className={"practice-deck-card deck-card-style-" + index + (isTop ? " is-top" : "") + (isTop && dragging ? " is-dragging" : "") + (isTop && throwing ? " is-throwing" : "")}
               style={{
                 zIndex: cards.length - position,
                 opacity: isVisible ? 1 : 0,
@@ -123,8 +128,11 @@ export default function PracticeDeck() {
               }}
               onTransitionEnd={(event) => handleTransitionEnd(event, position)}
             >
-              <span className="deck-card-kicker"><span>{card.number}</span><span>{card.type}</span></span>
-              <span className="deck-card-rule" aria-hidden="true" />
+              <span className="deck-card-kicker"><span>{card.number} / 06</span><span>{card.type}</span></span>
+              <span className="deck-card-art" aria-hidden="true">
+                <span className="deck-card-orbit" />
+                <span className="deck-card-mark">{card.mark}</span>
+              </span>
               <span className="deck-card-copy">
                 <strong>{card.title}</strong>
                 <span>{card.detail}</span>
@@ -135,27 +143,25 @@ export default function PracticeDeck() {
         })}
       </div>
       <div className="practice-deck-caption">
-        <span>DRAG TO THROW · USE ← → KEYS</span>
-        <div className="practice-deck-dots" role="group" aria-label="Choose a practice card">
-          {cards.map((card, index) => (
-            <button
-              type="button"
-              key={card.href}
-              className={index === active ? "is-active" : ""}
-              aria-label={"Show " + card.title}
-              aria-pressed={index === active}
-              onClick={() => {
-                suppressClick.current = false;
-                setActive(index);
-                setOffset(0);
-                setDragging(false);
-                setThrowing(false);
-                dragStart.current = null;
-              }}
-            />
-          ))}
+        <span className="deck-current-count" aria-live="polite">{String(active + 1).padStart(2, "0")} <span>/ 06</span></span>
+        <div className="practice-deck-controls">
+          <button type="button" className="deck-nav-button" aria-label="Previous practice card" onClick={() => selectCard((active - 1 + cards.length) % cards.length)}>←</button>
+          <div className="practice-deck-dots" role="group" aria-label="Choose a practice card">
+            {cards.map((card, index) => (
+              <button
+                type="button"
+                key={card.href}
+                className={index === active ? "is-active" : ""}
+                aria-label={"Show " + card.title}
+                aria-pressed={index === active}
+                onClick={() => selectCard(index)}
+              />
+            ))}
+          </div>
+          <button type="button" className="deck-nav-button" aria-label="Next practice card" onClick={() => selectCard((active + 1) % cards.length)}>→</button>
         </div>
       </div>
+      <p className="practice-deck-hint">DRAG A CARD TO EXPLORE · OR USE THE ARROWS</p>
     </div>
   );
 }
