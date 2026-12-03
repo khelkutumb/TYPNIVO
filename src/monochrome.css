@@ -462,3 +462,12 @@ input, select, textarea, .field input, .field select, .field textarea {
   font-family: "Outfit", "Manrope", sans-serif;
   font-weight: 750;
 }
+
+/* Slightly shorter swipe cards, keeping the same width and content layout. */
+.practice-deck { aspect-ratio: 1.10; }
+@media (max-width: 680px) {
+  .practice-deck { aspect-ratio: .98; }
+}
+@media (max-width: 380px) {
+  .practice-deck { aspect-ratio: .90; }
+}
