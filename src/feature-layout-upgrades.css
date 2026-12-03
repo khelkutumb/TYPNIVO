@@ -198,3 +198,9 @@
   .exam-live-panel > .exam-scratchpad .scratchpad-canvas { height: 210px; }
   .exam-live-panel > .exam-scratchpad .scratchpad-note textarea { min-height: 320px; }
 }
+
+/* Keep the homepage intro close to the navigation without an oversized top gap. */
+.home-page .home-close { padding-top: 24px; }
+@media (max-width: 680px) {
+  .home-page .home-close { padding-top: 18px; }
+}
