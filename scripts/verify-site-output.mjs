@@ -47,8 +47,10 @@ for (const route of routes) {
 
   const canonicalUrl = siteConfig.origin + route.path;
   const robotsValue = route.indexable === false ? "noindex, follow" : "index, follow, max-image-preview:large";
+  const language = route.language ?? "en";
   const expectedTags = [
     "<title>" + escapeAttribute(route.title) + "</title>",
+    '<html lang="' + escapeAttribute(language) + '"',
     '<meta name="description" content="' + escapeAttribute(route.description) + '" />',
     '<link rel="canonical" href="' + escapeAttribute(canonicalUrl) + '" />',
     '<meta property="og:title" content="' + escapeAttribute(route.title) + '" />',
