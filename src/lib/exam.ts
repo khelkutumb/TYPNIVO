@@ -13,6 +13,8 @@ export type ExamQuestion = {
   answer: number;
   explanation: string;
   improve: string;
+  chapter?: string;
+  classNumber?: number;
 };
 
 export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer", "EVS", "Hindi", "Physics", "Chemistry", "Biology", "Accountancy", "Business Studies", "Economics", "Political Science", "History", "Geography"];
