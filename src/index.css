@@ -1015,3 +1015,9 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 .weekly-typist-score small{font-size:10px}
 .weekly-typist-empty{padding:15px;font-size:12px}
 @media(max-width:600px){.weekly-typist-bar{width:calc(100% - 28px);margin:22px auto 26px;padding:15px}.weekly-typist-header{flex-direction:row;align-items:center;gap:8px}.weekly-typist-header>strong{font-size:18px}.weekly-typist-week{font-size:8px;white-space:nowrap}.weekly-typist-row,.weekly-typist-row.is-leader{grid-template-columns:32px minmax(0,1fr) auto;padding:9px;gap:9px}.weekly-typist-person strong{font-size:13px}.weekly-typist-score strong{font-size:18px}}
+
+
+/* The weekly board belongs at the end of the home content, never in the hero or sticky header. */
+.home-weekly-standings{display:block;position:static;clear:both;width:100%;margin:0;padding:24px 0 8px}
+.home-weekly-standings .weekly-typist-bar{position:static;inset:auto;transform:none}
+.home-weekly-standings .weekly-typist-saved{position:static}
