@@ -84,11 +84,11 @@ export default function MyProgressPage(){
     finally{input.value="";}
   }
   return <>
-    <PageIntro eyebrow="Your private dashboard" title="My progress" description="Review your typing personal bests, recent tests and school exam attempts. Your results stay in this browser."/>
+    <PageIntro eyebrow="Your records" title="My progress" description="Review your typing results, completed lessons and exam attempts. Your records are saved in this browser."/>
     <div className="record-grid progress-record-grid">
       <div className="record-card"><span>HIGHEST TYPING SPEED</span><strong>{formatMetric(records.highestWpm)} <small>WPM</small></strong><p>Personal best</p></div>
       <div className="record-card"><span>BEST ACCURACY</span><strong>{formatMetric(records.bestAccuracy)}<small>%</small></strong><p>Personal best</p></div>
-      <div className="record-card"><span>BEST CHARACTER RATE</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
+      <div className="record-card"><span>BEST CPM</span><strong>{Math.round(records.highestCpm)} <small>CPM</small></strong><p>Personal best</p></div>
       <div className="record-card"><span>TYPING TESTS</span><strong>{records.totalTests}</strong><p>Completed attempts</p></div>
     </div>
     <section className="progress-history lessons-progress-summary"><div className="section-heading"><div><p className="eyebrow">Guided learning</p><h2>Lesson progress</h2><p className="section-copy">Your completed lessons stay on this device and are included in your JSON backup.</p></div><span className="progress-count">{lessonProgress.completedIds.length} / {getLessonProgressSummary(lessonProgress).total} complete</span></div>
@@ -102,7 +102,7 @@ export default function MyProgressPage(){
     <section className="progress-history"><div className="section-heading"><div><p className="eyebrow">School practice</p><h2>Exam attempts</h2><p className="section-copy">Completed quiz marks, accuracy and time taken.</p></div><span className="progress-count">{exams.length} saved</span></div>
       {exams.length?<div className="progress-table">{exams.map((x,i)=><div className="progress-row exam-progress-row" key={x.date+i}><div><strong>Class {x.className} · {x.subject}</strong><span>{new Date(x.date).toLocaleString()}</span></div><b>{x.score}/{x.total} marks</b><b>{x.accuracy}%</b><b>{formatClock(x.seconds)}</b><span>Time taken</span></div>)}</div>:<div className="recent-session-empty"><p>No exam attempts saved yet.</p><Link className="text-link" to="/exam-practice">Start class-wise practice →</Link></div>}
     </section>
-    <section className="history-tools"><div><h2>Back up your practice history</h2><p>Export a portable JSON copy or import a previous Typnivo backup. Import replaces saved history on this device.</p>
+    <section className="history-tools"><div><h2>Back up your records</h2><p>Export your records or import a previous backup. Importing replaces the records saved on this device.</p>
       <div className="history-tools-actions"><button className="button button-secondary" type="button" onClick={exportJson}>Export JSON</button><label className="button button-secondary file-button">Import JSON<input type="file" accept="application/json,.json" onChange={importJson}/></label><button className="button button-secondary" type="button" onClick={clearAll}>Clear all records</button></div>
       {message?<p className="form-status" role="status">{message}</p>:null}
     </div></section>
