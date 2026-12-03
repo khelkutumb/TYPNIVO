@@ -16,7 +16,7 @@ const games: GameInfo[] = [
 const wordSets = ["HELLO","GOODBYE","TYPING","NIMBLE","FOCUS","TURBO","RHYTHM","QUICK","STEADY","LASER","BOOST","DRIVER"];
 const lanes = ["LEFT","CENTER","RIGHT"] as const;
 type Lane = typeof lanes[number];
-const randomLane = (): Lane => lanes[Math.floor(Math.random()*3)];
+const randomLane = (avoid?: Lane): Lane => { const choices = lanes.filter(item => item !== avoid); return choices[Math.floor(Math.random()*choices.length)]; };
 const passages = [
   "Quick hands make steady progress.",
   "A clear mind can find a faster route.",
@@ -31,8 +31,8 @@ function WordRacer() {
   const [boost,setBoost]=useState(0);
   useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(t);},[playing]);
   useEffect(()=>{if(playing&&seconds===0){setPlaying(false);setMessage("Time is up. Your race is complete.");}},[playing,seconds]);
-  function start(){setPlaying(true);setLane("CENTER");setObstacle(randomLane());setScore(0);setLives(3);setSeconds(60);setBoost(0);setCommand("");setMessage("Race started. Watch the obstacle lane.");}
-  function move(e:FormEvent){e.preventDefault();if(!playing)return;const v=command.trim().toUpperCase();const next:Lane=v==="LEFT"||v==="L"?"LEFT":v==="RIGHT"||v==="R"?"RIGHT":v==="STAY"||v==="CENTER"||v==="C"?"CENTER":"";if(!next){setMessage("Use LEFT, STAY or RIGHT.");return;}setLane(next);if(next===obstacle){setLives(x=>Math.max(0,x-1));setMessage("CRASH! You moved into the obstacle lane.");}else{setScore(x=>x+10+(boost?5:0));setBoost(x=>Math.min(3,x+1));setMessage("Clean dodge! +10 points.");}setObstacle(randomLane());setCommand("");if(lives<=1&&next===obstacle){setPlaying(false);setMessage("Race over — three collisions. Try a new route.");}}
+  function start(){setPlaying(true);setLane("CENTER");setObstacle(randomLane("CENTER"));setScore(0);setLives(3);setSeconds(60);setBoost(0);setCommand("");setMessage("Race started. Watch the obstacle lane.");}
+  function move(e:FormEvent){e.preventDefault();if(!playing)return;const v=command.trim().toUpperCase();const next:Lane=v==="LEFT"||v==="L"?"LEFT":v==="RIGHT"||v==="R"?"RIGHT":v==="STAY"||v==="CENTER"||v==="C"?"CENTER":"";if(!next){setMessage("Use LEFT, STAY or RIGHT.");return;}setLane(next);if(next===obstacle){setLives(x=>Math.max(0,x-1));setMessage("CRASH! You moved into the obstacle lane.");}else{setScore(x=>x+10+(boost?5:0));setBoost(x=>Math.min(3,x+1));setMessage("Clean dodge! +10 points.");}setObstacle(randomLane(next));setCommand("");if(lives<=1&&next===obstacle){setPlaying(false);setMessage("Race over — three collisions. Try a new route.");}}
   return <section className="arcade-game-shell">
     <div className="racer-hud"><span>DISTANCE <b>{score} m</b></span><span>TIME <b>{seconds}s</b></span><span>HEARTS <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>BOOST <b>{boost}/3</b></span></div>
     <div className="racer-track"><div className="racer-lane-labels"><span>LEFT</span><span>CENTRE</span><span>RIGHT</span></div><div className="racer-road">
@@ -45,13 +45,13 @@ function WordRacer() {
 }
 
 function MeteorDefense(){
-  const [playing,setPlaying]=useState(false),[target,setTarget]=useState("COMET"),[entry,setEntry]=useState(""),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[message,setMessage]=useState("Protect your base. Destroy each meteor by typing its word.");
+  const [playing,setPlaying]=useState(false),[target,setTarget]=useState("COMET"),[entry,setEntry]=useState(""),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[fall,setFall]=useState(0),[message,setMessage]=useState("Protect your base. Destroy each meteor by typing its word.");
   useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>window.clearInterval(t);},[playing]);
-  useEffect(()=>{if(playing&&(seconds===0||lives===0)){setPlaying(false);setMessage("Defence round ended. Your base needs repairs.");}},[playing,seconds,lives]);
+  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setFall(v=>Math.min(100,v+2.5)),100);return()=>window.clearInterval(t);},[playing]);\n  useEffect(()=>{if(!playing||fall<100)return;setLives(v=>Math.max(0,v-1));setTarget(wordSets[Math.floor(Math.random()*wordSets.length)]);setFall(0);setMessage("Impact! A meteor reached your base.");},[playing,fall]);\n  useEffect(()=>{if(playing&&(seconds===0||lives===0)){setPlaying(false);setMessage("Defence round ended. Your base needs repairs.");}},[playing,seconds,lives]);
   const nextWord=()=>wordSets[Math.floor(Math.random()*wordSets.length)];
-  function fire(e:FormEvent){e.preventDefault();if(!playing)return;if(entry.trim().toUpperCase()===target){setScore(v=>v+10);setTarget(nextWord());setMessage("Direct hit! Meteor destroyed.");}else{setLives(v=>Math.max(0,v-1));setTarget(nextWord());setMessage("Missed shot. The meteor got closer.");}setEntry("");}
-  function start(){setPlaying(true);setScore(0);setLives(3);setSeconds(45);setTarget(nextWord());setEntry("");setMessage("Weapons online. Type the meteor word.");}
-  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span> SCORE <b>{score}</b></span><span>BASE <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>TIME <b>{seconds}s</b></span></div><div className="meteor-sky"><span className="meteor-stars">✦ · ✧ · ✦</span><div className="meteor-rock">☄️</div><strong>{playing?target:"READY"}</strong><div className="meteor-base">⌂ YOUR BASE ⌂</div></div><p className="arcade-feedback" role="status">{message}</p>{playing?<form className="arcade-input-row" onSubmit={fire}><label className="field"><span>METEOR CODE</span><input autoFocus value={entry} onChange={e=>setEntry(e.target.value)} placeholder="Type the displayed word" /></label><button className="button button-primary">FIRE</button></form>:<button className="button button-primary" onClick={start}>Launch defence</button>}<p className="arcade-tip">Each correct word destroys a meteor. Incorrect codes cost one base shield.</p></section>;
+  function fire(e:FormEvent){e.preventDefault();if(!playing)return;if(entry.trim().toUpperCase()===target){setScore(v=>v+10);setTarget(nextWord());setFall(0);setMessage("Direct hit! Meteor destroyed.");}else{setLives(v=>Math.max(0,v-1));setTarget(nextWord());setFall(0);setMessage("Missed shot. The meteor got closer.");}setEntry("");}
+  function start(){setPlaying(true);setScore(0);setLives(3);setSeconds(45);setTarget(nextWord());setFall(0);setEntry("");setMessage("Weapons online. Type the meteor word.");}
+  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span> SCORE <b>{score}</b></span><span>BASE <b>{"♥".repeat(lives)}{"♡".repeat(3-lives)}</b></span><span>TIME <b>{seconds}s</b></span></div><div className="meteor-sky"><span className="meteor-stars">✦ · ✧ · ✦</span><div className="meteor-rock" style={{transform:"translateY("+fall+"px)"}}>☄️</div><strong>{playing?target:"READY"}</strong><div className="meteor-base">⌂ YOUR BASE ⌂</div></div><p className="arcade-feedback" role="status">{message}</p>{playing?<form className="arcade-input-row" onSubmit={fire}><label className="field"><span>METEOR CODE</span><input autoFocus value={entry} onChange={e=>setEntry(e.target.value)} placeholder="Type the displayed word" /></label><button className="button button-primary">FIRE</button></form>:<button className="button button-primary" onClick={start}>Launch defence</button>}<p className="arcade-tip">Each correct word destroys a meteor. Incorrect codes cost one base shield.</p></section>;
 }
 
 function MemoryGrid(){
@@ -86,7 +86,7 @@ function TypingDuel(){
 export default function GameDetailPage(){
   const {gameId=""}=useParams();
   const game=games.find(item=>item.id===gameId);
-  useEffect(()=>{if(game){document.title=game.title+" | Typnivo Arcade";const meta=document.querySelector('meta[name="description"]');meta?.setAttribute("content",game.description);}},[game]);
+  useEffect(()=>{if(game){window.scrollTo({top:0,behavior:"instant"});document.title=game.title+" | Typnivo Arcade";const meta=document.querySelector('meta[name="description"]');meta?.setAttribute("content",game.description);}},[game]);
   if(!game)return <main className="page-shell"><PageIntro eyebrow="ARCADE" title="Game not found" description="Choose a game from the arcade."/><Link className="button button-primary" to="/games">Back to Game Zone</Link></main>;
   return <main className="page-shell game-detail-page"><div className="game-back-row"><Link to="/games">← All games</Link><span>TYPNIVO ARCADE / {game.genre}</span></div><PageIntro eyebrow={game.genre+" · LEVEL-BASED ARCADE"} title={game.title} description={game.description}/><div className="game-instructions"><strong>HOW TO PLAY</strong><span>{game.controls}</span></div>{gameId==="word-racer"?<WordRacer/>:gameId==="meteor-defense"?<MeteorDefense/>:gameId==="memory-grid"?<MemoryGrid/>:gameId==="word-maze"?<WordMaze/>:gameId==="typing-duel"?<TypingDuel/>:<div className="typing-lab-page"><TypingGameModes/><TypingGameZone/></div>}</main>;
 }
