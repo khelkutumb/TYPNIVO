@@ -212,7 +212,7 @@ const culturePassages: Record<Difficulty, string[]> = {
 };
 
 const triviaPassages = [
-  "Quick question: What is the name of the famous cat who has served as Chief Mouser at 10 Downing Street? If you said Larry, good job — you got it.",
+  "Quick question: What is the name of the famous cat who has served as Chief Mouser at 10 Downing Street? If you said Larry, good job. You got it.",
   "Quick question: Which planet has the most prominent ring system? Take a guess, then check your science notes after the test.",
   "Quick question: What is the only mammal capable of true sustained flight? Hint: it is active at night."
 ];
