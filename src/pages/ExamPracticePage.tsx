@@ -27,6 +27,7 @@ export function ExamPracticePage() {
   const [remaining, setRemaining] = useState(0);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
+  const [autoAdvancePaused, setAutoAdvancePaused] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [tabWarnings, setTabWarnings] = useState(0);
   const [history, setHistory] = useState<ExamAttempt[]>([]);
@@ -103,11 +104,18 @@ export function ExamPracticePage() {
     } catch { /* Keep the result available in the current session if storage is blocked. */ }
   }, [finished, questions.length, gradeBandLabel, subject, difficulty, rawMarks, maximumMarks, scorePercent, elapsedSeconds]);
 
+  useEffect(() => {
+    if (!finished || autoAdvancePaused || questions.length === 0) return;
+    const timer = window.setTimeout(() => startExam(seed + 1), 15000);
+    return () => window.clearTimeout(timer);
+  }, [finished, autoAdvancePaused, seed, questions.length]);
+
   function startExam(nextSeed = seed) {
     const pool = getQuestionsForExam(band, subject, nextSeed, difficulty);
     const selected = pool.slice(0, Math.min(requestedCount, pool.length));
     if (!selected.length) return;
     attemptSavedRef.current = false;
+    setAutoAdvancePaused(false);
     setSeed(nextSeed);
     setQuestions(selected);
     setAnswers({});
@@ -134,6 +142,7 @@ export function ExamPracticePage() {
   function finishExam() {
     if (finished || !questions.length) return;
     setConfirmSubmit(false);
+    setAutoAdvancePaused(false);
     completeFunTask();
     setFinished(true);
   }
@@ -239,7 +248,8 @@ export function ExamPracticePage() {
           <div className="exam-result-stats"><div><span>FINAL SCORE</span><strong>{scorePercent}%</strong></div><div><span>CORRECT</span><strong>{correctCount}</strong></div><div><span>INCORRECT</span><strong>{wrongCount}</strong></div><div><span>UNANSWERED</span><strong>{unansweredCount}</strong></div><div><span>TIME USED</span><strong>{formatClock(elapsedSeconds)}</strong></div><div><span>FOCUS WARNINGS</span><strong>{tabWarnings}</strong></div></div>
           <div className="exam-feedback"><strong>{scorePercent >= 90 ? "Excellent performance." : scorePercent >= 70 ? "A strong attempt. Keep refining." : scorePercent >= 45 ? "A useful baseline. Review the weak areas." : "Keep learning and try another paper."}</strong><p>Marked questions: {marked.length} · Marking scheme: +1 correct{negativeMarking ? ", −0.25 incorrect" : ", 0 incorrect"} · Best score on this device: {Math.max(best, scorePercent)}%</p></div>
           <div className="exam-review"><h3>Detailed answer review</h3>{questions.map((question, index) => { const chosen = answers[question.id]; const correct = chosen === question.answer; return <article className={"exam-review-item " + (correct ? "is-correct" : "is-wrong")} key={question.id}><div className="review-title"><span>Q{index + 1}</span><strong>{question.question}</strong><b>{chosen === undefined ? "Not answered" : correct ? "Correct" : "Incorrect"}{marked.includes(question.id) ? " · Review" : ""}</b></div><p><strong>Your answer:</strong> {chosen === undefined ? "No answer" : question.options[chosen]}</p><p><strong>Correct answer:</strong> {question.options[question.answer]}</p><p>{question.explanation}</p><p className="exam-review-reference">Study reference: <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">NCERT textbook catalogue</a> · <a href="https://epathshala.nic.in/" target="_blank" rel="noreferrer">ePathshala</a>. Check the matching class and subject chapter.</p>{!correct ? <div className="improve-tip"><strong>Revision focus:</strong> {question.improve}</div> : null}</article>; })}</div>
-          <div className="result-actions"><button className="button button-primary" type="button" onClick={() => { const nextSeed = seed + 1; setSeed(nextSeed); startExam(nextSeed); }}>Generate another paper</button><button className="button button-secondary" type="button" onClick={() => { setQuestions([]); setFinished(false); setStartedAt(null); setConfirmSubmit(false); }}>Change paper settings</button></div>
+          <p className="result-auto-note" role="status">{autoAdvancePaused ? "Automatic progression paused. Your report will stay open." : "A fresh paper will be generated automatically in about 15 seconds."}</p>
+          <div className="result-actions"><button className="button button-primary" type="button" onClick={() => { const nextSeed = seed + 1; setSeed(nextSeed); startExam(nextSeed); }}>Generate another paper</button>{!autoAdvancePaused ? <button className="button button-secondary" type="button" onClick={() => setAutoAdvancePaused(true)}>Keep this report</button> : null}<button className="button button-secondary" type="button" onClick={() => { setQuestions([]); setFinished(false); setStartedAt(null); setConfirmSubmit(false); setAutoAdvancePaused(false); }}>Change paper settings</button></div>
         </section>
       ) : null}
 
