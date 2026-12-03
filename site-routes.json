@@ -4,7 +4,7 @@
     "kind": "home",
     "title": "Typnivo — Free Online Typing Test and Practice",
     "description": "Take a free online typing test, practise English and Hindi, improve accuracy and prepare for Indian typing examinations. No account required.",
-    "heading": "Typing practice that fits your pace",
+    "heading": "Build better typing habits.",
     "subheading": "Take a test, practise a skill or play a quick game. No account required."
   },
   {
@@ -298,7 +298,8 @@
     "title": "My Typing Records and Exam Progress | Typnivo",
     "description": "Review your highest typing speed, best accuracy, characters per minute, saved typing sessions and class-wise exam practice attempts.",
     "heading": "My progress",
-    "subheading": "Review your typing records and saved exam attempts."
+    "subheading": "Review your typing records and saved exam attempts.",
+    "indexable": false
   },
   {
     "path": "/typing-practice",
