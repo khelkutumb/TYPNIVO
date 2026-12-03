@@ -22,10 +22,12 @@ const sitemap = await readDistFile("sitemap.xml");
 const robots = await readDistFile("robots.txt");
 
 const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
-const expectedLocations = routes.map((route) => siteConfig.origin + route.path);
+const indexableRoutes = routes.filter((route) => route.indexable !== false);
+const expectedLocations = indexableRoutes.map((route) => siteConfig.origin + route.path);
 assert(sitemapLocations.length === indexableRoutes.length, "sitemap must contain exactly one URL per indexable route");
 assert(new Set(sitemapLocations).size === sitemapLocations.length, "sitemap URLs must be unique");
-assert(expectedLocations.every((url) => sitemapLocations.includes(url)), "sitemap is missing one or more registered routes");
+assert(expectedLocations.every((url) => sitemapLocations.includes(url)), "sitemap is missing one or more indexable routes");
+assert(!sitemapLocations.includes(siteConfig.origin + "/my-progress"), "private progress page must not appear in the sitemap");
 assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap"), "a registered human-readable sitemap must also appear in the XML sitemap");
 assert(robots.includes("User-agent: *") && robots.includes("Allow: /"), "robots.txt must allow public crawling");
 assert(robots.includes("Sitemap: " + siteConfig.origin + "/sitemap.xml"), "robots.txt must point to the XML sitemap");
