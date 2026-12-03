@@ -94,14 +94,13 @@ export function Footer() {
         {groups.map((group) => (
           <div className="footer-link-group" key={group.title}>
             <h3>{group.title}</h3>
-            {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}<span aria-hidden="true">↗</span></Link>)}
+            {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}</Link>)}
           </div>
         ))}
       </div>
       <div className="footer-bottom typnivo-footer-bottom">
         <span>© {new Date().getFullYear()} Typnivo</span>
         <span>Free typing practice · Progress saved on this device</span>
-        <Link className="footer-action" to="/typing-test">Start practising <span aria-hidden="true">↗</span></Link>
       </div>
     </footer>
   );
