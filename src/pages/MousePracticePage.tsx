@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 
 import { PageIntro } from "../app/shared";
 import MouseArcade from "../components/MouseArcade";
 import { createSurpriseRoute, createTargetSequence, type Point } from "../lib/mouse-practice";
+import { completeFunTask } from "../lib/fun-run";
 
 function distanceToSegment(point: Point, start: Point, end: Point): number {
   const dx = end.x - start.x;
@@ -47,7 +48,7 @@ function ClickAccuracy() {
     if (!active) return;
     setHits((value) => value + 1);
     setIndex((value) => value + 1);
-    if (hits + 1 >= 20) setActive(false);
+    if (hits + 1 >= 20) { setActive(false); completeFunTask(); }
   }
 
   return (
@@ -277,7 +278,9 @@ function LineTracing() {
     ) <= tolerance * 2.2;
     const endpointScore = (Number(startsAtBeginning) + Number(endsAtFinish)) * 5;
     setCoverage(Math.round(routeCoverage));
-    setScore(Math.round(precision * 0.55 + routeCoverage * 0.35 + endpointScore));
+    const finalScore = Math.round(precision * 0.55 + routeCoverage * 0.35 + endpointScore);
+    setScore(finalScore);
+    if (finalScore >= 70) completeFunTask();
   }
 
   const path = stroke.map((point, index) =>
