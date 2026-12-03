@@ -40,6 +40,8 @@ function RoutePage({ route }: { route: RouteInfo }) {
 
   return <main className="page-shell"><InfoPage route={route}/></main>;
 }
+function NotFoundPage(){return <main className="page-shell"><PageIntro eyebrow="404" title="This page is not here." description="The address may have changed, or the page may not exist."/><a className="button button-primary" href="/">Return home</a></main>;}
+
 export default function App(){
   const {theme,toggleTheme}=useTheme();
   return <AppLayout theme={theme} onThemeToggle={toggleTheme}>
@@ -49,7 +51,7 @@ export default function App(){
           <Route path="/practice" element={<Navigate to="/typing-practice" replace/>}/>
           <Route path="/faq" element={<Navigate to="/help" replace/>}/>
           <Route path="/games/:gameId" element={<main className="page-shell"><GameDetailPage/></main>}/>
-          <Route path="*" element={<Navigate to="/" replace/>}/>
+          <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
       </Suspense>
     </div>
