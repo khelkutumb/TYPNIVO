@@ -471,3 +471,12 @@ input, select, textarea, .field input, .field select, .field textarea {
 @media (max-width: 380px) {
   .practice-deck { aspect-ratio: .90; }
 }
+
+/* Reduce the swipe-card height by a further 20% from the previous sizing. */
+.practice-deck { aspect-ratio: 1.375; }
+@media (max-width: 680px) {
+  .practice-deck { aspect-ratio: 1.225; }
+}
+@media (max-width: 380px) {
+  .practice-deck { aspect-ratio: 1.125; }
+}
