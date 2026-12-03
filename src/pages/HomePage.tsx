@@ -6,6 +6,9 @@ export default function HomePage() {
   return (
     <div className="home-page">
       <section className="home-close" aria-labelledby="home-close-title">
+        <div className="home-close-fineprint">
+          <span>Free to use · 17 languages · No account required</span>
+        </div>
         <div className="home-close-top">
           <div>
             <p className="eyebrow">WELCOME TO TYPNIVO</p>
@@ -16,9 +19,6 @@ export default function HomePage() {
             <Link className="button button-primary" to="/typing-test">Start a typing test <span aria-hidden="true">→</span></Link>
             <Link className="button button-secondary" to="/help">Get help</Link>
           </div>
-        </div>
-        <div className="home-close-fineprint">
-          <span>Free to use · 17 languages · No account required</span>
         </div>
         <div className="home-close-wordmark" aria-hidden="true">typnivo<span>.</span></div>
       </section>
