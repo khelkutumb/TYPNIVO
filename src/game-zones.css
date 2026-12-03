@@ -132,3 +132,29 @@
 .racer-command-key{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .racer-command-key span{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--muted);font:700 10px/1.4 var(--font-mono)}
 .racer-command-key b{color:var(--ink)}
+
+/* Mobile controls keep the same confident size and finish as desktop buttons. */
+@media(max-width:760px){
+  .button,:root.dark .button{
+    min-height:46px;
+    padding:0 17px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:650;
+    letter-spacing:.015em;
+  }
+  .start-action .button{width:100%}
+  .passage-actions .button{min-height:42px}
+  .pill-mobile-toggle,.pill-theme-toggle{
+    min-height:42px;
+    padding:0 14px;
+    border-radius:9px;
+    font-size:12px;
+    font-weight:650;
+    letter-spacing:.015em;
+  }
+  .weekly-typist-modal form .button{width:100%}
+}
+@media(max-width:380px){
+  .button,:root.dark .button{padding-inline:14px;font-size:12.5px}
+}
