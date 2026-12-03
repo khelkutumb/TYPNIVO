@@ -999,3 +999,19 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 .typnivo-footer-bottom .footer-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--surface);font-size:11px;font-weight:750;text-decoration:none}
 .typnivo-footer-bottom .footer-action:hover{border-color:var(--ink);background:var(--surface-soft)}
 .typnivo-footer-bottom .footer-action:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+
+/* Compact home leaderboard, placed after the swipeable practice deck. */
+.weekly-typist-bar{width:min(100% - 40px,900px);margin:30px auto 34px;padding:20px 22px;gap:13px;border-radius:14px;box-shadow:0 6px 22px rgba(24,47,79,.045)}
+.weekly-typist-header{align-items:center}
+.weekly-typist-header>strong{color:var(--ink);font-size:clamp(19px,2.2vw,24px);font-weight:800;letter-spacing:-.035em}
+.weekly-typist-week{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.1em}
+.weekly-typist-board{gap:6px}
+.weekly-typist-row,.weekly-typist-row.is-leader{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:10px 12px;border-radius:9px}
+.weekly-typist-rank{width:29px;height:29px;border-radius:8px}
+.weekly-typist-person strong{font-size:14px}
+.weekly-typist-score{display:flex;align-items:baseline;gap:5px}
+.weekly-typist-score strong{font-size:19px}
+.weekly-typist-score small{font-size:10px}
+.weekly-typist-empty{padding:15px;font-size:12px}
+@media(max-width:600px){.weekly-typist-bar{width:calc(100% - 28px);margin:22px auto 26px;padding:15px}.weekly-typist-header{flex-direction:row;align-items:center;gap:8px}.weekly-typist-header>strong{font-size:18px}.weekly-typist-week{font-size:8px;white-space:nowrap}.weekly-typist-row,.weekly-typist-row.is-leader{grid-template-columns:32px minmax(0,1fr) auto;padding:9px;gap:9px}.weekly-typist-person strong{font-size:13px}.weekly-typist-score strong{font-size:18px}}
