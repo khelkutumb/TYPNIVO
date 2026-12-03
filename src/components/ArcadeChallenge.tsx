@@ -42,7 +42,7 @@ export default function ArcadeChallenge({gameId}:{gameId:string}){
  function success(){const next=score+1;setScore(next);setMessage("Nice! Challenge cleared.");if(next>=5){setPlaying(false);setDone(true);setLevel(v=>v+1);setMessage("LEVEL CLEARED! You unlocked the next level.");}else newRound();}
  function miss(note="Wrong move. One life lost."){const n=lives-1;setLives(n);setMessage(note);if(n<=0){setPlaying(false);setDone(true);setMessage("Run over. Try again and beat your score.");}}
  function submit(e:FormEvent){e.preventDefault();if(answer.trim().toUpperCase()===target)success();else miss("That wasn't it. Try another answer.");setAnswer("");}
- function pick(v:string){if(kind==="category"){const good=["TROUT","SALMON","TUNA","COD"].includes(v);good?success():miss("Wrong catch. Look for a fish.");return;}if(v===target||v==="GO")success();else miss();}
+ function pick(v:string){if(kind==="category"){const good=["TROUT","SALMON","TUNA","COD"].includes(v);if(good)success();else miss("Wrong catch. Look for a fish.");return;}if(v===target||v==="GO")success();else miss();}
  function sequenceTap(n:number){const next=[...sequenceEntry,n];setSequenceEntry(next);if(sequence[next.length-1]!==n){setSequenceEntry([]);miss("Combo broken. Memorise the pattern.");return;}if(next.length===sequence.length)success();}
  function gridTap(n:number){if(gridEntry.includes(n))return;const next=[...gridEntry,n];setGridEntry(next);if(!gridTarget.includes(n)){setGridEntry([]);miss("Trap tile! Try a different route.");return;}if(gridTarget.every(x=>next.includes(x)))success();}
  if(!game)return null;
