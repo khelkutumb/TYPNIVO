@@ -5,7 +5,29 @@
     "title": "Typnivo – Free Typing Tests, Learning Tools & Games",
     "description": "Free typing tests in 17 languages, school exam practice, lessons, speed tools and interactive games. Practise online without an account.",
     "heading": "Build better typing habits.",
-    "subheading": "Take a test, practise a skill or play a quick game. No account required."
+    "subheading": "Take a test, practise a skill or play a quick game. No account required.",
+    "seoSections": [
+      {
+        "heading": "Typing tests and practice in 17 languages",
+        "paragraphs": [
+          "Choose a timed typing test to measure speed and accuracy, or use untimed practice to work through text at your own pace. Typnivo includes language options for English, Hindi and other Indian and international languages, so you can practise with the keyboard or input method you already use.",
+          "A useful result is more than a speed number. Review accuracy, notice repeated mistakes and practise the characters or words that slow you down before increasing the test duration."
+        ]
+      },
+      {
+        "heading": "Tools for learners and exam preparation",
+        "paragraphs": [
+          "Use structured lessons for typing fundamentals, speed and accuracy tools to understand your results, and focused practice pages for English, Hindi and exam-oriented typing. Class-wise exam practice also lets school learners choose a class, subject and chapter before answering questions.",
+          "Typing games and mouse exercises add variety to practice. They are optional ways to build familiarity and control; steady, accurate practice is more useful than rushing through every exercise."
+        ]
+      },
+      {
+        "heading": "Free practice without a required account",
+        "paragraphs": [
+          "You can start a typing test or untimed exercise without mandatory registration. Choose a page that matches your goal, read the instructions and check that your keyboard is producing the expected characters before starting a timed attempt."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test",
@@ -14,7 +36,29 @@
     "title": "Free Online Typing Test — WPM, CPM and Accuracy | Typnivo",
     "description": "Measure typing speed, characters per minute and accuracy with a free timed online typing test. Choose your duration and difficulty.",
     "heading": "Online typing test",
-    "subheading": "Choose a duration and passage, then see your speed and accuracy."
+    "subheading": "Choose a duration and passage, then see your speed and accuracy.",
+    "seoSections": [
+      {
+        "heading": "How an online typing test works",
+        "paragraphs": [
+          "A typing test shows a passage for you to reproduce within a chosen time. Typnivo reports typing speed using words per minute (WPM) and characters per minute (CPM), alongside accuracy and errors, so you can see both pace and control.",
+          "The exact result depends on the text, duration, punctuation and mistakes. Compare tests with similar settings rather than treating one short attempt as a complete measure of your ability."
+        ]
+      },
+      {
+        "heading": "Choose a duration and difficulty",
+        "paragraphs": [
+          "Start with a short test to become familiar with the keyboard and the result screen. Use a longer duration when you want to check consistency, and choose a difficulty that includes the punctuation, numbers or language characters you need to practise.",
+          "If accuracy drops as you type faster, slow down and repeat the passage. Correct keystrokes and a steady rhythm are a better foundation for improving WPM than repeated rushed attempts."
+        ]
+      },
+      {
+        "heading": "Turn each result into a practice goal",
+        "paragraphs": [
+          "Review the characters or words you missed, then use untimed practice or a lesson to work on them. Repeat the same test settings after practice to see whether accuracy improves before trying a faster pace."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/english",
@@ -23,26 +67,92 @@
     "title": "English Typing Test Online — Free WPM Test | Typnivo",
     "description": "Test your English typing speed and accuracy for 1 to 15 minutes. Practise sentences, paragraphs, numbers and punctuation for free.",
     "heading": "English typing test",
-    "subheading": "Build speed and accuracy with timed English passages."
+    "subheading": "Build speed and accuracy with timed English passages.",
+    "seoSections": [
+      {
+        "heading": "Practise English words, sentences and punctuation",
+        "paragraphs": [
+          "Use the English typing test to practise common words, full sentences, paragraphs, numbers and punctuation. A passage with capital letters and punctuation is useful because everyday typing involves more than entering short words quickly.",
+          "Choose a duration from the available timed options. A one-minute attempt is useful for a quick check; a longer test gives you more time to settle into a rhythm and shows whether you can maintain it."
+        ]
+      },
+      {
+        "heading": "Understand WPM and accuracy together",
+        "paragraphs": [
+          "Words per minute estimates your typing pace, while accuracy shows how closely your entered text matches the passage. A high speed with frequent errors can be less useful than a slightly slower result with consistent accuracy.",
+          "Use the result to identify repeated mistakes, such as missed spaces, capitalization or punctuation. Practise those patterns before repeating the timed test."
+        ]
+      },
+      {
+        "heading": "Build a repeatable English typing routine",
+        "paragraphs": [
+          "Warm up with a short untimed passage, complete a timed test, and review the errors before your next attempt. Use similar passage lengths and difficulty when comparing results so that your progress is easier to understand."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/hindi",
     "kind": "typing",
     "language": "hi",
-    "title": "Hindi Typing Test Online — Free Devanagari Practice | Typnivo",
+    "title": "Hindi Typing Test Online | Free Devanagari | Typnivo",
     "description": "Practise Hindi typing in Unicode Devanagari, measure speed and accuracy, and build confidence with free timed Hindi typing tests.",
     "heading": "Hindi typing test",
-    "subheading": "Practise Unicode Hindi with the input method set up on your device."
+    "subheading": "Practise Unicode Hindi with the input method set up on your device.",
+    "seoSections": [
+      {
+        "heading": "Practise Hindi typing in Unicode Devanagari",
+        "paragraphs": [
+          "The Hindi typing test displays Devanagari text for you to reproduce using the Hindi keyboard or input method configured on your device. The page measures the characters you enter; it does not install a keyboard layout or change your operating-system language settings.",
+          "Before a timed attempt, type a short sample and confirm that the displayed Hindi characters, vowel signs and combined characters appear correctly. If the output is wrong, check your selected input method and system font support first."
+        ]
+      },
+      {
+        "heading": "Check accuracy as well as speed",
+        "paragraphs": [
+          "Review the result for missed or incorrect characters and spaces. Hindi text can contain matras and conjunct characters, so a steady input rhythm and careful checking are important when practising longer passages.",
+          "Use the standard Hindi test for general Unicode Devanagari practice. If your workflow specifically uses Mangal or a Remington-style keyboard layout, open the matching practice page and configure the corresponding input method on your device."
+        ]
+      },
+      {
+        "heading": "Prepare with consistent practice",
+        "paragraphs": [
+          "Begin with a short passage, repeat difficult character combinations and then increase the duration. Compare attempts using similar text and settings, and prioritise accuracy before trying to raise your typing speed."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/hindi-mangal",
     "kind": "typing",
     "language": "hi",
     "layoutName": "Mangal / Unicode",
-    "title": "Hindi Mangal Typing Test — Unicode Devanagari Practice | Typnivo",
+    "title": "Hindi Mangal Typing Test | Unicode Practice | Typnivo",
     "description": "Practise Hindi Unicode typing for Mangal-font workflows. Use your configured Hindi keyboard or IME and measure speed and accuracy.",
     "heading": "Hindi Mangal typing practice",
-    "subheading": "Practise Unicode Hindi with your Mangal font and keyboard setup."
+    "subheading": "Practise Unicode Hindi with your Mangal font and keyboard setup.",
+    "seoSections": [
+      {
+        "heading": "Hindi Mangal and Unicode text",
+        "paragraphs": [
+          "Mangal is a Unicode Devanagari font commonly used to display Hindi text. The keyboard layout or input method is a separate setting: choose the Hindi input method configured for your workflow, then confirm that the characters appear correctly in the test.",
+          "Type a short sample before starting a timed passage. Check matras, half letters, conjunct characters and spacing. If the text appears as boxes or unexpected symbols, review the font and language support on your device."
+        ]
+      },
+      {
+        "heading": "Measure Hindi typing speed and accuracy",
+        "paragraphs": [
+          "Use the timed test to practise reproducing the displayed Hindi passage. Review incorrect characters as well as WPM or CPM so that you can see whether your input is both accurate and consistent.",
+          "For exam or office preparation, practise with text similar to the material you expect to type, but verify the current font and keyboard requirements with the relevant organisation."
+        ]
+      },
+      {
+        "heading": "Improve with focused repetition",
+        "paragraphs": [
+          "Repeat short passages that contain difficult character combinations, then move to longer text when accuracy is steady. Keep the keyboard configuration consistent between attempts so the results are comparable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/hindi-remington",
@@ -52,17 +162,61 @@
     "title": "Hindi Remington Typing Practice — Free Online Test | Typnivo",
     "description": "Practise Hindi passages for Remington-style keyboard workflows. Configure the matching system layout first, then measure your typing performance.",
     "heading": "Hindi Remington typing practice",
-    "subheading": "Practise Hindi passages with your configured Remington layout."
+    "subheading": "Practise Hindi passages with your configured Remington layout.",
+    "seoSections": [
+      {
+        "heading": "Set up a Remington-style Hindi keyboard",
+        "paragraphs": [
+          "A Remington-style layout maps Hindi characters to keys differently from other Hindi input methods. Select the matching keyboard layout in your operating system or input tool before using this practice page; Typnivo does not change that system setting for you.",
+          "Type a short sample and compare it carefully with the displayed Devanagari passage. Confirm that the expected characters, matras and conjuncts are produced before beginning a timed test."
+        ]
+      },
+      {
+        "heading": "Practise passages and review errors",
+        "paragraphs": [
+          "Use the timed passage to build familiarity with the layout and measure your speed and accuracy. Review which key combinations cause mistakes, then repeat those patterns in a short untimed session.",
+          "Different exams and workplaces may specify different keyboard layouts or text standards. Check the latest official instructions for your target exam rather than assuming that one layout is accepted everywhere."
+        ]
+      },
+      {
+        "heading": "Build consistency before speed",
+        "paragraphs": [
+          "Keep the same keyboard layout selected during practice, warm up with a short passage and increase the duration only when your accuracy is stable. This makes your results more useful for tracking progress."
+        ]
+      }
+    ]
   },
   {
     "path": "/practice/cpct",
     "kind": "typing",
     "language": "hi",
     "mode": "exam",
-    "title": "CPCT Typing Practice — Hindi and English Mock Tests | Typnivo",
+    "title": "CPCT Typing Practice: Hindi and English | Typnivo",
     "description": "Prepare with CPCT-oriented Hindi and English typing practice, timed passages and transparent WPM and accuracy results. Independent practice simulation.",
     "heading": "CPCT typing practice",
-    "subheading": "Practise Hindi and English typing with timed sessions."
+    "subheading": "Practise Hindi and English typing with timed sessions.",
+    "seoSections": [
+      {
+        "heading": "Practise Hindi and English typing for CPCT preparation",
+        "paragraphs": [
+          "Use this page for independent CPCT-oriented typing practice with Hindi and English passages. Timed exercises help you become familiar with entering continuous text while keeping an eye on speed, accuracy and errors.",
+          "For Hindi practice, check that your device is configured for the input method required by your preparation materials. For English practice, pay attention to spaces, capitalization and punctuation as well as raw speed."
+        ]
+      },
+      {
+        "heading": "Use mock practice to identify weak areas",
+        "paragraphs": [
+          "Complete a passage under a consistent time limit, review the result and repeat the sections where errors occurred. Build a routine that includes both languages if your preparation plan requires them.",
+          "This is an independent practice simulation, not an official CPCT portal, score report or guarantee of eligibility. Always check the latest CPCT notification and instructions for current test format, qualifying requirements and accepted keyboard settings."
+        ]
+      },
+      {
+        "heading": "Prepare with accuracy and consistency",
+        "paragraphs": [
+          "Track your results across several sessions instead of relying on a single attempt. Practise at a controlled pace first, then work toward the timing and accuracy expected by your own preparation plan."
+        ]
+      }
+    ]
   },
   {
     "path": "/practice/ssc",
@@ -72,7 +226,29 @@
     "title": "SSC Typing Practice — English Typing Test | Typnivo",
     "description": "Practise English typing with timed SSC-oriented passages, speed and accuracy tracking. An independent preparation tool, not official SSC software.",
     "heading": "SSC typing practice",
-    "subheading": "Build accuracy and consistency with timed English passages."
+    "subheading": "Build accuracy and consistency with timed English passages.",
+    "seoSections": [
+      {
+        "heading": "English typing practice for SSC preparation",
+        "paragraphs": [
+          "Use timed English passages to practise continuous typing for SSC-oriented recruitment preparation. Focus on reproducing the text accurately, including spaces, punctuation and capitalization, rather than chasing a high speed on a very short passage.",
+          "Repeat practice with similar durations so you can compare results. If errors increase near the end of a test, practise maintaining a steady rhythm over a longer passage."
+        ]
+      },
+      {
+        "heading": "Review speed, accuracy and repeated errors",
+        "paragraphs": [
+          "Use WPM, CPM and accuracy together to understand your performance. Identify common mistakes such as missed spaces, repeated letters or punctuation errors, then work on those patterns before your next timed attempt.",
+          "Typnivo is an independent preparation tool and is not affiliated with or endorsed by the Staff Selection Commission. Check the latest official SSC notice for the applicable test format, time limits and qualifying standards."
+        ]
+      },
+      {
+        "heading": "Create a consistent practice routine",
+        "paragraphs": [
+          "Warm up with untimed text, complete a timed passage and review your result. Increase the duration gradually and keep your keyboard settings consistent between attempts."
+        ]
+      }
+    ]
   },
   {
     "path": "/practice/government-exams",
@@ -82,7 +258,29 @@
     "title": "Government Exam Typing Practice — Free Mock Tests | Typnivo",
     "description": "Prepare for government recruitment typing tests with English and Hindi passages, configurable durations and detailed performance results.",
     "heading": "Government exam typing practice",
-    "subheading": "Prepare with flexible typing exercises for recruitment tests."
+    "subheading": "Prepare with flexible typing exercises for recruitment tests.",
+    "seoSections": [
+      {
+        "heading": "Typing practice for government recruitment tests",
+        "paragraphs": [
+          "Government recruitment typing requirements differ by post and examination. Use this page for general Hindi and English passage practice, configurable timed sessions and performance review, then compare your preparation with the current official instructions for your target examination.",
+          "Practise the language and keyboard layout required by the exam. For Hindi, confirm whether the notification specifies a particular input method or layout; for English, include punctuation and capitalization in your practice."
+        ]
+      },
+      {
+        "heading": "Use timed passages to build consistency",
+        "paragraphs": [
+          "Complete a passage at a controlled pace, review speed and accuracy, and note repeated errors. Repeat similar tests to understand whether your performance is becoming more consistent over time.",
+          "A practice score from Typnivo is not an official exam result and does not establish eligibility. Always verify the latest notification, typing speed requirement, duration and permitted keyboard setup with the recruiting authority."
+        ]
+      },
+      {
+        "heading": "Plan practice around your target exam",
+        "paragraphs": [
+          "Set a realistic routine with short warm-ups, timed passages and error review. Focus first on accurate text entry, then gradually increase speed while keeping the same test conditions."
+        ]
+      }
+    ]
   },
   {
     "path": "/tools/speed-calculator",
@@ -90,7 +288,29 @@
     "title": "Typing Speed Calculator — WPM and CPM | Typnivo",
     "description": "Calculate typing speed in words per minute and characters per minute, with optional error adjustment and accuracy.",
     "heading": "Typing speed calculator",
-    "subheading": "Calculate WPM, CPM and accuracy from your typing session."
+    "subheading": "Calculate WPM, CPM and accuracy from your typing session.",
+    "seoSections": [
+      {
+        "heading": "What WPM and CPM mean",
+        "paragraphs": [
+          "Words per minute (WPM) and characters per minute (CPM) describe typing pace in different ways. WPM is commonly used to compare general typing speed, while CPM shows how many characters you enter over time. The two figures can help you understand different aspects of a typing session.",
+          "The result depends on the duration and the text entered. Use the same measurement settings when comparing attempts, and remember that a faster result is not necessarily better if accuracy falls sharply."
+        ]
+      },
+      {
+        "heading": "Account for errors and accuracy",
+        "paragraphs": [
+          "When available, use the optional error adjustment to understand how mistakes affect the result. Accuracy gives context to the speed number: a consistent result with fewer errors is often more useful for school, work and exam preparation than a rushed attempt.",
+          "If you are comparing results from different websites, check how each tool defines a word, handles spaces and counts errors. Measurement methods can differ."
+        ]
+      },
+      {
+        "heading": "Use the calculator to set a practice goal",
+        "paragraphs": [
+          "Record a baseline, practise a specific weakness and calculate another result under similar conditions. Small, repeatable improvements are easier to trust than one unusually fast attempt."
+        ]
+      }
+    ]
   },
   {
     "path": "/tools/accuracy-test",
@@ -99,7 +319,29 @@
     "title": "Typing Accuracy Test — Measure Your Accuracy | Typnivo",
     "description": "Take a free typing accuracy test and see correct characters, errors, accuracy percentage and typing speed.",
     "heading": "Typing accuracy test",
-    "subheading": "Check how accurately you type and review your mistakes."
+    "subheading": "Check how accurately you type and review your mistakes.",
+    "seoSections": [
+      {
+        "heading": "Measure correct characters and typing errors",
+        "paragraphs": [
+          "A typing accuracy test helps you see how closely your entered text matches the passage. Review correct characters, errors, accuracy percentage and typing speed together to understand where your typing is reliable and where it needs work.",
+          "Accuracy matters when entering names, numbers, punctuation, forms and exam passages. A high WPM result can still lead to rework if many characters are wrong."
+        ]
+      },
+      {
+        "heading": "Practise the patterns you miss",
+        "paragraphs": [
+          "After a test, look for repeated mistakes such as transposed letters, missing spaces, punctuation errors or difficult character combinations. Use untimed practice to slow down and correct those patterns before trying another timed attempt.",
+          "Keep the passage difficulty and duration similar when comparing results. This makes it easier to tell whether your accuracy is improving."
+        ]
+      },
+      {
+        "heading": "Balance speed with control",
+        "paragraphs": [
+          "Start at a pace where you can type accurately, then increase speed gradually. A steady rhythm and careful review are useful habits for everyday typing as well as exam preparation."
+        ]
+      }
+    ]
   },
   {
     "path": "/lessons",
@@ -107,7 +349,29 @@
     "title": "Typing Lessons — Beginner to Advanced Practice | Typnivo",
     "description": "Build typing fundamentals with beginner, intermediate and advanced lessons for words, sentences, punctuation and numbers.",
     "heading": "Typing practice lessons",
-    "subheading": "Learn the keyboard step by step, from the home row to longer passages."
+    "subheading": "Learn the keyboard step by step, from the home row to longer passages.",
+    "seoSections": [
+      {
+        "heading": "Learn typing from fundamentals to advanced practice",
+        "paragraphs": [
+          "Typing lessons help you build familiarity with the keyboard through focused words, sentences, punctuation and number exercises. Start with the level that matches your experience rather than jumping straight into long timed tests.",
+          "Beginner practice should prioritise key location and consistent finger movement. Intermediate work can introduce longer words and sentences, while advanced practice can include punctuation, numbers and more varied text."
+        ]
+      },
+      {
+        "heading": "Practise a small skill at a time",
+        "paragraphs": [
+          "Choose one lesson, repeat it until the movement feels comfortable and review the mistakes before moving forward. Short, focused sessions make it easier to notice which keys or combinations cause difficulty.",
+          "If you are learning a new language input method, confirm that your keyboard is configured correctly and that the text appears as expected before beginning the lesson."
+        ]
+      },
+      {
+        "heading": "Move from lessons to timed tests",
+        "paragraphs": [
+          "After practising a skill, use an untimed passage to apply it in context. When accuracy is steady, take a timed test and compare the result with earlier attempts using similar settings."
+        ]
+      }
+    ]
   },
   {
     "path": "/about",
@@ -115,7 +379,23 @@
     "title": "About Typnivo — Free Typing Practice for Everyone",
     "description": "Learn about Typnivo's goal to make useful, accessible typing practice available without mandatory registration.",
     "heading": "About Typnivo",
-    "subheading": "Free, practical typing tools designed for everyday learning."
+    "subheading": "Free, practical typing tools designed for everyday learning.",
+    "seoSections": [
+      {
+        "heading": "Free tools for typing and learning",
+        "paragraphs": [
+          "Typnivo brings together timed typing tests, untimed practice, lessons, speed and accuracy tools, mouse activities, games and class-wise exam practice. The typing tests include English, Hindi and other Indian and international language options.",
+          "The goal is to make practical computer skills easier to practise without requiring visitors to register before starting an exercise."
+        ]
+      },
+      {
+        "heading": "Independent practice for learners",
+        "paragraphs": [
+          "Typnivo is a practice platform, not an official examination authority. Exam-oriented pages are independent preparation simulations; always check the current official notice for eligibility, test format and required keyboard settings."
+        ]
+      }
+    ],
+    "indexable": false
   },
   {
     "path": "/contact",
@@ -123,7 +403,23 @@
     "title": "Contact Typnivo — Feedback and Support",
     "description": "Share feedback, report an issue or request an improvement for the Typnivo typing practice platform.",
     "heading": "Contact and feedback",
-    "subheading": "Questions, feedback and bug reports are welcome."
+    "subheading": "Questions, feedback and bug reports are welcome.",
+    "seoSections": [
+      {
+        "heading": "Feedback and support",
+        "paragraphs": [
+          "Use the contact page to share feedback, report a problem or request an improvement to a Typnivo exercise. Include the page address, the device and browser you used, and the steps that caused the issue so it can be understood and reproduced.",
+          "Do not send passwords, verification codes or other sensitive account information. For examination questions, check the official examination authority because Typnivo cannot confirm eligibility or change official requirements."
+        ]
+      },
+      {
+        "heading": "Report a technical issue",
+        "paragraphs": [
+          "If a typing passage does not accept the expected characters, mention the language and keyboard or IME you selected. If a game or practice tool does not load, describe what you saw and whether refreshing the page changes the result."
+        ]
+      }
+    ],
+    "indexable": false
   },
   {
     "path": "/privacy-policy",
@@ -131,7 +427,8 @@
     "title": "Privacy Policy | Typnivo",
     "description": "Read how Typnivo handles typing text, local preferences, anonymous session history and website hosting data.",
     "heading": "Privacy policy",
-    "subheading": "What stays in your browser and what the website processes."
+    "subheading": "What stays in your browser and what the website processes.",
+    "indexable": false
   },
   {
     "path": "/terms-and-conditions",
@@ -139,7 +436,8 @@
     "title": "Terms and Conditions | Typnivo",
     "description": "Review the terms for using Typnivo's free typing tests, learning tools and examination practice simulations.",
     "heading": "Terms and conditions",
-    "subheading": "Please read these terms before using the practice tools."
+    "subheading": "Please read these terms before using the practice tools.",
+    "indexable": false
   },
   {
     "path": "/disclaimer",
@@ -147,7 +445,8 @@
     "title": "Typing Practice and Exam Disclaimer | Typnivo",
     "description": "Important information about typing calculations, examination simulations, keyboard layouts and unofficial preparation material.",
     "heading": "Disclaimer",
-    "subheading": "What our scores mean, and where official exam rules apply."
+    "subheading": "What our scores mean, and where official exam rules apply.",
+    "indexable": false
   },
   {
     "path": "/typing-test/kannada",
@@ -156,7 +455,29 @@
     "title": "Kannada Typing Test Online — Free Kannada Practice | Typnivo",
     "description": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method.",
     "heading": "Kannada Typing Test Online",
-    "subheading": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method."
+    "subheading": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method.",
+    "seoSections": [
+      {
+        "heading": "Practise Kannada typing online",
+        "paragraphs": [
+          "Use this Kannada typing test to practise passages written in the Kannada script. Select the displayed text and enter it using the Kannada input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/tamil",
@@ -165,7 +486,29 @@
     "title": "Tamil Typing Test Online — Free Tamil Practice | Typnivo",
     "description": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking.",
     "heading": "Tamil Typing Test Online",
-    "subheading": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking."
+    "subheading": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Tamil typing online",
+        "paragraphs": [
+          "Use this Tamil typing test to practise passages written in the Tamil script. Select the displayed text and enter it using the Tamil input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/telugu",
@@ -174,16 +517,60 @@
     "title": "Telugu Typing Test Online — Free Telugu Practice | Typnivo",
     "description": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking.",
     "heading": "Telugu Typing Test Online",
-    "subheading": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking."
+    "subheading": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Telugu typing online",
+        "paragraphs": [
+          "Use this Telugu typing test to practise passages written in the Telugu script. Select the displayed text and enter it using the Telugu input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/malayalam",
     "kind": "typing",
     "language": "ml",
-    "title": "Malayalam Typing Test Online — Free Malayalam Practice | Typnivo",
+    "title": "Malayalam Typing Test Online | Free Practice | Typnivo",
     "description": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking.",
     "heading": "Malayalam Typing Test Online",
-    "subheading": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking."
+    "subheading": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Malayalam typing online",
+        "paragraphs": [
+          "Use this Malayalam typing test to practise passages written in the Malayalam script. Select the displayed text and enter it using the Malayalam input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/bengali",
@@ -192,7 +579,29 @@
     "title": "Bengali Typing Test Online — Free Bengali Practice | Typnivo",
     "description": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking.",
     "heading": "Bengali Typing Test Online",
-    "subheading": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking."
+    "subheading": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Bengali typing online",
+        "paragraphs": [
+          "Use this Bengali typing test to practise passages written in the Bengali script. Select the displayed text and enter it using the Bengali input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/marathi",
@@ -201,25 +610,91 @@
     "title": "Marathi Typing Test Online — Free Marathi Practice | Typnivo",
     "description": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking.",
     "heading": "Marathi Typing Test Online",
-    "subheading": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking."
+    "subheading": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Marathi typing online",
+        "paragraphs": [
+          "Use this Marathi typing test to practise passages written in the Devanagari script. Select the displayed text and enter it using the Marathi input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/gujarati",
     "kind": "typing",
     "language": "gu",
-    "title": "Gujarati Typing Test Online — Free Gujarati Practice | Typnivo",
+    "title": "Gujarati Typing Test Online | Free Practice | Typnivo",
     "description": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking.",
     "heading": "Gujarati Typing Test Online",
-    "subheading": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking."
+    "subheading": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Gujarati typing online",
+        "paragraphs": [
+          "Use this Gujarati typing test to practise passages written in the Gujarati script. Select the displayed text and enter it using the Gujarati input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/punjabi",
     "kind": "typing",
     "language": "pa",
-    "title": "Punjabi Typing Test Online — Free Gurmukhi Practice | Typnivo",
+    "title": "Punjabi Typing Test Online | Free Gurmukhi | Typnivo",
     "description": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking.",
     "heading": "Punjabi Typing Test Online",
-    "subheading": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking."
+    "subheading": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Punjabi typing online",
+        "paragraphs": [
+          "Use this Punjabi typing test to practise passages written in the Gurmukhi script. Select the displayed text and enter it using the Punjabi input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/odia",
@@ -228,7 +703,29 @@
     "title": "Odia Typing Test Online — Free Odia Practice | Typnivo",
     "description": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking.",
     "heading": "Odia Typing Test Online",
-    "subheading": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking."
+    "subheading": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Odia typing online",
+        "paragraphs": [
+          "Use this Odia typing test to practise passages written in the Odia script. Select the displayed text and enter it using the Odia input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/japanese",
@@ -237,7 +734,29 @@
     "title": "Japanese Typing Practice — Free Japanese IME Test | Typnivo",
     "description": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy.",
     "heading": "Japanese Typing Practice",
-    "subheading": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy."
+    "subheading": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy.",
+    "seoSections": [
+      {
+        "heading": "Practise Japanese typing online",
+        "paragraphs": [
+          "Use this Japanese typing test to practise passages written in the Japanese characters. Select the displayed text and enter it using the Japanese IME configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/korean",
@@ -246,7 +765,29 @@
     "title": "Korean Typing Practice — Free Korean Hangul Test | Typnivo",
     "description": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy.",
     "heading": "Korean Typing Practice",
-    "subheading": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy."
+    "subheading": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy.",
+    "seoSections": [
+      {
+        "heading": "Practise Korean typing online",
+        "paragraphs": [
+          "Use this Korean typing test to practise passages written in the Hangul script. Select the displayed text and enter it using the Korean IME configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/spanish",
@@ -255,7 +796,29 @@
     "title": "Spanish Typing Test Online — Free Spanish Practice | Typnivo",
     "description": "Practise Spanish typing with accented characters, timed passages and accuracy tracking.",
     "heading": "Spanish Typing Test Online",
-    "subheading": "Practise Spanish typing with accented characters, timed passages and accuracy tracking."
+    "subheading": "Practise Spanish typing with accented characters, timed passages and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Spanish typing online",
+        "paragraphs": [
+          "Use this Spanish typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the Spanish keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/french",
@@ -264,7 +827,29 @@
     "title": "French Typing Test Online — Free French Practice | Typnivo",
     "description": "Practise French typing with accents, timed passages and accuracy tracking.",
     "heading": "French Typing Test Online",
-    "subheading": "Practise French typing with accents, timed passages and accuracy tracking."
+    "subheading": "Practise French typing with accents, timed passages and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise French typing online",
+        "paragraphs": [
+          "Use this French typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the French keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/german",
@@ -273,7 +858,29 @@
     "title": "German Typing Test Online — Free German Practice | Typnivo",
     "description": "Practise German typing with umlauts, ß, timed passages and accuracy tracking.",
     "heading": "German Typing Test Online",
-    "subheading": "Practise German typing with umlauts, ß, timed passages and accuracy tracking."
+    "subheading": "Practise German typing with umlauts, ß, timed passages and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise German typing online",
+        "paragraphs": [
+          "Use this German typing test to practise passages written in the Latin script with umlauts and ß. Select the displayed text and enter it using the German keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-test/portuguese",
@@ -282,7 +889,29 @@
     "title": "Portuguese Typing Test Online — Free Practice | Typnivo",
     "description": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking.",
     "heading": "Portuguese Typing Test Online",
-    "subheading": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking."
+    "subheading": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking.",
+    "seoSections": [
+      {
+        "heading": "Practise Portuguese typing online",
+        "paragraphs": [
+          "Use this Portuguese typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the Portuguese keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
+        ]
+      },
+      {
+        "heading": "Review speed and accuracy",
+        "paragraphs": [
+          "Complete a passage at a steady pace, then review the result and the characters you missed. Accuracy is important as well as speed, especially when a language uses accents, vowel signs or combined characters.",
+          "Repeat a similar passage after practising difficult patterns. Keep the same keyboard configuration between attempts so that changes in your results are easier to understand."
+        ]
+      },
+      {
+        "heading": "Build a consistent practice routine",
+        "paragraphs": [
+          "Start with a short warm-up, complete a timed test and review errors before moving to a longer passage. Increase the duration only when your input is accurate and comfortable."
+        ]
+      }
+    ]
   },
   {
     "path": "/exam-practice",
@@ -290,7 +919,29 @@
     "title": "Class-wise Exam Practice for Classes 1–12 | Typnivo",
     "description": "Choose from classes 1–12, select a subject and chapter, solve practice questions, and review answers, explanations and revision tips.",
     "heading": "Class-wise exam practice",
-    "subheading": "Choose a class, subject and chapter to practise with questions and explanations."
+    "subheading": "Choose a class, subject and chapter to practise with questions and explanations.",
+    "seoSections": [
+      {
+        "heading": "Choose a class, subject and chapter",
+        "paragraphs": [
+          "Typnivo class-wise exam practice lets learners select a class from 1 to 12, choose a subject and chapter, and work through practice questions. Use the topic selection to focus revision on a specific part of the syllabus rather than attempting unrelated questions.",
+          "After answering, review the correct answer, explanation and revision tip where available. Understanding why an answer is correct is more useful than simply memorising a score."
+        ]
+      },
+      {
+        "heading": "Use practice questions for revision",
+        "paragraphs": [
+          "Try a short set of questions, note the topics where you need more work and return to those chapters after reviewing the explanations. Keep practice sessions manageable and repeat topics over time.",
+          "The material is for independent learning and revision. It should not be treated as an official examination paper or a replacement for the current syllabus and guidance from your school or examination board."
+        ]
+      },
+      {
+        "heading": "Build a steady study routine",
+        "paragraphs": [
+          "Choose one subject and chapter, complete a focused set of questions and review mistakes before moving to another topic. Use the result to decide what to revise next."
+        ]
+      }
+    ]
   },
   {
     "path": "/my-progress",
@@ -308,7 +959,29 @@
     "title": "Free Untimed Typing Practice | Typnivo",
     "description": "Practise typing at your own pace with language choices, difficulty levels, categories and custom text. No countdown or account required.",
     "heading": "Typing practice",
-    "subheading": "Practise with your choice of language, difficulty and text."
+    "subheading": "Practise with your choice of language, difficulty and text.",
+    "seoSections": [
+      {
+        "heading": "Practise typing without a countdown",
+        "paragraphs": [
+          "Untimed typing practice lets you work through text at your own pace without a running clock. Choose a language, difficulty and category, or use custom text when you want to practise material that is relevant to your work or study.",
+          "This is useful when learning a new keyboard layout, building familiarity with punctuation or correcting repeated mistakes. Take time to compare your text with the passage and focus on accurate entry before trying to type faster."
+        ]
+      },
+      {
+        "heading": "Choose focused text and difficulty",
+        "paragraphs": [
+          "Use easier words and short sentences when learning, then move to longer passages, numbers or punctuation as your control improves. Custom text can help you practise names, terminology or other material you type regularly.",
+          "For Indian-language typing, configure the matching keyboard or input method on your device and check that Unicode characters appear correctly."
+        ]
+      },
+      {
+        "heading": "Move to a timed test when ready",
+        "paragraphs": [
+          "After a focused untimed session, take a timed test with a similar language and difficulty. Compare speed and accuracy to see whether the practice is helping."
+        ]
+      }
+    ]
   },
   {
     "path": "/mouse-practice",
@@ -316,7 +989,29 @@
     "title": "Mouse Practice — Click Accuracy and Tracing | Typnivo",
     "description": "Improve mouse control with target clicking, pointer accuracy and guided line-tracing exercises. Free interactive mouse practice.",
     "heading": "Mouse practice",
-    "subheading": "Improve pointer accuracy with clicking, tracking and tracing exercises."
+    "subheading": "Improve pointer accuracy with clicking, tracking and tracing exercises.",
+    "seoSections": [
+      {
+        "heading": "Practise pointer control and click accuracy",
+        "paragraphs": [
+          "Mouse practice gives you a place to work on target clicking, pointer accuracy and guided line tracing. These exercises can help you become more comfortable controlling a pointer for school, office work and everyday computer use.",
+          "Move deliberately and aim for the target rather than making fast, uncontrolled movements. If the pointer feels difficult to control, check your device settings and use a comfortable pointer speed."
+        ]
+      },
+      {
+        "heading": "Build control through short exercises",
+        "paragraphs": [
+          "Start with a simple target or tracing exercise, then repeat it while focusing on smooth movement. Accuracy and consistency are useful foundations before trying to complete an exercise more quickly.",
+          "A touchpad, mouse and touchscreen can feel different. Practise with the input device you expect to use most often."
+        ]
+      },
+      {
+        "heading": "Combine mouse and keyboard skills",
+        "paragraphs": [
+          "Typing and pointer control are complementary computer skills. Alternate short mouse exercises with typing practice to build familiarity with both forms of input without tiring your hands."
+        ]
+      }
+    ]
   },
   {
     "path": "/games",
@@ -324,7 +1019,29 @@
     "title": "Typing and Mouse Games | Typnivo",
     "description": "Play 20 typing games and 10 mouse games, each with 50 levels, plus six additional arcade games.",
     "heading": "Typing and mouse games",
-    "subheading": "Build typing and pointer skills through short, focused games."
+    "subheading": "Build typing and pointer skills through short, focused games.",
+    "seoSections": [
+      {
+        "heading": "Typing games and mouse games for practice",
+        "paragraphs": [
+          "Typnivo includes typing and mouse games designed to make short practice sessions more engaging. The game collection includes typing challenges, mouse-control activities and additional arcade-style games, with multiple levels to work through.",
+          "Typing games can encourage you to recognise words and respond to prompts, while mouse games focus on pointer movement and target control. Choose an activity that matches the skill you want to practise."
+        ]
+      },
+      {
+        "heading": "Accuracy is more useful than rushing",
+        "paragraphs": [
+          "Use the early levels to understand the controls and learn how each game responds. When you are comfortable, try to improve your time without letting avoidable mistakes increase.",
+          "Games are optional practice activities. If you are preparing for a typing test or examination, also spend time on full passages and review your WPM, CPM and accuracy."
+        ]
+      },
+      {
+        "heading": "Choose a game and practise in short sessions",
+        "paragraphs": [
+          "Try one game at a time, take a break when needed and return to the typing or mouse exercises that address your weakest skill."
+        ]
+      }
+    ]
   },
   {
     "path": "/help",
@@ -332,7 +1049,8 @@
     "title": "Typnivo Help Centre",
     "description": "Get help with typing tests, untimed practice, Hindi and other language input, privacy and local progress.",
     "heading": "Help and answers",
-    "subheading": "Find answers about typing tests, languages, practice and saved results."
+    "subheading": "Find answers about typing tests, languages, practice and saved results.",
+    "indexable": false
   },
   {
     "path": "/report-a-problem",
@@ -340,7 +1058,8 @@
     "title": "Report a Problem | Typnivo",
     "description": "Report an issue with a Typnivo page or typing feature through the public project issue tracker.",
     "heading": "Report a problem",
-    "subheading": "Tell us what happened and how to reproduce it."
+    "subheading": "Tell us what happened and how to reproduce it.",
+    "indexable": false
   },
   {
     "path": "/feedback",
@@ -348,7 +1067,8 @@
     "title": "Share Feedback | Typnivo",
     "description": "Share feedback and suggestions to help improve Typnivo typing practice.",
     "heading": "Share feedback",
-    "subheading": "Share a suggestion or tell us what could work better."
+    "subheading": "Share a suggestion or tell us what could work better.",
+    "indexable": false
   },
   {
     "path": "/cookie-policy",
@@ -356,7 +1076,8 @@
     "title": "Cookie Policy | Typnivo",
     "description": "Learn how Typnivo uses browser storage and cookies, and how you can manage your local data.",
     "heading": "Cookie policy",
-    "subheading": "How browser storage and cookies are used on this site."
+    "subheading": "How browser storage and cookies are used on this site.",
+    "indexable": false
   },
   {
     "path": "/how-it-works",
@@ -364,31 +1085,98 @@
     "title": "How Typnivo Works — A Practical Typing Routine",
     "description": "Learn how to choose a typing exercise, review speed and accuracy, and turn your results into a focused practice routine.",
     "heading": "How Typnivo works",
-    "subheading": "Choose an exercise, practise, then use your results to plan the next session."
+    "subheading": "Choose an exercise, practise, then use your results to plan the next session.",
+    "seoSections": [
+      {
+        "heading": "Choose the skill you want to practise",
+        "paragraphs": [
+          "Start with a timed typing test when you want a speed and accuracy result. Choose untimed typing practice when you want to work through text slowly, or open a lesson when you want a structured exercise for a specific skill.",
+          "You can also choose a language-specific test, an exam-oriented passage, a mouse activity or a class-wise school practice topic."
+        ]
+      },
+      {
+        "heading": "Complete an exercise and review the result",
+        "paragraphs": [
+          "Follow the on-screen passage or instructions and complete the exercise. For typing tests, review WPM, CPM, accuracy and errors rather than looking at speed alone. For school practice, review the answer explanations where available.",
+          "If the characters you type do not match the passage, check your keyboard layout or input method before repeating the exercise."
+        ]
+      },
+      {
+        "heading": "Use the result to plan the next session",
+        "paragraphs": [
+          "Pick one weakness, practise it with an untimed exercise or lesson, and then repeat a similar test. Keeping the duration, language and difficulty consistent makes it easier to compare progress."
+        ]
+      }
+    ]
   },
   {
     "path": "/keyboard-guide",
     "kind": "keyboard-guide",
-    "title": "Keyboard Setup Guide — English, Hindi and Unicode Input | Typnivo",
+    "title": "Keyboard Setup Guide: English and Hindi | Typnivo",
     "description": "Understand keyboard layouts, Hindi input methods, Unicode text, Mangal font workflows and IME composition before practising.",
     "heading": "Set up your keyboard",
-    "subheading": "Set up language input and understand keyboard layouts, fonts and IMEs."
+    "subheading": "Set up language input and understand keyboard layouts, fonts and IMEs.",
+    "seoSections": [
+      {
+        "heading": "Check your keyboard layout and input method",
+        "paragraphs": [
+          "The keyboard layout selected in your operating system controls which characters are produced by each key. For Hindi and other Indian languages, an input method editor (IME) may convert keystrokes into Unicode text. Typnivo reads the characters entered in the page; it does not install a keyboard or change your device settings.",
+          "Before a timed test, open a text field and type a short sample in the language you plan to practise. Confirm that the displayed script and character combinations match the passage."
+        ]
+      },
+      {
+        "heading": "Hindi Unicode, Mangal and Remington",
+        "paragraphs": [
+          "Unicode describes how text characters are represented; Mangal is a Unicode Devanagari font, while Remington refers to a keyboard layout family. These are not interchangeable settings. Select the font and input method required by your workflow, then verify the resulting text.",
+          "For Japanese and Korean, use the appropriate system IME and confirm converted characters before completing the passage."
+        ]
+      },
+      {
+        "heading": "Troubleshoot incorrect characters",
+        "paragraphs": [
+          "If you see boxes, question marks or unexpected symbols, check language support, keyboard selection and font rendering on your device. Keep the same configuration between practice attempts so that your results remain comparable."
+        ]
+      }
+    ]
   },
   {
     "path": "/typing-speed-guide",
     "kind": "speed-guide",
-    "title": "Typing Speed Guide — WPM, CPM and Accuracy Explained | Typnivo",
+    "title": "Typing Speed Guide: WPM, CPM and Accuracy | Typnivo",
     "description": "Understand words per minute, characters per minute, typing accuracy and a balanced routine for improving your results.",
     "heading": "Understand your typing speed",
-    "subheading": "Understand WPM, CPM and accuracy, and how to improve them."
+    "subheading": "Understand WPM, CPM and accuracy, and how to improve them.",
+    "seoSections": [
+      {
+        "heading": "Understand WPM and CPM",
+        "paragraphs": [
+          "Words per minute (WPM) is a common way to describe typing pace. Characters per minute (CPM) counts individual characters entered over time. Different tests may use different conventions for calculating a word, so compare results from the same tool and similar settings.",
+          "Neither figure tells the whole story. Accuracy, punctuation, spaces and consistency also matter when you type real documents or complete an examination passage."
+        ]
+      },
+      {
+        "heading": "Why accuracy matters",
+        "paragraphs": [
+          "A fast attempt with frequent mistakes can be less useful than a slightly slower attempt with accurate text. Review the errors after each test and practise the letter combinations, numbers or punctuation that cause repeated problems.",
+          "Use longer tests occasionally to check whether your pace remains steady after the first minute."
+        ]
+      },
+      {
+        "heading": "A balanced way to improve",
+        "paragraphs": [
+          "Warm up with untimed practice, take a timed test and review the result. Repeat the same type of passage after focused practice, then increase difficulty when your accuracy is stable."
+        ]
+      }
+    ]
   },
   {
     "path": "/accessibility",
     "kind": "accessibility",
-    "title": "Accessibility at Typnivo — Keyboard Access and Reduced Motion",
+    "title": "Typnivo Accessibility | Keyboard and Reduced Motion",
     "description": "Read about Typnivo's accessibility approach, keyboard focus, responsive layouts, reduced-motion support and ways to report barriers.",
     "heading": "Accessibility",
-    "subheading": "How to use Typnivo across devices and different ways of interacting."
+    "subheading": "How to use Typnivo across devices and different ways of interacting.",
+    "indexable": false
   },
   {
     "path": "/typing-practice-plan",
@@ -396,7 +1184,29 @@
     "title": "Typing Practice Plan — Build Speed and Accuracy | Typnivo",
     "description": "Follow a practical typing routine with a 15-minute session plan, beginner-to-advanced guidance and advice for reviewing WPM and accuracy.",
     "heading": "A practical typing practice plan",
-    "subheading": "A simple routine to build accuracy first, then speed."
+    "subheading": "A simple routine to build accuracy first, then speed.",
+    "seoSections": [
+      {
+        "heading": "A simple 15-minute typing routine",
+        "paragraphs": [
+          "Use the first few minutes for a relaxed warm-up with familiar words and sentences. Spend the next part of the session practising a weak area such as punctuation, numbers, difficult letter combinations or a language input method.",
+          "Complete a short timed test after the focused practice, then use the final minutes to review mistakes and decide what to practise next. This routine is a guide; adjust the time to your experience and goals."
+        ]
+      },
+      {
+        "heading": "Set a goal you can measure",
+        "paragraphs": [
+          "Choose one goal for each session, such as reducing repeated errors or maintaining accuracy during a longer passage. Record WPM, CPM and accuracy under similar conditions so you can compare results fairly.",
+          "Avoid trying to increase speed and difficulty at the same time. Make one change, review the result and keep the practice manageable."
+        ]
+      },
+      {
+        "heading": "Repeat consistently",
+        "paragraphs": [
+          "A few focused sessions each week can be more useful than one long session without review. Take breaks when your hands feel tired and return to the exercise with a clear target."
+        ]
+      }
+    ]
   },
   {
     "path": "/games/word-racer",
@@ -404,7 +1214,8 @@
     "title": "Word Racer | Typing Game | Typnivo",
     "description": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.",
     "heading": "Word Racer",
-    "subheading": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course."
+    "subheading": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.",
+    "indexable": false
   },
   {
     "path": "/games/meteor-defense",
@@ -412,7 +1223,8 @@
     "title": "Meteor Defense | Typing Game | Typnivo",
     "description": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game.",
     "heading": "Meteor Defense",
-    "subheading": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game."
+    "subheading": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game.",
+    "indexable": false
   },
   {
     "path": "/games/memory-grid",
@@ -420,7 +1232,8 @@
     "title": "Memory Grid | Typing Game | Typnivo",
     "description": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge.",
     "heading": "Memory Grid",
-    "subheading": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge."
+    "subheading": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge.",
+    "indexable": false
   },
   {
     "path": "/games/word-maze",
@@ -428,7 +1241,8 @@
     "title": "Word Maze | Typing Game | Typnivo",
     "description": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle.",
     "heading": "Word Maze",
-    "subheading": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle."
+    "subheading": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle.",
+    "indexable": false
   },
   {
     "path": "/games/typing-duel",
@@ -436,7 +1250,8 @@
     "title": "Typing Duel | Typing Game | Typnivo",
     "description": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate.",
     "heading": "Typing Duel",
-    "subheading": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate."
+    "subheading": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate.",
+    "indexable": false
   },
   {
     "path": "/games/typing-lab",
@@ -444,6 +1259,7 @@
     "title": "Typing Lab | Typing Game | Typnivo",
     "description": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade.",
     "heading": "Typing Lab",
-    "subheading": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade."
+    "subheading": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade.",
+    "indexable": false
   }
 ]
