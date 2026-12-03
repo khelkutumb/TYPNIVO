@@ -3,7 +3,7 @@
     "path": "/",
     "kind": "home",
     "title": "Typnivo — Free Online Typing Test and Practice",
-    "description": "Take a free online typing test, practise English and Hindi, improve accuracy and prepare for Indian typing examinations. No account required.",
+    "description": "Free online typing tests in 17 languages. Practise English, Hindi and more, improve WPM and accuracy, and prepare for Indian typing exams.",
     "heading": "Build better typing habits.",
     "subheading": "Take a test, practise a skill or play a quick game. No account required."
   },
@@ -287,8 +287,8 @@
   {
     "path": "/exam-practice",
     "kind": "exam-practice",
-    "title": "Class-wise Exam Practice for Classes 6–12 | Typnivo",
-    "description": "Choose a class and subject, answer practice questions, track marks and time, and review correct answers with explanations and revision tips.",
+    "title": "Class-wise Exam Practice for Classes 1–12 | Typnivo",
+    "description": "Choose from classes 1–12, select a subject and chapter, solve practice questions, and review answers, explanations and revision tips.",
     "heading": "Class-wise exam practice",
     "subheading": "Choose a class, subject and chapter to practise with questions and explanations."
   },
