@@ -11,6 +11,7 @@ const TypingPage = lazy(() => import("./pages/TypingPage").then((module) => ({ d
 const PracticePage = lazy(() => import("./pages/PracticePage"));
 
 const GamesPage = lazy(() => import("./pages/GamesPage"));
+const GameDetailPage = lazy(() => import("./pages/GameDetailPage"));
 const MousePracticePage = lazy(() => import("./pages/MousePracticePage"));
 const HelpFaqPage = lazy(() => import("./pages/HelpFaqPage"));
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage"));
@@ -48,6 +49,7 @@ export default function App(){
         <Routes>{routes.map(route=><Route key={route.path} path={route.path} element={<RoutePage route={route}/>}/>)}
           <Route path="/practice" element={<Navigate to="/typing-practice" replace/>}/>
           <Route path="/faq" element={<Navigate to="/help" replace/>}/>
+          <Route path="/games/:gameId" element={<main className="page-shell"><GameDetailPage/></main>}/>
           <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
       </Suspense>
