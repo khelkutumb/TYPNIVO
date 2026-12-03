@@ -1,0 +1,54 @@
+/* Large, readable campaign interfaces for the 1,500 skill levels. */
+.typing-game-zone, .mouse-game-zone { margin-top: 28px; padding: clamp(18px, 2.6vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.typing-game-zone-heading, .mouse-zone-heading, .typing-game-challenge-head, .mouse-zone-challenge-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+.typing-game-zone-heading h2, .mouse-zone-heading h2 { margin:4px 0 7px; font-size:clamp(25px,3vw,38px); }
+.typing-game-zone-heading p, .mouse-zone-heading p, .typing-game-challenge-head p, .mouse-zone-challenge-head p { max-width:680px; margin:0; color:var(--muted); line-height:1.65; }
+.typing-zone-total, .mouse-zone-total { flex:0 0 auto; min-width:96px; padding:13px; border:1px solid var(--line); border-radius:12px; text-align:center; }
+.typing-zone-total strong, .mouse-zone-total strong { display:block; font-size:27px; line-height:1; }
+.typing-zone-total span, .mouse-zone-total span { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
+.typing-game-catalog, .mouse-game-catalog { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:22px 0; }
+.typing-game-choice, .mouse-game-choice { min-width:0; min-height:88px; padding:12px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:7px; text-align:left; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--page); cursor:pointer; }
+.typing-game-choice > span, .mouse-game-choice > span { color:var(--muted); font-family:var(--font-mono); font-size:10px; }
+.typing-game-choice strong, .mouse-game-choice strong { font-size:13px; line-height:1.25; }
+.typing-game-choice small, .mouse-game-choice small { color:var(--muted); font-size:10px; }
+.typing-game-choice.is-selected, .mouse-game-choice.is-selected { border-color:var(--ink); background:var(--surface-soft); box-shadow:inset 0 0 0 1px var(--ink); }
+.typing-game-challenge, .mouse-zone-challenge { padding:clamp(14px,2.2vw,22px); border:1px solid var(--line); border-radius:14px; background:var(--page); }
+.typing-game-challenge-head h3, .mouse-zone-challenge-head h3 { margin:4px 0 6px; font-size:clamp(21px,2.4vw,29px); }
+.typing-zone-level, .mouse-zone-level { flex:0 0 auto; min-width:76px; text-align:right; }
+.typing-zone-level strong, .mouse-zone-level strong { display:block; font-size:34px; line-height:1; }
+.typing-zone-level strong small, .mouse-zone-level strong small { font-size:14px; color:var(--muted); }
+.typing-zone-level span, .mouse-zone-level span { display:block; margin-top:5px; color:var(--muted); font-size:10px; text-transform:uppercase; }
+.typing-zone-progress, .mouse-zone-progress { height:7px; margin:17px 0; overflow:hidden; border-radius:20px; background:var(--surface-soft); }
+.typing-zone-progress span, .mouse-zone-progress span { display:block; height:100%; background:var(--ink); transition:width .25s ease; }
+.typing-zone-controls, .typing-zone-stats, .mouse-zone-stats { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.typing-zone-controls .field { min-width:180px; }
+.typing-zone-stats span, .mouse-zone-stats span { color:var(--muted); font-size:12px; }
+.typing-zone-stats strong, .mouse-zone-stats strong { margin-left:4px; color:var(--ink); font-size:14px; }
+.typing-zone-prompt { margin:15px 0; padding:clamp(14px,2vw,22px); border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.typing-zone-prompt > span { display:block; margin-bottom:10px; color:var(--muted); font-family:var(--font-mono); font-size:10px; letter-spacing:.09em; }
+.typing-zone-prompt > strong { display:block; max-height:300px; overflow:auto; overflow-wrap:anywhere; white-space:pre-wrap; font-size:clamp(18px,2vw,25px); line-height:1.65; }
+.typing-zone-entry { display:flex; align-items:flex-end; gap:12px; }
+.typing-zone-entry .field { flex:1; min-width:0; }
+.typing-zone-entry textarea { width:100%; min-height:90px; resize:vertical; }
+.typing-zone-result { display:flex; justify-content:space-between; align-items:center; gap:14px; }
+.typing-zone-result p { margin:0; color:var(--muted); }
+.typing-zone-footnote, .mouse-zone-footnote, .mouse-zone-hint { margin:13px 0 0; color:var(--muted); font-size:11px; line-height:1.55; }
+.mouse-zone-stats { margin:12px 0; }
+.mouse-zone-board { position:relative; min-height:340px; overflow:hidden; border:1px solid var(--line); border-radius:13px; background-color:var(--surface); background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:18px 18px; }
+.mouse-zone-grid { position:absolute; inset:14px 14px 46px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); gap:8px; }
+.mouse-zone-cell { min-width:0; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:var(--page); font-size:clamp(12px,2vw,18px); font-weight:800; cursor:pointer; }
+.mouse-zone-cell.is-flashing { color:var(--solid-text); background:var(--solid); border-color:var(--solid); }
+.mouse-zone-cell.is-next { outline:2px solid var(--ink); outline-offset:1px; }
+.mouse-zone-cell.is-decoy { background:var(--surface-soft); }
+.mouse-zone-target { position:absolute; z-index:2; transform:translate(-50%,-50%); min-width:9px; min-height:9px; padding:0; border:2px solid var(--ink); border-radius:50%; background:var(--solid); cursor:crosshair; box-shadow:0 0 0 5px color-mix(in srgb,var(--ink) 13%,transparent); }
+.mouse-zone-drop { position:absolute; left:50%; top:50%; width:max(70px,calc(100px - var(--level,0)*1px)); height:76px; display:grid; place-items:center; transform:translate(-50%,-50%); border:2px dashed var(--ink); border-radius:13px; color:var(--muted); font-size:11px; }
+.mouse-zone-token { position:absolute; left:13%; top:16%; width:54px; height:54px; border:1px solid var(--ink); border-radius:50%; color:var(--solid-text); background:var(--solid); cursor:grab; touch-action:none; }
+.mouse-zone-token.is-dragging { opacity:.55; }
+.mouse-zone-wait { position:absolute; inset:0; display:grid; place-items:center; font-size:clamp(28px,6vw,54px); font-weight:900; letter-spacing:.08em; }
+.mouse-zone-overlay { position:absolute; z-index:4; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; text-align:center; background:color-mix(in srgb,var(--surface) 90%,transparent); }
+.mouse-zone-overlay strong { font-size:clamp(22px,3vw,34px); }
+.mouse-zone-overlay span { max-width:460px; color:var(--muted); font-size:13px; }
+.mouse-zone-board-foot { position:absolute; z-index:5; left:14px; right:14px; bottom:12px; display:flex; justify-content:space-between; color:var(--muted); font-family:var(--font-mono); font-size:10px; pointer-events:none; }
+.mouse-zone-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+@media(max-width:900px){.typing-game-catalog,.mouse-game-catalog{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:620px){.typing-game-zone,.mouse-game-zone{padding:14px}.typing-game-catalog,.mouse-game-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.typing-game-choice,.mouse-game-choice{min-height:82px;padding:10px}.typing-game-zone-heading,.mouse-zone-heading,.typing-game-challenge-head,.mouse-zone-challenge-head{gap:10px}.typing-zone-total,.mouse-zone-total{min-width:68px;padding:9px}.typing-zone-total strong,.mouse-zone-total strong{font-size:22px}.typing-zone-entry,.typing-zone-result{align-items:stretch;flex-direction:column}.typing-zone-entry .button,.typing-zone-result .button{width:100%}.mouse-zone-board{min-height:300px}.mouse-zone-grid{gap:5px;inset:10px 10px 42px}.mouse-zone-cell{border-radius:6px}.mouse-zone-actions{flex-direction:column}.mouse-zone-actions .button{width:100%}}
