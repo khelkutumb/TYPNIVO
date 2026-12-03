@@ -51,7 +51,7 @@ export default function TypingGameModes() {
   useEffect(() => {
     if (playing && time === 0) {
       setPlaying(false);
-      setFeedback("Time's up — try another run.");
+      setFeedback("Time's up. Try another run.");
     }
   }, [playing, time]);
 
@@ -73,7 +73,7 @@ export default function TypingGameModes() {
       setEntry("");
       if (nextScore >= level * 3) setPlaying(false);
     } else {
-      setFeedback("Not quite — check every character.");
+      setFeedback("Not quite. Check every character.");
     }
   }
 
