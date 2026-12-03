@@ -67,7 +67,6 @@ export default function FunRunBar() {
       <aside className="fun-run-bar weekly-typist-bar" aria-label="Best typist of the week leaderboard">
         <div className="weekly-typist-header">
           <strong>Best Typist of the Week</strong>
-          <span className="weekly-typist-week">WEEKLY LEADERBOARD</span>
         </div>
         <div className="weekly-typist-board" aria-live="polite">
           {board.entries.length ? board.entries.slice(0, 5).map((entry, index) => (
