@@ -8,7 +8,7 @@ export function useTheme() {
       const saved=localStorage.getItem("typnivo-theme");
       if(saved==="light"||saved==="dark")return saved;
     } catch { /* Use system preference when storage is unavailable. */ }
-    return "dark";
+    return "light";
   });
 
   useEffect(()=>{
