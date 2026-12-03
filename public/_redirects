@@ -1,2 +1,6 @@
-# Cloudflare Pages serves existing prerendered assets before this client-side fallback.
+# Canonicalize legacy hub aliases with permanent redirects.
+/practice /typing-practice 301
+/faq /help 301
+
+# Cloudflare Pages serves prerendered route assets before this client-side fallback.
 /* /index.html 200
