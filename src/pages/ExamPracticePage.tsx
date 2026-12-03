@@ -193,7 +193,7 @@ export function ExamPracticePage() {
       {!questions.length && !finished ? (
         <section className="exam-setup">
           <div className="exam-setup-copy">
-            <span className="eyebrow">CLASSWISE PRACTICE · CLASSES 1–12</span>
+            <span className="eyebrow">CLASSWISE PRACTICE · CLASSES 1 TO 12</span>
             <h2>Build a paper for your class.</h2>
             <p>Choose a class, subject and chapter. Practise with a ready-made question set or add questions from your own notebook.</p>
             <div className="exam-facts"><span>✓ Class 1 to 12</span><span>✓ Chapter-focused questions</span><span>✓ Your own questions and notes</span></div>
