@@ -17,7 +17,7 @@ export type ExamQuestion = {
   classNumber?: number;
 };
 
-export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer", "EVS", "Hindi", "Physics", "Chemistry", "Biology", "Accountancy", "Business Studies", "Economics", "Political Science", "History", "Geography"];
+export const examSubjects: ExamSelection[] = ["Mixed mock", "Mathematics", "Science", "English", "Social Studies", "Computer"];
 export const gradeBands: { value: GradeBand; label: string }[] = [
   { value: "6-8", label: "Classes 6–8" },
   { value: "9-10", label: "Classes 9–10" },
