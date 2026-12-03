@@ -200,3 +200,37 @@
 @media(max-width:900px){.arcade-overview{grid-template-columns:1fr}.arcade-overview-stats{max-width:440px}.arcade-hub-page .typing-game-catalog,.arcade-hub-page .mouse-game-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.arcade-overview{padding:18px;margin-bottom:30px}.arcade-overview-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.arcade-overview-stats>div{min-width:0;padding:11px 5px}.arcade-overview-stats strong{font-size:24px}.arcade-overview-stats span{font-size:7px;letter-spacing:.02em}.arcade-jump-links{display:grid;grid-template-columns:1fr}.arcade-jump-links a{justify-content:space-between}.arcade-category-heading{align-items:flex-start}.arcade-category-heading>strong{font-size:19px}.arcade-hub-page .typing-game-catalog,.arcade-hub-page .mouse-game-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.arcade-hub-page .typing-game-choice,.arcade-hub-page .mouse-game-choice{min-height:90px;padding:10px}.arcade-hub-page .typing-game-choice strong,.arcade-hub-page .mouse-game-choice strong{font-size:12px}.racer-road{min-height:280px}.racer-car{width:48px;height:48px;font-size:27px}.racer-obstacle{width:44px;height:44px;font-size:24px}}
 @media(prefers-reduced-motion:reduce){.racer-dash,.racer-car{animation:none}}
+
+
+/* Thirty-game arcade catalog and standalone mini-game stages */
+.arcade-game-catalog-30{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.arcade-game-catalog-30 .arcade-game-card{min-height:215px;padding:20px}
+.arcade-game-catalog-30 .arcade-game-card h3{margin:17px 0 8px;font-size:clamp(19px,2vw,24px);letter-spacing:-.04em}
+.arcade-game-catalog-30 .arcade-game-card p{font-size:13px;line-height:1.65}
+.arcade-game-catalog-30 .arcade-card-bottom{justify-content:space-between}
+.arcade-game-catalog-30 .arcade-card-bottom small{font:700 9px/1.3 var(--font-mono);letter-spacing:.1em}
+.arcade-new-stage{display:flex;flex-direction:column;align-items:center;gap:13px;min-height:300px;padding:clamp(18px,4vw,34px);border:1px solid var(--line);border-radius:15px;background:var(--page);text-align:center}
+.arcade-new-icon{font-size:46px;line-height:1.2}
+.arcade-new-stage h2{margin:0;font-size:clamp(25px,4vw,38px);letter-spacing:-.05em}
+.arcade-new-stage>p{max-width:560px;margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.arcade-scramble{margin:8px 0;padding:18px 22px;border:1px dashed var(--line);border-radius:12px;background:var(--surface);font:900 clamp(25px,6vw,42px)/1.3 var(--font-mono);letter-spacing:.16em}
+.arcade-new-stage .arcade-input-row{width:min(100%,650px);text-align:left}
+.arcade-pick-prompt{display:grid;gap:8px;color:var(--muted);font:700 10px/1.4 var(--font-mono);letter-spacing:.14em}
+.arcade-pick-prompt strong{color:var(--ink);font-size:clamp(25px,5vw,38px);letter-spacing:.08em}
+.arcade-pick-options{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:10px;width:min(100%,500px);margin:8px auto}
+.arcade-pick-options button,.arcade-lane-track button{min-height:58px;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:var(--surface);font:800 15px/1.2 var(--font-mono);cursor:pointer}
+.arcade-pick-options button:hover,.arcade-lane-track button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.arcade-sequence-display{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0}
+.arcade-sequence-display span{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:22px}
+.arcade-treasure-grid{display:grid;grid-template-columns:repeat(4,minmax(50px,70px));gap:8px;justify-content:center;margin:10px auto}
+.arcade-treasure-grid button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--surface);font-size:21px;font-weight:800;cursor:pointer}
+.arcade-treasure-grid button.is-found{border-color:var(--ink);background:var(--surface-soft)}
+.arcade-code-clue{padding:16px;border:1px dashed var(--line);border-radius:10px;background:var(--surface);font:700 13px/1.8 var(--font-mono)}
+.arcade-reaction-button{width:min(100%,460px);min-height:110px;border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--surface);font:900 clamp(19px,4vw,28px)/1.2 var(--font-mono);letter-spacing:.08em;cursor:pointer}
+.arcade-reaction-button:disabled{color:var(--muted);background:var(--surface-soft);cursor:wait}
+.arcade-lane-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,620px);margin:14px auto}
+.arcade-lane-track button{display:grid;gap:10px;min-height:100px;font-size:11px}
+.arcade-lane-track button strong{font-size:27px}
+.arcade-lane-track button.is-danger{border-color:#dc2626;background:color-mix(in srgb,#dc2626 9%,var(--surface))}
+@media(max-width:900px){.arcade-game-catalog-30{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.arcade-game-catalog-30{grid-template-columns:1fr;gap:9px}.arcade-game-catalog-30 .arcade-game-card{min-height:170px;padding:16px}.arcade-new-stage{padding:17px 12px}.arcade-new-stage .arcade-input-row{flex-direction:column;align-items:stretch}.arcade-new-stage .arcade-input-row .button{width:100%}.arcade-lane-track{gap:5px}.arcade-lane-track button{min-height:85px;padding:7px 3px;font-size:9px}}
