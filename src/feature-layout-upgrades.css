@@ -198,35 +198,3 @@
   .exam-live-panel > .exam-scratchpad .scratchpad-canvas { height: 210px; }
   .exam-live-panel > .exam-scratchpad .scratchpad-note textarea { min-height: 320px; }
 }
-
-
-/* Keep the footer quiet: simple underlined text links, no button treatment. */
-.site-footer .footer-action,
-.site-footer .footer-link-group .footer-action,
-.site-footer .footer-bottom .footer-action {
-  display: inline;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  line-height: 1.6;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
-  text-underline-offset: 4px;
-  transition: color .18s ease, text-decoration-color .18s ease;
-}
-.site-footer .footer-action:hover {
-  color: var(--ink);
-  text-decoration-color: currentColor;
-  transform: none;
-}
-.site-footer .footer-bottom,
-.site-footer .typnivo-footer-bottom {
-  grid-template-columns: 1fr auto;
-}
-.site-footer .footer-bottom > :nth-child(2) { text-align: left; }
