@@ -457,3 +457,8 @@ input, select, textarea, .field input, .field select, .field textarea {
 .fun-level-4, .fun-level-5, .fun-level-6 { font-family: var(--font-heading) !important; }
 .fun-level-7, .fun-level-8, .fun-level-9, .fun-level-10 { font-family: var(--font-display) !important; font-weight: 750 !important; }
 
+/* Give the main homepage headline a slightly more expressive display face. */
+.home-page .home-close #home-close-title {
+  font-family: "Outfit", "Manrope", sans-serif;
+  font-weight: 750;
+}
