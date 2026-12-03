@@ -450,3 +450,9 @@ input, select, textarea, .field input, .field select, .field textarea {
   .fun-level-4, .fun-level-5, .fun-level-6 { font-size: 20px !important; }
   .fun-level-7, .fun-level-8, .fun-level-9, .fun-level-10 { font-size: 22px !important; }
 }
+
+
+/* The prompt itself changes typographic character as the run advances. */
+.fun-level-1, .fun-level-2, .fun-level-3 { font-family: var(--font-typing) !important; }
+.fun-level-4, .fun-level-5, .fun-level-6 { font-family: var(--font-heading) !important; }
+.fun-level-7, .fun-level-8, .fun-level-9, .fun-level-10 { font-family: var(--font-display) !important; font-weight: 750 !important; }
