@@ -158,3 +158,45 @@
 @media(max-width:380px){
   .button,:root.dark .button{padding-inline:14px;font-size:12.5px}
 }
+
+
+/* Rebuilt arcade landing page: clear categories, strong hierarchy and comfortable game spacing. */
+.arcade-hub-page{max-width:1180px}
+.arcade-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin:22px 0 42px;padding:clamp(22px,3.5vw,38px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--surface),var(--surface-soft))}
+.arcade-overview-copy h2{margin:4px 0 8px;font-size:clamp(27px,3.5vw,42px);letter-spacing:-.055em;line-height:1.08}
+.arcade-overview-copy>p{max-width:620px;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.arcade-overview-stats{display:grid;grid-template-columns:repeat(3,minmax(86px,1fr));gap:8px}
+.arcade-overview-stats>div{min-width:86px;padding:14px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
+.arcade-overview-stats strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.05em}
+.arcade-overview-stats span{display:block;margin-top:6px;color:var(--muted);font:700 8px/1.4 var(--font-mono);letter-spacing:.08em}
+.arcade-jump-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.arcade-jump-links a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font:800 10px/1 var(--font-mono);letter-spacing:.04em}
+.arcade-jump-links a:hover{border-color:var(--ink);transform:translateY(-1px)}
+.arcade-category-heading{scroll-margin-top:96px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:42px 0 0;padding:0 2px 15px;border-bottom:1px solid var(--line)}
+.arcade-category-heading .eyebrow{margin-bottom:6px}
+.arcade-category-heading h2{margin:0;font-size:clamp(27px,3.2vw,38px);letter-spacing:-.055em;line-height:1.1}
+.arcade-category-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.arcade-category-heading>strong{flex:0 0 auto;font-size:24px;letter-spacing:-.04em;text-align:right}
+.arcade-category-heading>strong small{display:block;color:var(--muted);font:700 9px/1.4 var(--font-mono);letter-spacing:.1em}
+.arcade-mouse-category,.arcade-bonus-category{margin-top:54px}
+.arcade-hub-page>.typing-game-zone,.arcade-hub-page>.mouse-game-zone{margin-top:16px}
+.arcade-hub-page .typing-game-zone,.arcade-hub-page .mouse-game-zone{box-shadow:0 8px 28px rgba(0,0,0,.035)}
+.arcade-hub-page .typing-game-catalog,.arcade-hub-page .mouse-game-catalog{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.arcade-hub-page .typing-game-choice,.arcade-hub-page .mouse-game-choice{min-height:104px;padding:13px;transition:border-color .16s ease,transform .16s ease,background .16s ease}
+.arcade-hub-page .typing-game-choice:hover,.arcade-hub-page .mouse-game-choice:hover{transform:translateY(-2px);border-color:var(--strong-line)}
+.arcade-hub-page .typing-game-choice strong,.arcade-hub-page .mouse-game-choice strong{font-size:14px}
+.arcade-hub-page .typing-game-challenge,.arcade-hub-page .mouse-zone-challenge{background:var(--surface)}
+.arcade-hub-page .arcade-game-catalog{margin-top:18px}
+.arcade-hub-page .arcade-game-card{min-height:190px}
+.arcade-hub-page .arcade-game-card h3{margin:18px 0 7px;font-size:22px;letter-spacing:-.04em}
+.racer-road{position:relative;min-height:330px;background:repeating-linear-gradient(to bottom,#252525 0 42px,#292929 42px 84px)}
+.racer-road-lane{overflow:hidden;transition:background .18s ease}
+.racer-road-lane.is-player-lane{background:linear-gradient(to top,rgba(255,255,255,.12),transparent 58%)}
+.racer-dash{animation:racer-road-flow .48s linear infinite}
+.racer-car{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);animation:racer-car-bob .34s ease-in-out infinite alternate;transition:bottom .12s ease,filter .12s ease}
+.racer-obstacle{left:50%;transform:translate(-50%,-50%);transition:top .05s linear;will-change:top}
+@keyframes racer-road-flow{from{background-position:0 0}to{background-position:0 32px}}
+@keyframes racer-car-bob{from{margin-bottom:0}to{margin-bottom:4px}}
+@media(max-width:900px){.arcade-overview{grid-template-columns:1fr}.arcade-overview-stats{max-width:440px}.arcade-hub-page .typing-game-catalog,.arcade-hub-page .mouse-game-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.arcade-overview{padding:18px;margin-bottom:30px}.arcade-overview-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.arcade-overview-stats>div{min-width:0;padding:11px 5px}.arcade-overview-stats strong{font-size:24px}.arcade-overview-stats span{font-size:7px;letter-spacing:.02em}.arcade-jump-links{display:grid;grid-template-columns:1fr}.arcade-jump-links a{justify-content:space-between}.arcade-category-heading{align-items:flex-start}.arcade-category-heading>strong{font-size:19px}.arcade-hub-page .typing-game-catalog,.arcade-hub-page .mouse-game-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.arcade-hub-page .typing-game-choice,.arcade-hub-page .mouse-game-choice{min-height:90px;padding:10px}.arcade-hub-page .typing-game-choice strong,.arcade-hub-page .mouse-game-choice strong{font-size:12px}.racer-road{min-height:280px}.racer-car{width:48px;height:48px;font-size:27px}.racer-obstacle{width:44px;height:44px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.racer-dash,.racer-car{animation:none}}
