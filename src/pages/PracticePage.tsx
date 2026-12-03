@@ -22,7 +22,7 @@ export default function PracticePage() {
   function reset(nextSeed=seed){setValue("");setSeed(nextSeed);}
   return (
     <>
-      <PageIntro eyebrow="No timer, no pressure" title="Typing practice" description="Practise at your own pace with language, difficulty and text choices. Use your own passage whenever you want." />
+      <PageIntro eyebrow="Untimed practice" title="Typing practice" description="Choose a language, difficulty and text type, or practise with a passage of your own." />
       <section className="practice-workspace">
         <div className="practice-settings">
           <label className="field"><span>Language</span><select value={language} onChange={e=>{setLanguage(e.target.value as Language);reset();}}>{languageOptions.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}</select></label>
@@ -33,10 +33,10 @@ export default function PracticePage() {
         <div className={"practice-passage "+getFunFontClass(funRun.level)} aria-label="Practice passage">
           {targetUnits.map((unit,index)=><span key={index} className={index<typedUnits.length?(typedUnits[index]===unit?"target-correct":"target-incorrect"):""}>{unit}</span>)}
         </div>
-        <label className="typing-input-label" htmlFor="practice-entry">TYPE AT YOUR OWN PACE</label>
-        <textarea id="practice-entry" className={language==="en"?"typing-input":"typing-input unicode-text"} rows={5} value={value} onChange={e=>setValue(splitGraphemes(e.target.value).slice(0,targetUnits.length).join(""))} placeholder="Start practising here. There is no countdown." spellCheck={false} />
+        <label className="typing-input-label" htmlFor="practice-entry">Your text</label>
+        <textarea id="practice-entry" className={language==="en"?"typing-input":"typing-input unicode-text"} rows={5} value={value} onChange={e=>setValue(splitGraphemes(e.target.value).slice(0,targetUnits.length).join(""))} placeholder="Start typing here…" spellCheck={false} />
         <div className="practice-status" aria-live="polite"><span>{complete?"Challenge cleared. Loading the next one…":typedUnits.length+" / "+targetUnits.length+" characters"}</span><span>{Math.round(accuracy)}% character accuracy</span><span>{Math.max(0,targetUnits.length-typedUnits.length)} remaining</span></div>
-        <div className="workspace-actions"><button className="button button-primary" type="button" onClick={()=>reset(seed+1)}>New passage</button><button className="button button-secondary" type="button" onClick={()=>setValue("")}>Clear input</button></div>
+        <div className="workspace-actions"><button className="button button-primary" type="button" onClick={()=>reset(seed+1)}>New passage</button><button className="button button-secondary" type="button" onClick={()=>setValue("")}>Clear text</button></div>
       </section>
     </>
   );
