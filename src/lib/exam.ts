@@ -527,8 +527,57 @@ const questionTopic = (question: ExamQuestion): string => {
   return question.subject + " Core Concepts";
 };
 
+function selectedChapterTopic(subject: ExamSubject, chapter: string): string | null {
+  const value = chapter.toLowerCase();
+  if (subject === "Mathematics") {
+    if (/fraction/.test(value)) return "Fractions";
+    if (/perimeter|area|lines and angles|triangles|quadrilaterals|circles|geometry|constructions|symmetry/.test(value)) return "Geometry and Measurement";
+    if (/percent/.test(value)) return "Percentages";
+    if (/prime|number systems|number theory/.test(value)) return "Number Theory";
+    if (/probability|statistics|data handling/.test(value)) return "Probability and Statistics";
+    if (/sequence|series/.test(value)) return "Sequences and Series";
+    if (/trigonometric|trigonometry/.test(value)) return "Trigonometry";
+    if (/derivative|integral|limit|calculus/.test(value)) return "Calculus";
+    if (/matrix|matrices/.test(value)) return "Matrices";
+    if (/logarithm/.test(value)) return "Logarithms";
+    if (/vector/.test(value)) return "Vectors";
+    if (/algebra|polynomial|equation/.test(value)) return "Algebra";
+    if (/speed|rate|motion/.test(value)) return "Ratio, Rate and Motion";
+  }
+  if (subject === "Science") {
+    if (/plant|living|diversity|cell|tissue|life process|respiration|photosynthesis|reproduction|heredity|biology|organism/.test(value)) return "Living World and Life Processes";
+    if (/matter|water|atom|molecule|chemical|material|acid|base|bond|states of/.test(value)) return "Matter, Materials and Water";
+    if (/motion|force|gravity|work|energy|measurement/.test(value)) return "Motion, Force and Energy";
+    if (/electric|magnet|current/.test(value)) return "Electricity and Magnetism";
+    if (/light|mirror|optics/.test(value)) return "Light and Optics";
+  }
+  if (subject === "English") {
+    if (/grammar|sentence|tense|verb|noun|parts of speech/.test(value)) return "Grammar and Sentence Structure";
+    if (/punctuation|spelling|sounds|letters/.test(value)) return "Punctuation and Spelling";
+    if (/vocabulary|words/.test(value)) return "Vocabulary";
+    if (/poetry|literature|prose|literary/.test(value)) return "Literary Devices and Style";
+    if (/writing|composition/.test(value)) return "Writing Skills";
+    if (/reading|comprehension|story|stories/.test(value)) return "Reading and Comprehension";
+  }
+  if (subject === "Social Studies") {
+    if (/constitution|civics|democracy|federalism|rights|power sharing|government/.test(value)) return "Civics and Constitution";
+    if (/geography|ocean|map|latitude|earth|resources|climate|soil|landform/.test(value)) return "Geography and Resources";
+    if (/history|revolution|civilisation|civilization|empire|colonial/.test(value)) return "History and Civilisation";
+    if (/economics|development|income|money|banking|sector|budget/.test(value)) return "Economics and Development";
+  }
+  if (subject === "Computer") {
+    if (/hardware|system|keyboard|mouse|cpu/.test(value)) return "Computer Hardware and Systems";
+    if (/data|database|binary|number system|spreadsheet/.test(value)) return "Data and Computing";
+    if (/internet|web|html|network/.test(value)) return "Internet and Web Technology";
+    if (/safety|security|cyber/.test(value)) return "Cyber Safety";
+    if (/program|coding|python|algorithm/.test(value)) return "Programming and Logic";
+  }
+  return null;
+}
+
 export function getPracticeChapters(classNumber: number, subject: ExamSelection): string[] {
   if (subject === "Mixed mock" || classNumber <= 5) return [];
+  if (seniorConcepts[subject]) return [subject + " Core Concepts"];
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
   const pool = getQuestionsForExam(band, subject, 0, "All levels");
   return [...new Set(pool.map(questionTopic))];
@@ -543,5 +592,7 @@ export function getClassQuestions(classNumber: number, subject: ExamSelection, s
   }
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
   const pool = getQuestionsForExam(band, subject, seed, difficulty).map((question) => ({ ...question, chapter: questionTopic(question), classNumber }));
-  return chapter === "All chapters" ? pool : pool.filter((question) => question.chapter === chapter);
+  if (chapter === "All chapters") return pool;
+  const topic = selectedChapterTopic(subject, chapter);
+  return pool.filter((question) => question.chapter === chapter || (topic !== null && question.chapter === topic));
 }
