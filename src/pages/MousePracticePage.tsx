@@ -61,7 +61,7 @@ function ClickAccuracy() {
   return (
     <section className="mouse-game-card">
       <div className="mouse-game-heading">
-        <div><span className="eyebrow">EXERCISE 01 · CLICK CONTROL</span><h2>Target practice</h2><p>Click the moving target as accurately as you can. Avoid clicking empty space.</p></div>
+        <div><span className="eyebrow">EXERCISE 1</span><h2>Target practice</h2><p>Click the target as it moves. Try to avoid missed clicks.</p></div>
         <div className="mouse-score"><strong>{hits}/20</strong><span>targets</span></div>
       </div>
       <div className="mouse-target-board" onClick={() => { if (active) setMisses((value) => value + 1); }} role="group" aria-label="Target practice area">
@@ -316,9 +316,9 @@ function LineTracing() {
     <section className="mouse-game-card trace-game-card">
       <div className="mouse-game-heading">
         <div>
-          <span className="eyebrow">EXERCISE 02 · POINTER CONTROL</span>
+          <span className="eyebrow">EXERCISE 2</span>
           <h2>Trace the line</h2>
-          <p>Build pointer precision through 12 designed levels, then switch to computer-generated surprise routes.</p>
+          <p>Follow the path through 12 levels, or try a randomly generated route.</p>
         </div>
         <div className="mouse-score" aria-live="polite">
           <strong>{score === null ? "Not set" : score + "%"}</strong>
@@ -387,11 +387,11 @@ function LineTracing() {
 export default function MousePracticePage() {
   return (
     <>
-      <PageIntro eyebrow="Mouse and trackpad skills" title="Mouse practice" description="Improve pointer control with short, hands-on exercises. Works with a mouse, trackpad or touchscreen." />
+      <PageIntro eyebrow="Mouse skills" title="Mouse practice" description="Practise clicking, pointer accuracy and tracing with a mouse, trackpad or touchscreen." />
       <MouseArcade />
       <MouseGameZone />
       <div className="mouse-practice-layout"><ClickAccuracy /><LineTracing /></div>
-      <p className="mouse-accessibility-note">Tip: On a touchscreen, use your finger in place of the mouse. On a laptop, a trackpad works just as well.</p>
+      <p className="mouse-accessibility-note">On a touchscreen, use your finger. On a laptop, you can use the trackpad.</p>
     </>
   );
 }
