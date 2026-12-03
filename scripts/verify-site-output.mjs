@@ -9,7 +9,7 @@ const readProjectFile = (relativePath) => readFile(resolve(projectRoot, relative
 const readDistFile = (relativePath) => readFile(resolve(distDirectory, relativePath), "utf8");
 
 function escapeAttribute(value) {
-  return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("'", "&#39;");
+  return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
 function assert(condition, message) {
