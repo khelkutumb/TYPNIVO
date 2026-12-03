@@ -75,7 +75,7 @@ export default function MouseGameZone(){
    </div>
    {mode.kind==="drag"?<p className="mouse-zone-hint">On a touchscreen, tap the token and then tap the drop zone.</p>:null}
    <div className="mouse-zone-actions"><button className="button button-secondary" type="button" onClick={()=>{setPlaying(false);setLevel(1);const next={...progress,[selected]:1};setProgress(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{/* Browser storage may be unavailable. */}setFeedback("This game's campaign reset to Level 1.");}}>Reset this game</button><button className="button button-primary" type="button" onClick={()=>start()}>{cleared?"Loading next level…":feedback.includes("failed")||feedback.includes("expired")?"Retry level "+level:"Start level "+level}</button></div>
-   <p className="mouse-zone-footnote">Level 40–50: one life, tiny targets, longer sequences and short timers. Progress is saved separately for each game.</p>
+   <p className="mouse-zone-footnote">Levels 40 to 50: one life, tiny targets, longer sequences and short timers. Progress is saved separately for each game.</p>
   </div>
  </section>;
 }
