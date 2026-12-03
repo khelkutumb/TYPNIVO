@@ -35,7 +35,7 @@ export default function PracticePage() {
         </div>
         <label className="typing-input-label" htmlFor="practice-entry">TYPE AT YOUR OWN PACE</label>
         <textarea id="practice-entry" className={language==="en"?"typing-input":"typing-input unicode-text"} rows={5} value={value} onChange={e=>setValue(splitGraphemes(e.target.value).slice(0,targetUnits.length).join(""))} placeholder="Start practising here. There is no countdown." spellCheck={false} />
-        <div className="practice-status" aria-live="polite"><span>{complete?"Challenge cleared — loading the next one…":typedUnits.length+" / "+targetUnits.length+" characters"}</span><span>{Math.round(accuracy)}% character accuracy</span><span>{Math.max(0,targetUnits.length-typedUnits.length)} remaining</span></div>
+        <div className="practice-status" aria-live="polite"><span>{complete?"Challenge cleared. Loading the next one…":typedUnits.length+" / "+targetUnits.length+" characters"}</span><span>{Math.round(accuracy)}% character accuracy</span><span>{Math.max(0,targetUnits.length-typedUnits.length)} remaining</span></div>
         <div className="workspace-actions"><button className="button button-primary" type="button" onClick={()=>reset(seed+1)}>New passage</button><button className="button button-secondary" type="button" onClick={()=>setValue("")}>Clear input</button></div>
       </section>
     </>
