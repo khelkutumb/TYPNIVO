@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { completeFunTask, getFunFontClass, getFunSentence, getFunWord, useFunRun } from "../lib/fun-run";
 
 type Mode = "reverse" | "sudden" | "sentence";
 type Difficulty = "easy" | "normal" | "hard" | "nightmare";
@@ -26,6 +27,7 @@ const modeNames: Record<Mode, string> = {
 const limits: Record<Difficulty, number> = { easy: 18, normal: 12, hard: 8, nightmare: 5 };
 
 export default function TypingGameModes() {
+  const run=useFunRun();
   const [mode, setMode] = useState<Mode>("reverse");
   const [difficulty, setDifficulty] = useState<Difficulty>("normal");
   const [level, setLevel] = useState(1);
@@ -35,9 +37,10 @@ export default function TypingGameModes() {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(12);
   const [feedback, setFeedback] = useState("");
-  const targetSource = prompts[mode][(index + level - 1) % prompts[mode].length];
+  const targetSource = mode === "sentence" ? getFunSentence(run.level,index+level-1) : mode === "reverse" ? getFunWord(run.level,index+level-1).replaceAll(" ","") : prompts[mode].sudden[(index + level - 1) % prompts[mode].sudden.length];
   const target = mode === "reverse" ? targetSource.split("").reverse().join("") : targetSource;
   const cleared = feedback === "LEVEL CLEARED!";
+  useEffect(()=>{if(!cleared)return;completeFunTask();const timer=window.setTimeout(()=>{const nextLevel=level<10?level+1:1;setLevel(nextLevel);start(nextLevel);},900);return()=>window.clearTimeout(timer);},[cleared,level]);
 
   useEffect(() => {
     if (!playing) return;
@@ -104,7 +107,7 @@ export default function TypingGameModes() {
         </select></label>
       </div>
       <div className="chaos-prompt"><span>{modeNames[mode]} · {difficulty.toUpperCase()} · {time}s</span>
-        <strong>{playing ? target : "Press start to reveal your challenge"}</strong></div>
+        <strong className={getFunFontClass(run.level)}>{playing ? target : "Press start to reveal your challenge"}</strong></div>
       {playing ? <div className="game-entry"><label className="field">
         <span>{mode === "reverse" ? "Type the word backwards" : mode === "sudden" ? "Copy the key sequence" : "Copy the sentence exactly"}</span>
         <input autoFocus value={entry} onChange={(event) => setEntry(event.target.value)}
