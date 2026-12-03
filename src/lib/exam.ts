@@ -588,7 +588,10 @@ export function getClassQuestions(classNumber: number, subject: ExamSelection, s
   if (classNumber <= 5) return primaryQuestions(classNumber, subject, chapter, seed);
   if (seniorConcepts[subject]) {
     const rows = seniorConcepts[subject]!;
-    return rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12", subject, difficulty: "medium", question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
+    const mapped = rows.map((item, index) => ({ id: "senior-" + classNumber + "-" + subject + "-" + index, band: classNumber <= 8 ? "6-8" as GradeBand : classNumber <= 10 ? "9-10" as GradeBand : "11-12" as GradeBand, subject, difficulty: (index === 0 ? "easy" : index === 1 ? "medium" : "hard") as ExamDifficulty, question: item.question, options: item.options, answer: item.answer, explanation: item.explanation, improve: "Revise the matching textbook chapter and solve a worked example.", chapter, classNumber }));
+    if (difficulty === "Foundation") return mapped.filter((question) => question.difficulty === "easy");
+    if (difficulty === "Challenge") return mapped.filter((question) => question.difficulty !== "easy");
+    return mapped;
   }
   const band: GradeBand = classNumber <= 8 ? "6-8" : classNumber <= 10 ? "9-10" : "11-12";
   const pool = getQuestionsForExam(band, subject, seed, difficulty).map((question) => ({ ...question, chapter: questionTopic(question), classNumber }));
