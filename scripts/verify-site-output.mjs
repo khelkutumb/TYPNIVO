@@ -20,6 +20,7 @@ const siteConfig = JSON.parse(await readProjectFile("site-config.json"));
 const routes = JSON.parse(await readProjectFile("site-routes.json"));
 const sitemap = await readDistFile("sitemap.xml");
 const robots = await readDistFile("robots.txt");
+const notFound = await readDistFile("404.html");
 
 const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
 const indexableRoutes = routes.filter((route) => route.indexable !== false);
@@ -31,6 +32,7 @@ assert(!sitemapLocations.includes(siteConfig.origin + "/my-progress"), "private 
 assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap"), "a registered human-readable sitemap must also appear in the XML sitemap");
 assert(robots.includes("User-agent: *") && robots.includes("Allow: /"), "robots.txt must allow public crawling");
 assert(robots.includes("Sitemap: " + siteConfig.origin + "/sitemap.xml"), "robots.txt must point to the XML sitemap");
+assert(notFound.includes("<title>Page not found | Typnivo</title>") && notFound.includes('name="robots" content="noindex, follow"'), "404 page must be useful and excluded from indexing");
 
 for (const route of routes) {
   const outputPath = route.path === "/"
