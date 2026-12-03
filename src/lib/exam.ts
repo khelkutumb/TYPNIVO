@@ -342,6 +342,51 @@ const primaryQuestionSets: Record<string, { question: string; options: string[];
     { question: "Why should we wash our hands before eating?", options: ["To remove germs", "To make food colder", "To change its colour", "No reason"], answer: 0, explanation: "Handwashing helps remove germs that can cause illness." },
     { question: "Which is a healthy drinking choice?", options: ["Clean water", "Paint", "Petrol", "Soapy water"], answer: 0, explanation: "Clean, safe water helps keep the body hydrated." }
   ],
+  "English|Stories and Reading": [
+    { question: "Read: “Mina has a red kite. She flies it in the park.” Where does Mina fly the kite?", options: ["At home", "In the park", "At school", "In a shop"], answer: 1, explanation: "The passage says Mina flies the kite in the park." },
+    { question: "Who has the kite in the passage?", options: ["Mina", "Ravi", "A teacher", "A shopkeeper"], answer: 0, explanation: "The first sentence says Mina has a red kite." },
+    { question: "What colour is the kite?", options: ["Blue", "Green", "Red", "Yellow"], answer: 2, explanation: "The passage describes a red kite." }
+  ],
+  "English|Sounds and Letters": [
+    { question: "Which of these is a vowel?", options: ["B", "E", "T", "G"], answer: 1, explanation: "E is one of the five common English vowel letters." },
+    { question: "Which letter comes after M in the English alphabet?", options: ["L", "N", "O", "P"], answer: 1, explanation: "N follows M." },
+    { question: "Which word begins with the same sound as 'sun'?", options: ["Sit", "Cat", "Run", "Fan"], answer: 0, explanation: "Sun and sit both begin with the /s/ sound." }
+  ],
+  "English|Words and Sentences": [
+    { question: "Which group of words is a complete sentence?", options: ["Under the table", "The bird can fly.", "Very bright", "After lunch"], answer: 1, explanation: "A complete sentence expresses a full idea." },
+    { question: "Choose the correct article: “I saw ___ elephant.”", options: ["a", "an", "thee", "no article"], answer: 1, explanation: "Use 'an' before a vowel sound." },
+    { question: "Which word is the opposite of 'hot'?", options: ["Warm", "Cold", "Boiling", "Spicy"], answer: 1, explanation: "Cold is the opposite of hot." }
+  ],
+  "English|Writing and Punctuation": [
+    { question: "Which mark ends this question: “Where are you going”?", options: [".", ",", "?", "!"], answer: 2, explanation: "A direct question ends with a question mark." },
+    { question: "Which sentence uses a capital letter correctly?", options: ["my name is ria.", "My name is Ria.", "my Name is ria.", "MY name is ria."], answer: 1, explanation: "The first word and the proper name begin with capital letters." },
+    { question: "Which mark separates items in a list?", options: ["Comma", "Question mark", "Apostrophe", "Hyphen"], answer: 0, explanation: "Commas commonly separate items in a list." }
+  ],
+  "EVS|Myself and My Family": [
+    { question: "Which sense organ helps us hear sounds?", options: ["Eyes", "Ears", "Nose", "Skin"], answer: 1, explanation: "Our ears help us hear." },
+    { question: "Which habit helps keep our teeth healthy?", options: ["Brush twice a day", "Eat only sweets", "Never rinse", "Avoid water"], answer: 0, explanation: "Brushing twice a day helps remove plaque and food particles." },
+    { question: "Which person is usually part of a family?", options: ["A family member", "A traffic signal", "A mountain", "A river"], answer: 0, explanation: "Families are made up of people who care for one another." }
+  ],
+  "EVS|Water and Weather": [
+    { question: "What is the main natural source of fresh water for many rivers?", options: ["Rain", "Plastic", "Smoke", "Sand"], answer: 0, explanation: "Rainfall replenishes many rivers and water sources." },
+    { question: "What should we do to make drinking water safer when advised?", options: ["Boil it", "Add soil", "Leave it uncovered", "Mix paint"], answer: 0, explanation: "Boiling can kill many disease-causing microorganisms." },
+    { question: "Which instrument measures temperature?", options: ["Thermometer", "Ruler", "Compass", "Scale"], answer: 0, explanation: "A thermometer measures temperature." }
+  ],
+  "EVS|Our Neighbourhood": [
+    { question: "Where do we go to borrow books?", options: ["Library", "Airport", "Garage", "Farm"], answer: 0, explanation: "A library lends books and provides a place to read." },
+    { question: "Who helps put out fires?", options: ["Firefighter", "Baker", "Tailor", "Gardener"], answer: 0, explanation: "Firefighters respond to fires and related emergencies." },
+    { question: "Which place helps people when they are sick?", options: ["Hospital", "Cinema", "Stadium", "Museum"], answer: 0, explanation: "Hospitals provide medical care." }
+  ],
+  "Computer|Using a Keyboard and Mouse": [
+    { question: "Which key creates a space between words?", options: ["Enter", "Spacebar", "Shift", "Escape"], answer: 1, explanation: "The spacebar inserts a blank space." },
+    { question: "Which mouse action opens many files and folders?", options: ["Double-click", "Scroll", "Drag only", "Shake"], answer: 0, explanation: "A double-click commonly opens a file or folder." },
+    { question: "Which key starts a new line in many text editors?", options: ["Enter", "Caps Lock", "Tab only", "Ctrl"], answer: 0, explanation: "Enter starts a new line in most text editors." }
+  ],
+  "Computer|Digital Safety": [
+    { question: "What should you do with your password?", options: ["Keep it private", "Post it publicly", "Share it with strangers", "Write it on a public wall"], answer: 0, explanation: "Passwords should be kept private and shared only with a trusted guardian when needed." },
+    { question: "What should you do if a stranger online asks for your address?", options: ["Tell a trusted adult", "Send it immediately", "Post it publicly", "Ignore safety rules"], answer: 0, explanation: "Never share personal information with strangers; ask a trusted adult for help." },
+    { question: "Which link is safest to open?", options: ["A link from an unknown message", "A link checked with a trusted adult", "A suspicious prize link", "A link asking for your password"], answer: 1, explanation: "Check unfamiliar links with a trusted adult before opening them." }
+  ],
   "Hindi|वर्ण और मात्राएँ": [
     { question: "‘क’ किस प्रकार का वर्ण है?", options: ["स्वर", "व्यंजन", "मात्रा", "विराम चिह्न"], answer: 1, explanation: "‘क’ एक व्यंजन वर्ण है." },
     { question: "‘आ’ की मात्रा कौन-सी है?", options: ["ि", "ा", "ु", "े"], answer: 1, explanation: "‘आ’ की मात्रा ‘ा’ होती है." },
