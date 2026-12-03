@@ -62,26 +62,26 @@ export default function PortalHero() {
 
         <div className="portal-meta portal-meta-top">
           <span>FREE TYPING PRACTICE</span>
-          <span>OPEN PRACTICE · NO ACCOUNT</span>
+          <span>NO ACCOUNT REQUIRED</span>
         </div>
 
         <div className="portal-copy">
-          <p className="eyebrow gravity-hero-text">TYPE WITH CONFIDENCE</p>
-          <h1 id="home-title" className="gravity-hero-text">Every keystroke moves you <span>forward.</span></h1>
-          <p className="hero-lede gravity-hero-text">Build speed, accuracy and confidence with free typing practice in 17 languages. Start with a quick test, then choose what to improve.</p>
+          <p className="eyebrow gravity-hero-text">TYPING PRACTICE</p>
+          <h1 id="home-title" className="gravity-hero-text">Type with more speed. Make fewer mistakes.</h1>
+          <p className="hero-lede gravity-hero-text">Practise in 17 languages with timed tests, lessons and focused exercises. Start with a test or choose a skill to work on.</p>
           <div className="hero-actions gravity-hero-text">
-            <a className="button button-primary" href="/typing-test">START A TYPING TEST <span aria-hidden="true">→</span></a>
-            <a className="button button-secondary" href="#practice-paths">EXPLORE PRACTICE <span aria-hidden="true">↓</span></a>
+            <a className="button button-primary" href="/typing-test">Take a typing test <span aria-hidden="true">→</span></a>
+            <a className="button button-secondary" href="#practice-paths">Browse practice <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="hero-proof gravity-hero-text"><span>FREE</span><span>17 LANGUAGES</span><span>NO ACCOUNT NEEDED</span></div>
+          <div className="hero-proof gravity-hero-text"><span>Free to use</span><span>17 languages</span><span>No account needed</span></div>
         </div>
 
         <div className="portal-meta portal-meta-bottom">
-          <span>ENGLISH · HINDI · 15 MORE</span>
+          <span>English · Hindi · 15 more languages</span>
         </div>
         <a className="portal-scroll-cue" href="#practice-paths" aria-label="Scroll down to explore Typnivo">
           <span className="portal-scroll-cue-line" aria-hidden="true" />
-          <span>SCROLL TO EXPLORE</span>
+          <span>Explore practice</span>
           <span className="portal-scroll-cue-arrow" aria-hidden="true">↓</span>
         </a>
       </div>
