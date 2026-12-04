@@ -31,7 +31,7 @@ export default function PracticePage() {
         </div>
         {kind==="custom"?<label className="field practice-custom-text"><span>Your passage</span><textarea rows={4} value={customText} onChange={e=>{setCustomText(e.target.value);setValue("");}} /></label>:null}
         <div className={"practice-passage "+getFunFontClass(funRun.level)} aria-label="Practice passage">
-          {targetUnits.map((unit,index)=><span key={index} className={index<typedUnits.length?(typedUnits[index]===unit?"target-correct":"target-incorrect"):""}>{unit}</span>)}
+          {targetUnits.map((unit,index)=><span key={index} className={index<typedUnits.length?(typedUnits[index]===unit?"target-correct":"target-incorrect"):index===typedUnits.length?"target-current":""}>{unit}</span>)}
         </div>
         <label className="typing-input-label" htmlFor="practice-entry">Your text</label>
         <textarea id="practice-entry" className={language==="en"?"typing-input":"typing-input unicode-text"} rows={5} value={value} onChange={e=>setValue(splitGraphemes(e.target.value).slice(0,targetUnits.length).join(""))} placeholder="Start typing here…" spellCheck={false} />
