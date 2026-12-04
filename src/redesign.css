@@ -91,3 +91,178 @@ img,video,canvas { filter:grayscale(1); }
 .pill-theme-toggle .theme-label { display:none; }
 .pill-mobile-toggle { border-color:#555!important;background:#111!important;color:#fff!important; }
 @media(max-width:850px){.redesign-desktop-nav{display:none}.pill-nav-actions{margin-left:auto}}
+
+
+/* --------------------------------------------------------------------------
+   Site-wide monochrome application system
+   Applied to every routed page, not only the homepage.
+   -------------------------------------------------------------------------- */
+:root, :root.dark, :root.light {
+  color-scheme: dark;
+  --page:#050505; --surface:#101010; --surface-soft:#191919;
+  --ink:#f4f4f4; --muted:#a4a4a4; --line:#303030; --strong-line:#666;
+  --solid:#f4f4f4; --solid-text:#050505; --good:#d7d7d7; --bad:#999;
+  --accent:#d8d8d8; --accent-amber:#d8d8d8; --accent-teal:#bdbdbd;
+  --accent-soft:rgba(255,255,255,.08); --focus-ring:#fff;
+}
+html, body, #root, .app-frame { background:#050505!important; color:#f4f4f4!important; }
+body { color-scheme:dark; }
+::selection { background:#eee!important; color:#050505!important; }
+:focus-visible { outline:2px solid #eee!important; outline-offset:3px; }
+img, picture, video, canvas, svg { }
+.brand-mark, .footer-brand img { filter:grayscale(1) brightness(0) invert(1)!important; }
+.brand-period, .pill-menu-eyebrow, .pill-menu-main .is-active,
+.pill-menu-link:hover, .pill-menu-help-link:hover { color:#fff!important; }
+.site-header.pill-site-header { background:rgba(5,5,5,.9)!important; border-color:#292929!important; }
+.pill-brand .brand-wordmark { color:#fff!important; }
+.pill-theme-toggle, .pill-mobile-toggle { border-color:#555!important; color:#fff!important; background:#080808!important; }
+.redesign-desktop-nav a { color:#c4c4c4!important; }
+.redesign-desktop-nav a:hover, .redesign-desktop-nav a.is-active { color:#fff!important; }
+.redesign-desktop-nav a.is-active::after { background:#fff!important; }
+.pill-nav-mobile { background:#080808!important; border-color:#444!important; }
+.pill-nav-mobile .pill-menu-layer { background:#101010!important; }
+.pill-nav-mobile .pill-menu-link { border-color:#303030!important; color:#eee!important; }
+.pill-nav-mobile .pill-menu-note { color:#888!important; }
+.button-primary, .button.button-primary, .workspace-actions .button-primary {
+  background:#f4f4f4!important; color:#050505!important; border-color:#f4f4f4!important;
+}
+.button-secondary, .button.button-secondary {
+  background:#090909!important; color:#f4f4f4!important; border-color:#555!important;
+}
+.button-secondary:hover, .button.button-secondary:hover { background:#eee!important; color:#050505!important; border-color:#eee!important; }
+.site-footer, .typnivo-footer { background:#080808!important; border-color:#303030!important; }
+.footer-grid, .footer-bottom { color:#ddd!important; }
+.footer-grid h3 { color:#aaa!important; }
+.footer-grid a:not(.brand), .footer-action, .footer-bottom span { color:#999!important; }
+.footer-grid a:hover, .footer-action:hover { color:#fff!important; }
+.page-shell { width:min(100% - 56px,1180px)!important; max-width:1180px!important; padding:76px 0 104px!important; color:#f4f4f4!important; }
+.page-intro { max-width:850px!important; margin:0 0 48px!important; padding:0 0 32px!important; border-bottom:1px solid #303030; }
+.page-intro .eyebrow, .page-shell > .eyebrow, .content-section .eyebrow { color:#999!important; }
+.page-intro h1 { max-width:850px; color:#f5f5f5!important; font:500 clamp(46px,6vw,78px)/.99 var(--font-editorial)!important; letter-spacing:-.055em!important; }
+.page-lede { max-width:680px!important; color:#aaa!important; font-size:clamp(15px,1.3vw,18px)!important; line-height:1.8!important; }
+.page-shell h2 { color:#f1f1f1; font-family:var(--font-editorial); font-weight:500; letter-spacing:-.04em; }
+.page-shell h3, .page-shell h4 { color:#eee; font-family:var(--font-heading); }
+.page-shell p, .page-shell li { color:#aaa; }
+.page-shell strong { color:#f2f2f2; }
+.page-shell a:not(.button):not(.redesign-text-link) { text-decoration-color:#555; }
+.content-section, .content-rich, .help-content, .policy-content, .article-content, .about-content {
+  max-width:850px; color:#aaa!important; line-height:1.9;
+}
+.content-section h2, .content-rich h2 { margin:42px 0 12px; font-size:clamp(27px,3vw,38px); }
+.content-section h2:first-child, .content-rich h2:first-child { margin-top:0; }
+.content-section p, .content-rich p { color:#aaa!important; font-size:15px; line-height:1.9; }
+.workspace, .practice-workspace, .calculator-layout, .calculator-form, .calculator-results,
+.exam-workspace, .exam-panel, .help-layout, .feedback-layout, .mouse-game-card,
+.arcade-overview, .arcade-game-shell, .progress-summary, .progress-chart-panel,
+.lesson-group, .lesson-levels, .notice-box, .lesson-session-banner, .route-guide,
+.practice-hub-card, .faq-list, .help-links, .result-panel, .typing-result,
+.typing-workspace, .practice-settings, .exam-question-panel {
+  background:#101010!important; border-color:#333!important; color:#eee!important;
+}
+.workspace, .practice-workspace, .calculator-form, .calculator-results,
+.exam-workspace, .exam-panel, .mouse-game-card, .progress-chart-panel,
+.lesson-session-banner, .notice-box, .route-guide, .typing-workspace {
+  border:1px solid #333!important; border-radius:20px!important; box-shadow:inset 0 1px rgba(255,255,255,.035);
+}
+.field { color:#aaa!important; }
+.field input, .field select, .field textarea, .typing-input, .practice-workspace textarea,
+.search-input, input, select, textarea {
+  background:#080808!important; color:#f2f2f2!important; border-color:#414141!important;
+}
+.field input:focus, .field select:focus, .field textarea:focus, .typing-input:focus,
+input:focus, select:focus, textarea:focus { border-color:#aaa!important; outline-color:#aaa!important; }
+.field option { background:#101010; color:#fff; }
+.input-hint, .test-topline, .passage-panel, .timer-panel, .live-stat,
+.practice-passage, .exam-question, .exam-scratchpad, .mouse-target-board,
+.racer-track, .calculator-results, .result-detail-grid > div {
+  background:#090909!important; border-color:#333!important; color:#eee!important;
+}
+.target-correct, .target-incorrect, .target-current, .live-dot,
+.trace-start, .trace-end, .personal-best-announcement { color:#eee!important; background-color:#333!important; }
+.target-incorrect { text-decoration-color:#aaa!important; }
+.progress-track, .score-rule, .chart-grid-line { background:#333!important; stroke:#333!important; }
+.progress-track span, .score-rule span { background:#eee!important; }
+.workspace-actions button, .result-actions button { border-radius:999px!important; }
+.practice-settings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:18px; border:1px solid #333; border-radius:16px; }
+.practice-passage, .target-text { color:#c7c7c7!important; }
+.typing-input { border:1px solid #414141!important; border-radius:12px!important; line-height:1.8!important; }
+.test-dashboard { gap:12px; }
+.timer-panel, .live-stat { border-radius:14px!important; }
+.calculator-layout { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.calculator-form, .calculator-results { padding:26px!important; border:1px solid #333!important; border-radius:20px!important; }
+.calculator-form { display:grid; gap:18px; align-content:start; }
+.calculator-main strong { color:#fff!important; font:500 clamp(48px,7vw,76px)/1 var(--font-editorial)!important; }
+.calculator-main span, .result-detail-grid span { color:#999!important; }
+.result-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.result-detail-grid > div { padding:16px; border:1px solid #303030; border-radius:12px; }
+.result-detail-grid strong { display:block; margin-top:7px; font-size:22px; }
+.faq-list, .redesign-faq-list { border-top:1px solid #333!important; }
+.faq-item, .redesign-faq-list details { border-bottom:1px solid #333!important; background:transparent!important; }
+.faq-item summary, .redesign-faq-list summary { color:#eee!important; padding:20px 4px!important; }
+.faq-item p, .redesign-faq-list details p { color:#999!important; }
+.help-layout { display:grid; grid-template-columns:.65fr 1.35fr; gap:28px; background:transparent!important; border:0!important; }
+.help-links { display:grid; align-content:start; gap:0; border:1px solid #333!important; border-radius:16px; padding:12px 20px; }
+.help-links a { padding:13px 0; color:#ddd!important; border-bottom:1px solid #292929; font-size:13px; }
+.help-links a:last-child { border:0; }
+.lesson-group { padding:24px!important; margin:18px 0!important; border:1px solid #333!important; border-radius:18px!important; }
+.lesson-row, .lesson-card, .lesson-levels > div { background:#0a0a0a!important; border-color:#303030!important; }
+.lesson-row { padding:18px!important; border:1px solid #303030!important; border-radius:12px!important; margin:10px 0!important; }
+.lesson-complete-label, .notice-box strong { color:#eee!important; }
+.keyboard-guide, .keyboard-row kbd { filter:grayscale(1); }
+.arcade-overview { display:grid; grid-template-columns:1fr auto; gap:30px; padding:28px!important; margin-bottom:24px; border:1px solid #333!important; border-radius:20px!important; }
+.arcade-overview h2 { font-size:clamp(28px,3.4vw,42px)!important; }
+.arcade-overview-stats { display:flex; align-items:center; gap:26px; }
+.arcade-overview-stats div { display:grid; gap:2px; }
+.arcade-overview-stats strong { font:500 34px var(--font-editorial); }
+.arcade-overview-stats span, .arcade-card-top { color:#888!important; font:10px var(--font-mono); letter-spacing:.1em; }
+.arcade-game-catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.arcade-game-card { min-height:210px; display:flex; flex-direction:column; padding:22px!important; border:1px solid #333!important; border-radius:18px!important; background:linear-gradient(145deg,#151515,#090909)!important; transition:transform .2s,border-color .2s!important; }
+.arcade-game-card:hover { transform:translateY(-4px); border-color:#777!important; }
+.arcade-card-top { display:flex; justify-content:space-between; align-items:center; }
+.arcade-game-icon { filter:grayscale(1); font-size:27px!important; }
+.arcade-game-card h3 { margin:25px 0 7px!important; font:500 22px var(--font-heading)!important; }
+.arcade-game-card p { color:#999!important; font-size:13px!important; }
+.arcade-card-bottom { margin-top:auto; padding-top:15px; border-top:1px solid #303030; color:#ddd!important; font-size:10px; letter-spacing:.1em; }
+.arcade-game-shell { padding:20px!important; border:1px solid #333!important; border-radius:20px!important; }
+.racer-hud { color:#aaa!important; border-color:#333!important; }
+.racer-hud b { color:#fff!important; }
+.progress-chart-panel { padding:24px!important; border:1px solid #333!important; border-radius:18px!important; }
+.chart-line, .chart-dot-wpm, .chart-dot-accuracy { stroke:#eee!important; fill:#eee!important; }
+.chart-legend, .chart-axis { color:#999!important; }
+.chart-key { background:#eee!important; }
+.chart-empty { color:#999!important; padding:36px 0; }
+.progress-line-chart { max-width:100%; }
+.mouse-target-board { border:1px solid #444!important; border-radius:14px!important; }
+.mouse-target { background:#eee!important; border:2px solid #111!important; box-shadow:0 0 0 5px #777!important; }
+.notice-box { padding:20px!important; border:1px solid #444!important; border-radius:14px!important; }
+.validation-note, .small-note, .input-hint span { color:#999!important; }
+.test-topline, .passage-heading { color:#999!important; }
+.site-footer .brand-wordmark { color:#fff!important; }
+.typnivo-footer-grid { width:min(100% - 56px,1180px)!important; max-width:1180px!important; padding:58px 0!important; }
+.typnivo-footer-bottom { width:min(100% - 56px,1180px)!important; max-width:1180px!important; padding:18px 0 24px!important; }
+@media(max-width:900px) {
+ .page-shell { width:min(100% - 40px,760px)!important; padding:58px 0 80px!important; }
+ .arcade-game-catalog { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .help-layout { grid-template-columns:1fr; }
+ .calculator-layout { grid-template-columns:1fr; }
+}
+@media(max-width:640px) {
+ .page-shell { width:calc(100% - 32px)!important; padding:42px 0 64px!important; }
+ .page-intro { margin-bottom:30px!important; padding-bottom:24px!important; }
+ .page-intro h1 { font-size:clamp(42px,12vw,58px)!important; }
+ .practice-settings { grid-template-columns:1fr!important; }
+ .test-dashboard { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .arcade-overview { grid-template-columns:1fr; }
+ .arcade-overview-stats { justify-content:space-between; }
+ .arcade-game-catalog { grid-template-columns:1fr; }
+ .arcade-game-card { min-height:185px; }
+ .result-detail-grid { grid-template-columns:1fr 1fr; }
+ .calculator-form, .calculator-results { padding:18px!important; }
+ .help-links { padding:10px 16px; }
+ .typnivo-footer-grid { width:calc(100% - 32px)!important; grid-template-columns:1fr 1fr!important; gap:28px 18px!important; padding:40px 0!important; }
+ .typnivo-footer-grid .footer-brand { grid-column:1/-1; }
+ .typnivo-footer-bottom { width:calc(100% - 32px)!important; flex-direction:column; gap:8px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .arcade-game-card, .redesign-destination-card, .redesign-text-link span { transition:none!important; }
+}
