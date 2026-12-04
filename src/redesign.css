@@ -860,3 +860,243 @@ input:focus, select:focus, textarea:focus { border-color:#aaa!important; outline
 :root.light .record-card strong { color:#171717!important; }
 :root.light .record-card span { color:#666!important; }
 :root.light .form-status { color:#333!important; }
+
+
+/* Unified final UI pass: consistent typography, spacing, cards and real theme tokens. */
+:root {
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-ui: "Manrope", "Segoe UI", sans-serif;
+  --font-heading: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Segoe UI", sans-serif;
+  --font-editorial: "Manrope", "Segoe UI", sans-serif;
+  --type-body: clamp(18px, .55vw + 16px, 20px);
+  --type-copy: clamp(17px, .4vw + 16px, 19px);
+  --type-label: 13px;
+}
+html, body, button, input, select, textarea { font-family: var(--font-body); }
+body { font-size: var(--type-body); line-height: 1.68; letter-spacing: -.012em; }
+p, li, dd, dt, figcaption { font-size: 1em; line-height: 1.7; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); text-wrap: balance; }
+h1 { font-size: clamp(3.4rem, 7vw, 6.4rem); line-height: .98; letter-spacing: -.07em; }
+h2 { font-size: clamp(2.5rem, 4.7vw, 4.2rem); line-height: 1.02; letter-spacing: -.055em; }
+h3 { font-size: clamp(1.65rem, 2.5vw, 2.25rem); line-height: 1.12; letter-spacing: -.04em; }
+.page-intro h1 { font-size: clamp(3.4rem, 6.8vw, 5.6rem); }
+.page-lede, .redesign-hero-lede, .home-hero-simple .hero-lede,
+.portal-copy .hero-lede, .home-practice-copy > p:not(.eyebrow) {
+  font-size: clamp(18px, 1.25vw, 21px); line-height: 1.7;
+}
+.content-section p, .feature-card p, .practice-hub-card p,
+.notice-box p, .faq-item p, .content-rich, .help-content,
+.policy-content, .article-content, .about-content {
+  font-size: clamp(17px, .45vw + 16px, 19px); line-height: 1.75;
+}
+.eyebrow, .redesign-eyebrow, .redesign-kicker, .stat-label,
+.card-index, .portal-meta, .small-note, .panel-topline,
+.passage-heading, .typing-input-label, .test-topline {
+  font-size: 13px; letter-spacing: .09em;
+}
+.brand-wordmark { font-size: 23px; }
+.pill-nav-link, .pill-nav-mobile-link, .pill-theme-toggle,
+.pill-mobile-toggle { font-size: 15px; }
+.button, .button-primary, .button-secondary,
+.workspace-actions button, .result-actions button {
+  min-height: 48px; padding-inline: 20px; font-size: 16px;
+}
+input, select, textarea, .field input, .field select, .field textarea {
+  font-size: 17px; min-height: 46px;
+}
+.typing-input { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.75; }
+.target-text, .typing-passage, .passage-text, .test-passage, .practice-passage {
+  font-size: clamp(20px, 1.7vw, 24px); line-height: 1.85;
+}
+.page-shell { max-width: 1240px; padding: clamp(30px, 3.8vw, 48px) 28px 58px; }
+.page-intro { margin-bottom: 24px; }
+.redesign-home { padding-top: 26px; }
+.redesign-hero { min-height: 500px; gap: 36px; }
+.redesign-section { padding-bottom: 76px; }
+.redesign-benefit-strip { margin-bottom: 76px; }
+.redesign-utility-band { margin-bottom: 76px; padding: 38px; }
+.redesign-faq { padding-bottom: 68px; }
+.redesign-destination-card { min-height: 220px; padding: 25px; }
+.redesign-card-grid { gap: 18px; }
+
+/* Standard card geometry: prevent stretched, overlapping and inconsistent panels. */
+.feature-card, .practice-hub-card, .record-card, .result-panel,
+.workspace, .practice-workspace, .passage-panel, .timer-panel,
+.exam-solver-panel, .mouse-game-card, .faq-item, .notice-box,
+.lesson-group, .lesson-levels, .progress-summary, .progress-chart-panel,
+.arcade-overview, .arcade-game-shell, .arcade-game-card,
+.calculator-layout, .calculator-form, .calculator-results,
+.exam-workspace, .exam-panel, .help-layout, .feedback-layout,
+.practice-settings, .typing-workspace, .typing-result,
+.result-primary-grid > div, .result-detail-grid > div,
+.exam-facts > div, .exam-result-stats > div, .exam-history-list > div,
+.progress-row, .exam-progress-row, .completed-lesson-item,
+.history-tools, .trace-score-strip, .feedback-form {
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 26px rgba(0,0,0,.055);
+}
+.feature-card, .practice-hub-card, .record-card, .arcade-game-card {
+  padding: clamp(20px, 2.2vw, 28px);
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+.feature-card h3, .practice-hub-card h2, .practice-hub-card h3,
+.record-card strong, .arcade-game-card h3 { color: var(--ink); }
+.feature-card p, .practice-hub-card p, .arcade-game-card p,
+.record-card span { color: var(--muted); }
+.result-primary-grid, .result-detail-grid { min-width: 0; }
+.result-primary-grid { gap: 12px; }
+.result-detail-grid { gap: 10px; }
+.workspace, .practice-workspace, .exam-workspace { padding: clamp(18px, 2.6vw, 30px); }
+.page-shell > *:last-child { margin-bottom: 0; }
+.site-footer { margin-top: 32px; }
+@media (max-width: 760px) {
+  :root { --type-body: 17px; --type-copy: 16.5px; --type-label: 12px; }
+  body { font-size: 17px; }
+  h1, .page-intro h1 { font-size: clamp(2.9rem, 11vw, 4.4rem); }
+  h2 { font-size: clamp(2.25rem, 8vw, 3.25rem); }
+  h3 { font-size: clamp(1.5rem, 5.5vw, 2rem); }
+  .page-shell { padding: 28px 20px 46px; }
+  .page-intro { margin-bottom: 20px; }
+  .page-lede, .redesign-hero-lede, .home-hero-simple .hero-lede,
+  .portal-copy .hero-lede { font-size: 17px; }
+  .redesign-home { width: calc(100% - 32px); padding-top: 16px; }
+  .redesign-hero { min-height: 0; gap: 0; padding-bottom: 34px; }
+  .redesign-hero-copy { padding: 20px 0 10px; }
+  .redesign-hero-art { min-height: 330px; }
+  .redesign-section { padding-bottom: 54px; }
+  .redesign-benefit-strip { margin-bottom: 54px; }
+  .redesign-utility-band { padding: 24px; margin-bottom: 54px; }
+  .redesign-faq { padding-bottom: 48px; }
+  .redesign-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .redesign-destination-card { min-height: 205px; padding: 18px; }
+  .feature-card, .practice-hub-card, .record-card, .arcade-game-card { padding: 18px; }
+  .workspace, .practice-workspace, .exam-workspace { padding: 16px; }
+  .button, .button-primary, .button-secondary { min-height: 46px; font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .redesign-card-grid { grid-template-columns: 1fr; }
+  .redesign-destination-card { min-height: 180px; }
+  .page-shell { padding-inline: 16px; }
+  .redesign-benefit-strip { grid-template-columns: 1fr 1fr; }
+  .redesign-benefit-strip > div { justify-content: flex-start; padding: 10px; }
+  .result-primary-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Theme is driven only by the existing html.light / html.dark state. */
+:root.light {
+  color-scheme: light;
+  --page: #f7f7f5; --surface: #ffffff; --surface-soft: #eeeeeb;
+  --ink: #171717; --muted: #626262; --line: #deded8;
+  --strong-line: #999991; --solid: #171717; --solid-text: #ffffff;
+  --good: #222222; --bad: #555555; --accent: #222222;
+  --accent-amber: #222222; --accent-teal: #444444; --accent-soft: rgba(0,0,0,.06);
+  --focus-ring: #171717;
+  color: #171717;
+}
+:root.light, :root.light body, :root.light #root, :root.light .app-frame {
+  background: #f7f7f5 !important; color: #171717 !important; color-scheme: light !important;
+}
+:root.dark {
+  color-scheme: dark;
+  --page: #050505; --surface: #101010; --surface-soft: #191919;
+  --ink: #f5f5f5; --muted: #a5a5a5; --line: #303030;
+  --strong-line: #666666; --solid: #f5f5f5; --solid-text: #050505;
+  --good: #f5f5f5; --bad: #bdbdbd; --accent: #f5f5f5;
+  --accent-amber: #f5f5f5; --accent-teal: #f5f5f5; --accent-soft: rgba(255,255,255,.07);
+  --focus-ring: #f5f5f5;
+}
+:root.dark, :root.dark body, :root.dark #root, :root.dark .app-frame {
+  background: #050505 !important; color: #f5f5f5 !important; color-scheme: dark !important;
+}
+:root.light .site-header { background: rgba(247,247,245,.96) !important; border-color: var(--line) !important; }
+:root.dark .site-header { background: rgba(5,5,5,.94) !important; border-color: var(--line) !important; }
+:root.light .brand-wordmark, :root.light .site-footer .brand-wordmark { color: #171717 !important; }
+:root.dark .brand-wordmark, :root.dark .site-footer .brand-wordmark { color: #f5f5f5 !important; }
+:root.light .site-footer { background: #fff !important; border-color: var(--line) !important; }
+:root.dark .site-footer { background: #090909 !important; border-color: var(--line) !important; }
+:root.light .site-header a, :root.light .site-footer a { color: var(--ink); }
+:root.dark .site-header a, :root.dark .site-footer a { color: var(--ink); }
+:root.light .pill-theme-toggle, :root.light .pill-mobile-toggle {
+  background: #fff !important; color: #171717 !important; border-color: var(--line) !important;
+}
+:root.dark .pill-theme-toggle, :root.dark .pill-mobile-toggle {
+  background: #151515 !important; color: #f5f5f5 !important; border-color: var(--line) !important;
+}
+:root.light .button-primary, :root.light .button.button-primary {
+  background: #171717 !important; color: #fff !important; border-color: #171717 !important;
+}
+:root.dark .button-primary, :root.dark .button.button-primary {
+  background: #f5f5f5 !important; color: #050505 !important; border-color: #f5f5f5 !important;
+}
+:root.light .button-secondary, :root.light .button.button-secondary {
+  background: transparent !important; color: #171717 !important; border-color: #aaa !important;
+}
+:root.dark .button-secondary, :root.dark .button.button-secondary {
+  background: transparent !important; color: #f5f5f5 !important; border-color: #666 !important;
+}
+:root.light .page-shell, :root.light .page-shell h1, :root.light .page-shell h2,
+:root.light .page-shell h3, :root.light .page-shell h4 { color: var(--ink); }
+:root.dark .page-shell, :root.dark .page-shell h1, :root.dark .page-shell h2,
+:root.dark .page-shell h3, :root.dark .page-shell h4 { color: var(--ink); }
+:root.light .page-shell p, :root.light .page-shell li,
+:root.light .page-shell .page-lede { color: #555; }
+:root.dark .page-shell p, :root.dark .page-shell li,
+:root.dark .page-shell .page-lede { color: #b5b5b5; }
+:root.light .feature-card, :root.light .practice-hub-card, :root.light .record-card,
+:root.light .result-panel, :root.light .workspace, :root.light .practice-workspace,
+:root.light .passage-panel, :root.light .timer-panel, :root.light .exam-solver-panel,
+:root.light .mouse-game-card, :root.light .faq-item, :root.light .notice-box,
+:root.light .lesson-group, :root.light .lesson-levels, :root.light .progress-summary,
+:root.light .progress-chart-panel, :root.light .arcade-overview, :root.light .arcade-game-shell,
+:root.light .arcade-game-card, :root.light .calculator-layout, :root.light .calculator-form,
+:root.light .calculator-results, :root.light .exam-workspace, :root.light .exam-panel,
+:root.light .help-layout, :root.light .feedback-layout, :root.light .practice-settings,
+:root.light .typing-workspace, :root.light .typing-result {
+  background: #fff !important; color: #171717 !important; border-color: #deded8 !important;
+}
+:root.dark .feature-card, :root.dark .practice-hub-card, :root.dark .record-card,
+:root.dark .result-panel, :root.dark .workspace, :root.dark .practice-workspace,
+:root.dark .passage-panel, :root.dark .timer-panel, :root.dark .exam-solver-panel,
+:root.dark .mouse-game-card, :root.dark .faq-item, :root.dark .notice-box,
+:root.dark .lesson-group, :root.dark .lesson-levels, :root.dark .progress-summary,
+:root.dark .progress-chart-panel, :root.dark .arcade-overview, :root.dark .arcade-game-shell,
+:root.dark .arcade-game-card, :root.dark .calculator-layout, :root.dark .calculator-form,
+:root.dark .calculator-results, :root.dark .exam-workspace, :root.dark .exam-panel,
+:root.dark .help-layout, :root.dark .feedback-layout, :root.dark .practice-settings,
+:root.dark .typing-workspace, :root.dark .typing-result {
+  background: #101010 !important; color: #f5f5f5 !important; border-color: #303030 !important;
+}
+:root.light input, :root.light select, :root.light textarea {
+  background: #fff !important; color: #171717 !important; border-color: #ccc !important;
+}
+:root.dark input, :root.dark select, :root.dark textarea {
+  background: #111 !important; color: #f5f5f5 !important; border-color: #444 !important;
+}
+:root.light .redesign-hero h1, :root.light .redesign-section h2,
+:root.light .redesign-utility-band h2, :root.light .redesign-faq h2,
+:root.light .redesign-destination-card h3 { color: #171717 !important; }
+:root.dark .redesign-hero h1, :root.dark .redesign-section h2,
+:root.dark .redesign-utility-band h2, :root.dark .redesign-faq h2,
+:root.dark .redesign-destination-card h3 { color: #f5f5f5 !important; }
+:root.light .redesign-hero-lede, :root.light .redesign-section p,
+:root.light .redesign-faq p, :root.light .redesign-destination-card p { color: #555 !important; }
+:root.dark .redesign-hero-lede, :root.dark .redesign-section p,
+:root.dark .redesign-faq p, :root.dark .redesign-destination-card p { color: #aaa !important; }
+:root.light .redesign-destination-card, :root.light .typing-preview,
+:root.light .test-dashboard-preview, :root.light .redesign-benefit-strip,
+:root.light .redesign-utility-band, :root.light .tools-directory-card,
+:root.light .tools-directory-feature, :root.light .tools-directory-next {
+  background: #fff !important; color: #171717 !important; border-color: #deded8 !important;
+}
+:root.dark .redesign-destination-card, :root.dark .typing-preview,
+:root.dark .test-dashboard-preview, :root.dark .redesign-benefit-strip,
+:root.dark .redesign-utility-band, :root.dark .tools-directory-card,
+:root.dark .tools-directory-feature, :root.dark .tools-directory-next {
+  background: #101010 !important; color: #f5f5f5 !important; border-color: #303030 !important;
+}
