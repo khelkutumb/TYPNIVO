@@ -4,6 +4,7 @@ import { PageIntro } from "../app/shared";
 import TypingGameModes from "../components/TypingGameModes";
 import TypingGameZone from "../components/TypingGameZone";
 import ArcadeChallenge from "../components/ArcadeChallenge";
+import { splitGraphemes } from "../engine/typing";
 
 type GameInfo = { id: string; title: string; genre: string; description: string; controls: string; };
 const games: GameInfo[] = [
@@ -104,13 +105,15 @@ function WordMaze(){
 
 function TypingDuel(){
   const [round,setRound]=useState(1),[passage,setPassage]=useState(passages[0]),[entry,setEntry]=useState(""),[playing,setPlaying]=useState(false),[progress,setProgress]=useState(0),[rival,setRival]=useState(0),[wins,setWins]=useState(0),[message,setMessage]=useState("Challenge the rival across three short typing rounds.");
-  const accuracy=entry.length?Math.round([...entry].filter((c,i)=>c===passage[i]).length/entry.length*100):100;
+  const targetCharacters=splitGraphemes(passage);
+  const entryCharacters=splitGraphemes(entry);
+  const accuracy=entryCharacters.length?Math.round(entryCharacters.filter((character,index)=>character===targetCharacters[index]).length/entryCharacters.length*100):100;
   function start(){setPassage(passages[(round-1)%passages.length]);setEntry("");setProgress(0);setRival(0);setPlaying(true);setMessage("Go! Finish the passage before your rival.");}
   useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setRival(v=>Math.min(100,v+4+round*2)),700);return()=>window.clearInterval(timer);},[playing,round]);
   useEffect(()=>{if(playing&&rival>=100){setPlaying(false);setMessage("Your rival finished first. Reset and try a cleaner run.");}},[playing,rival]);
-  function change(value:string){setEntry(value);const next=Math.min(100,Math.round(value.length/passage.length*100));setProgress(next);if(next>=100){setPlaying(false);if(rival<100){setWins(v=>v+1);setMessage("You won the round!");}else setMessage("Finish recorded.");}}
+  function change(value:string){const nextEntry=splitGraphemes(value).slice(0,targetCharacters.length).join("");setEntry(nextEntry);const next=Math.min(100,Math.round(splitGraphemes(nextEntry).length/targetCharacters.length*100));setProgress(next);if(next>=100){setPlaying(false);if(rival<100){setWins(v=>v+1);setMessage("You won the round!");}else setMessage("Finish recorded.");}}
   function next(){setRound(v=>v===3?1:v+1);setPlaying(false);setEntry("");setProgress(0);setRival(0);setMessage("Ready for the next round.");}
-  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span>ROUND <b>{round}/3</b></span><span>WINS <b>{wins}</b></span><span>ACCURACY <b>{accuracy}%</b></span></div><div className="duel-track"><label>You <b>{progress}%</b></label><div><span style={{width:progress+"%"}}/></div><label>Rival <b>{rival}%</b></label><div className="duel-rival"><span style={{width:rival+"%"}}/></div></div><div className="duel-passage">{passage}</div><label className="field"><span>TYPE THE PASSAGE</span><textarea rows={3} disabled={!playing} value={entry} onChange={e=>change(e.target.value)} placeholder="Start the round to begin typing…" /></label><p className="arcade-feedback" role="status">{message}</p><div className="arcade-button-row">{!playing?<button className="button button-primary" onClick={start}>Start duel</button>:<button className="button button-secondary" onClick={()=>setPlaying(false)}>Forfeit round</button>}<button className="button button-secondary" onClick={next}>Next round ↗</button></div><p className="arcade-tip">The rival speeds up in later rounds. Clean typing is more valuable than random key presses.</p></section>;
+  return <section className="arcade-game-shell"><div className="arcade-stat-row"><span>ROUND <b>{round}/3</b></span><span>WINS <b>{wins}</b></span><span>ACCURACY <b>{accuracy}%</b></span></div><div className="duel-track"><label>You <b>{progress}%</b></label><div><span style={{width:progress+"%"}}/></div><label>Rival <b>{rival}%</b></label><div className="duel-rival"><span style={{width:rival+"%"}}/></div></div><div className="duel-passage">{targetCharacters.map((character,index)=>{const typed=index<entryCharacters.length;const correct=typed&&entryCharacters[index]===character;const className=!typed?(index===entryCharacters.length?"target-current":""):correct?"target-correct":"target-incorrect";return <span className={className} key={index}>{character}</span>;})}</div><label className="field"><span>TYPE THE PASSAGE</span><textarea rows={3} disabled={!playing} value={entry} onChange={e=>change(e.target.value)} placeholder="Start the round to begin typing…" /></label><p className="arcade-feedback" role="status">{message}</p><div className="arcade-button-row">{!playing?<button className="button button-primary" onClick={start}>Start duel</button>:<button className="button button-secondary" onClick={()=>setPlaying(false)}>Forfeit round</button>}<button className="button button-secondary" onClick={next}>Next round ↗</button></div><p className="arcade-tip">The rival speeds up in later rounds. Clean typing is more valuable than random key presses.</p></section>;
 }
 
 export default function GameDetailPage(){
