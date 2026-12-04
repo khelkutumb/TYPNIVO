@@ -32,7 +32,7 @@ const shuffle=(s:string)=>s.split("").sort(()=>Math.random()-.5).join("");
 const choices=(answer:string)=>[answer,...words.filter(w=>w!==answer).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
 export default function ArcadeChallenge({gameId}:{gameId:string}){
  const game=configs[gameId];const [level,setLevel]=useState(1),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[playing,setPlaying]=useState(false),[done,setDone]=useState(false),[message,setMessage]=useState("Ready when you are.");
- const [answer,setAnswer]=useState(""),[target,setTarget]=useState("PLANET"),[options,setOptions]=useState<string[]>([]),[sequence,setSequence]=useState<number[]>([]),[sequenceEntry,setSequenceEntry]=useState<number[]>([]),[gridTarget,setGridTarget]=useState<number[]>([]),[gridEntry,setGridEntry]=useState<number[]>([]),[signal,setSignal]=useState(false),[lane,setLane]=useState(1),[round,setRound]=useState(0);
+ const [answer,setAnswer]=useState(""),[target,setTarget]=useState("PLANET"),[options,setOptions]=useState<string[]>([]),[sequence,setSequence]=useState<number[]>([]),[sequenceEntry,setSequenceEntry]=useState<number[]>([]),[gridTarget,setGridTarget]=useState<number[]>([]),[gridEntry,setGridEntry]=useState<number[]>([]),[signal,setSignal]=useState(false),[lane,setLane]=useState(1),[round,setRound]=useState(0),[sequenceVisible,setSequenceVisible]=useState(true);
  const kind=gameId==="boss-battle"?(round%3===1?"scramble":round%3===2?"pick":"sequence"):game?.kind??"pick";
  const scramble=useMemo(()=>shuffle(target),[target,round]);
  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>{if(v<=1){setPlaying(false);setDone(true);setMessage("Time's up. Start another run to beat your score.");return 0;}return v-1;}),1000);return()=>window.clearInterval(t);},[playing]);
@@ -67,7 +67,7 @@ export default function ArcadeChallenge({gameId}:{gameId:string}){
   }
   setTarget(nextTarget);setAnswer("");setOptions(nextOptions);
   setSequence(Array.from({length:Math.min(3+Math.floor(level/3),8)},()=>Math.floor(Math.random()*4)));
-  setSequenceEntry([]);setGridTarget(Array.from({length:Math.min(2+Math.floor(level/5),6)},()=>Math.floor(Math.random()*16)));
+  setSequenceEntry([]);setSequenceVisible(true);setGridTarget(Array.from(new Set(Array.from({length:Math.min(2+Math.floor(level/5),6)},()=>Math.floor(Math.random()*16)))));
   setGridEntry([]);setLane(Math.floor(Math.random()*3));setRound(v=>v+1);
 }
  function start(){setScore(0);setLives(3);setSeconds(45);setDone(false);setPlaying(true);setMessage("Go! Clear the challenge.");newRound();}
