@@ -111,7 +111,7 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
           <img className="brand-mark" src="/typnivo-logo.png" alt="" width="36" height="36" /><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
         </Link>
         <nav className="redesign-desktop-nav" aria-label="Main navigation">
-          {[{ label: "Home", href: "/" }, { label: "Practice", href: "/typing-practice" }, { label: "Games", href: "/games" }, { label: "Tools", href: "/tools/speed-calculator" }, { label: "About", href: "/about" }, { label: "FAQ", href: "/help" }].map((item) => (
+          {[{ label: "Home", href: "/" }, { label: "Practice", href: "/typing-practice" }, { label: "Games", href: "/games" }, { label: "Tools", href: "/tools" }, { label: "About", href: "/about" }, { label: "FAQ", href: "/help" }].map((item) => (
             <Link key={item.href} to={item.href} className={isActive(item.href) ? "is-active" : ""} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>
           ))}
         </nav>
