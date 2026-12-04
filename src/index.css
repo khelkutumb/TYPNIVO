@@ -1094,7 +1094,9 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 /* Consistent character-by-character feedback in every typing workspace and arcade drill. */
 .target-text .target-correct,
 .practice-passage .target-correct,
-.typing-game-challenge .target-correct {
+.typing-game-challenge .target-correct,
+.typing-chaos-panel .target-correct,
+.duel-passage .target-correct {
   color: #16a34a !important;
   text-decoration: underline;
   text-decoration-color: #16a34a;
@@ -1105,7 +1107,9 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 }
 .target-text .target-incorrect,
 .practice-passage .target-incorrect,
-.typing-game-challenge .target-incorrect {
+.typing-game-challenge .target-incorrect,
+.typing-chaos-panel .target-incorrect,
+.duel-passage .target-incorrect {
   color: #dc2626 !important;
   text-decoration: underline;
   text-decoration-color: #dc2626;
@@ -1116,7 +1120,9 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 }
 .target-text .target-current,
 .practice-passage .target-current,
-.typing-game-challenge .target-current {
+.typing-game-challenge .target-current,
+.typing-chaos-panel .target-current,
+.duel-passage .target-current {
   color: var(--ink) !important;
   text-decoration: underline;
   text-decoration-color: #eab308;
@@ -1128,7 +1134,11 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 }
 :root.dark .target-text .target-correct,
 :root.dark .practice-passage .target-correct,
-:root.dark .typing-game-challenge .target-correct { color: #4ade80 !important; text-decoration-color: #4ade80; }
+:root.dark .typing-game-challenge .target-correct,
+:root.dark .typing-chaos-panel .target-correct,
+:root.dark .duel-passage .target-correct { color: #4ade80 !important; text-decoration-color: #4ade80; }
 :root.dark .target-text .target-incorrect,
 :root.dark .practice-passage .target-incorrect,
-:root.dark .typing-game-challenge .target-incorrect { color: #f87171 !important; text-decoration-color: #f87171; }
+:root.dark .typing-game-challenge .target-incorrect,
+:root.dark .typing-chaos-panel .target-incorrect,
+:root.dark .duel-passage .target-incorrect { color: #f87171 !important; text-decoration-color: #f87171; }
