@@ -97,7 +97,7 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
 export function Footer() {
   const groups = [
     { title: "Explore", links: [
-      ["Game Zone", "/games"], ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
+      ["Game Zone", "/games"], ["Tools directory", "/tools"], ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
       ["Typing speed guide", "/typing-speed-guide"], ["How it works", "/how-it-works"]
     ] },
     { title: "About & support", links: [
@@ -116,7 +116,7 @@ export function Footer() {
       <div className="footer-grid typnivo-footer-grid">
         <div className="footer-brand">
           <Link to="/" className="brand"><img className="brand-mark" src="/typnivo-logo.png" alt="" width="32" height="32" /><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
-          <p>Typing tests, lessons and games to help you practise and track your progress.</p>
+          <p>Free typing tests, lessons and games.</p>
         </div>
         {groups.map((group) => (
           <div className="footer-link-group" key={group.title}>

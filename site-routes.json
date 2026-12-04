@@ -283,6 +283,14 @@
     ]
   },
   {
+    "path": "/tools",
+    "kind": "tools",
+    "title": "Typing Tools & Calculators | Typnivo",
+    "description": "Explore Typnivo's free typing tools, including speed calculation and focused accuracy practice.",
+    "heading": "Typing tools",
+    "subheading": "Quick tools for typing speed and accuracy."
+  },
+  {
     "path": "/tools/speed-calculator",
     "kind": "speed",
     "title": "Typing Speed Calculator — WPM and CPM | Typnivo",
@@ -455,7 +463,7 @@
     "title": "Kannada Typing Test Online — Free Kannada Practice | Typnivo",
     "description": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method.",
     "heading": "Kannada Typing Test Online",
-    "subheading": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method.",
+    "subheading": "Practise Kannada typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Kannada typing online",
@@ -486,7 +494,7 @@
     "title": "Tamil Typing Test Online — Free Tamil Practice | Typnivo",
     "description": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking.",
     "heading": "Tamil Typing Test Online",
-    "subheading": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Tamil typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Tamil typing online",
@@ -517,7 +525,7 @@
     "title": "Telugu Typing Test Online — Free Telugu Practice | Typnivo",
     "description": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking.",
     "heading": "Telugu Typing Test Online",
-    "subheading": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Telugu typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Telugu typing online",
@@ -548,7 +556,7 @@
     "title": "Malayalam Typing Test Online | Free Practice | Typnivo",
     "description": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking.",
     "heading": "Malayalam Typing Test Online",
-    "subheading": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Malayalam typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Malayalam typing online",
@@ -579,7 +587,7 @@
     "title": "Bengali Typing Test Online — Free Bengali Practice | Typnivo",
     "description": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking.",
     "heading": "Bengali Typing Test Online",
-    "subheading": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Bengali typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Bengali typing online",
@@ -610,7 +618,7 @@
     "title": "Marathi Typing Test Online — Free Marathi Practice | Typnivo",
     "description": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking.",
     "heading": "Marathi Typing Test Online",
-    "subheading": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Marathi typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Marathi typing online",
@@ -641,7 +649,7 @@
     "title": "Gujarati Typing Test Online | Free Practice | Typnivo",
     "description": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking.",
     "heading": "Gujarati Typing Test Online",
-    "subheading": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Gujarati typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Gujarati typing online",
@@ -672,7 +680,7 @@
     "title": "Punjabi Typing Test Online | Free Gurmukhi | Typnivo",
     "description": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking.",
     "heading": "Punjabi Typing Test Online",
-    "subheading": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Punjabi typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Punjabi typing online",
@@ -703,7 +711,7 @@
     "title": "Odia Typing Test Online — Free Odia Practice | Typnivo",
     "description": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking.",
     "heading": "Odia Typing Test Online",
-    "subheading": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking.",
+    "subheading": "Practise Odia typing with timed tests.",
     "seoSections": [
       {
         "heading": "Practise Odia typing online",
@@ -734,7 +742,7 @@
     "title": "Japanese Typing Practice — Free Japanese IME Test | Typnivo",
     "description": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy.",
     "heading": "Japanese Typing Practice",
-    "subheading": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy.",
+    "subheading": "Practise Japanese with your device's IME.",
     "seoSections": [
       {
         "heading": "Practise Japanese typing online",
@@ -765,7 +773,7 @@
     "title": "Korean Typing Practice — Free Korean Hangul Test | Typnivo",
     "description": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy.",
     "heading": "Korean Typing Practice",
-    "subheading": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy.",
+    "subheading": "Practise Korean with your device's IME.",
     "seoSections": [
       {
         "heading": "Practise Korean typing online",
@@ -1215,7 +1223,7 @@
     "title": "Word Racer | Typing Game | Typnivo",
     "description": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.",
     "heading": "Word Racer",
-    "subheading": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.",
+    "subheading": "Type commands, dodge traffic and race to the finish.",
     "indexable": false
   },
   {
@@ -1224,7 +1232,7 @@
     "title": "Meteor Defense | Typing Game | Typnivo",
     "description": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game.",
     "heading": "Meteor Defense",
-    "subheading": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game.",
+    "subheading": "Type words to stop incoming meteors.",
     "indexable": false
   },
   {
@@ -1233,7 +1241,7 @@
     "title": "Memory Grid | Typing Game | Typnivo",
     "description": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge.",
     "heading": "Memory Grid",
-    "subheading": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge.",
+    "subheading": "Remember and repeat each tile sequence.",
     "indexable": false
   },
   {
@@ -1242,7 +1250,7 @@
     "title": "Word Maze | Typing Game | Typnivo",
     "description": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle.",
     "heading": "Word Maze",
-    "subheading": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle.",
+    "subheading": "Type directions to find your way through the maze.",
     "indexable": false
   },
   {
@@ -1251,7 +1259,7 @@
     "title": "Typing Duel | Typing Game | Typnivo",
     "description": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate.",
     "heading": "Typing Duel",
-    "subheading": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate.",
+    "subheading": "Race an adaptive rival in three typing rounds.",
     "indexable": false
   },
   {
@@ -1260,7 +1268,7 @@
     "title": "Typing Lab | Typing Game | Typnivo",
     "description": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade.",
     "heading": "Typing Lab",
-    "subheading": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade.",
+    "subheading": "Play keyboard challenges and typing drills.",
     "indexable": false
   }
 ]
