@@ -474,7 +474,7 @@ input:focus, select:focus, textarea:focus { border-color:#aaa!important; outline
   --focus-ring:#171717;
 }
 :root.light, :root.light body { color-scheme:light!important; }
-:root.light html,
+:root.light,
 :root.light body,
 :root.light #root,
 :root.light .app-frame {
