@@ -283,6 +283,14 @@
     ]
   },
   {
+    "path": "/tools",
+    "kind": "tools",
+    "title": "Typing Tools & Calculators | Typnivo",
+    "description": "Explore Typnivo's free typing tools, including speed calculation and focused accuracy practice.",
+    "heading": "Typing tools",
+    "subheading": "Useful tools to understand your typing performance and practise with purpose."
+  },
+  {
     "path": "/tools/speed-calculator",
     "kind": "speed",
     "title": "Typing Speed Calculator — WPM and CPM | Typnivo",
