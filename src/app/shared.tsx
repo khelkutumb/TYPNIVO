@@ -122,6 +122,7 @@ export function Footer() {
           <div className="footer-link-group" key={group.title}>
             <h3>{group.title}</h3>
             {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}</Link>)}
+            {group.title === "About & support" && <a className="footer-action" href="mailto:khelkutumb@gmail.com?subject=Typnivo%20support">Email support</a>}
           </div>
         ))}
       </div>
