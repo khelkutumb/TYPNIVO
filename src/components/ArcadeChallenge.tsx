@@ -25,18 +25,19 @@ const configs:Record<string,Config>={
 "word-fishing":{title:"Word Fishing",genre:"CASUAL",how:"Catch only words that belong to the requested category.",kind:"category",icon:"🎣"},
 "neon-survivor":{title:"Neon Survivor",genre:"ENDLESS",how:"React to the changing signal and survive each wave.",kind:"reaction",icon:"🌌"},
 "treasure-grid":{title:"Treasure Grid",genre:"MOUSE + LOGIC",how:"Reveal treasure tiles while avoiding hidden traps.",kind:"grid",icon:"🪙"},
-"boss-battle":{title:"Boss Battle",genre:"SHOWDOWN",how:"Break the boss shield through a mix of word, memory and reflex rounds.",kind:"sequence",icon:"👾"}
+"boss-battle":{title:"Boss Battle",genre:"SHOWDOWN",how:"Break the boss shield through rotating word, choice and memory challenges.",kind:"sequence",icon:"👾"}
 };
 const words=["PLANET","ROCKET","CASTLE","PUZZLE","DRAGON","GALAXY","ORANGE","TURBO","BRIDGE","SILVER","JUNGLE","PIRATE"];
-const shuffle=(s:string)=>s.split("").sort(()=>Math.random()-.5).join("");
+const shuffle=(s:string)=>{const characters=s.split("");for(let i=characters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[characters[i],characters[j]]=[characters[j],characters[i]];}const shuffled=characters.join("");return shuffled===s&&characters.length>1?characters.slice(1).concat(characters[0]).join(""):shuffled;};
 const choices=(answer:string)=>[answer,...words.filter(w=>w!==answer).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
 export default function ArcadeChallenge({gameId}:{gameId:string}){
  const game=configs[gameId];const [level,setLevel]=useState(1),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[playing,setPlaying]=useState(false),[done,setDone]=useState(false),[message,setMessage]=useState("Ready when you are.");
- const [answer,setAnswer]=useState(""),[target,setTarget]=useState("PLANET"),[options,setOptions]=useState<string[]>([]),[sequence,setSequence]=useState<number[]>([]),[sequenceEntry,setSequenceEntry]=useState<number[]>([]),[gridTarget,setGridTarget]=useState<number[]>([]),[gridEntry,setGridEntry]=useState<number[]>([]),[signal,setSignal]=useState(false),[lane,setLane]=useState(1),[round,setRound]=useState(0);
- const kind=game?.kind??"pick";
+ const [answer,setAnswer]=useState(""),[target,setTarget]=useState("PLANET"),[options,setOptions]=useState<string[]>([]),[sequence,setSequence]=useState<number[]>([]),[sequenceEntry,setSequenceEntry]=useState<number[]>([]),[gridTarget,setGridTarget]=useState<number[]>([]),[gridEntry,setGridEntry]=useState<number[]>([]),[signal,setSignal]=useState(false),[lane,setLane]=useState(1),[round,setRound]=useState(0),[sequenceVisible,setSequenceVisible]=useState(true);
+ const kind=gameId==="boss-battle"?(round%3===1?"scramble":round%3===2?"pick":"sequence"):game?.kind??"pick";
  const scramble=useMemo(()=>shuffle(target),[target,round]);
  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>{if(v<=1){setPlaying(false);setDone(true);setMessage("Time's up. Start another run to beat your score.");return 0;}return v-1;}),1000);return()=>window.clearInterval(t);},[playing]);
  useEffect(()=>{if(!playing||kind!=="reaction")return;setSignal(false);const t=window.setTimeout(()=>setSignal(true),900+Math.random()*1800);return()=>window.clearTimeout(t);},[playing,round,kind]);
+ useEffect(()=>{if(!playing||gameId!=="signal-hacker")return;setSequenceVisible(true);const t=window.setTimeout(()=>setSequenceVisible(false),1400);return()=>window.clearTimeout(t);},[playing,round,gameId]);
  function newRound(){
   const word=words[Math.floor(Math.random()*words.length)];
   let nextTarget=word;
@@ -66,7 +67,7 @@ export default function ArcadeChallenge({gameId}:{gameId:string}){
   }
   setTarget(nextTarget);setAnswer("");setOptions(nextOptions);
   setSequence(Array.from({length:Math.min(3+Math.floor(level/3),8)},()=>Math.floor(Math.random()*4)));
-  setSequenceEntry([]);setGridTarget(Array.from({length:Math.min(2+Math.floor(level/5),6)},()=>Math.floor(Math.random()*16)));
+  setSequenceEntry([]);setSequenceVisible(true);setGridTarget(Array.from(new Set(Array.from({length:Math.min(2+Math.floor(level/5),6)},()=>Math.floor(Math.random()*16)))));
   setGridEntry([]);setLane(Math.floor(Math.random()*3));setRound(v=>v+1);
 }
  function start(){setScore(0);setLives(3);setSeconds(45);setDone(false);setPlaying(true);setMessage("Go! Clear the challenge.");newRound();}
@@ -88,11 +89,11 @@ export default function ArcadeChallenge({gameId}:{gameId:string}){
    {!playing?<button className="button button-primary" onClick={start}>{done?"Play again":"Start game"}</button>:null}
    {playing&&kind==="scramble"?<><div className="arcade-scramble">{scramble.split("").join("  ")}</div><form className="arcade-input-row" onSubmit={submit}><label className="field"><span>YOUR ANSWER</span><input autoFocus value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Unscramble the letters"/></label><button className="button button-primary">Submit</button></form></>:null}
    {playing&&(kind==="pick"||kind==="category")?<><div className="arcade-pick-prompt">{kind==="category"?"Catch a fish!":gameId==="letter-blitz"?"Find this letter":gameId==="word-sniper"?"Lock onto this exact word":gameId==="syntax-surge"?"Choose the missing syntax token":gameId==="comet-catcher"?"Catch the bonus comet":gameId==="word-volcano"?"Choose the rescue command":gameId==="shadow-match"?"Match the object to its shadow": "TARGET"}<strong>{kind==="category"?"FISH":gameId==="shadow-match"?"Silhouette: "+target:target}</strong></div><div className="arcade-pick-options">{(kind==="category"?["TROUT","ROCK","SALMON","BOOT"]:options).map((v,i)=><button key={v+i} onClick={()=>pick(v)}>{v}</button>)}</div></>:null}
-   {playing&&kind==="sequence"?<><div className="arcade-sequence-display">{sequence.map((v,i)=><span key={i}>{["▲","●","◆","■"][v]}</span>)}</div><p>Repeat the pattern in order</p><div className="arcade-pick-options">{["▲","●","◆","■"].map((v,i)=><button key={v} onClick={()=>sequenceTap(i)}>{v}</button>)}</div><small>{sequenceEntry.length}/{sequence.length} matched</small></>:null}
+   {playing&&kind==="sequence"?<><div className="arcade-sequence-display">{(gameId==="signal-hacker"&&!sequenceVisible?Array.from({length:sequence.length},(_,i)=><span key={i}>?</span>):sequence.map((v,i)=><span key={i}>{["▲","●","◆","■"][v]}</span>))}</div><p>Repeat the pattern in order</p><div className="arcade-pick-options">{["▲","●","◆","■"].map((v,i)=><button key={v} onClick={()=>sequenceTap(i)}>{v}</button>)}</div><small>{sequenceEntry.length}/{sequence.length} matched</small></>:null}
    {playing&&kind==="grid"?<><div className="arcade-treasure-grid">{Array.from({length:16},(_,i)=><button key={i} onClick={()=>gridTap(i)} className={gridEntry.includes(i)?"is-found":""}>{gridEntry.includes(i)?"💎":"?"}</button>)}</div><small>Find all safe treasure tiles. Avoid traps.</small></>:null}
-   {playing&&kind==="code"?<><div className="arcade-code-clue">4 digits · no repeated numbers<br/>First digit is 4 · last digit is even</div><form className="arcade-input-row" onSubmit={e=>{e.preventDefault();if(answer==="4826")success();else miss("Incorrect code. Hint: digits add up to 20.");setAnswer("");}}><label className="field"><span>4-DIGIT CODE</span><input inputMode="numeric" maxLength={4} value={answer} onChange={e=>setAnswer(e.target.value.replace(/\D/g,""))}/></label><button className="button button-primary">Unlock</button></form></>:null}
+   {playing&&kind==="code"?<><div className="arcade-code-clue">4 unique digits · first digit 4 · second digit 8 · third digit 2<br/>All four digits add up to 20.</div><form className="arcade-input-row" onSubmit={e=>{e.preventDefault();if(answer==="4826")success();else miss("Incorrect code. Hint: digits add up to 20.");setAnswer("");}}><label className="field"><span>4-DIGIT CODE</span><input inputMode="numeric" maxLength={4} value={answer} onChange={e=>setAnswer(e.target.value.replace(/\D/g,""))}/></label><button className="button button-primary">Unlock</button></form></>:null}
    {playing&&kind==="reaction"?<button className={"arcade-reaction-button"+(signal?" is-ready":"")} onClick={()=>{if(signal)success();else miss("Too early! You drew before the signal. One life lost.");}}>{signal?"GO! CLICK NOW":"WAIT FOR THE SIGNAL…"}</button>:null}
-   {playing&&kind==="lane"?<><div className="arcade-lane-track">{[0,1,2].map(n=><button key={n} className={lane===n?"is-danger":""} onClick={()=>n===((lane+1)%3)?success():miss("Wrong lane. Read the hazard pattern.")}>{["LEFT","CENTRE","RIGHT"][n]}<strong>{n===lane?"⚠️":"✓"}</strong></button>)}</div><small>Choose the lane opposite the warning marker.</small></>:null}
+   {playing&&kind==="lane"?<><div className="arcade-lane-track">{[0,1,2].map(n=><button key={n} className={lane===n?"is-danger":""} onClick={()=>n!==lane?success():miss("That lane is blocked. Choose either of the other two lanes.")}>{["LEFT","CENTRE","RIGHT"][n]}<strong>{n===lane?"⚠️":"✓"}</strong></button>)}</div><small>Avoid the warning marker. Either of the other two lanes is safe.</small></>:null}
   </div>
   <p className="arcade-feedback" role="status">{message}</p>
   <p className="arcade-tip">Clear five rounds to advance. Every run gets a fresh challenge; keep your lives and time under control.</p>
