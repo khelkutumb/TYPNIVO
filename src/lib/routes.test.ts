@@ -18,7 +18,8 @@ const originalPaths = [
 describe("site route registry", () => {
   it("preserves all original routes and adds complete site pages", () => {
     const paths = new Set(routes.map((route) => route.path));
-    expect(paths.size).toBe(52);
+    expect(paths.size).toBe(53);
+    expect(paths.has("/tools")).toBe(true);
     expect(paths.has("/sitemap")).toBe(false);
     expect(paths.has("/typing-practice-plan")).toBe(true);
     for (const game of ["word-racer", "meteor-defense", "memory-grid", "word-maze", "typing-duel", "typing-lab"]) {
