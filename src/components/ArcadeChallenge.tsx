@@ -28,7 +28,7 @@ const configs:Record<string,Config>={
 "boss-battle":{title:"Boss Battle",genre:"SHOWDOWN",how:"Break the boss shield through rotating word, choice and memory challenges.",kind:"sequence",icon:"👾"}
 };
 const words=["PLANET","ROCKET","CASTLE","PUZZLE","DRAGON","GALAXY","ORANGE","TURBO","BRIDGE","SILVER","JUNGLE","PIRATE"];
-const shuffle=(s:string)=>s.split("").sort(()=>Math.random()-.5).join("");
+const shuffle=(s:string)=>{const characters=s.split("");for(let i=characters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[characters[i],characters[j]]=[characters[j],characters[i]];}const shuffled=characters.join("");return shuffled===s&&characters.length>1?characters.slice(1).concat(characters[0]).join(""):shuffled;};
 const choices=(answer:string)=>[answer,...words.filter(w=>w!==answer).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
 export default function ArcadeChallenge({gameId}:{gameId:string}){
  const game=configs[gameId];const [level,setLevel]=useState(1),[score,setScore]=useState(0),[lives,setLives]=useState(3),[seconds,setSeconds]=useState(45),[playing,setPlaying]=useState(false),[done,setDone]=useState(false),[message,setMessage]=useState("Ready when you are.");
