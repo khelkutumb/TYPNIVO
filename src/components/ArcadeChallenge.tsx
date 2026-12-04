@@ -37,12 +37,48 @@ export default function ArcadeChallenge({gameId}:{gameId:string}){
  const scramble=useMemo(()=>shuffle(target),[target,round]);
  useEffect(()=>{if(!playing)return;const t=window.setInterval(()=>setSeconds(v=>{if(v<=1){setPlaying(false);setDone(true);setMessage("Time's up. Start another run to beat your score.");return 0;}return v-1;}),1000);return()=>window.clearInterval(t);},[playing]);
  useEffect(()=>{if(!playing||kind!=="reaction")return;setSignal(false);const t=window.setTimeout(()=>setSignal(true),900+Math.random()*1800);return()=>window.clearTimeout(t);},[playing,round,kind]);
- function newRound(){const w=words[Math.floor(Math.random()*words.length)];setTarget(w);setAnswer("");setOptions(choices(w));setSequence(Array.from({length:Math.min(3+Math.floor(level/3),8)},()=>Math.floor(Math.random()*4)));setSequenceEntry([]);setGridTarget(Array.from({length:Math.min(2+Math.floor(level/5),6)},()=>Math.floor(Math.random()*16)));setGridEntry([]);setLane(Math.floor(Math.random()*3));setRound(v=>v+1);}
+ function newRound(){
+  const word=words[Math.floor(Math.random()*words.length)];
+  let nextTarget=word;
+  let nextOptions=choices(word);
+  if(gameId==="letter-blitz"){
+    const letters="ABCDEFGHJKLMNPQRSTUVWXYZ".split("");
+    nextTarget=letters[Math.floor(Math.random()*letters.length)];
+    nextOptions=[nextTarget,...letters.filter(x=>x!==nextTarget).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  }else if(gameId==="word-sniper"){
+    nextTarget=word;
+    nextOptions=[nextTarget,...[word.slice(0,-1)+"X",word[0]+"X"+word.slice(2),word.slice(1)+"Z"]].sort(()=>Math.random()-.5);
+  }else if(gameId==="comet-catcher"){
+    nextTarget="☄️";
+    nextOptions=["☄️","⚡","🪨","💎"].sort(()=>Math.random()-.5);
+  }else if(gameId==="syntax-surge"){
+    const tokens=["const","return","=>","===","function","{}",";","[]"];
+    nextTarget=tokens[Math.floor(Math.random()*tokens.length)];
+    nextOptions=[nextTarget,...tokens.filter(x=>x!==nextTarget).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  }else if(gameId==="word-volcano"){
+    nextTarget=["WATER","RESCUE","COOL","SAFE","ESCAPE"][Math.floor(Math.random()*5)];
+    nextOptions=[nextTarget,...["LAVA","FIRE","HEAT","ASH"].filter(x=>x!==nextTarget).slice(0,3)].sort(()=>Math.random()-.5);
+  }else if(gameId==="shadow-match"){
+    const pairs=[["CAT","🐈"],["KEY","🔑"],["TREE","🌳"],["CROWN","👑"],["FISH","🐟"],["HOUSE","🏠"]];
+    const pair=pairs[Math.floor(Math.random()*pairs.length)];
+    nextTarget=pair[0];
+    nextOptions=[pair[1],"🚗","⚽","🍎"].sort(()=>Math.random()-.5);
+  }
+  setTarget(nextTarget);setAnswer("");setOptions(nextOptions);
+  setSequence(Array.from({length:Math.min(3+Math.floor(level/3),8)},()=>Math.floor(Math.random()*4)));
+  setSequenceEntry([]);setGridTarget(Array.from({length:Math.min(2+Math.floor(level/5),6)},()=>Math.floor(Math.random()*16)));
+  setGridEntry([]);setLane(Math.floor(Math.random()*3));setRound(v=>v+1);
+}
  function start(){setScore(0);setLives(3);setSeconds(45);setDone(false);setPlaying(true);setMessage("Go! Clear the challenge.");newRound();}
  function success(){const next=score+1;setScore(next);setMessage("Nice! Challenge cleared.");if(next>=5){setPlaying(false);setDone(true);setLevel(v=>v+1);setMessage("LEVEL CLEARED! You unlocked the next level.");}else newRound();}
  function miss(note="Wrong move. One life lost."){const n=lives-1;setLives(n);setMessage(note);if(n<=0){setPlaying(false);setDone(true);setMessage("Run over. Try again and beat your score.");}}
  function submit(e:FormEvent){e.preventDefault();if(answer.trim().toUpperCase()===target)success();else miss("That wasn't it. Try another answer.");setAnswer("");}
- function pick(v:string){if(kind==="category"){const good=["TROUT","SALMON","TUNA","COD"].includes(v);if(good)success();else miss("Wrong catch. Look for a fish.");return;}if(v===target||v==="GO")success();else miss();}
+ function pick(v:string){
+  if(kind==="category"){const good=["TROUT","SALMON","TUNA","COD"].includes(v);if(good)success();else miss("Wrong catch. Look for a fish.");return;}
+  if(gameId==="comet-catcher"){if(v==="☄️")success();else miss("Hazard! Catch the comet bonus.");return;}
+  if(gameId==="shadow-match"){const pairs:Record<string,string>={CAT:"🐈",KEY:"🔑",TREE:"🌳",CROWN:"👑",FISH:"🐟",HOUSE:"🏠"};if(v===pairs[target])success();else miss("That object does not match the shadow clue.");return;}
+  if(v===target||v==="GO")success();else miss();
+}
  function sequenceTap(n:number){const next=[...sequenceEntry,n];setSequenceEntry(next);if(sequence[next.length-1]!==n){setSequenceEntry([]);miss("Combo broken. Memorise the pattern.");return;}if(next.length===sequence.length)success();}
  function gridTap(n:number){if(gridEntry.includes(n))return;const next=[...gridEntry,n];setGridEntry(next);if(!gridTarget.includes(n)){setGridEntry([]);miss("Trap tile! Try a different route.");return;}if(gridTarget.every(x=>next.includes(x)))success();}
  if(!game)return null;
@@ -51,7 +87,7 @@ export default function ArcadeChallenge({gameId}:{gameId:string}){
   <div className="arcade-new-stage"><div className="arcade-new-icon">{game.icon}</div><span className="eyebrow">{game.genre} · LEVEL {level}</span><h2>{game.title}</h2><p>{game.how}</p>
    {!playing?<button className="button button-primary" onClick={start}>{done?"Play again":"Start game"}</button>:null}
    {playing&&kind==="scramble"?<><div className="arcade-scramble">{scramble.split("").join("  ")}</div><form className="arcade-input-row" onSubmit={submit}><label className="field"><span>YOUR ANSWER</span><input autoFocus value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Unscramble the letters"/></label><button className="button button-primary">Submit</button></form></>:null}
-   {playing&&(kind==="pick"||kind==="category")?<><div className="arcade-pick-prompt">{kind==="category"?"Catch a fish!":gameId==="letter-blitz"?"Find this letter":gameId==="word-sniper"?"TARGET WORD":gameId==="syntax-surge"?"MISSING TOKEN":"TARGET"}<strong>{kind==="category"?"FISH":target}</strong></div><div className="arcade-pick-options">{(kind==="category"?["TROUT","ROCK","SALMON","BOOT"]:options).map((v,i)=><button key={v+i} onClick={()=>pick(v)}>{v}</button>)}</div></>:null}
+   {playing&&(kind==="pick"||kind==="category")?<><div className="arcade-pick-prompt">{kind==="category"?"Catch a fish!":gameId==="letter-blitz"?"Find this letter":gameId==="word-sniper"?"Lock onto this exact word":gameId==="syntax-surge"?"Choose the missing syntax token":gameId==="comet-catcher"?"Catch the bonus comet":gameId==="word-volcano"?"Choose the rescue command":gameId==="shadow-match"?"Match the object to its shadow": "TARGET"}<strong>{kind==="category"?"FISH":gameId==="shadow-match"?"Silhouette: "+target:target}</strong></div><div className="arcade-pick-options">{(kind==="category"?["TROUT","ROCK","SALMON","BOOT"]:options).map((v,i)=><button key={v+i} onClick={()=>pick(v)}>{v}</button>)}</div></>:null}
    {playing&&kind==="sequence"?<><div className="arcade-sequence-display">{sequence.map((v,i)=><span key={i}>{["▲","●","◆","■"][v]}</span>)}</div><p>Repeat the pattern in order</p><div className="arcade-pick-options">{["▲","●","◆","■"].map((v,i)=><button key={v} onClick={()=>sequenceTap(i)}>{v}</button>)}</div><small>{sequenceEntry.length}/{sequence.length} matched</small></>:null}
    {playing&&kind==="grid"?<><div className="arcade-treasure-grid">{Array.from({length:16},(_,i)=><button key={i} onClick={()=>gridTap(i)} className={gridEntry.includes(i)?"is-found":""}>{gridEntry.includes(i)?"💎":"?"}</button>)}</div><small>Find all safe treasure tiles. Avoid traps.</small></>:null}
    {playing&&kind==="code"?<><div className="arcade-code-clue">4 digits · no repeated numbers<br/>First digit is 4 · last digit is even</div><form className="arcade-input-row" onSubmit={e=>{e.preventDefault();if(answer==="4826")success();else miss("Incorrect code. Hint: digits add up to 20.");setAnswer("");}}><label className="field"><span>4-DIGIT CODE</span><input inputMode="numeric" maxLength={4} value={answer} onChange={e=>setAnswer(e.target.value.replace(/\D/g,""))}/></label><button className="button button-primary">Unlock</button></form></>:null}
