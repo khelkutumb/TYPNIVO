@@ -451,3 +451,412 @@ input:focus, select:focus, textarea:focus { border-color:#aaa!important; outline
  .progress-table { display:block; overflow-x:auto; white-space:nowrap; }
  .record-grid,.progress-record-grid { grid-template-columns:1fr 1fr; }
 }
+
+
+/* Light theme restoration: keep the same monochrome design, invert the surfaces. */
+:root.light {
+  color-scheme: light;
+  --page:#f7f7f5;
+  --surface:#ffffff;
+  --surface-soft:#eeeeeb;
+  --ink:#171717;
+  --muted:#666660;
+  --line:#deded8;
+  --strong-line:#999991;
+  --solid:#171717;
+  --solid-text:#ffffff;
+  --good:#222222;
+  --bad:#555555;
+  --accent:#222222;
+  --accent-amber:#222222;
+  --accent-teal:#444444;
+  --accent-soft:rgba(0,0,0,.06);
+  --focus-ring:#171717;
+}
+:root.light, :root.light body { color-scheme:light!important; }
+:root.light html,
+:root.light body,
+:root.light #root,
+:root.light .app-frame {
+  background:#f7f7f5!important;
+  color:#171717!important;
+}
+:root.light ::selection { background:#171717!important; color:#fff!important; }
+:root.light .site-header,
+:root.light .site-header.pill-site-header {
+  background:rgba(247,247,245,.94)!important;
+  border-color:#deded8!important;
+}
+:root.light .brand-wordmark,
+:root.light .pill-brand .brand-wordmark,
+:root.light .site-footer .brand-wordmark { color:#171717!important; }
+:root.light .brand-mark,
+:root.light .footer-brand img { filter:grayscale(1) brightness(0)!important; }
+:root.light .redesign-desktop-nav a { color:#666!important; }
+:root.light .redesign-desktop-nav a:hover,
+:root.light .redesign-desktop-nav a.is-active { color:#111!important; }
+:root.light .redesign-desktop-nav a.is-active::after { background:#111!important; }
+:root.light .pill-theme-toggle,
+:root.light .pill-mobile-toggle {
+  color:#171717!important;
+  background:#fff!important;
+  border-color:#d5d5cf!important;
+}
+:root.light .pill-nav-mobile { background:#fff!important; border-color:#ddd!important; }
+:root.light .pill-nav-mobile .pill-menu-layer { background:#f2f2ef!important; }
+:root.light .pill-nav-mobile .pill-menu-link { color:#171717!important; border-color:#deded8!important; }
+:root.light .pill-nav-mobile .pill-menu-note { color:#666!important; }
+:root.light .pill-menu-eyebrow,
+:root.light .pill-menu-main .is-active,
+:root.light .pill-menu-link:hover,
+:root.light .pill-menu-help-link:hover { color:#171717!important; }
+:root.light .button-primary,
+:root.light .button.button-primary,
+:root.light .workspace-actions .button-primary {
+  background:#171717!important; color:#fff!important; border-color:#171717!important;
+}
+:root.light .button-secondary,
+:root.light .button.button-secondary {
+  background:#fff!important; color:#171717!important; border-color:#bdbdb6!important;
+}
+:root.light .button-secondary:hover,
+:root.light .button.button-secondary:hover {
+  background:#171717!important; color:#fff!important; border-color:#171717!important;
+}
+:root.light .site-footer,
+:root.light .typnivo-footer { background:#fff!important; border-color:#deded8!important; }
+:root.light .footer-grid,
+:root.light .footer-bottom { color:#333!important; }
+:root.light .footer-grid h3 { color:#333!important; }
+:root.light .footer-grid a:not(.brand),
+:root.light .footer-action,
+:root.light .footer-bottom span { color:#666!important; }
+:root.light .footer-grid a:hover,
+:root.light .footer-action:hover { color:#111!important; }
+:root.light .page-shell { color:#171717!important; }
+:root.light .page-intro { border-color:#deded8!important; }
+:root.light .page-intro .eyebrow,
+:root.light .page-shell > .eyebrow,
+:root.light .content-section .eyebrow { color:#666!important; }
+:root.light .page-intro h1,
+:root.light .page-shell h2 { color:#171717!important; }
+:root.light .page-shell h3,
+:root.light .page-shell h4,
+:root.light .page-shell strong { color:#222!important; }
+:root.light .page-shell p,
+:root.light .page-shell li,
+:root.light .page-lede,
+:root.light .content-section,
+:root.light .content-rich,
+:root.light .help-content,
+:root.light .policy-content,
+:root.light .article-content,
+:root.light .about-content,
+:root.light .content-section p,
+:root.light .content-rich p { color:#555!important; }
+:root.light .page-shell a:not(.button):not(.redesign-text-link) { text-decoration-color:#aaa; }
+:root.light .workspace,
+:root.light .practice-workspace,
+:root.light .calculator-layout,
+:root.light .calculator-form,
+:root.light .calculator-results,
+:root.light .exam-workspace,
+:root.light .exam-panel,
+:root.light .help-layout,
+:root.light .feedback-layout,
+:root.light .mouse-game-card,
+:root.light .arcade-overview,
+:root.light .arcade-game-shell,
+:root.light .progress-summary,
+:root.light .progress-chart-panel,
+:root.light .lesson-group,
+:root.light .lesson-levels,
+:root.light .notice-box,
+:root.light .lesson-session-banner,
+:root.light .route-guide,
+:root.light .practice-hub-card,
+:root.light .faq-list,
+:root.light .help-links,
+:root.light .result-panel,
+:root.light .typing-result,
+:root.light .typing-workspace,
+:root.light .practice-settings,
+:root.light .exam-question-panel {
+  background:#fff!important; border-color:#deded8!important; color:#222!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.035)!important;
+}
+:root.light .field,
+:root.light .typing-input-label,
+:root.light .small-note,
+:root.light .validation-note,
+:root.light .input-hint,
+:root.light .test-topline,
+:root.light .passage-heading { color:#666!important; }
+:root.light .field input,
+:root.light .field select,
+:root.light .field textarea,
+:root.light .typing-input,
+:root.light .practice-workspace textarea,
+:root.light .search-input,
+:root.light input,
+:root.light select,
+:root.light textarea {
+  background:#fff!important; color:#171717!important; border-color:#ccc!important;
+}
+:root.light .field input:focus,
+:root.light .field select:focus,
+:root.light .field textarea:focus,
+:root.light .typing-input:focus,
+:root.light input:focus,
+:root.light select:focus,
+:root.light textarea:focus { border-color:#555!important; outline-color:#777!important; }
+:root.light .field option { background:#fff; color:#171717; }
+:root.light .input-hint,
+:root.light .test-topline,
+:root.light .passage-panel,
+:root.light .timer-panel,
+:root.light .live-stat,
+:root.light .practice-passage,
+:root.light .exam-question,
+:root.light .exam-scratchpad,
+:root.light .mouse-target-board,
+:root.light .racer-track,
+:root.light .calculator-results,
+:root.light .result-detail-grid>div {
+  background:#f7f7f5!important; border-color:#deded8!important; color:#222!important;
+}
+:root.light .practice-passage,
+:root.light .target-text { color:#444!important; }
+:root.light .target-correct,
+:root.light .target-incorrect,
+:root.light .target-current,
+:root.light .live-dot,
+:root.light .trace-start,
+:root.light .trace-end,
+:root.light .personal-best-announcement { color:#222!important; background-color:#e5e5e0!important; }
+:root.light .progress-track,
+:root.light .score-rule,
+:root.light .chart-grid-line { background:#e2e2dc!important; stroke:#e2e2dc!important; }
+:root.light .progress-track span,
+:root.light .score-rule span { background:#222!important; }
+:root.light .calculator-main strong,
+:root.light .timer-value,
+:root.light .live-stat strong,
+:root.light .racer-hud b { color:#171717!important; }
+:root.light .calculator-main span,
+:root.light .result-detail-grid span,
+:root.light .result-auto-note { color:#666!important; }
+:root.light .faq-list,
+:root.light .redesign-faq-list,
+:root.light .faq-item,
+:root.light .redesign-faq-list details { border-color:#deded8!important; }
+:root.light .faq-item summary,
+:root.light .redesign-faq-list summary { color:#222!important; }
+:root.light .faq-item p,
+:root.light .redesign-faq-list details p { color:#666!important; }
+:root.light .help-links { background:#fff!important; border-color:#deded8!important; }
+:root.light .help-links a { color:#333!important; border-color:#e5e5e0!important; }
+:root.light .lesson-row,
+:root.light .lesson-card,
+:root.light .lesson-levels>div { background:#f8f8f6!important; border-color:#deded8!important; }
+:root.light .lesson-complete-label,
+:root.light .notice-box strong { color:#222!important; }
+:root.light .arcade-game-card {
+  background:linear-gradient(145deg,#fff,#f5f5f2)!important;
+  border-color:#deded8!important;
+}
+:root.light .arcade-game-card:hover { border-color:#888!important; }
+:root.light .arcade-game-card p,
+:root.light .arcade-card-top,
+:root.light .arcade-overview-stats span { color:#666!important; }
+:root.light .arcade-card-bottom { color:#333!important; border-color:#deded8!important; }
+:root.light .chart-line,
+:root.light .chart-dot-wpm,
+:root.light .chart-dot-accuracy { stroke:#222!important; fill:#222!important; }
+:root.light .chart-legend,
+:root.light .chart-axis,
+:root.light .chart-empty { color:#666!important; }
+:root.light .chart-key { background:#222!important; }
+:root.light .mouse-target { background:#222!important; border-color:#fff!important; box-shadow:0 0 0 5px #aaa!important; }
+:root.light .redesign-hero::before { border-color:rgba(0,0,0,.08); box-shadow:0 0 0 54px rgba(0,0,0,.018),0 0 0 108px rgba(0,0,0,.012); }
+:root.light .redesign-kicker,
+:root.light .redesign-eyebrow { color:#555!important; }
+:root.light .redesign-kicker { border-color:#ccc!important; }
+:root.light .redesign-kicker span { background:#222!important; box-shadow:none!important; }
+:root.light .redesign-hero h1,
+:root.light .redesign-section h2,
+:root.light .redesign-utility-band h2,
+:root.light .redesign-faq h2 { color:#171717!important; }
+:root.light .redesign-hero h1 em,
+:root.light .redesign-section h2 em,
+:root.light .redesign-utility-band h2 em,
+:root.light .redesign-faq h2 em { color:#666!important; }
+:root.light .redesign-hero-lede,
+:root.light .redesign-proof small,
+:root.light .hero-art-caption,
+:root.light .redesign-section-copy>p:not(.redesign-eyebrow),
+:root.light .redesign-section-heading>div>p:not(.redesign-eyebrow),
+:root.light .redesign-faq-copy>p:not(.redesign-eyebrow),
+:root.light .redesign-utility-band>div>p:not(.redesign-eyebrow) { color:#666!important; }
+:root.light .proof-mark { border-color:#999!important; color:#222!important; }
+:root.light .hero-orbit { border-color:rgba(0,0,0,.13)!important; }
+:root.light .hero-orbit-two { border-color:rgba(0,0,0,.07)!important; }
+:root.light .typing-preview,
+:root.light .test-dashboard-preview,
+:root.light .redesign-destination-card,
+:root.light .redesign-utility-band,
+:root.light .tools-directory-feature,
+:root.light .tools-directory-card,
+:root.light .tools-directory-next {
+  background:linear-gradient(145deg,#fff,#f3f3f0)!important;
+  border-color:#d8d8d2!important;
+  color:#171717!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.045)!important;
+}
+:root.light .typing-preview { box-shadow:0 24px 55px rgba(0,0,0,.08),inset 0 1px #fff!important; }
+:root.light .preview-topline,
+:root.light .preview-stats small,
+:root.light .preview-proof small,
+:root.light .destination-card-top>span:first-child,
+:root.light .redesign-destination-card p,
+:root.light .tools-directory-feature p:not(.redesign-eyebrow),
+:root.light .tools-directory-next>div:first-child>p:not(.redesign-eyebrow),
+:root.light .tools-directory-card p,
+:root.light .tools-directory-card-top>span,
+:root.light .tools-directory-links small { color:#666!important; }
+:root.light .preview-live,
+:root.light .preview-passage,
+:root.light .redesign-destination-card h3,
+:root.light .destination-action,
+:root.light .tools-directory-card h2,
+:root.light .tools-directory-links strong,
+:root.light .tools-directory-links b { color:#222!important; }
+:root.light .preview-live i,
+:root.light .preview-cursor { background:#222!important; box-shadow:none!important; }
+:root.light .preview-stats { border-color:#ddd!important; }
+:root.light .preview-start { background:#171717!important; color:#fff!important; }
+:root.light .floating-key,
+:root.light .destination-symbol,
+:root.light .tools-directory-card-top>b {
+  background:linear-gradient(145deg,#fff,#e9e9e5)!important;
+  border-color:#ccc!important; color:#171717!important; box-shadow:0 10px 24px rgba(0,0,0,.08)!important;
+}
+:root.light .redesign-benefit-strip {
+  background:linear-gradient(100deg,#fff,#f2f2ef)!important;
+  border-color:#deded8!important;
+}
+:root.light .redesign-benefit-strip>div,
+:root.light .redesign-benefit-strip>div:nth-child(-n+2) { border-color:#deded8!important; }
+:root.light .benefit-symbol,
+:root.light .redesign-benefit-strip strong { color:#222!important; }
+:root.light .redesign-benefit-strip small { color:#666!important; }
+:root.light .redesign-text-link { color:#171717!important; }
+:root.light .speed-ring { background:conic-gradient(from 220deg,#222 0 67%,#ddd 67% 78%,transparent 78% 100%)!important; }
+:root.light .speed-ring::before { background:#fff!important; }
+:root.light .speed-ring strong { color:#171717!important; }
+:root.light .speed-ring small,
+:root.light .dashboard-metrics small { color:#666!important; }
+:root.light .dashboard-metrics { border-color:#ddd!important; }
+:root.light .destination-symbol { color:#222!important; }
+:root.light .destination-action { border-color:#ddd!important; }
+:root.light .utility-visual {
+  border-color:#ddd!important;
+  background:radial-gradient(ellipse at 80% 20%,#e8e8e4,#fff 58%,#f3f3f0)!important;
+}
+:root.light .utility-grid-mark { color:#555!important; }
+:root.light .utility-line { background:#ddd!important; }
+:root.light .utility-line::after { background:#222!important; }
+:root.light .utility-visual small { color:#666!important; }
+:root.light .redesign-faq-list,
+:root.light .redesign-faq-list details,
+:root.light .tools-directory-links,
+:root.light .tools-directory-links a { border-color:#deded8!important; }
+:root.light .redesign-faq-list summary { color:#222!important; }
+:root.light .redesign-faq-list summary span { color:#555!important; }
+:root.light .redesign-faq-list details p { color:#666!important; }
+:root.light .tools-directory-mark {
+  border-color:#ddd!important;
+  background:radial-gradient(ellipse at 50% 45%,#e9e9e5,#fff 70%)!important;
+}
+:root.light .tools-directory-mark::before,
+:root.light .tools-directory-mark::after { border-color:#ddd!important; }
+:root.light .tools-directory-mark span { color:#222!important; text-shadow:none!important; }
+:root.light .tools-directory-mark i { color:#666!important; }
+:root.light .tools-directory-next h2,
+:root.light .tools-directory-feature h2 { color:#171717!important; }
+:root.light .tools-directory-next h2 em { color:#666!important; }
+:root.light .workspace-toolbar,
+:root.light .passage-heading,
+:root.light .result-heading,
+:root.light .practice-status,
+:root.light .lesson-group-intro,
+:root.light .lesson-row,
+:root.light .finger-home-row,
+:root.light .exam-review,
+:root.light .mouse-game-footer,
+:root.light .trace-game-footer { border-color:#deded8!important; }
+:root.light .result-panel { background:linear-gradient(145deg,#fff,#f5f5f2)!important; }
+:root.light .result-badge { background:#eee!important; color:#222!important; border-color:#ccc!important; }
+:root.light .result-primary-grid>div,
+:root.light .result-summary,
+:root.light .result-detail-grid>div,
+:root.light .exam-facts>div,
+:root.light .exam-paper-info,
+:root.light .exam-custom-builder,
+:root.light .exam-question-sidebar,
+:root.light .exam-review-reference,
+:root.light .improve-tip,
+:root.light .exam-result-stats>div,
+:root.light .exam-history-list>div,
+:root.light .progress-row,
+:root.light .exam-progress-row,
+:root.light .completed-lesson-item,
+:root.light .history-tools,
+:root.light .trace-score-strip,
+:root.light .feedback-form {
+  background:#f7f7f5!important; border-color:#deded8!important; color:#222!important;
+}
+:root.light .exam-options button,
+:root.light .exam-question-nav button,
+:root.light .trace-level-controls button {
+  background:#fff!important; color:#222!important; border-color:#ccc!important;
+}
+:root.light .exam-options button:hover,
+:root.light .exam-options button.is-selected,
+:root.light .trace-level-controls button.is-active {
+  background:#171717!important; color:#fff!important; border-color:#171717!important;
+}
+:root.light .exam-question-nav button.is-current { background:#171717!important; color:#fff!important; }
+:root.light .exam-question-nav button.is-answered,
+:root.light .exam-question-nav button.is-marked { background:#ddd!important; color:#222!important; }
+:root.light .option-letter,
+:root.light .lesson-number { color:#222!important; border-color:#bbb!important; }
+:root.light .keyboard-guide,
+:root.light .mouse-target-board,
+:root.light .trace-board,
+:root.light .scratchpad-canvas,
+:root.light .scratchpad-calculator,
+:root.light .scratchpad-tools { background:#f3f3f0!important; border-color:#ddd!important; }
+:root.light .key-finger { background:#fff!important; color:#222!important; border-color:#ccc!important; }
+:root.light .finger-legend,
+:root.light .finger-home-row,
+:root.light .mouse-score span,
+:root.light .mouse-board-message span,
+:root.light .mouse-board-hud,
+:root.light .mouse-accessibility-note,
+:root.light .scratchpad-note,
+:root.light .scratchpad-footnote { color:#666!important; }
+:root.light .mouse-board-message strong,
+:root.light .mouse-score strong,
+:root.light .scratchpad-heading { color:#222!important; }
+:root.light .trace-guide,
+:root.light .trace-user-path { stroke:#888!important; }
+:root.light .trace-start,
+:root.light .trace-end { fill:#222!important; stroke:#fff!important; }
+:root.light .progress-table th,
+:root.light .progress-table td { color:#555!important; border-color:#deded8!important; }
+:root.light .progress-table th { color:#666!important; }
+:root.light .record-card { background:#fff!important; border-color:#deded8!important; }
+:root.light .record-card strong { color:#171717!important; }
+:root.light .record-card span { color:#666!important; }
+:root.light .form-status { color:#333!important; }
