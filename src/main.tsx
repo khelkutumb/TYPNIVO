@@ -13,6 +13,7 @@ import "./expressive-typography.css";
 import "./monochrome.css";
 import "./feature-layout-upgrades.css";
 import "./game-zones.css";
+import "./monochrome.css";
 import "./redesign.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
