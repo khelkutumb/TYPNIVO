@@ -97,7 +97,7 @@ export function Header({ theme, onThemeToggle }: { theme: "light" | "dark"; onTh
 export function Footer() {
   const groups = [
     { title: "Explore", links: [
-      ["Game Zone", "/games"], ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
+      ["Game Zone", "/games"], ["Tools directory", "/tools"], ["Speed calculator", "/tools/speed-calculator"], ["Keyboard guide", "/keyboard-guide"],
       ["Typing speed guide", "/typing-speed-guide"], ["How it works", "/how-it-works"]
     ] },
     { title: "About & support", links: [
