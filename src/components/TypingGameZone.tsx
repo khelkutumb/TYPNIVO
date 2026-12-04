@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { completeFunTask, getFunFontClass, getFunSentence, getFunWord, useFunRun } from "../lib/fun-run";
+import { splitGraphemes } from "../engine/typing";
 
 type TypingGame = { id:string; name:string; rule:string; transform:(text:string, level:number, index:number)=>string };
 const repeat = (text:string, length:number) => Array.from({length},(_,i)=>text[i%text.length]).join("");
@@ -52,7 +53,9 @@ export default function TypingGameZone(){
  const [flashVisible,setFlashVisible]=useState(true);
  const game=gameModes.find(item=>item.id===selected)??gameModes[0];
  const promptsToClear=Math.min(6,1+Math.floor(level/9));
- const visibleTarget=selected==="memory"&&!flashVisible?"The prompt has vanished. Type what you memorised.":target;
+ const targetCharacters=splitGraphemes(target);
+ const typedCharacters=splitGraphemes(entry);
+ const visibleTarget=selected==="memory"&&!flashVisible?"•".repeat(targetCharacters.length):target;
  useEffect(()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));},[selected]);
  useEffect(()=>{const refresh=()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typnivo:fun-run-change",refresh);return()=>window.removeEventListener("typnivo:fun-run-change",refresh);},[selected]);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setSeconds(value=>{if(value<=1){window.clearInterval(timer);setPlaying(false);setFeedback("Time expired. Retry this level.");return 0;}return value-1;}),1000);return()=>window.clearInterval(timer);},[playing]);
@@ -69,8 +72,8 @@ export default function TypingGameZone(){
    <div className="typing-game-challenge-head"><div><span className="eyebrow">GAME {String(gameModes.findIndex(item=>item.id===selected)+1).padStart(2,"0")} · 50 LEVELS</span><h3>{game.name}</h3><p>{game.rule}</p></div><div className="typing-zone-level"><strong>{level}<small>/50</small></strong><span>LEVEL</span></div></div>
    <div className="typing-zone-progress"><span style={{width:(level/50*100)+"%"}}/></div>
    <div className="typing-zone-controls"><label className="field"><span>Choose a level</span><select value={level} onChange={event=>selectLevel(Number(event.target.value))}>{Array.from({length:Math.max(1,Math.min(50,Number(progress[selected]||1)))},(_,i)=><option key={i+1} value={i+1}>Level {i+1}</option>)}</select></label><div className="typing-zone-stats"><span>Prompts <strong>{Math.min(promptIndex+1,promptsToClear)}/{promptsToClear}</strong></span><span>Time <strong>{seconds}s</strong></span><span>Retries <strong>{lives}</strong></span></div></div>
-   <div className="typing-zone-prompt"><span>{selected==="memory"?(flashVisible?"MEMORISE THIS":"MEMORY RECALL"): "TYPE THIS EXACTLY"}</span><strong className={getFunFontClass(Math.max(run.level,level))}>{selected==="memory"&&!flashVisible?visibleTarget:target}</strong></div>
-   {playing?<div className="typing-zone-entry"><label className="field"><span>Your response</span><textarea autoFocus rows={3} value={entry} onChange={event=>setEntry(event.target.value)} onKeyDown={event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();submit();}}} placeholder="Type the challenge exactly…"/></label><button className="button button-primary" type="button" onClick={submit}>Submit answer</button></div>:<div className="typing-zone-result"><p role="status">{feedback||"Start the game when you're ready. Complete the rounds to clear the level."}</p><button className="button button-primary" type="button" onClick={()=>start()}>{cleared?"Loading next level…":feedback.includes("50 LEVELS")?"Replay level 50":feedback.includes("failed")||feedback.includes("expired")?"Retry level "+level:"Start level "+level}</button></div>}
+   <div className="typing-zone-prompt"><span>{selected==="memory"?(flashVisible?"MEMORISE THIS":"MEMORY RECALL"): "TYPE THIS EXACTLY"}</span><strong className={getFunFontClass(Math.max(run.level,level))} aria-label={selected==="memory"&&!flashVisible?"Memorised prompt hidden":target}>{splitGraphemes(visibleTarget).map((character,index)=>{const typed=index<typedCharacters.length;const correct=typed&&typedCharacters[index]===targetCharacters[index];const className=!typed?(index===typedCharacters.length?"target-current":""):correct?"target-correct":"target-incorrect";return <span className={className} key={index}>{character}</span>;})}</strong></div>
+   {playing?<div className="typing-zone-entry"><label className="field"><span>Your response</span><textarea autoFocus rows={3} value={entry} onChange={event=>setEntry(splitGraphemes(event.target.value).slice(0,targetCharacters.length).join(""))} onKeyDown={event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();submit();}}} placeholder="Type the challenge exactly…"/></label><button className="button button-primary" type="button" onClick={submit}>Submit answer</button></div>:<div className="typing-zone-result"><p role="status">{feedback||"Start the game when you're ready. Complete the rounds to clear the level."}</p><button className="button button-primary" type="button" onClick={()=>start()}>{cleared?"Loading next level…":feedback.includes("50 LEVELS")?"Replay level 50":feedback.includes("failed")||feedback.includes("expired")?"Retry level "+level:"Start level "+level}</button></div>}
    <p className="typing-zone-footnote">Levels 1 to 19 build control. Levels 20 to 39 increase length and reduce time. Levels 40 to 50 allow one retry and demand near-perfect accuracy.</p>
   </div>
  </section>;
