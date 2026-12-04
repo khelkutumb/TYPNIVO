@@ -9,6 +9,7 @@ import { PageIntro, updateSeo } from "./app/shared";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const TypingPage = lazy(() => import("./pages/TypingPage").then((module) => ({ default: module.TypingPage })));
 const PracticePage = lazy(() => import("./pages/PracticePage"));
+const ToolsPage = lazy(() => import("./pages/ToolsPage"));
 
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage"));
@@ -25,6 +26,7 @@ function RoutePage({ route }: { route: RouteInfo }) {
   const location=useLocation();
   useEffect(()=>{updateSeo(route,location.pathname.replace(/\/+$/u,"")||"/");window.scrollTo({top:0,behavior:"instant"});},[route,location.pathname]);
   if(route.kind==="home")return <main><HomePage/></main>;
+  if(route.kind==="tools")return <ToolsPage/>;
   if(route.kind==="game-detail")return <GameDetailPage/>;
   if(route.kind==="typing")return <main className="page-shell"><TypingPage route={route}/></main>;
   if(route.kind==="practice")return <main className="page-shell"><PracticePage/></main>;
