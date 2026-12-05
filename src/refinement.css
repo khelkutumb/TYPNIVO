@@ -171,7 +171,7 @@ body { font-size: 16px; line-height: 1.7; }
 @media (max-width: 560px) { .practice-hub-grid { grid-template-columns: 1fr; } }
 
 
-/* Typnivo pill navigation: CSS-only motion, theme-aware and dependency-free. */
+/* Typerekha pill navigation: CSS-only motion, theme-aware and dependency-free. */
 .pill-site-header { isolation: isolate; }
 .pill-nav-shell { min-height: 76px; gap: 20px; }
 .pill-brand { flex: 0 0 auto; }
@@ -230,7 +230,7 @@ body { font-size: 16px; line-height: 1.7; }
 
 
 /* =========================================================
-   TYPNIVO — Dark editorial visual system
+   TYPEREKHA — Dark editorial visual system
    Styling-only layer: existing routes, content and behaviour stay intact.
    ========================================================= */
 :root.dark {
