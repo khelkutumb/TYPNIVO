@@ -1,4 +1,4 @@
-# Typnivo
+# Typerekha
 
 A free, local-first practice workspace for typing, language input, mouse control and school/exam preparation. Built for learners worldwide, with practical routes for Indian typing and recruitment-exam preparation.
 
