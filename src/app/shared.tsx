@@ -21,7 +21,13 @@ if (typeof window !== "undefined") {
     [HISTORY_KEY, "typnivo-history-v1"],
     [BEST_KEY, "typnivo-records-v1"],
     [EXAM_HISTORY_KEY, "typnivo-exam-history-v1"],
-    ["typerekha-custom-exam-questions-v1", "typnivo-custom-exam-questions-v1"]
+    ["typerekha-custom-exam-questions-v1", "typnivo-custom-exam-questions-v1"],
+    ["typerekha-exam-notes-v1", "typnivo-exam-notes-v1"],
+    ["typerekha-weekly-typist-v1", "typnivo-weekly-typist-v1"],
+    ["typerekha-mouse-zone-progress-v1", "typnivo-mouse-zone-progress-v1"],
+    ["typerekha-typing-arcade-progress-v1", "typnivo-typing-arcade-progress-v1"],
+    ["typerekha-theme", "typnivo-theme"],
+    ["typerekha-fun-run-v1", "typnivo-fun-run-v1"]
   ]) {
     try {
       if (localStorage.getItem(current) === null) {
