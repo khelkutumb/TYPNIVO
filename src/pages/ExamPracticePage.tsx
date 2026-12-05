@@ -65,7 +65,7 @@ export function ExamPracticePage() {
   useEffect(() => {
     try {
       const parsed: ExamAttempt[] = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || "[]");
-      const savedCustom: ExamQuestion[] = JSON.parse(localStorage.getItem("typnivo-custom-exam-questions-v1") || "[]");
+      const savedCustom: ExamQuestion[] = JSON.parse(localStorage.getItem("typerekha-custom-exam-questions-v1") || "[]");
       setCustomQuestions(Array.isArray(savedCustom) ? savedCustom : []);
       setHistory(parsed.slice(0, 5));
       setBest(parsed.reduce((highest, attempt) => Math.max(highest, attempt.accuracy), 0));
@@ -152,7 +152,7 @@ export function ExamPracticePage() {
     const item: ExamQuestion = { id: "custom-" + Date.now(), band, classNumber, subject: subject as ExamSubject, chapter, difficulty: "hard", question: clean, options, answer: customAnswer, explanation: "This is your own custom question. Review your working and compare it with your selected answer.", improve: "Check the textbook section for " + chapter + " and explain why the correct option is right." };
     const next = [item, ...customQuestions].slice(0, 200);
     setCustomQuestions(next);
-    try { localStorage.setItem("typnivo-custom-exam-questions-v1", JSON.stringify(next)); } catch { /* Keep this question in the current session. */ }
+    try { localStorage.setItem("typerekha-custom-exam-questions-v1", JSON.stringify(next)); } catch { /* Keep this question in the current session. */ }
     setCustomQuestionText("");
     setCustomOptions(["","","",""]);
     setCustomAnswer(0);
