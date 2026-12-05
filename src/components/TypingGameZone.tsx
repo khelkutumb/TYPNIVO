@@ -28,7 +28,7 @@ const gameModes:TypingGame[] = [
 ];
 
 type SavedProgress = Record<string,number>;
-const STORAGE_KEY="typnivo-typing-arcade-progress-v1";
+const STORAGE_KEY="typerekha-typing-arcade-progress-v1";
 function readProgress():SavedProgress { try { const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}"); return value&&typeof value==="object"?value as SavedProgress:{}; } catch { return {}; } }
 function targetFor(game:TypingGame,level:number,index:number):string {
  const sentences=Array.from({length:Math.min(1+Math.floor((level-1)/10),5)},(_,i)=>getFunSentence(level,index+i)).join(" ");
@@ -54,7 +54,7 @@ export default function TypingGameZone(){
  const promptsToClear=Math.min(6,1+Math.floor(level/9));
  const visibleTarget=selected==="memory"&&!flashVisible?"The prompt has vanished. Type what you memorised.":target;
  useEffect(()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));},[selected]);
- useEffect(()=>{const refresh=()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typnivo:fun-run-change",refresh);return()=>window.removeEventListener("typnivo:fun-run-change",refresh);},[selected]);
+ useEffect(()=>{const refresh=()=>{const saved=readProgress();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typerekha:fun-run-change",refresh);return()=>window.removeEventListener("typerekha:fun-run-change",refresh);},[selected]);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setSeconds(value=>{if(value<=1){window.clearInterval(timer);setPlaying(false);setFeedback("Time expired. Retry this level.");return 0;}return value-1;}),1000);return()=>window.clearInterval(timer);},[playing]);
  useEffect(()=>{if(!playing||selected!=="memory")return;setFlashVisible(true);const timer=window.setTimeout(()=>setFlashVisible(false),Math.max(700,2600-level*35));return()=>window.clearTimeout(timer);},[playing,selected,promptIndex,level]);
  useEffect(()=>{if(!cleared)return;const next=window.setTimeout(()=>{if(level>=50){const finalProgress={...progress,[selected]:50};setProgress(finalProgress);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(finalProgress));}catch{/* Keep completion visible for this session. */}setFeedback("50 LEVELS CLEARED. This game is conquered.");setCleared(false);setPlaying(false);return;}const nextLevel=level+1;const next={...progress,[selected]:nextLevel};setProgress(next);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch{/* Browser storage may be unavailable. */}setLevel(nextLevel);start(nextLevel);},1100);return()=>window.clearTimeout(next);},[cleared]);
