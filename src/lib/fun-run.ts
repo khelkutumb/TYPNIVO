@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 export type FunRunState = { completed: number; level: number };
-const STORAGE_KEY = "typnivo-fun-run-v1";
-const EVENT_NAME = "typnivo:fun-run-change";
+const STORAGE_KEY = "typerekha-fun-run-v1";
+const EVENT_NAME = "typerekha:fun-run-change";
 const initialState: FunRunState = { completed: 0, level: 1 };
 
 function readState(): FunRunState {
@@ -31,7 +31,7 @@ export function completeFunTask(): FunRunState {
   return publish({ completed: current.completed + 1, level: current.level + 1 });
 }
 export function resetFunRun(): FunRunState {
-  try { localStorage.removeItem("typnivo-typing-arcade-progress-v1"); localStorage.removeItem("typnivo-mouse-zone-progress-v1"); } catch { /* Reset the shared level even if storage is unavailable. */ }
+  try { localStorage.removeItem("typerekha-typing-arcade-progress-v1"); localStorage.removeItem("typerekha-mouse-zone-progress-v1"); } catch { /* Reset the shared level even if storage is unavailable. */ }
   return publish(initialState);
 }
 
