@@ -10,9 +10,9 @@ const destinations = [
 ];
 
 const faqs = [
-  ["Is Typnivo free to use?", "Yes. Tests, lessons and games are free."],
+  ["Is Typerekha free to use?", "Yes. Tests, lessons and games are free."],
   ["Can I track my typing progress?", "Yes. Your results are saved on this device."],
-  ["Does Typnivo work on mobile?", "Yes. A keyboard gives the best practice experience."]
+  ["Does Typerekha work on mobile?", "Yes. A keyboard gives the best practice experience."]
 ];
 
 export default function HomePage() {
@@ -42,7 +42,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="redesign-benefit-strip" aria-label="Typnivo benefits">
+    <section className="redesign-benefit-strip" aria-label="Typerekha benefits">
       <div><span className="benefit-symbol">↗</span><span><strong>Track progress</strong><small>See your results</small></span></div>
       <div><span className="benefit-symbol">⌁</span><span><strong>Learn at your pace</strong><small>Step-by-step lessons</small></span></div>
       <div><span className="benefit-symbol">✳</span><span><strong>Play and practise</strong><small>Quick typing games</small></span></div>
@@ -61,6 +61,6 @@ export default function HomePage() {
 
     <section className="redesign-utility-band"><div><p className="redesign-eyebrow">YOUR PROGRESS</p><h2>Every session <em>counts.</em></h2><p>Your results stay on this device. Come back and beat your best.</p><Link className="button button-primary" to="/my-progress">View my progress <span>↗</span></Link></div><div className="utility-visual"><span className="utility-grid-mark">T</span><div className="utility-line utility-line-one"/><div className="utility-line utility-line-two"/><div className="utility-line utility-line-three"/><small>KEEP MOVING FORWARD</small></div></section>
 
-    <section className="redesign-section redesign-faq"><div className="redesign-faq-copy"><p className="redesign-eyebrow">GOOD TO KNOW</p><h2>Need help? <em>Start here.</em></h2><p>Quick answers about Typnivo.</p><Link className="redesign-text-link" to="/help">Visit the help centre <span>↗</span></Link></div><div className="redesign-faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span>＋</span></summary><p>{answer}</p></details>)}</div></section>
+    <section className="redesign-section redesign-faq"><div className="redesign-faq-copy"><p className="redesign-eyebrow">GOOD TO KNOW</p><h2>Need help? <em>Start here.</em></h2><p>Quick answers about Typerekha.</p><Link className="redesign-text-link" to="/help">Visit the help centre <span>↗</span></Link></div><div className="redesign-faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span>＋</span></summary><p>{answer}</p></details>)}</div></section>
   </div>;
 }
