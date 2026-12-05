@@ -5,7 +5,7 @@ const games = [{"id":"word-racer","title":"Word Racer","genre":"RACING","icon":"
 
 export default function GamesPage(){
  return <main className="page-shell arcade-hub-page">
-  <PageIntro eyebrow="TYPNIVO ARCADE" title="30 games. 30 different challenges." description="Race, explore, decode, dodge, build, remember and react. Pick a world and jump into the action."/>
+  <PageIntro eyebrow="TYPEREKHA ARCADE" title="30 games. 30 different challenges." description="Race, explore, decode, dodge, build, remember and react. Pick a world and jump into the action."/>
   <section className="arcade-overview">
    <div className="arcade-overview-copy"><span className="eyebrow">THE ARCADE</span><h2>Choose your next adventure.</h2><p>Thirty distinct game concepts across action, puzzles, adventure and skill. Each has its own objective and challenge.</p></div>
    <div className="arcade-overview-stats"><div><strong>30</strong><span>GAMES</span></div><div><strong>4</strong><span>GENRES</span></div><div><strong>∞</strong><span>REPLAYS</span></div></div>
