@@ -7,7 +7,7 @@ export type LessonProgress = {
 
 const knownLessonIds = new Set(lessonGroups.flatMap((group) => group.lessons.map((lesson) => lesson.id)));
 
-export const LESSON_PROGRESS_KEY = "typnivo-lesson-progress-v1";
+export const LESSON_PROGRESS_KEY = "typerekha-lesson-progress-v1";
 
 export function emptyLessonProgress(): LessonProgress {
   return { completedIds: [], completedAt: {} };
