@@ -20,7 +20,8 @@ if (typeof window !== "undefined") {
   for (const [current, legacy] of [
     [HISTORY_KEY, "typnivo-history-v1"],
     [BEST_KEY, "typnivo-records-v1"],
-    [EXAM_HISTORY_KEY, "typnivo-exam-history-v1"]
+    [EXAM_HISTORY_KEY, "typnivo-exam-history-v1"],
+    ["typerekha-custom-exam-questions-v1", "typnivo-custom-exam-questions-v1"]
   ]) {
     try {
       if (localStorage.getItem(current) === null) {
