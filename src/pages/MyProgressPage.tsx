@@ -56,20 +56,20 @@ export default function MyProgressPage(){
     }catch{/* Keep this page usable if browser storage is unavailable. */}
   },[]);
   function clearAll(){
-    if(!window.confirm("Clear all saved Typnivo results and personal records from this browser?"))return;
+    if(!window.confirm("Clear all saved Typerekha results and personal records from this browser?"))return;
     [HISTORY_KEY,BEST_KEY,EXAM_HISTORY_KEY,LESSON_PROGRESS_KEY].forEach(key=>localStorage.removeItem(key));
     setSessions([]);setExams([]);setLessonProgress(emptyLessonProgress());setRecords({totalTests:0,highestWpm:0,highestCpm:0,bestAccuracy:0});
   }
   function exportJson(){
-    const payload={application:"Typnivo",format:"typnivo-history",version:2,exportedAt:new Date().toISOString(),sessions,examAttempts:exams,records,lessons:lessonProgress};
+    const payload={application:"Typerekha",format:"typnivo-history",version:2,exportedAt:new Date().toISOString(),sessions,examAttempts:exams,records,lessons:lessonProgress};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
-    const anchor=document.createElement("a");anchor.href=url;anchor.download="typnivo-history.json";anchor.click();URL.revokeObjectURL(url);
+    const anchor=document.createElement("a");anchor.href=url;anchor.download="typerekha-history.json";anchor.click();URL.revokeObjectURL(url);
   }
   async function importJson(event:ChangeEvent<HTMLInputElement>){
     const input=event.currentTarget,file=input.files?.[0];if(!file)return;
     try{
       const data:unknown=JSON.parse(await file.text());
-      if(!data||typeof data!=="object"||(data as {format?:string}).format!=="typnivo-history"||![1,2].includes((data as {version?:number}).version ?? 0))throw new Error("This is not a supported Typnivo history file.");
+      if(!data||typeof data!=="object"||(data as {format?:string}).format!=="typnivo-history"||![1,2].includes((data as {version?:number}).version ?? 0))throw new Error("This is not a supported Typerekha history file.");
       const payload=data as {sessions?:unknown;examAttempts?:unknown;records?:Partial<Records>;lessons?:unknown};
       const nextSessions=Array.isArray(payload.sessions)?payload.sessions.filter(validSession).slice(0,250):[];
       const nextExams=Array.isArray(payload.examAttempts)?payload.examAttempts.filter(validExam).slice(0,100):[];
