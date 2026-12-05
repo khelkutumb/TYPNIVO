@@ -32,7 +32,7 @@ if (typeof window !== "undefined") {
     try {
       if (localStorage.getItem(current) === null) {
         const saved = localStorage.getItem(legacy);
-        if (saved !== null) localStorage.setItem(current, saved);
+        if (saved !== null) { localStorage.setItem(current, saved); localStorage.removeItem(legacy); }
       }
     } catch { /* Ignore restricted browser storage. */ }
   }
