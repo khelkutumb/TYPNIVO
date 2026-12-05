@@ -33,7 +33,7 @@ assert(!sitemapLocations.includes(siteConfig.origin + "/my-progress/"), "private
 assert(!routes.some((route) => route.path === "/sitemap") || sitemapLocations.includes(siteConfig.origin + "/sitemap/"), "a registered human-readable sitemap must also appear in the XML sitemap");
 assert(robots.includes("User-agent: *") && robots.includes("Allow: /"), "robots.txt must allow public crawling");
 assert(robots.includes("Sitemap: " + siteConfig.origin + "/sitemap.xml"), "robots.txt must point to the XML sitemap");
-assert(notFound.includes("<title>Page not found | Typnivo</title>") && notFound.includes('name="robots" content="noindex, follow"'), "404 page must be useful and excluded from indexing");
+assert(notFound.includes("<title>Page not found | Typerekha</title>") && notFound.includes('name="robots" content="noindex, follow"'), "404 page must be useful and excluded from indexing");
 
 for (const route of routes) {
   const outputPath = route.path === "/"
@@ -58,7 +58,7 @@ for (const route of routes) {
     '<meta property="og:description" content="' + escapeAttribute(route.description) + '" />',
     '<meta property="og:url" content="' + escapeAttribute(canonicalUrl) + '" />',
     '<meta property="og:image" content="' + escapeAttribute(siteConfig.origin + "/typnivo-logo.png") + '" />',
-    '<meta property="og:image:alt" content="Typnivo — typing tests, learning tools, school exam practice and games" />',
+    '<meta property="og:image:alt" content="Typerekha — typing tests, learning tools, school exam practice and games" />',
     '<meta name="twitter:card" content="summary_large_image" />',
     '<meta name="twitter:title" content="' + escapeAttribute(route.title) + '" />',
     '<meta name="twitter:description" content="' + escapeAttribute(route.description) + '" />',
