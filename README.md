@@ -57,3 +57,7 @@ npm run build
 - The mouse game zone includes 10 pointer-control mechanics with 50 progressive levels each.
 - Each campaign saves its own progress locally. The shared Reset run control clears campaign progress as well as the shared run level.
 - These are original practice activities. Chapter indexes are guided topic maps and should be checked against the learner's current school-board textbook edition.
+
+## Production deployment
+
+Production site: https://typerekha.pages.dev
