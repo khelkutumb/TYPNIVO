@@ -38,7 +38,7 @@ jobs:
       - name: Upload production build for browser review
         uses: actions/upload-artifact@v4
         with:
-          name: typnivo-browser-review-build
+          name: typerekha-browser-review-build
           path: dist/
           if-no-files-found: error
           retention-days: 1
