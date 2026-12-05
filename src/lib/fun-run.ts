@@ -31,7 +31,7 @@ export function completeFunTask(): FunRunState {
   return publish({ completed: current.completed + 1, level: current.level + 1 });
 }
 export function resetFunRun(): FunRunState {
-  try { localStorage.removeItem("typerekha-typing-arcade-progress-v1"); localStorage.removeItem("typerekha-mouse-zone-progress-v1"); } catch { /* Reset the shared level even if storage is unavailable. */ }
+  try { localStorage.removeItem("typerekha-typing-arcade-progress-v1"); localStorage.removeItem("typerekha-mouse-zone-progress-v1"); localStorage.removeItem("typnivo-typing-arcade-progress-v1"); localStorage.removeItem("typnivo-mouse-zone-progress-v1"); localStorage.removeItem("typnivo-fun-run-v1"); } catch { /* Reset the shared level even if storage is unavailable. */ }
   return publish(initialState);
 }
 
