@@ -3,14 +3,14 @@ import { PageIntro, type RouteInfo } from "../app/shared";
 
 export default function FeedbackPage({route}:{route:RouteInfo}) {
   const isReport=route.kind==="report";
-  const [subject,setSubject]=useState(isReport?"Problem on Typnivo":"Product feedback");
+  const [subject,setSubject]=useState(isReport?"Problem on Typerekha":"Product feedback");
   const [details,setDetails]=useState("");
   const [page,setPage]=useState(window.location.pathname);
   function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     const title=subject.trim()||(isReport?"Problem report":"Product feedback");
     const body=[isReport?"## What happened?":"## Your feedback",details.trim(),"## Page",page,"## Environment","Please add your device, browser and steps to reproduce if relevant.","\nDo not include passwords or sensitive personal information."].join("\n\n");
-    const url="https://github.com/khelkutumb/TYPNIVO/issues/new?"+new URLSearchParams({title,body}).toString();
+    const url="https://github.com/khelkutumb/TYPEREKHA/issues/new?"+new URLSearchParams({title,body}).toString();
     window.open(url,"_blank","noopener,noreferrer");
   }
   return <><PageIntro eyebrow={isReport?"Problem report":"Feedback"} title={isReport?"Report a problem":"Share feedback"} description={isReport?"Describe what happened. You can review the report before submitting it on GitHub.":"Share your suggestion. You can review and edit your feedback before submitting it on GitHub."}/>
