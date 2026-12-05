@@ -2,8 +2,8 @@ import { useEffect, useState, type FormEvent } from "react";
 
 type WeeklyEntry = { name: string; tagline?: string; wpm: number; accuracy: number; date: string };
 type WeeklyBoard = { week: string; entries: WeeklyEntry[] };
-const BOARD_KEY = "typnivo-weekly-typist-v1";
-const EVENT_NAME = "typnivo:weekly-record";
+const BOARD_KEY = "typerekha-weekly-typist-v1";
+const EVENT_NAME = "typerekha:weekly-record";
 function weekStamp(date = new Date()): string {
   const value = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   const day = value.getUTCDay() || 7;
