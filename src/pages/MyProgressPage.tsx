@@ -61,7 +61,7 @@ export default function MyProgressPage(){
     setSessions([]);setExams([]);setLessonProgress(emptyLessonProgress());setRecords({totalTests:0,highestWpm:0,highestCpm:0,bestAccuracy:0});
   }
   function exportJson(){
-    const payload={application:"Typerekha",format:"typnivo-history",version:2,exportedAt:new Date().toISOString(),sessions,examAttempts:exams,records,lessons:lessonProgress};
+    const payload={application:"Typerekha",format:"typerekha-history",version:2,exportedAt:new Date().toISOString(),sessions,examAttempts:exams,records,lessons:lessonProgress};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const anchor=document.createElement("a");anchor.href=url;anchor.download="typerekha-history.json";anchor.click();URL.revokeObjectURL(url);
   }
@@ -69,7 +69,7 @@ export default function MyProgressPage(){
     const input=event.currentTarget,file=input.files?.[0];if(!file)return;
     try{
       const data:unknown=JSON.parse(await file.text());
-      if(!data||typeof data!=="object"||(data as {format?:string}).format!=="typnivo-history"||![1,2].includes((data as {version?:number}).version ?? 0))throw new Error("This is not a supported Typerekha history file.");
+      if(!data||typeof data!=="object"||!["typerekha-history","typnivo-history"].includes((data as {format?:string}).format ?? "")||![1,2].includes((data as {version?:number}).version ?? 0))throw new Error("This is not a supported Typerekha history file.");
       const payload=data as {sessions?:unknown;examAttempts?:unknown;records?:Partial<Records>;lessons?:unknown};
       const nextSessions=Array.isArray(payload.sessions)?payload.sessions.filter(validSession).slice(0,250):[];
       const nextExams=Array.isArray(payload.examAttempts)?payload.examAttempts.filter(validExam).slice(0,100):[];
