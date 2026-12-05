@@ -251,7 +251,7 @@ function TypingWorkspace({
 
   function resultText(): string {
     return [
-      "Typnivo typing result",
+      "Typerekha typing result",
       "Test: " + routeLabel,
       "Language: " + languageOptions.find((option) => option.code === language)?.name,
       "Mode: " + mode,
@@ -280,7 +280,7 @@ function TypingWorkspace({
     const url = URL.createObjectURL(file);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "typnivo-typing-result.txt";
+    anchor.download = "typerekha-typing-result.txt";
     anchor.click();
     URL.revokeObjectURL(url);
   }
