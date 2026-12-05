@@ -27,7 +27,8 @@ if (typeof window !== "undefined") {
     ["typerekha-mouse-zone-progress-v1", "typnivo-mouse-zone-progress-v1"],
     ["typerekha-typing-arcade-progress-v1", "typnivo-typing-arcade-progress-v1"],
     ["typerekha-theme", "typnivo-theme"],
-    ["typerekha-fun-run-v1", "typnivo-fun-run-v1"]
+    ["typerekha-fun-run-v1", "typnivo-fun-run-v1"],
+    ["typerekha-lesson-progress-v1", "typnivo-lesson-progress-v1"]
   ]) {
     try {
       if (localStorage.getItem(current) === null) {
