@@ -7,7 +7,7 @@ import "./refinement.css";
 import "./editorial-theme.css";
 import "./menu-overlay.css";
 import "./interface-polish.css";
-import "./typnivo-quality-pass.css";
+import "./typerekha-quality-pass.css";
 import "./typography-system.css";
 import "./expressive-typography.css";
 import "./monochrome.css";
