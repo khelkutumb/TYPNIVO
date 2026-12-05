@@ -10,7 +10,7 @@ export default function FeedbackPage({route}:{route:RouteInfo}) {
     event.preventDefault();
     const title=subject.trim()||(isReport?"Problem report":"Product feedback");
     const body=[isReport?"## What happened?":"## Your feedback",details.trim(),"## Page",page,"## Environment","Please add your device, browser and steps to reproduce if relevant.","\nDo not include passwords or sensitive personal information."].join("\n\n");
-    const url="https://github.com/khelkutumb/TYPEREKHA/issues/new?"+new URLSearchParams({title,body}).toString();
+    const url="https://github.com/khelkutumb/TYPNIVO/issues/new?"+new URLSearchParams({title,body}).toString();
     window.open(url,"_blank","noopener,noreferrer");
   }
   return <><PageIntro eyebrow={isReport?"Problem report":"Feedback"} title={isReport?"Report a problem":"Share feedback"} description={isReport?"Describe what happened. You can review the report before submitting it on GitHub.":"Share your suggestion. You can review and edit your feedback before submitting it on GitHub."}/>
