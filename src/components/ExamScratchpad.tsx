@@ -8,7 +8,7 @@ export default function ExamScratchpad() {
   const [tool, setTool] = useState<"pen" | "eraser">("pen");
   const [expression, setExpression] = useState("");
   const [result, setResult] = useState<string | null>(null);
-  const [note, setNote] = useState(() => { try { return localStorage.getItem("typnivo-exam-notes-v1") || ""; } catch { return ""; } });
+  const [note, setNote] = useState(() => { try { return localStorage.getItem("typerekha-exam-notes-v1") || localStorage.getItem("typnivo-exam-notes-v1") || ""; } catch { return ""; } });
 
   function point(event: PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
@@ -68,7 +68,7 @@ export default function ExamScratchpad() {
         aria-label="Blank scratch paper. Draw with your mouse, stylus or finger."
         onPointerDown={startDrawing} onPointerMove={draw} onPointerUp={stopDrawing}
         onPointerCancel={stopDrawing} onLostPointerCapture={stopDrawing} />
-      <label className="scratchpad-note"><span>Written notes · formulas · steps</span><textarea rows={10} value={note} onChange={(event) => { setNote(event.target.value); try { localStorage.setItem("typnivo-exam-notes-v1", event.target.value); } catch { /* Notes remain available while this page is open. */ } }} placeholder="Write formulas, definitions, diagrams in words, worked steps and reminders here…"/></label>
+      <label className="scratchpad-note"><span>Written notes · formulas · steps</span><textarea rows={10} value={note} onChange={(event) => { setNote(event.target.value); try { localStorage.setItem("typerekha-exam-notes-v1", event.target.value); } catch { /* Notes remain available while this page is open. */ } }} placeholder="Write formulas, definitions, diagrams in words, worked steps and reminders here…"/></label>
       <div className="scratchpad-calculator">
         <div className="scratchpad-calculator-copy"><span className="eyebrow">QUICK CALCULATOR</span><strong>Need a quick calculation?</strong></div>
         <div className="scratchpad-calculator-controls">
