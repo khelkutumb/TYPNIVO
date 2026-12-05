@@ -13,9 +13,23 @@ export type SavedSession = {
   date: string; route: string; language: Language; durationSeconds: number; wpm: number;
   cpm: number; accuracy: number; errors: number; mistakes?: SavedMistake[];
 };
-export const HISTORY_KEY = "typnivo-history-v1";
-export const BEST_KEY = "typnivo-records-v1";
-export const EXAM_HISTORY_KEY = "typnivo-exam-history-v1";
+export const HISTORY_KEY = "typerekha-history-v1";
+export const BEST_KEY = "typerekha-records-v1";
+export const EXAM_HISTORY_KEY = "typerekha-exam-history-v1";
+if (typeof window !== "undefined") {
+  for (const [current, legacy] of [
+    [HISTORY_KEY, "typerekha-history-v1"],
+    [BEST_KEY, "typerekha-records-v1"],
+    [EXAM_HISTORY_KEY, "typerekha-exam-history-v1"]
+  ]) {
+    try {
+      if (localStorage.getItem(current) === null) {
+        const saved = localStorage.getItem(legacy);
+        if (saved !== null) localStorage.setItem(current, saved);
+      }
+    } catch { /* Ignore restricted browser storage. */ }
+  }
+}
 export const defaultCustomText = "Practice makes progress. Read carefully, type steadily, and let accuracy lead your speed.";
 export const SITE_ORIGIN = siteConfig.origin;
 export function getRoute(path: string): RouteInfo | undefined {
@@ -44,7 +58,7 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   setMeta('meta[property="og:title"]', "property", route.title);
   setMeta('meta[property="og:description"]', "property", route.description);
   setMeta('meta[property="og:url"]', "property", SITE_ORIGIN + (pathname === "/" ? "/" : pathname));
-  setMeta('meta[property="og:image"]', "property", SITE_ORIGIN + "/typnivo-logo.png");
+  setMeta('meta[property="og:image"]', "property", SITE_ORIGIN + "/typerekha-logo.png");
   setMeta('meta[property="og:image:alt"]', "property", "Typerekha — typing tests, learning tools, school exam practice and games");
   setMeta('meta[name="twitter:card"]', "name", "summary_large_image");
   const locale = ({ en: "en_IN", hi: "hi_IN", kn: "kn_IN", ta: "ta_IN", te: "te_IN", ml: "ml_IN", bn: "bn_IN", mr: "mr_IN", gu: "gu_IN", pa: "pa_IN", or: "or_IN", ja: "ja_JP", ko: "ko_KR", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR" } as Record<string, string>)[route.language ?? "en"] ?? "en_IN";
@@ -57,10 +71,10 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   setMeta('meta[name="googlebot"]', "name", robots);
   setMeta('link[rel="canonical"]', "rel", SITE_ORIGIN + (pathname === "/" ? "/" : pathname), "link");
 
-  let schema = document.getElementById("typnivo-structured-data") as HTMLScriptElement | null;
+  let schema = document.getElementById("typerekha-structured-data") as HTMLScriptElement | null;
   if (!schema) {
     schema = document.createElement("script");
-    schema.id = "typnivo-structured-data";
+    schema.id = "typerekha-structured-data";
     schema.type = "application/ld+json";
     document.head.appendChild(schema);
   }
@@ -112,10 +126,10 @@ export function Footer() {
     ] }
   ];
   return (
-    <footer className="site-footer typnivo-footer">
-      <div className="footer-grid typnivo-footer-grid">
+    <footer className="site-footer typerekha-footer">
+      <div className="footer-grid typerekha-footer-grid">
         <div className="footer-brand">
-          <Link to="/" className="brand"><img className="brand-mark" src="/typnivo-logo.png" alt="" width="32" height="32" /><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span></Link>
+          <Link to="/" className="brand"><img className="brand-mark" src="/typerekha-logo.png" alt="" width="32" height="32" /><span className="brand-wordmark">typerekha<span className="brand-period">.</span></span></Link>
           <p>Free typing tests, lessons and games.</p>
         </div>
         {groups.map((group) => (
@@ -126,7 +140,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="footer-bottom typnivo-footer-bottom">
+      <div className="footer-bottom typerekha-footer-bottom">
         <span>© {new Date().getFullYear()} Typerekha</span>
         <span>Free typing practice · Progress saved on this device</span>
       </div>

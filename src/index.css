@@ -316,7 +316,7 @@ button { color: inherit; }
 .language-link span:last-child { color: var(--muted); }
 @media (max-width: 760px) { .language-link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Typnivo interface refinement: readable, purposeful and compact. */
+/* Typerekha interface refinement: readable, purposeful and compact. */
 :root { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 body { font-size: 16px; line-height: 1.65; }
 :root { --accent: #315f91; --accent-soft: #edf3f9; }
@@ -614,7 +614,7 @@ body { font-size: 16px; line-height: 1.68; }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 
 
-/* Unified Typnivo design system */
+/* Unified Typerekha design system */
 :root {
   --page: #f8fafc;
   --surface: #ffffff;
@@ -817,8 +817,8 @@ small,.panel-topline,.hero-proof,.hero-panel-bottom span,.panel-note,.trust-stri
 .primary-nav a { font-size: 14px; }
 .home-hero-simple { max-width: 1180px; }
 .route-loading { min-height: 50vh; display: grid; place-items: center; }
-main { animation: typnivo-page-in 180ms ease-out both; }
-@keyframes typnivo-page-in { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+main { animation: typerekha-page-in 180ms ease-out both; }
+@keyframes typerekha-page-in { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .button:focus-visible,.theme-toggle:focus-visible,.mobile-menu-toggle:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
 .start-action .button { min-width: 200px; }
 .result-actions { align-items: center; }
@@ -869,20 +869,20 @@ h1,h2,h3,h4 { font-family: var(--font-heading); font-weight: 800; }
 
 /* Brief, functional feedback motion */
 body,.site-header,.site-footer { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
-.target-correct { animation: typnivo-key-correct 180ms ease-out both; }
-.target-incorrect { animation: typnivo-key-wrong 180ms ease-out both; }
-@keyframes typnivo-key-correct { 0% { background: transparent; } 45% { background: color-mix(in srgb,#16a34a 22%,transparent); } 100% { background: transparent; } }
-@keyframes typnivo-key-wrong { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-2px); } 70% { transform: translateX(2px); } }
-.result-panel { animation: typnivo-result-reveal 220ms ease-out both; }
-@keyframes typnivo-result-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.target-correct { animation: typerekha-key-correct 180ms ease-out both; }
+.target-incorrect { animation: typerekha-key-wrong 180ms ease-out both; }
+@keyframes typerekha-key-correct { 0% { background: transparent; } 45% { background: color-mix(in srgb,#16a34a 22%,transparent); } 100% { background: transparent; } }
+@keyframes typerekha-key-wrong { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-2px); } 70% { transform: translateX(2px); } }
+.result-panel { animation: typerekha-result-reveal 220ms ease-out both; }
+@keyframes typerekha-result-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .personal-best-announcement { display: flex; align-items: center; gap: 12px; margin: 12px 0; color: var(--good); font-weight: 800; }
 .confetti-burst { position: relative; display: inline-block; width: 40px; height: 24px; }
-.confetti-burst i { position: absolute; left: 17px; top: 10px; width: 5px; height: 9px; border-radius: 2px; background: #f59e0b; animation: typnivo-confetti 320ms ease-out both; }
+.confetti-burst i { position: absolute; left: 17px; top: 10px; width: 5px; height: 9px; border-radius: 2px; background: #f59e0b; animation: typerekha-confetti 320ms ease-out both; }
 .confetti-burst i:nth-child(2) { background: #2563eb; animation-delay: 25ms; transform: rotate(38deg); }
 .confetti-burst i:nth-child(3) { background: #16a34a; animation-delay: 50ms; transform: rotate(72deg); }
 .confetti-burst i:nth-child(4) { background: #dc2626; animation-delay: 75ms; transform: rotate(-40deg); }
 .confetti-burst i:nth-child(5) { background: #a855f7; animation-delay: 100ms; transform: rotate(-72deg); }
-@keyframes typnivo-confetti { from { opacity: 0; translate: 0 0; } to { opacity: 1; translate: 0 -12px; } }
+@keyframes typerekha-confetti { from { opacity: 0; translate: 0 0; } to { opacity: 1; translate: 0 -12px; } }
 @media (prefers-reduced-motion: reduce) {
   .target-correct,.target-incorrect,.result-panel,.confetti-burst i { animation: none !important; }
   body,.site-header,.site-footer { transition: none !important; }
@@ -989,16 +989,16 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 @media(max-width:600px){.weekly-typist-bar{width:calc(100% - 28px);margin:14px auto 20px;padding:16px;border-radius:15px}.weekly-typist-header{align-items:flex-start;flex-direction:column;gap:9px}.weekly-typist-reset{align-self:flex-start}.weekly-typist-row{grid-template-columns:36px minmax(0,1fr) auto;gap:9px;padding:11px}.weekly-typist-row.is-leader{padding:13px}.weekly-typist-rank{width:31px;height:31px}.weekly-typist-person strong{font-size:13px}.weekly-typist-score strong{font-size:19px}.weekly-typist-saved{width:calc(100% - 28px);margin:0 auto 14px}}
 @media(max-width:360px){.weekly-typist-row{grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:9px}.weekly-typist-rank{width:28px;height:28px}.weekly-typist-person strong{font-size:12px}.weekly-typist-person small{font-size:10px}.weekly-typist-score strong{font-size:17px}}
 /* Footer destinations are real, individually discoverable page links. */
-.typnivo-footer .footer-link-group{display:flex;flex-direction:column;align-items:stretch;gap:7px}
-.typnivo-footer .footer-link-group .footer-action{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);font-size:11px;font-weight:650;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}
-.typnivo-footer .footer-link-group .footer-action span{color:var(--muted);font-size:12px}
-.typnivo-footer .footer-link-group .footer-action:hover{transform:translateY(-1px);border-color:var(--ink);background:var(--surface-soft)}
-.typnivo-footer .footer-link-group .footer-action:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.typerekha-footer .footer-link-group{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.typerekha-footer .footer-link-group .footer-action{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);font-size:11px;font-weight:650;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.typerekha-footer .footer-link-group .footer-action span{color:var(--muted);font-size:12px}
+.typerekha-footer .footer-link-group .footer-action:hover{transform:translateY(-1px);border-color:var(--ink);background:var(--surface-soft)}
+.typerekha-footer .footer-link-group .footer-action:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 
-.typnivo-footer-bottom .footer-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--surface);font-size:11px;font-weight:750;text-decoration:none}
-.typnivo-footer-bottom .footer-action:hover{border-color:var(--ink);background:var(--surface-soft)}
-.typnivo-footer-bottom .footer-action:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.typerekha-footer-bottom .footer-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--surface);font-size:11px;font-weight:750;text-decoration:none}
+.typerekha-footer-bottom .footer-action:hover{border-color:var(--ink);background:var(--surface-soft)}
+.typerekha-footer-bottom .footer-action:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 
 /* Compact home leaderboard, placed after the swipeable practice deck. */
@@ -1052,8 +1052,8 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
 :root.dark .target-text .target-incorrect { color: #f87171 !important; }
 
 /* Footer navigation is plain, underlined text — no button chrome or arrow glyphs. */
-.typnivo-footer .footer-link-group .footer-action,
-.typnivo-footer-bottom .footer-action {
+.typerekha-footer .footer-link-group .footer-action,
+.typerekha-footer-bottom .footer-action {
   display: inline;
   min-height: 0;
   padding: 0;
@@ -1068,20 +1068,20 @@ body,.site-header,.site-footer { transition: background-color 200ms ease, color 
   text-underline-offset: 4px;
   transition: color .15s ease,text-decoration-color .15s ease;
 }
-.typnivo-footer .footer-link-group .footer-action:hover,
-.typnivo-footer-bottom .footer-action:hover {
+.typerekha-footer .footer-link-group .footer-action:hover,
+.typerekha-footer-bottom .footer-action:hover {
   color: var(--ink);
   background: transparent;
   border: 0;
   transform: none;
   text-decoration-color: currentColor;
 }
-.typnivo-footer .footer-link-group .footer-action span,
-.typnivo-footer-bottom .footer-action span { display: none; }
+.typerekha-footer .footer-link-group .footer-action span,
+.typerekha-footer-bottom .footer-action span { display: none; }
 
 
 /* Keep the footer logo compact and consistent in dark mode. */
-:root.dark .typnivo-footer .brand-mark {
+:root.dark .typerekha-footer .brand-mark {
   width: 32px;
   height: 32px;
   min-width: 32px;
