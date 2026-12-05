@@ -15,7 +15,7 @@ const modes:Mode[]=[
  {id:"moving-target",name:"Moving Target",rule:"Track a moving target and click it before it relocates.",kind:"tracking"}
 ];
 type Progress=Record<string,number>;
-const KEY="typnivo-mouse-zone-progress-v1";
+const KEY="typerekha-mouse-zone-progress-v1";
 const read=():Progress=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");return x&&typeof x==="object"?x as Progress:{};}catch{return{};}};
 const randomCell=()=>Math.floor(Math.random()*20);
 const randomPoint=()=>({x:8+Math.random()*82,y:10+Math.random()*76});
@@ -42,7 +42,7 @@ export default function MouseGameZone(){
  const targetSize=Math.max(9,42-level*.62);
  const difficultyLabel=level<10?"Warm-up":level<20?"Focused":level<30?"Advanced":level<40?"Expert":"Nightmare";
  useEffect(()=>{const saved=read();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));},[selected]);
- useEffect(()=>{const refresh=()=>{const saved=read();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typnivo:fun-run-change",refresh);return()=>window.removeEventListener("typnivo:fun-run-change",refresh);},[selected]);
+ useEffect(()=>{const refresh=()=>{const saved=read();setProgress(saved);setLevel(Math.min(50,Math.max(1,Number(saved[selected]||1))));};window.addEventListener("typerekha:fun-run-change",refresh);return()=>window.removeEventListener("typerekha:fun-run-change",refresh);},[selected]);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setSeconds(v=>{if(v<=1){window.clearInterval(timer);setPlaying(false);setFeedback("Time expired. Retry this level.");return 0;}return v-1;}),1000);return()=>window.clearInterval(timer);},[playing]);
  useEffect(()=>{if(!playing||mode.kind!=="reaction")return;setReactionReady(false);const timer=window.setTimeout(()=>setReactionReady(true),Math.max(180,1100-level*17));return()=>window.clearTimeout(timer);},[playing,score,mode.kind,level]);
  useEffect(()=>{if(!playing||mode.kind!=="tracking")return;const mover=window.setInterval(()=>setTargetPoint(randomPoint()),Math.max(320,1500-level*22));return()=>window.clearInterval(mover);},[playing,mode.kind,level]);
