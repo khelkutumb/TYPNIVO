@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 
 const siteConfig = JSON.parse(await readFile(new URL("../site-config.json", import.meta.url), "utf8"));
 const base = siteConfig.origin;
-const shareImage = base + "/typnivo-logo.png";
+const shareImage = base + "/typerekha-logo.png";
 const shareImageAlt = "Typerekha — typing tests, learning tools, school exam practice and games";
 const routeData = JSON.parse(await readFile(new URL("../site-routes.json", import.meta.url), "utf8"));
 const source = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
