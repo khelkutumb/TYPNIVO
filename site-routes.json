@@ -2,7 +2,7 @@
   {
     "path": "/",
     "kind": "home",
-    "title": "Typnivo – Free Typing Tests, Learning Tools & Games",
+    "title": "Typerekha – Free Typing Tests, Learning Tools & Games",
     "description": "Free typing tests in 17 languages, school exam practice, lessons, speed tools and interactive games. Practise online without an account.",
     "heading": "Build better typing habits.",
     "subheading": "Take a test, practise a skill or play a quick game. No account required.",
@@ -10,7 +10,7 @@
       {
         "heading": "Typing tests and practice in 17 languages",
         "paragraphs": [
-          "Choose a timed typing test to measure speed and accuracy, or use untimed practice to work through text at your own pace. Typnivo includes language options for English, Hindi and other Indian and international languages, so you can practise with the keyboard or input method you already use.",
+          "Choose a timed typing test to measure speed and accuracy, or use untimed practice to work through text at your own pace. Typerekha includes language options for English, Hindi and other Indian and international languages, so you can practise with the keyboard or input method you already use.",
           "A useful result is more than a speed number. Review accuracy, notice repeated mistakes and practise the characters or words that slow you down before increasing the test duration."
         ]
       },
@@ -33,7 +33,7 @@
     "path": "/typing-test",
     "kind": "typing",
     "language": "en",
-    "title": "Free Online Typing Test — WPM, CPM and Accuracy | Typnivo",
+    "title": "Free Online Typing Test — WPM, CPM and Accuracy | Typerekha",
     "description": "Measure typing speed, characters per minute and accuracy with a free timed online typing test. Choose your duration and difficulty.",
     "heading": "Online typing test",
     "subheading": "Choose a duration and passage, then see your speed and accuracy.",
@@ -41,7 +41,7 @@
       {
         "heading": "How an online typing test works",
         "paragraphs": [
-          "A typing test shows a passage for you to reproduce within a chosen time. Typnivo reports typing speed using words per minute (WPM) and characters per minute (CPM), alongside accuracy and errors, so you can see both pace and control.",
+          "A typing test shows a passage for you to reproduce within a chosen time. Typerekha reports typing speed using words per minute (WPM) and characters per minute (CPM), alongside accuracy and errors, so you can see both pace and control.",
           "The exact result depends on the text, duration, punctuation and mistakes. Compare tests with similar settings rather than treating one short attempt as a complete measure of your ability."
         ]
       },
@@ -64,7 +64,7 @@
     "path": "/typing-test/english",
     "kind": "typing",
     "language": "en",
-    "title": "English Typing Test Online — Free WPM Test | Typnivo",
+    "title": "English Typing Test Online — Free WPM Test | Typerekha",
     "description": "Test your English typing speed and accuracy for 1 to 15 minutes. Practise sentences, paragraphs, numbers and punctuation for free.",
     "heading": "English typing test",
     "subheading": "Build speed and accuracy with timed English passages.",
@@ -95,7 +95,7 @@
     "path": "/typing-test/hindi",
     "kind": "typing",
     "language": "hi",
-    "title": "Hindi Typing Test Online | Free Devanagari | Typnivo",
+    "title": "Hindi Typing Test Online | Free Devanagari | Typerekha",
     "description": "Practise Hindi typing in Unicode Devanagari, measure speed and accuracy, and build confidence with free timed Hindi typing tests.",
     "heading": "Hindi typing test",
     "subheading": "Practise Unicode Hindi with the input method set up on your device.",
@@ -127,7 +127,7 @@
     "kind": "typing",
     "language": "hi",
     "layoutName": "Mangal / Unicode",
-    "title": "Hindi Mangal Typing Test | Unicode Practice | Typnivo",
+    "title": "Hindi Mangal Typing Test | Unicode Practice | Typerekha",
     "description": "Practise Hindi Unicode typing for Mangal-font workflows. Use your configured Hindi keyboard or IME and measure speed and accuracy.",
     "heading": "Hindi Mangal typing practice",
     "subheading": "Practise Unicode Hindi with your Mangal font and keyboard setup.",
@@ -159,7 +159,7 @@
     "kind": "typing",
     "language": "hi",
     "layoutName": "Remington",
-    "title": "Hindi Remington Typing Practice — Free Online Test | Typnivo",
+    "title": "Hindi Remington Typing Practice — Free Online Test | Typerekha",
     "description": "Practise Hindi passages for Remington-style keyboard workflows. Configure the matching system layout first, then measure your typing performance.",
     "heading": "Hindi Remington typing practice",
     "subheading": "Practise Hindi passages with your configured Remington layout.",
@@ -167,7 +167,7 @@
       {
         "heading": "Set up a Remington-style Hindi keyboard",
         "paragraphs": [
-          "A Remington-style layout maps Hindi characters to keys differently from other Hindi input methods. Select the matching keyboard layout in your operating system or input tool before using this practice page; Typnivo does not change that system setting for you.",
+          "A Remington-style layout maps Hindi characters to keys differently from other Hindi input methods. Select the matching keyboard layout in your operating system or input tool before using this practice page; Typerekha does not change that system setting for you.",
           "Type a short sample and compare it carefully with the displayed Devanagari passage. Confirm that the expected characters, matras and conjuncts are produced before beginning a timed test."
         ]
       },
@@ -191,7 +191,7 @@
     "kind": "typing",
     "language": "hi",
     "mode": "exam",
-    "title": "CPCT Typing Practice: Hindi and English | Typnivo",
+    "title": "CPCT Typing Practice: Hindi and English | Typerekha",
     "description": "Prepare with CPCT-oriented Hindi and English typing practice, timed passages and transparent WPM and accuracy results. Independent practice simulation.",
     "heading": "CPCT typing practice",
     "subheading": "Practise Hindi and English typing with timed sessions.",
@@ -223,7 +223,7 @@
     "kind": "typing",
     "language": "en",
     "mode": "exam",
-    "title": "SSC Typing Practice — English Typing Test | Typnivo",
+    "title": "SSC Typing Practice — English Typing Test | Typerekha",
     "description": "Practise English typing with timed SSC-oriented passages, speed and accuracy tracking. An independent preparation tool, not official SSC software.",
     "heading": "SSC typing practice",
     "subheading": "Build accuracy and consistency with timed English passages.",
@@ -239,7 +239,7 @@
         "heading": "Review speed, accuracy and repeated errors",
         "paragraphs": [
           "Use WPM, CPM and accuracy together to understand your performance. Identify common mistakes such as missed spaces, repeated letters or punctuation errors, then work on those patterns before your next timed attempt.",
-          "Typnivo is an independent preparation tool and is not affiliated with or endorsed by the Staff Selection Commission. Check the latest official SSC notice for the applicable test format, time limits and qualifying standards."
+          "Typerekha is an independent preparation tool and is not affiliated with or endorsed by the Staff Selection Commission. Check the latest official SSC notice for the applicable test format, time limits and qualifying standards."
         ]
       },
       {
@@ -255,7 +255,7 @@
     "kind": "typing",
     "language": "en",
     "mode": "exam",
-    "title": "Government Exam Typing Practice — Free Mock Tests | Typnivo",
+    "title": "Government Exam Typing Practice — Free Mock Tests | Typerekha",
     "description": "Prepare for government recruitment typing tests with English and Hindi passages, configurable durations and detailed performance results.",
     "heading": "Government exam typing practice",
     "subheading": "Prepare with flexible typing exercises for recruitment tests.",
@@ -271,7 +271,7 @@
         "heading": "Use timed passages to build consistency",
         "paragraphs": [
           "Complete a passage at a controlled pace, review speed and accuracy, and note repeated errors. Repeat similar tests to understand whether your performance is becoming more consistent over time.",
-          "A practice score from Typnivo is not an official exam result and does not establish eligibility. Always verify the latest notification, typing speed requirement, duration and permitted keyboard setup with the recruiting authority."
+          "A practice score from Typerekha is not an official exam result and does not establish eligibility. Always verify the latest notification, typing speed requirement, duration and permitted keyboard setup with the recruiting authority."
         ]
       },
       {
@@ -285,15 +285,15 @@
   {
     "path": "/tools",
     "kind": "tools",
-    "title": "Typing Tools & Calculators | Typnivo",
-    "description": "Explore Typnivo's free typing tools, including speed calculation and focused accuracy practice.",
+    "title": "Typing Tools & Calculators | Typerekha",
+    "description": "Explore Typerekha's free typing tools, including speed calculation and focused accuracy practice.",
     "heading": "Typing tools",
     "subheading": "Quick tools for typing speed and accuracy."
   },
   {
     "path": "/tools/speed-calculator",
     "kind": "speed",
-    "title": "Typing Speed Calculator — WPM and CPM | Typnivo",
+    "title": "Typing Speed Calculator — WPM and CPM | Typerekha",
     "description": "Calculate typing speed in words per minute and characters per minute, with optional error adjustment and accuracy.",
     "heading": "Typing speed calculator",
     "subheading": "Calculate WPM, CPM and accuracy from your typing session.",
@@ -324,7 +324,7 @@
     "path": "/tools/accuracy-test",
     "kind": "typing",
     "language": "en",
-    "title": "Typing Accuracy Test — Measure Your Accuracy | Typnivo",
+    "title": "Typing Accuracy Test — Measure Your Accuracy | Typerekha",
     "description": "Take a free typing accuracy test and see correct characters, errors, accuracy percentage and typing speed.",
     "heading": "Typing accuracy test",
     "subheading": "Check how accurately you type and review your mistakes.",
@@ -354,7 +354,7 @@
   {
     "path": "/lessons",
     "kind": "lessons",
-    "title": "Typing Lessons — Beginner to Advanced Practice | Typnivo",
+    "title": "Typing Lessons — Beginner to Advanced Practice | Typerekha",
     "description": "Build typing fundamentals with beginner, intermediate and advanced lessons for words, sentences, punctuation and numbers.",
     "heading": "Typing practice lessons",
     "subheading": "Learn the keyboard step by step, from the home row to longer passages.",
@@ -384,22 +384,22 @@
   {
     "path": "/about",
     "kind": "about",
-    "title": "About Typnivo — Free Typing Practice for Everyone",
-    "description": "Learn about Typnivo's goal to make useful, accessible typing practice available without mandatory registration.",
-    "heading": "About Typnivo",
+    "title": "About Typerekha — Free Typing Practice for Everyone",
+    "description": "Learn about Typerekha's goal to make useful, accessible typing practice available without mandatory registration.",
+    "heading": "About Typerekha",
     "subheading": "Free, practical typing tools designed for everyday learning.",
     "seoSections": [
       {
         "heading": "Free tools for typing and learning",
         "paragraphs": [
-          "Typnivo brings together timed typing tests, untimed practice, lessons, speed and accuracy tools, mouse activities, games and class-wise exam practice. The typing tests include English, Hindi and other Indian and international language options.",
+          "Typerekha brings together timed typing tests, untimed practice, lessons, speed and accuracy tools, mouse activities, games and class-wise exam practice. The typing tests include English, Hindi and other Indian and international language options.",
           "The goal is to make practical computer skills easier to practise without requiring visitors to register before starting an exercise."
         ]
       },
       {
         "heading": "Independent practice for learners",
         "paragraphs": [
-          "Typnivo is a practice platform, not an official examination authority. Exam-oriented pages are independent preparation simulations; always check the current official notice for eligibility, test format and required keyboard settings."
+          "Typerekha is a practice platform, not an official examination authority. Exam-oriented pages are independent preparation simulations; always check the current official notice for eligibility, test format and required keyboard settings."
         ]
       }
     ],
@@ -408,16 +408,16 @@
   {
     "path": "/contact",
     "kind": "contact",
-    "title": "Contact Typnivo — Feedback and Support",
-    "description": "Share feedback, report an issue or request an improvement for the Typnivo typing practice platform.",
+    "title": "Contact Typerekha — Feedback and Support",
+    "description": "Share feedback, report an issue or request an improvement for the Typerekha typing practice platform.",
     "heading": "Contact and feedback",
     "subheading": "Questions, feedback and bug reports are welcome.",
     "seoSections": [
       {
         "heading": "Feedback and support",
         "paragraphs": [
-          "Use the contact page to share feedback, report a problem or request an improvement to a Typnivo exercise. Include the page address, the device and browser you used, and the steps that caused the issue so it can be understood and reproduced.",
-          "Do not send passwords, verification codes or other sensitive account information. For examination questions, check the official examination authority because Typnivo cannot confirm eligibility or change official requirements."
+          "Use the contact page to share feedback, report a problem or request an improvement to a Typerekha exercise. Include the page address, the device and browser you used, and the steps that caused the issue so it can be understood and reproduced.",
+          "Do not send passwords, verification codes or other sensitive account information. For examination questions, check the official examination authority because Typerekha cannot confirm eligibility or change official requirements."
         ]
       },
       {
@@ -432,8 +432,8 @@
   {
     "path": "/privacy-policy",
     "kind": "privacy",
-    "title": "Privacy Policy | Typnivo",
-    "description": "Read how Typnivo handles typing text, local preferences, anonymous session history and website hosting data.",
+    "title": "Privacy Policy | Typerekha",
+    "description": "Read how Typerekha handles typing text, local preferences, anonymous session history and website hosting data.",
     "heading": "Privacy policy",
     "subheading": "What stays in your browser and what the website processes.",
     "indexable": false
@@ -441,8 +441,8 @@
   {
     "path": "/terms-and-conditions",
     "kind": "terms",
-    "title": "Terms and Conditions | Typnivo",
-    "description": "Review the terms for using Typnivo's free typing tests, learning tools and examination practice simulations.",
+    "title": "Terms and Conditions | Typerekha",
+    "description": "Review the terms for using Typerekha's free typing tests, learning tools and examination practice simulations.",
     "heading": "Terms and conditions",
     "subheading": "Please read these terms before using the practice tools.",
     "indexable": false
@@ -450,7 +450,7 @@
   {
     "path": "/disclaimer",
     "kind": "disclaimer",
-    "title": "Typing Practice and Exam Disclaimer | Typnivo",
+    "title": "Typing Practice and Exam Disclaimer | Typerekha",
     "description": "Important information about typing calculations, examination simulations, keyboard layouts and unofficial preparation material.",
     "heading": "Disclaimer",
     "subheading": "What our scores mean, and where official exam rules apply.",
@@ -460,7 +460,7 @@
     "path": "/typing-test/kannada",
     "kind": "typing",
     "language": "kn",
-    "title": "Kannada Typing Test Online — Free Kannada Practice | Typnivo",
+    "title": "Kannada Typing Test Online — Free Kannada Practice | Typerekha",
     "description": "Practise Kannada typing with Unicode Kannada passages, timed tests and accuracy tracking. Use your device's Kannada input method.",
     "heading": "Kannada Typing Test Online",
     "subheading": "Practise Kannada typing with timed tests.",
@@ -468,7 +468,7 @@
       {
         "heading": "Practise Kannada typing online",
         "paragraphs": [
-          "Use this Kannada typing test to practise passages written in the Kannada script. Select the displayed text and enter it using the Kannada input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Kannada typing test to practise passages written in the Kannada script. Select the displayed text and enter it using the Kannada input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -491,7 +491,7 @@
     "path": "/typing-test/tamil",
     "kind": "typing",
     "language": "ta",
-    "title": "Tamil Typing Test Online — Free Tamil Practice | Typnivo",
+    "title": "Tamil Typing Test Online — Free Tamil Practice | Typerekha",
     "description": "Practise Tamil typing with Unicode Tamil passages, timed tests and accuracy tracking.",
     "heading": "Tamil Typing Test Online",
     "subheading": "Practise Tamil typing with timed tests.",
@@ -499,7 +499,7 @@
       {
         "heading": "Practise Tamil typing online",
         "paragraphs": [
-          "Use this Tamil typing test to practise passages written in the Tamil script. Select the displayed text and enter it using the Tamil input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Tamil typing test to practise passages written in the Tamil script. Select the displayed text and enter it using the Tamil input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -522,7 +522,7 @@
     "path": "/typing-test/telugu",
     "kind": "typing",
     "language": "te",
-    "title": "Telugu Typing Test Online — Free Telugu Practice | Typnivo",
+    "title": "Telugu Typing Test Online — Free Telugu Practice | Typerekha",
     "description": "Practise Telugu typing with Unicode Telugu passages, timed tests and accuracy tracking.",
     "heading": "Telugu Typing Test Online",
     "subheading": "Practise Telugu typing with timed tests.",
@@ -530,7 +530,7 @@
       {
         "heading": "Practise Telugu typing online",
         "paragraphs": [
-          "Use this Telugu typing test to practise passages written in the Telugu script. Select the displayed text and enter it using the Telugu input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Telugu typing test to practise passages written in the Telugu script. Select the displayed text and enter it using the Telugu input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -553,7 +553,7 @@
     "path": "/typing-test/malayalam",
     "kind": "typing",
     "language": "ml",
-    "title": "Malayalam Typing Test Online | Free Practice | Typnivo",
+    "title": "Malayalam Typing Test Online | Free Practice | Typerekha",
     "description": "Practise Malayalam typing with Unicode Malayalam passages, timed tests and accuracy tracking.",
     "heading": "Malayalam Typing Test Online",
     "subheading": "Practise Malayalam typing with timed tests.",
@@ -561,7 +561,7 @@
       {
         "heading": "Practise Malayalam typing online",
         "paragraphs": [
-          "Use this Malayalam typing test to practise passages written in the Malayalam script. Select the displayed text and enter it using the Malayalam input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Malayalam typing test to practise passages written in the Malayalam script. Select the displayed text and enter it using the Malayalam input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -584,7 +584,7 @@
     "path": "/typing-test/bengali",
     "kind": "typing",
     "language": "bn",
-    "title": "Bengali Typing Test Online — Free Bengali Practice | Typnivo",
+    "title": "Bengali Typing Test Online — Free Bengali Practice | Typerekha",
     "description": "Practise Bengali typing with Unicode Bengali passages, timed tests and accuracy tracking.",
     "heading": "Bengali Typing Test Online",
     "subheading": "Practise Bengali typing with timed tests.",
@@ -592,7 +592,7 @@
       {
         "heading": "Practise Bengali typing online",
         "paragraphs": [
-          "Use this Bengali typing test to practise passages written in the Bengali script. Select the displayed text and enter it using the Bengali input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Bengali typing test to practise passages written in the Bengali script. Select the displayed text and enter it using the Bengali input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -615,7 +615,7 @@
     "path": "/typing-test/marathi",
     "kind": "typing",
     "language": "mr",
-    "title": "Marathi Typing Test Online — Free Marathi Practice | Typnivo",
+    "title": "Marathi Typing Test Online — Free Marathi Practice | Typerekha",
     "description": "Practise Marathi typing with Unicode Devanagari passages, timed tests and accuracy tracking.",
     "heading": "Marathi Typing Test Online",
     "subheading": "Practise Marathi typing with timed tests.",
@@ -623,7 +623,7 @@
       {
         "heading": "Practise Marathi typing online",
         "paragraphs": [
-          "Use this Marathi typing test to practise passages written in the Devanagari script. Select the displayed text and enter it using the Marathi input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Marathi typing test to practise passages written in the Devanagari script. Select the displayed text and enter it using the Marathi input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -646,7 +646,7 @@
     "path": "/typing-test/gujarati",
     "kind": "typing",
     "language": "gu",
-    "title": "Gujarati Typing Test Online | Free Practice | Typnivo",
+    "title": "Gujarati Typing Test Online | Free Practice | Typerekha",
     "description": "Practise Gujarati typing with Unicode Gujarati passages, timed tests and accuracy tracking.",
     "heading": "Gujarati Typing Test Online",
     "subheading": "Practise Gujarati typing with timed tests.",
@@ -654,7 +654,7 @@
       {
         "heading": "Practise Gujarati typing online",
         "paragraphs": [
-          "Use this Gujarati typing test to practise passages written in the Gujarati script. Select the displayed text and enter it using the Gujarati input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Gujarati typing test to practise passages written in the Gujarati script. Select the displayed text and enter it using the Gujarati input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -677,7 +677,7 @@
     "path": "/typing-test/punjabi",
     "kind": "typing",
     "language": "pa",
-    "title": "Punjabi Typing Test Online | Free Gurmukhi | Typnivo",
+    "title": "Punjabi Typing Test Online | Free Gurmukhi | Typerekha",
     "description": "Practise Punjabi typing with Unicode Gurmukhi passages, timed tests and accuracy tracking.",
     "heading": "Punjabi Typing Test Online",
     "subheading": "Practise Punjabi typing with timed tests.",
@@ -685,7 +685,7 @@
       {
         "heading": "Practise Punjabi typing online",
         "paragraphs": [
-          "Use this Punjabi typing test to practise passages written in the Gurmukhi script. Select the displayed text and enter it using the Punjabi input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Punjabi typing test to practise passages written in the Gurmukhi script. Select the displayed text and enter it using the Punjabi input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -708,7 +708,7 @@
     "path": "/typing-test/odia",
     "kind": "typing",
     "language": "or",
-    "title": "Odia Typing Test Online — Free Odia Practice | Typnivo",
+    "title": "Odia Typing Test Online — Free Odia Practice | Typerekha",
     "description": "Practise Odia typing with Unicode Odia passages, timed tests and accuracy tracking.",
     "heading": "Odia Typing Test Online",
     "subheading": "Practise Odia typing with timed tests.",
@@ -716,7 +716,7 @@
       {
         "heading": "Practise Odia typing online",
         "paragraphs": [
-          "Use this Odia typing test to practise passages written in the Odia script. Select the displayed text and enter it using the Odia input method configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Odia typing test to practise passages written in the Odia script. Select the displayed text and enter it using the Odia input method configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -739,7 +739,7 @@
     "path": "/typing-test/japanese",
     "kind": "typing",
     "language": "ja",
-    "title": "Japanese Typing Practice — Free Japanese IME Test | Typnivo",
+    "title": "Japanese Typing Practice — Free Japanese IME Test | Typerekha",
     "description": "Practise Japanese input with short passages and Unicode text. Use your device's Japanese IME and track character accuracy.",
     "heading": "Japanese Typing Practice",
     "subheading": "Practise Japanese with your device's IME.",
@@ -747,7 +747,7 @@
       {
         "heading": "Practise Japanese typing online",
         "paragraphs": [
-          "Use this Japanese typing test to practise passages written in the Japanese characters. Select the displayed text and enter it using the Japanese IME configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Japanese typing test to practise passages written in the Japanese characters. Select the displayed text and enter it using the Japanese IME configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -770,7 +770,7 @@
     "path": "/typing-test/korean",
     "kind": "typing",
     "language": "ko",
-    "title": "Korean Typing Practice — Free Korean Hangul Test | Typnivo",
+    "title": "Korean Typing Practice — Free Korean Hangul Test | Typerekha",
     "description": "Practise Korean Hangul input with short passages and Unicode text. Use your device's Korean IME and track character accuracy.",
     "heading": "Korean Typing Practice",
     "subheading": "Practise Korean with your device's IME.",
@@ -778,7 +778,7 @@
       {
         "heading": "Practise Korean typing online",
         "paragraphs": [
-          "Use this Korean typing test to practise passages written in the Hangul script. Select the displayed text and enter it using the Korean IME configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Korean typing test to practise passages written in the Hangul script. Select the displayed text and enter it using the Korean IME configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -801,7 +801,7 @@
     "path": "/typing-test/spanish",
     "kind": "typing",
     "language": "es",
-    "title": "Spanish Typing Test Online — Free Spanish Practice | Typnivo",
+    "title": "Spanish Typing Test Online — Free Spanish Practice | Typerekha",
     "description": "Practise Spanish typing with accented characters, timed passages and accuracy tracking.",
     "heading": "Spanish Typing Test Online",
     "subheading": "Practise Spanish typing with accented characters, timed passages and accuracy tracking.",
@@ -809,7 +809,7 @@
       {
         "heading": "Practise Spanish typing online",
         "paragraphs": [
-          "Use this Spanish typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the Spanish keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Spanish typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the Spanish keyboard configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -832,7 +832,7 @@
     "path": "/typing-test/french",
     "kind": "typing",
     "language": "fr",
-    "title": "French Typing Test Online — Free French Practice | Typnivo",
+    "title": "French Typing Test Online — Free French Practice | Typerekha",
     "description": "Practise French typing with accents, timed passages and accuracy tracking.",
     "heading": "French Typing Test Online",
     "subheading": "Practise French typing with accents, timed passages and accuracy tracking.",
@@ -840,7 +840,7 @@
       {
         "heading": "Practise French typing online",
         "paragraphs": [
-          "Use this French typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the French keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this French typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the French keyboard configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -863,7 +863,7 @@
     "path": "/typing-test/german",
     "kind": "typing",
     "language": "de",
-    "title": "German Typing Test Online — Free German Practice | Typnivo",
+    "title": "German Typing Test Online — Free German Practice | Typerekha",
     "description": "Practise German typing with umlauts, ß, timed passages and accuracy tracking.",
     "heading": "German Typing Test Online",
     "subheading": "Practise German typing with umlauts, ß, timed passages and accuracy tracking.",
@@ -871,7 +871,7 @@
       {
         "heading": "Practise German typing online",
         "paragraphs": [
-          "Use this German typing test to practise passages written in the Latin script with umlauts and ß. Select the displayed text and enter it using the German keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this German typing test to practise passages written in the Latin script with umlauts and ß. Select the displayed text and enter it using the German keyboard configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -894,7 +894,7 @@
     "path": "/typing-test/portuguese",
     "kind": "typing",
     "language": "pt",
-    "title": "Portuguese Typing Test Online — Free Practice | Typnivo",
+    "title": "Portuguese Typing Test Online — Free Practice | Typerekha",
     "description": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking.",
     "heading": "Portuguese Typing Test Online",
     "subheading": "Practise Portuguese typing with accented characters, timed passages and accuracy tracking.",
@@ -902,7 +902,7 @@
       {
         "heading": "Practise Portuguese typing online",
         "paragraphs": [
-          "Use this Portuguese typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the Portuguese keyboard configured on your device. Typnivo reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
+          "Use this Portuguese typing test to practise passages written in the Latin script with accents. Select the displayed text and enter it using the Portuguese keyboard configured on your device. Typerekha reads the characters you type; it does not install a keyboard layout or change your operating-system settings.",
           "Before starting a timed attempt, type a short sample and check that the characters, accents or combined forms appear as expected. If the output is incorrect, review your selected input method and font support first."
         ]
       },
@@ -924,7 +924,7 @@
   {
     "path": "/exam-practice",
     "kind": "exam-practice",
-    "title": "Class-wise Exam Practice for Classes 1–12 | Typnivo",
+    "title": "Class-wise Exam Practice for Classes 1–12 | Typerekha",
     "description": "Choose from classes 1–12, select a subject and chapter, solve practice questions, and review answers, explanations and revision tips.",
     "heading": "Class-wise exam practice",
     "subheading": "Choose a class, subject and chapter to practise with questions and explanations.",
@@ -932,7 +932,7 @@
       {
         "heading": "Choose a class, subject and chapter",
         "paragraphs": [
-          "Typnivo class-wise exam practice lets learners select a class from 1 to 12, choose a subject and chapter, and work through practice questions. Use the topic selection to focus revision on a specific part of the syllabus rather than attempting unrelated questions.",
+          "Typerekha class-wise exam practice lets learners select a class from 1 to 12, choose a subject and chapter, and work through practice questions. Use the topic selection to focus revision on a specific part of the syllabus rather than attempting unrelated questions.",
           "After answering, review the correct answer, explanation and revision tip where available. Understanding why an answer is correct is more useful than simply memorising a score."
         ]
       },
@@ -954,7 +954,7 @@
   {
     "path": "/my-progress",
     "kind": "progress",
-    "title": "My Typing Records and Exam Progress | Typnivo",
+    "title": "My Typing Records and Exam Progress | Typerekha",
     "description": "Review your highest typing speed, best accuracy, characters per minute, saved typing sessions and class-wise exam practice attempts.",
     "heading": "My progress",
     "subheading": "Review your typing records and saved exam attempts.",
@@ -964,8 +964,8 @@
     "path": "/typing-practice",
     "kind": "practice",
     "language": "en",
-    "title": "Free Typing Practice Online | Paragraphs & Words | Typnivo",
-    "description": "Practise typing paragraphs, sentences, common words, numbers or custom text at your own pace. Choose a language and difficulty with Typnivo.",
+    "title": "Free Typing Practice Online | Paragraphs & Words | Typerekha",
+    "description": "Practise typing paragraphs, sentences, common words, numbers or custom text at your own pace. Choose a language and difficulty with Typerekha.",
     "heading": "Typing practice",
     "subheading": "Practise with your choice of language, difficulty and text.",
     "seoSections": [
@@ -995,7 +995,7 @@
   {
     "path": "/mouse-practice",
     "kind": "mouse-practice",
-    "title": "Mouse Practice — Click Accuracy and Tracing | Typnivo",
+    "title": "Mouse Practice — Click Accuracy and Tracing | Typerekha",
     "description": "Improve mouse control with target clicking, pointer accuracy and guided line-tracing exercises. Free interactive mouse practice.",
     "heading": "Mouse practice",
     "subheading": "Improve pointer accuracy with clicking, tracking and tracing exercises.",
@@ -1025,7 +1025,7 @@
   {
     "path": "/games",
     "kind": "games",
-    "title": "Typing and Mouse Games | Typnivo",
+    "title": "Typing and Mouse Games | Typerekha",
     "description": "Play 20 typing games and 10 mouse games, each with 50 levels, plus six additional arcade games.",
     "heading": "Typing and mouse games",
     "subheading": "Build typing and pointer skills through short, focused games.",
@@ -1033,7 +1033,7 @@
       {
         "heading": "Typing games and mouse games for practice",
         "paragraphs": [
-          "Typnivo includes typing and mouse games designed to make short practice sessions more engaging. The game collection includes typing challenges, mouse-control activities and additional arcade-style games, with multiple levels to work through.",
+          "Typerekha includes typing and mouse games designed to make short practice sessions more engaging. The game collection includes typing challenges, mouse-control activities and additional arcade-style games, with multiple levels to work through.",
           "Typing games can encourage you to recognise words and respond to prompts, while mouse games focus on pointer movement and target control. Choose an activity that matches the skill you want to practise."
         ]
       },
@@ -1055,7 +1055,7 @@
   {
     "path": "/help",
     "kind": "help",
-    "title": "Typnivo Help Centre",
+    "title": "Typerekha Help Centre",
     "description": "Get help with typing tests, untimed practice, Hindi and other language input, privacy and local progress.",
     "heading": "Help and answers",
     "subheading": "Find answers about typing tests, languages, practice and saved results.",
@@ -1064,8 +1064,8 @@
   {
     "path": "/report-a-problem",
     "kind": "report",
-    "title": "Report a Problem | Typnivo",
-    "description": "Report an issue with a Typnivo page or typing feature through the public project issue tracker.",
+    "title": "Report a Problem | Typerekha",
+    "description": "Report an issue with a Typerekha page or typing feature through the public project issue tracker.",
     "heading": "Report a problem",
     "subheading": "Tell us what happened and how to reproduce it.",
     "indexable": false
@@ -1073,8 +1073,8 @@
   {
     "path": "/feedback",
     "kind": "feedback",
-    "title": "Share Feedback | Typnivo",
-    "description": "Share feedback and suggestions to help improve Typnivo typing practice.",
+    "title": "Share Feedback | Typerekha",
+    "description": "Share feedback and suggestions to help improve Typerekha typing practice.",
     "heading": "Share feedback",
     "subheading": "Share a suggestion or tell us what could work better.",
     "indexable": false
@@ -1082,8 +1082,8 @@
   {
     "path": "/cookie-policy",
     "kind": "cookies",
-    "title": "Cookie Policy | Typnivo",
-    "description": "Learn how Typnivo uses browser storage and cookies, and how you can manage your local data.",
+    "title": "Cookie Policy | Typerekha",
+    "description": "Learn how Typerekha uses browser storage and cookies, and how you can manage your local data.",
     "heading": "Cookie policy",
     "subheading": "How browser storage and cookies are used on this site.",
     "indexable": false
@@ -1091,9 +1091,9 @@
   {
     "path": "/how-it-works",
     "kind": "how-it-works",
-    "title": "How Typnivo Works — A Practical Typing Routine",
+    "title": "How Typerekha Works — A Practical Typing Routine",
     "description": "Learn how to choose a typing exercise, review speed and accuracy, and turn your results into a focused practice routine.",
-    "heading": "How Typnivo works",
+    "heading": "How Typerekha works",
     "subheading": "Choose an exercise, practise, then use your results to plan the next session.",
     "seoSections": [
       {
@@ -1121,7 +1121,7 @@
   {
     "path": "/keyboard-guide",
     "kind": "keyboard-guide",
-    "title": "Keyboard Setup Guide: English and Hindi | Typnivo",
+    "title": "Keyboard Setup Guide: English and Hindi | Typerekha",
     "description": "Understand keyboard layouts, Hindi input methods, Unicode text, Mangal font workflows and IME composition before practising.",
     "heading": "Set up your keyboard",
     "subheading": "Set up language input and understand keyboard layouts, fonts and IMEs.",
@@ -1129,7 +1129,7 @@
       {
         "heading": "Check your keyboard layout and input method",
         "paragraphs": [
-          "The keyboard layout selected in your operating system controls which characters are produced by each key. For Hindi and other Indian languages, an input method editor (IME) may convert keystrokes into Unicode text. Typnivo reads the characters entered in the page; it does not install a keyboard or change your device settings.",
+          "The keyboard layout selected in your operating system controls which characters are produced by each key. For Hindi and other Indian languages, an input method editor (IME) may convert keystrokes into Unicode text. Typerekha reads the characters entered in the page; it does not install a keyboard or change your device settings.",
           "Before a timed test, open a text field and type a short sample in the language you plan to practise. Confirm that the displayed script and character combinations match the passage."
         ]
       },
@@ -1151,7 +1151,7 @@
   {
     "path": "/typing-speed-guide",
     "kind": "speed-guide",
-    "title": "Typing Speed Guide: WPM, CPM and Accuracy | Typnivo",
+    "title": "Typing Speed Guide: WPM, CPM and Accuracy | Typerekha",
     "description": "Understand words per minute, characters per minute, typing accuracy and a balanced routine for improving your results.",
     "heading": "Understand your typing speed",
     "subheading": "Understand WPM, CPM and accuracy, and how to improve them.",
@@ -1181,16 +1181,16 @@
   {
     "path": "/accessibility",
     "kind": "accessibility",
-    "title": "Typnivo Accessibility | Keyboard and Reduced Motion",
-    "description": "Read about Typnivo's accessibility approach, keyboard focus, responsive layouts, reduced-motion support and ways to report barriers.",
+    "title": "Typerekha Accessibility | Keyboard and Reduced Motion",
+    "description": "Read about Typerekha's accessibility approach, keyboard focus, responsive layouts, reduced-motion support and ways to report barriers.",
     "heading": "Accessibility",
-    "subheading": "How to use Typnivo across devices and different ways of interacting.",
+    "subheading": "How to use Typerekha across devices and different ways of interacting.",
     "indexable": false
   },
   {
     "path": "/typing-practice-plan",
     "kind": "practice-plan",
-    "title": "Typing Practice Plan — Build Speed and Accuracy | Typnivo",
+    "title": "Typing Practice Plan — Build Speed and Accuracy | Typerekha",
     "description": "Follow a practical typing routine with a 15-minute session plan, beginner-to-advanced guidance and advice for reviewing WPM and accuracy.",
     "heading": "A practical typing practice plan",
     "subheading": "A simple routine to build accuracy first, then speed.",
@@ -1220,7 +1220,7 @@
   {
     "path": "/games/word-racer",
     "kind": "game-detail",
-    "title": "Word Racer | Typing Game | Typnivo",
+    "title": "Word Racer | Typing Game | Typerekha",
     "description": "Race through a three-lane highway. Type lane commands to dodge traffic, collect boosts and survive the course.",
     "heading": "Word Racer",
     "subheading": "Type commands, dodge traffic and race to the finish.",
@@ -1229,7 +1229,7 @@
   {
     "path": "/games/meteor-defense",
     "kind": "game-detail",
-    "title": "Meteor Defense | Typing Game | Typnivo",
+    "title": "Meteor Defense | Typing Game | Typerekha",
     "description": "Destroy incoming meteors by typing their words before they reach your base. Build speed and accuracy in this arcade typing game.",
     "heading": "Meteor Defense",
     "subheading": "Type words to stop incoming meteors.",
@@ -1238,7 +1238,7 @@
   {
     "path": "/games/memory-grid",
     "kind": "game-detail",
-    "title": "Memory Grid | Typing Game | Typnivo",
+    "title": "Memory Grid | Typing Game | Typerekha",
     "description": "Remember and reproduce increasingly long tile sequences in this typing and memory challenge.",
     "heading": "Memory Grid",
     "subheading": "Remember and repeat each tile sequence.",
@@ -1247,7 +1247,7 @@
   {
     "path": "/games/word-maze",
     "kind": "game-detail",
-    "title": "Word Maze | Typing Game | Typnivo",
+    "title": "Word Maze | Typing Game | Typerekha",
     "description": "Navigate a blocked maze by typing directional commands. Plan your route and reach the exit in this typing puzzle.",
     "heading": "Word Maze",
     "subheading": "Type directions to find your way through the maze.",
@@ -1256,7 +1256,7 @@
   {
     "path": "/games/typing-duel",
     "kind": "game-detail",
-    "title": "Typing Duel | Typing Game | Typnivo",
+    "title": "Typing Duel | Typing Game | Typerekha",
     "description": "Race an adaptive rival through three typing rounds. Build speed while keeping your typing accurate.",
     "heading": "Typing Duel",
     "subheading": "Race an adaptive rival in three typing rounds.",
@@ -1265,8 +1265,8 @@
   {
     "path": "/games/typing-lab",
     "kind": "game-detail",
-    "title": "Typing Lab | Typing Game | Typnivo",
-    "description": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typnivo arcade.",
+    "title": "Typing Lab | Typing Game | Typerekha",
+    "description": "Explore classic keyboard challenges, level campaigns and focused typing drills in the Typerekha arcade.",
     "heading": "Typing Lab",
     "subheading": "Play keyboard challenges and typing drills.",
     "indexable": false
