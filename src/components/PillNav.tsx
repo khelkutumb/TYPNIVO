@@ -107,8 +107,8 @@ export default function PillNav({ theme, onThemeToggle }: PillNavProps) {
   return (
     <header className="site-header pill-site-header">
       <div className="nav-shell pill-nav-shell">
-        <Link to="/" className="brand pill-brand" aria-label="Typnivo home" onClick={closeMenu}>
-          <img className="brand-mark" src="/typnivo-logo.png" alt="" width="36" height="36" /><span className="brand-wordmark">typnivo<span className="brand-period">.</span></span>
+        <Link to="/" className="brand pill-brand" aria-label="Typerekha home" onClick={closeMenu}>
+          <img className="brand-mark" src="/typnivo-logo.png" alt="" width="36" height="36" /><span className="brand-wordmark">typerekha<span className="brand-period">.</span></span>
         </Link>
         <nav className="redesign-desktop-nav" aria-label="Main navigation">
           {[{ label: "Home", href: "/" }, { label: "Practice", href: "/typing-practice" }, { label: "Games", href: "/games" }, { label: "Tools", href: "/tools" }, { label: "About", href: "/about" }, { label: "FAQ", href: "/help" }].map((item) => (
