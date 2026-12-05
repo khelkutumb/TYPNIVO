@@ -1,4 +1,4 @@
-# Typnivo exam question bank — quality review
+# Typerekha exam question bank — quality review
 
 **Review scope:** `src/lib/exam.ts`, `src/pages/ExamPracticePage.tsx`, and the associated tests.
 
@@ -34,7 +34,7 @@ The exam setup previously offered individual Classes 6–12 even though the bank
 
 ## Provenance and what this review does not claim
 
-These are **original Typnivo practice questions**. They are not copied from Google search results, NCERT textbook exercises, CBSE papers, or official past papers. The NCERT textbook catalogue and ePathshala links shown in the app are study references for users; they are **not per-question citations or evidence that each item has been matched to a particular textbook chapter**.
+These are **original Typerekha practice questions**. They are not copied from Google search results, NCERT textbook exercises, CBSE papers, or official past papers. The NCERT textbook catalogue and ePathshala links shown in the app are study references for users; they are **not per-question citations or evidence that each item has been matched to a particular textbook chapter**.
 
 This review confirms the bank's structure and checks its internal answer/option data. It does not certify complete curriculum alignment for every board, state, textbook edition, or 2026–27 syllabus. A future source-backed content release should attach a board, grade, textbook, chapter/learning outcome, source URL and review date to each question before describing it as syllabus-verified or textbook-sourced.
 
