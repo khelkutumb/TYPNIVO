@@ -57,7 +57,7 @@ for (const route of routes) {
     '<meta property="og:title" content="' + escapeAttribute(route.title) + '" />',
     '<meta property="og:description" content="' + escapeAttribute(route.description) + '" />',
     '<meta property="og:url" content="' + escapeAttribute(canonicalUrl) + '" />',
-    '<meta property="og:image" content="' + escapeAttribute(siteConfig.origin + "/typnivo-logo.png") + '" />',
+    '<meta property="og:image" content="' + escapeAttribute(siteConfig.origin + "/typerekha-logo.png") + '" />',
     '<meta property="og:image:alt" content="Typerekha — typing tests, learning tools, school exam practice and games" />',
     '<meta name="twitter:card" content="summary_large_image" />',
     '<meta name="twitter:title" content="' + escapeAttribute(route.title) + '" />',
