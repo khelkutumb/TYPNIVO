@@ -45,7 +45,7 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   setMeta('meta[property="og:description"]', "property", route.description);
   setMeta('meta[property="og:url"]', "property", SITE_ORIGIN + (pathname === "/" ? "/" : pathname));
   setMeta('meta[property="og:image"]', "property", SITE_ORIGIN + "/typnivo-logo.png");
-  setMeta('meta[property="og:image:alt"]', "property", "Typnivo — typing tests, learning tools, school exam practice and games");
+  setMeta('meta[property="og:image:alt"]', "property", "Typerekha — typing tests, learning tools, school exam practice and games");
   setMeta('meta[name="twitter:card"]', "name", "summary_large_image");
   const locale = ({ en: "en_IN", hi: "hi_IN", kn: "kn_IN", ta: "ta_IN", te: "te_IN", ml: "ml_IN", bn: "bn_IN", mr: "mr_IN", gu: "gu_IN", pa: "pa_IN", or: "or_IN", ja: "ja_JP", ko: "ko_KR", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR" } as Record<string, string>)[route.language ?? "en"] ?? "en_IN";
   setMeta('meta[property="og:locale"]', "property", locale);
@@ -77,8 +77,8 @@ export function updateSeo(route: RouteInfo, pathname: string): void {
   };
   const graph = pathname === "/"
     ? [
-        { "@type": "Organization", "@id": SITE_ORIGIN + "/#organization", name: "Typnivo", url: SITE_ORIGIN + "/" },
-        { "@type": "WebSite", "@id": SITE_ORIGIN + "/#website", name: "Typnivo", url: SITE_ORIGIN + "/", publisher: { "@id": SITE_ORIGIN + "/#organization" }, inLanguage: "en-IN" },
+        { "@type": "Organization", "@id": SITE_ORIGIN + "/#organization", name: "Typerekha", url: SITE_ORIGIN + "/" },
+        { "@type": "WebSite", "@id": SITE_ORIGIN + "/#website", name: "Typerekha", url: SITE_ORIGIN + "/", publisher: { "@id": SITE_ORIGIN + "/#organization" }, inLanguage: "en-IN" },
         page
       ]
     : [
@@ -101,7 +101,7 @@ export function Footer() {
       ["Typing speed guide", "/typing-speed-guide"], ["How it works", "/how-it-works"]
     ] },
     { title: "About & support", links: [
-      ["Help centre", "/help"], ["About Typnivo", "/about"], ["Accessibility", "/accessibility"], ["Contact", "/contact"]
+      ["Help centre", "/help"], ["About Typerekha", "/about"], ["Accessibility", "/accessibility"], ["Contact", "/contact"]
     ] },
     { title: "Feedback", links: [
       ["Report a problem", "/report-a-problem"], ["Share feedback", "/feedback"]
@@ -122,12 +122,12 @@ export function Footer() {
           <div className="footer-link-group" key={group.title}>
             <h3>{group.title}</h3>
             {group.links.map(([label, href]) => <Link className="footer-action" key={href} to={href}>{label}</Link>)}
-            {group.title === "About & support" && <a className="footer-action" href="mailto:khelkutumb@gmail.com?subject=Typnivo%20support">Email support</a>}
+            {group.title === "About & support" && <a className="footer-action" href="mailto:khelkutumb@gmail.com?subject=Typerekha%20support">Email support</a>}
           </div>
         ))}
       </div>
       <div className="footer-bottom typnivo-footer-bottom">
-        <span>© {new Date().getFullYear()} Typnivo</span>
+        <span>© {new Date().getFullYear()} Typerekha</span>
         <span>Free typing practice · Progress saved on this device</span>
       </div>
     </footer>
@@ -156,7 +156,7 @@ const guideContent: Record<string, GuideContent> = {
     tipTitle: "Choose a useful baseline",
     tip: "Start with a three-minute passage at a comfortable difficulty. Compare accuracy and speed together, then repeat the test with a new passage to see whether the result is consistent.",
     faqs: [
-      { question: "How does Typnivo calculate WPM?", answer: "Net WPM is based on correctly matched characters: correct characters divided by five, then divided by elapsed minutes. CPM uses correct characters per minute." },
+      { question: "How does Typerekha calculate WPM?", answer: "Net WPM is based on correctly matched characters: correct characters divided by five, then divided by elapsed minutes. CPM uses correct characters per minute." },
       { question: "Can I paste a passage into the test?", answer: "No. Paste and drag-and-drop are blocked in the test field so the measured result is based on keyboard input." }
     ]
   },
@@ -177,7 +177,7 @@ const guideContent: Record<string, GuideContent> = {
     tip: "Enable a Hindi keyboard or input method in your operating system before you begin. Type a short sample in another application to confirm that it produces the Devanagari characters you expect.",
     faqs: [
       { question: "Do I need a Hindi keyboard?", answer: "You need a Hindi input method configured on your device. This may be a phonetic, InScript or another Unicode-compatible keyboard layout." },
-      { question: "Does Typnivo support Hindi conjuncts and vowel marks?", answer: "The typing engine compares Unicode grapheme clusters, which helps it treat many multi-code-point Devanagari characters as a single visible unit." }
+      { question: "Does Typerekha support Hindi conjuncts and vowel marks?", answer: "The typing engine compares Unicode grapheme clusters, which helps it treat many multi-code-point Devanagari characters as a single visible unit." }
     ]
   },
   "/typing-test/hindi-mangal": {
@@ -186,7 +186,7 @@ const guideContent: Record<string, GuideContent> = {
     tipTitle: "Understand the difference between font and layout",
     tip: "A Mangal font does not itself configure your keyboard. Select the Hindi keyboard layout or IME required by your course or examination, then confirm that it produces Unicode Devanagari text.",
     faqs: [
-      { question: "Does this page install the Mangal font?", answer: "No. Typnivo does not install fonts or keyboard layouts. It displays Hindi text using available system fonts and measures the Unicode text entered." },
+      { question: "Does this page install the Mangal font?", answer: "No. Typerekha does not install fonts or keyboard layouts. It displays Hindi text using available system fonts and measures the Unicode text entered." },
       { question: "Can I use another Unicode Hindi keyboard?", answer: "Yes. Any device input method that produces the required Unicode Devanagari text can be used for this practice page." }
     ]
   },
@@ -194,9 +194,9 @@ const guideContent: Record<string, GuideContent> = {
     title: "Remington-style Hindi typing practice",
     body: "Use this page to practise Hindi passages while your device is configured for the Remington variant you are learning. Remington layouts differ, so the exact key mapping must be checked against your course or examination instructions.",
     tipTitle: "Confirm the correct Remington variant",
-    tip: "Configure and test the required Remington layout at operating-system level before starting. Typnivo measures the resulting Unicode text and does not convert legacy font encodings or remap physical keys.",
+    tip: "Configure and test the required Remington layout at operating-system level before starting. Typerekha measures the resulting Unicode text and does not convert legacy font encodings or remap physical keys.",
     faqs: [
-      { question: "Does Typnivo convert a legacy Remington font encoding?", answer: "No. The practice area expects Unicode text from your configured keyboard or IME. It does not convert legacy encoded text." },
+      { question: "Does Typerekha convert a legacy Remington font encoding?", answer: "No. The practice area expects Unicode text from your configured keyboard or IME. It does not convert legacy encoded text." },
       { question: "Will every Remington keyboard behave the same?", answer: "Not necessarily. Layout variants and operating-system input tools can differ. Confirm the exact variant required for your preparation." }
     ]
   },
@@ -206,7 +206,7 @@ const guideContent: Record<string, GuideContent> = {
     tipTitle: "Practise both languages deliberately",
     tip: "Use separate Hindi and English sessions, and review the errors that recur in each language. Keep practice timings flexible until you have checked the current official notification for your examination cycle.",
     faqs: [
-      { question: "Is this the official CPCT test?", answer: "No. Typnivo is an independent practice tool and is not operated, endorsed or affiliated with CPCT or a government authority." },
+      { question: "Is this the official CPCT test?", answer: "No. Typerekha is an independent practice tool and is not operated, endorsed or affiliated with CPCT or a government authority." },
       { question: "Does this guarantee the official test duration or scoring?", answer: "No. This practice timer and its WPM calculations are learning tools. Always use the current CPCT notification as the source for official eligibility, format, timings and scoring." }
     ]
   },
@@ -216,8 +216,8 @@ const guideContent: Record<string, GuideContent> = {
     tipTitle: "Practise beyond familiar passages",
     tip: "Rotate between new passages and focused punctuation exercises. The ability to maintain accuracy with unfamiliar text is more useful than memorising one short paragraph.",
     faqs: [
-      { question: "Is this an official SSC typing test?", answer: "No. Typnivo is an independent preparation platform and is not affiliated with the Staff Selection Commission." },
-      { question: "Are SSC speed and time requirements built into this test?", answer: "The duration is configurable and the displayed WPM follows Typnivo's own calculation. Confirm the current examination notice for the applicable post, language, timing and evaluation rules." }
+      { question: "Is this an official SSC typing test?", answer: "No. Typerekha is an independent preparation platform and is not affiliated with the Staff Selection Commission." },
+      { question: "Are SSC speed and time requirements built into this test?", answer: "The duration is configurable and the displayed WPM follows Typerekha's own calculation. Confirm the current examination notice for the applicable post, language, timing and evaluation rules." }
     ]
   },
   "/practice/government-exams": {
