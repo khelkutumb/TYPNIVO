@@ -1,4 +1,4 @@
-# Typnivo device and release QA status
+# Typerekha device and release QA status
 
 This record separates automated verification from checks that require a real browser, keyboard, mouse, or touch device.
 
