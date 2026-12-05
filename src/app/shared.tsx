@@ -18,9 +18,9 @@ export const BEST_KEY = "typerekha-records-v1";
 export const EXAM_HISTORY_KEY = "typerekha-exam-history-v1";
 if (typeof window !== "undefined") {
   for (const [current, legacy] of [
-    [HISTORY_KEY, "typerekha-history-v1"],
-    [BEST_KEY, "typerekha-records-v1"],
-    [EXAM_HISTORY_KEY, "typerekha-exam-history-v1"]
+    [HISTORY_KEY, "typnivo-history-v1"],
+    [BEST_KEY, "typnivo-records-v1"],
+    [EXAM_HISTORY_KEY, "typnivo-exam-history-v1"]
   ]) {
     try {
       if (localStorage.getItem(current) === null) {
